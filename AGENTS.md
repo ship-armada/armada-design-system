@@ -14,6 +14,14 @@ Do not hardcode a hex colour, a px size, or an ms duration in a component when a
 
 Name components by role: hero, primary, secondary, ghost. Name tokens by material: the Frost family.
 
+## Frost
+
+Frost is the translucent surface on buttons, cards, sheets, inputs, and selects. `frost-pigment` is the colour being mixed in. `frost`, `frost-raised`, `frost-control`, `frost-hover`, and `frost-pressed` are that pigment at a stronger mix, with one set of amounts for light and another for dark. `frost-hero-from` and `frost-hero-to` are the two ends of a frost wash. `control-tint`, `control-tint-hover`, and `control-tint-pressed` are the secondary fill when the control sits on an opaque panel. On a wash, that fill is frost.
+
+## Sunrise gradient
+
+Sunrise is the brand gradient, the same in both themes: lavender, then rose, then amber (`gradient-sunrise-start`, `gradient-sunrise-mid`, `gradient-sunrise-end`). `gradient-rest-strength` is 80%. At rest, mix each stop toward transparent by that amount so the label stays solid. Hover uses the stops at full strength. The component sets the angle: 135 degrees on a round button, 90 degrees on a pill. Do not use this gradient for a disabled control.
+
 ## Commands
 
 Build the CSS and JavaScript in `dist/`:
