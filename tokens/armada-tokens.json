@@ -850,8 +850,8 @@
           "website"
         ],
         "values": {
-          "app": "var(--primitives-color-white-70)",
-          "website": "var(--primitives-color-white-70)"
+          "app": "rgba(255,255,255,0.60)",
+          "website": "rgba(255,255,255,0.60)"
         }
       },
       "--semantic-color-text-muted": {
@@ -2219,8 +2219,8 @@
           "website"
         ],
         "values": {
-          "app": "var(--primitives-color-white-70)",
-          "website": "var(--primitives-color-white-70)"
+          "app": "rgba(0,0,0,0.60)",
+          "website": "rgba(0,0,0,0.60)"
         }
       },
       "--semantic-color-text-muted": {
