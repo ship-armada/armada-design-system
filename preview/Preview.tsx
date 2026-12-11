@@ -243,7 +243,7 @@ export function Preview() {
           Use {next} theme
         </button>
       </header>
-      <Matrix title="Sunrise wash" id="sunrise-wash" tone="wash" />
+      <Matrix title="Page (wash in light, solid in dark)" id="sunrise-wash" tone="wash" />
       <Matrix title="Panel" id="panel" tone="panel" />
       <section className={showTap ? "iconButtons showTap" : "iconButtons"} aria-labelledby="icon-button">
         <div className="bar">
@@ -257,7 +257,7 @@ export function Preview() {
             Show tap areas
           </label>
         </div>
-        <IconMatrix title="Sunrise wash" id="icon-sunrise-wash" tone="wash" />
+        <IconMatrix title="Page (wash in light, solid in dark)" id="icon-sunrise-wash" tone="wash" />
         <IconMatrix title="Panel" id="icon-panel" tone="panel" />
       </section>
     </>

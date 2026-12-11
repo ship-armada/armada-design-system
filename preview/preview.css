@@ -82,13 +82,25 @@ h3 {
 }
 
 .stage.wash {
+  position: relative;
+  isolation: isolate;
+  background: var(--semantic-color-surface-bg);
+  color: var(--semantic-color-text-primary);
+}
+
+.stage.wash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(
-    90deg,
-    var(--semantic-color-gradient-sunrise-start),
-    var(--semantic-color-gradient-sunrise-mid),
-    var(--semantic-color-gradient-sunrise-end)
+    to bottom,
+    var(--semantic-color-gradient-sunrise-start) 0%,
+    var(--semantic-color-gradient-sunrise-mid) 50%,
+    var(--semantic-color-gradient-sunrise-end) 100%
   );
-  color: var(--semantic-component-button-gradient-text);
+  opacity: var(--semantic-gradient-wash-strength);
 }
 
 .stage.panel {
