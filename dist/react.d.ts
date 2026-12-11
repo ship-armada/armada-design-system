@@ -39,22 +39,29 @@ export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 export declare const IconButton: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>;
 
 export declare interface IconButtonProps {
-    variant: IconButtonVariant;
-    /** Hit-target size. Icon stays 24px on every size. Default `lg` (56px). */
+    variant?: IconButtonVariant;
     size?: IconButtonSize;
+    /** Only secondary uses this. Wash is frost. Panel is the control tint. */
+    surface?: IconButtonSurface;
     icon: ReactNode;
-    active?: boolean;
-    onClick?: () => void;
-    disabled?: boolean;
-    className?: string;
-    iconClassName?: string;
     'aria-label': string;
-    /** Stable id for research click logging (data-testing-click). */
-    testingClickId?: string;
+    /** Keeps the variant colours, replaces the icon with a spinner, and blocks the click. */
+    loading?: boolean;
+    /** Truly unavailable: native disabled and the grey look. */
+    disabled?: boolean;
+    /** Full colour. The click calls onNotReadyClick instead of onClick. */
+    notReady?: boolean;
+    onNotReadyClick?: () => void;
+    onClick?: () => void;
+    type?: 'button' | 'submit' | 'reset';
+    /** Layout only. */
+    className?: string;
 }
 
 export declare type IconButtonSize = 'sm' | 'md' | 'lg';
 
-export declare type IconButtonVariant = 'solid' | 'gradient' | 'ghost' | 'secondary' | 'frosted' | 'tinted';
+export declare type IconButtonSurface = 'wash' | 'panel';
+
+export declare type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 
 export { }

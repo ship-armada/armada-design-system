@@ -1,4 +1,5 @@
-// ABOUTME: Barrel re-exporting the IconButton component and its types.
-// ABOUTME: Ported from the armada-app design mockup.
+// Round icon button for one action.
+// Exports the component and its variant, size, and surface types.
+
 export { IconButton } from './IconButton'
-export type { IconButtonProps, IconButtonSize, IconButtonVariant } from './IconButton'
+export type { IconButtonProps, IconButtonVariant, IconButtonSize, IconButtonSurface } from './IconButton'

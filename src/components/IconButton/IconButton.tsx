@@ -1,66 +1,91 @@
-// ABOUTME: Square icon button with solid/gradient/ghost/secondary variants for dashboard controls.
-// ABOUTME: Ported from the armada-app design mockup.
-import { forwardRef, type ReactNode } from 'react'
+// A round button for one action, shown as an icon.
+// Secondary follows the surface under it, wash or panel.
+
+import { forwardRef, type MouseEvent, type ReactNode } from 'react'
 import styles from './IconButton.module.css'
 
-export type IconButtonVariant = 'solid' | 'gradient' | 'ghost' | 'secondary' | 'frosted' | 'tinted'
+export type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
 export type IconButtonSize = 'sm' | 'md' | 'lg'
+export type IconButtonSurface = 'wash' | 'panel'
 
 export interface IconButtonProps {
-  variant: IconButtonVariant
-  /** Hit-target size. Icon stays 24px on every size. Default `lg` (56px). */
+  variant?: IconButtonVariant
   size?: IconButtonSize
+  /** Only secondary uses this. Wash is frost. Panel is the control tint. */
+  surface?: IconButtonSurface
   icon: ReactNode
-  active?: boolean
-  onClick?: () => void
-  disabled?: boolean
-  className?: string
-  iconClassName?: string
   'aria-label': string
-  /** Stable id for research click logging (data-testing-click). */
-  testingClickId?: string
+  /** Keeps the variant colours, replaces the icon with a spinner, and blocks the click. */
+  loading?: boolean
+  /** Truly unavailable: native disabled and the grey look. */
+  disabled?: boolean
+  /** Full colour. The click calls onNotReadyClick instead of onClick. */
+  notReady?: boolean
+  onNotReadyClick?: () => void
+  onClick?: () => void
+  type?: 'button' | 'submit' | 'reset'
+  /** Layout only. */
+  className?: string
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   {
-    variant,
-    size = 'lg',
+    variant = 'primary',
+    size = 'md',
+    surface = 'wash',
     icon,
-    active = false,
-    onClick,
-    disabled = false,
-    className,
-    iconClassName,
     'aria-label': ariaLabel,
-    testingClickId,
+    loading = false,
+    disabled = false,
+    notReady = false,
+    onNotReadyClick,
+    onClick,
+    type = 'button',
+    className,
   },
   ref,
 ) {
-  const sizeClass =
-    size === 'sm' ? styles.sizeSm : size === 'md' ? styles.sizeMd : styles.sizeLg
+  const nudge = notReady && !disabled
 
   const classNames = [
     styles.button,
-    sizeClass,
     styles[variant],
-    variant === 'ghost' && active ? styles.ghostActive : '',
-    className,
+    styles[size],
+    surface === 'panel' && styles.panel,
+    loading && styles.loading,
+    disabled && styles.disabled,
+    nudge && !loading && styles.notReady,
+    className ?? '',
   ]
     .filter(Boolean)
     .join(' ')
 
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (loading || disabled) {
+      event.preventDefault()
+      return
+    }
+    if (notReady) {
+      event.preventDefault()
+      onNotReadyClick?.()
+      return
+    }
+    onClick?.()
+  }
+
   return (
     <button
       ref={ref}
-      type="button"
+      type={type}
       className={classNames}
-      onClick={onClick}
+      onClick={handleClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      {...(testingClickId ? { 'data-testing-click': testingClickId } : {})}
+      aria-disabled={nudge ? true : undefined}
+      aria-busy={loading ? true : undefined}
     >
-      <span className={[styles.icon, iconClassName].filter(Boolean).join(' ')} aria-hidden>
-        {icon}
+      <span className={styles.icon} aria-hidden="true">
+        {loading ? <span className={styles.spinner} /> : icon}
       </span>
     </button>
   )
