@@ -129,7 +129,8 @@
   cursor: pointer;
 }
 
-.btn:disabled {
+.btn:disabled,
+.btn.disabled {
   background: var(--semantic-color-control-disabled-bg);
   color: var(--semantic-color-control-disabled-text);
   cursor: default;
@@ -141,11 +142,11 @@
 }
 
 @media (hover: hover) {
-  .primary:hover:not(:disabled) {
+  .primary:hover:not(:disabled):not(.disabled) {
     background: var(--semantic-component-button-primary-bg-hover);
   }
 
-  .hero:hover:not(:disabled) {
+  .hero:hover:not(:disabled):not(.disabled) {
     background: linear-gradient(
       90deg,
       var(--semantic-color-gradient-sunrise-start),
@@ -154,42 +155,42 @@
     );
   }
 
-  .secondary:hover:not(:disabled) {
+  .secondary:hover:not(:disabled):not(.disabled) {
     background: var(--semantic-color-frost-hover);
   }
 
-  .secondary.panel:hover:not(:disabled) {
+  .secondary.panel:hover:not(:disabled):not(.disabled) {
     background: var(--semantic-color-control-tint-hover);
   }
 
-  .ghost:hover:not(:disabled) {
+  .ghost:hover:not(:disabled):not(.disabled) {
     background: var(--semantic-component-button-ghost-bg-hover);
   }
 }
 
-.primary:active:not(:disabled) {
+.primary:active:not(:disabled):not(.disabled) {
   background: var(--semantic-component-button-primary-bg-active);
 }
 
-.secondary:active:not(:disabled) {
+.secondary:active:not(:disabled):not(.disabled) {
   background: var(--semantic-color-frost-pressed);
 }
 
-.secondary.panel:active:not(:disabled) {
+.secondary.panel:active:not(:disabled):not(.disabled) {
   background: var(--semantic-color-control-tint-pressed);
 }
 
-.ghost:active:not(:disabled) {
+.ghost:active:not(:disabled):not(.disabled) {
   background: var(--semantic-component-button-ghost-bg-active);
 }
 
-.btn:active:not(:disabled) {
+.btn:active:not(:disabled):not(.disabled) {
   transform: translateY(var(--semantic-motion-press-offset));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
-  .btn:active:not(:disabled) {
+  .btn:active:not(:disabled):not(.disabled) {
     transform: none;
     transition: none;
   }

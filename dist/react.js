@@ -1,5 +1,5 @@
-import { jsx as o, jsxs as x, Fragment as k } from "react/jsx-runtime";
-const C = "_btn_8jy0q_4", R = "_sm_8jy0q_28", S = "_md_8jy0q_35", w = "_lg_8jy0q_42", B = "_leading_8jy0q_49", D = "_trailing_8jy0q_52", F = "_icon_8jy0q_56", T = "_spinner_8jy0q_80", z = "_buttonSpin_8jy0q_1", A = "_primary_8jy0q_93", E = "_hero_8jy0q_98", G = "_secondary_8jy0q_108", H = "_panel_8jy0q_113", J = "_ghost_8jy0q_118", K = "_loading_8jy0q_123", L = "_notReady_8jy0q_128", n = {
+import { jsx as t, jsxs as j, Fragment as k } from "react/jsx-runtime";
+const C = "_btn_azb9s_4", R = "_sm_azb9s_28", S = "_md_azb9s_35", w = "_lg_azb9s_42", B = "_leading_azb9s_49", D = "_trailing_azb9s_52", F = "_icon_azb9s_56", T = "_spinner_azb9s_80", q = "_buttonSpin_azb9s_1", A = "_primary_azb9s_93", E = "_hero_azb9s_98", G = "_secondary_azb9s_108", H = "_panel_azb9s_113", J = "_ghost_azb9s_118", K = "_loading_azb9s_123", L = "_notReady_azb9s_128", M = "_disabled_azb9s_133", n = {
   btn: C,
   sm: R,
   md: S,
@@ -8,84 +8,86 @@ const C = "_btn_8jy0q_4", R = "_sm_8jy0q_28", S = "_md_8jy0q_35", w = "_lg_8jy0q
   trailing: D,
   icon: F,
   spinner: T,
-  buttonSpin: z,
+  buttonSpin: q,
   primary: A,
   hero: E,
   secondary: G,
   panel: H,
   ghost: J,
   loading: K,
-  notReady: L
+  notReady: L,
+  disabled: M
 };
-function O({
+function P({
   variant: p = "primary",
-  size: j = "md",
-  surface: m = "wash",
-  label: h,
+  size: m = "md",
+  surface: h = "wash",
+  label: z,
   leadingIcon: e,
-  trailingIcon: a,
-  loading: t = !1,
-  disabled: s = !1,
-  notReady: i = !1,
-  onNotReadyClick: q,
+  trailingIcon: i,
+  loading: s = !1,
+  disabled: a = !1,
+  notReady: r = !1,
+  onNotReadyClick: y,
   href: _,
   target: g,
   rel: f,
-  onClick: b,
-  type: v = "button",
-  className: N
+  onClick: v,
+  type: N = "button",
+  className: x
 }) {
-  const c = a != null || t, r = i && !s, l = [
+  const l = i != null || s, o = r && !a, c = [
     n.btn,
     n[p],
-    n[j],
-    m === "panel" && n.panel,
+    n[m],
+    h === "panel" && n.panel,
     e != null && n.leading,
-    c && n.trailing,
-    t && n.loading,
-    r && !t && n.notReady,
-    N ?? ""
-  ].filter(Boolean).join(" "), y = (d) => {
-    if (t || s) {
-      d.preventDefault();
+    l && n.trailing,
+    s && n.loading,
+    a && n.disabled,
+    o && !s && n.notReady,
+    x ?? ""
+  ].filter(Boolean).join(" "), d = (u) => {
+    if (s || a) {
+      u.preventDefault();
       return;
     }
-    if (i) {
-      d.preventDefault(), q?.();
+    if (r) {
+      u.preventDefault(), y?.();
       return;
     }
-    b?.();
-  }, u = /* @__PURE__ */ x(k, { children: [
-    e != null ? /* @__PURE__ */ o("span", { className: n.icon, "aria-hidden": "true", children: e }) : null,
-    /* @__PURE__ */ o("span", { children: h }),
-    c ? /* @__PURE__ */ o("span", { className: n.icon, "aria-hidden": "true", children: t ? /* @__PURE__ */ o("span", { className: n.spinner }) : a }) : null
+    v?.();
+  }, b = /* @__PURE__ */ j(k, { children: [
+    e != null ? /* @__PURE__ */ t("span", { className: n.icon, "aria-hidden": "true", children: e }) : null,
+    /* @__PURE__ */ t("span", { children: z }),
+    l ? /* @__PURE__ */ t("span", { className: n.icon, "aria-hidden": "true", children: s ? /* @__PURE__ */ t("span", { className: n.spinner }) : i }) : null
   ] });
-  return _ !== void 0 ? /* @__PURE__ */ o(
+  return _ !== void 0 ? /* @__PURE__ */ t(
     "a",
     {
-      className: l,
-      href: s ? void 0 : _,
+      className: c,
+      href: a ? void 0 : _,
       target: g,
       rel: f,
-      "aria-disabled": s || r ? !0 : void 0,
-      "aria-busy": t ? !0 : void 0,
-      tabIndex: s ? -1 : void 0,
-      onClick: y,
-      children: u
+      "aria-disabled": a || o ? !0 : void 0,
+      "aria-busy": s ? !0 : void 0,
+      tabIndex: a ? -1 : void 0,
+      onClick: d,
+      children: b
     }
-  ) : /* @__PURE__ */ o(
+  ) : /* @__PURE__ */ t(
     "button",
     {
-      type: v,
-      className: l,
-      disabled: s,
-      "aria-disabled": r ? !0 : void 0,
-      "aria-busy": t ? !0 : void 0,
-      onClick: y,
-      children: u
+      type: N,
+      className: c,
+      disabled: a,
+      "aria-disabled": o ? !0 : void 0,
+      "aria-busy": s ? !0 : void 0,
+      onClick: d,
+      children: b
     }
   );
 }
 export {
-  O as Button
+  P as Button
 };

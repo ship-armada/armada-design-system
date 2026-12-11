@@ -62,6 +62,7 @@ export function Button({
     leadingIcon != null && styles.leading,
     showTrailing && styles.trailing,
     loading && styles.loading,
+    disabled && styles.disabled,
     nudge && !loading && styles.notReady,
     className ?? '',
   ]
