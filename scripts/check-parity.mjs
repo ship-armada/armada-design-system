@@ -11,7 +11,7 @@
  * that resolution.
  */
 import { spawnSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { normalize } from "./css-vars.mjs"
@@ -229,6 +229,43 @@ function compare(live, dist) {
   return { missing, different, unresolved, extra, liveCount: live.size, distCount: dist.size }
 }
 
+const LEGACY_SKIP_FILES = new Set(["tokens.css", "typography.css", "theme-overrides.css"])
+
+function walkSources(dir, out = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "node_modules" || entry.name === "dist") continue
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) walkSources(path, out)
+    else if (/\.(css|ts|tsx)$/.test(entry.name) && !LEGACY_SKIP_FILES.has(entry.name)) out.push(path)
+  }
+  return out
+}
+
+function countName(text, name) {
+  const pattern = new RegExp(`${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z0-9_-])`, "g")
+  return text.match(pattern)?.length ?? 0
+}
+
+/** Report only. Does not change the parity exit code. */
+function reportLegacyUsage(aliases) {
+  const products = [
+    { label: "Website (armada-homepage)", src: join(root, "../armada-homepage/src") },
+    { label: "App (armada-interface)", src: join(root, "../armada-interface/src") },
+  ]
+  const names = aliases.map((alias) => alias.name).sort()
+  console.log("Legacy names still in use")
+  for (const product of products) {
+    const counts = new Map(names.map((name) => [name, 0]))
+    for (const path of walkSources(product.src)) {
+      const text = readFileSync(path, "utf8")
+      for (const name of names) counts.set(name, counts.get(name) + countName(text, name))
+    }
+    const total = [...counts.values()].reduce((sum, count) => sum + count, 0)
+    console.log(`${product.label}: total=${total}`)
+    for (const name of names) console.log(`  ${name}: ${counts.get(name)}`)
+  }
+}
+
 function main() {
   const build = spawnSync(process.execPath, [join(root, "scripts/build.mjs")], { cwd: root, stdio: "inherit" })
   if (build.status !== 0) process.exit(build.status ?? 1)
@@ -285,6 +322,9 @@ function main() {
       if (mediaKeys.length === 0) console.log(`${product.label} ${theme}: media-queries=0`)
     }
   }
+
+  const doc = JSON.parse(readFileSync(join(root, "tokens/armada-tokens.json"), "utf8"))
+  reportLegacyUsage(doc.legacyAliases)
 
   process.exit(failed ? 1 : 0)
 }

@@ -1,0 +1,16 @@
+---
+description: Token naming and how components use tokens
+alwaysApply: true
+---
+
+# Tokens
+
+Read `docs/COMPONENT-CLEANUP.md` before changing tokens or components.
+
+Never use a legacy token name in new code. Use `lavender-*`, never `purple-*`. Never use a name listed in `legacyAliases` in `tokens/armada-tokens.json`.
+
+Legacy names are deprecated aliases for products that have not migrated. They are removed in plan step 7. Never add a new alias unless a rename needs one.
+
+Never hardcode hex, px, or ms in a component when a token exists. Check `dist/tokens.css` first.
+
+Components are named by role (hero, primary, secondary, ghost). Tokens are named by material (frost).

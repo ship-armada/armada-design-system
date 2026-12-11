@@ -25,9 +25,22 @@ function cssValue(token, name) {
 
 function block(selector, entries) {
   const lines = [`${selector} {`]
-  for (const [name, value] of entries) lines.push(`  ${name}: ${value};`)
+  for (const [name, value, comment] of entries) {
+    const suffix = comment ? ` /* ${comment} */` : ""
+    lines.push(`  ${name}: ${value};${suffix}`)
+  }
   lines.push("}")
   return lines.join("\n")
+}
+
+function aliasEntries(selector) {
+  const entries = []
+  for (const alias of doc.legacyAliases) {
+    if (!alias.scopes.includes(selector)) continue
+    const comment = alias.deprecated ? `deprecated: use ${alias.aliasOf}` : undefined
+    entries.push([alias.name, `var(${alias.aliasOf})`, comment])
+  }
+  return entries
 }
 
 function primitiveVar(category, key) {
@@ -117,13 +130,11 @@ function buildTypographyCss(groups) {
 
 function buildTokensCss() {
   const rootEntries = Object.entries(doc.cssTokens[":root"]).map(([name, token]) => [name, cssValue(token, name)])
+  rootEntries.push(...aliasEntries(":root"))
   const themeBlocks = ["dark", "light"].map((theme) => {
     const selector = `[data-theme="${theme}"]`
     const entries = Object.entries(doc.cssTokens[selector]).map(([name, token]) => [name, cssValue(token, name)])
-    for (const alias of doc.legacyAliases) {
-      if (!alias.scopes.includes(selector)) continue
-      entries.push([alias.name, `var(${alias.aliasOf})`])
-    }
+    entries.push(...aliasEntries(selector))
     return block(selector, entries)
   })
   return [
