@@ -114,7 +114,7 @@
         ]
       },
       "--primitives-color-amber-300": {
-        "value": "#f3d0a0",
+        "value": "#f8d197",
         "products": [
           "app",
           "website"
@@ -157,6 +157,13 @@
       },
       "--primitives-color-amber-900": {
         "value": "#3d280b",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-rose-300": {
+        "value": "#f39db0",
         "products": [
           "app",
           "website"
@@ -733,6 +740,13 @@
       },
       "--semantic-color-brand-amber": {
         "value": "var(--primitives-color-amber-300)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-brand-gradient-rose": {
+        "value": "var(--primitives-color-rose-300)",
         "products": [
           "app",
           "website"
@@ -2102,6 +2116,13 @@
       },
       "--semantic-color-brand-amber": {
         "value": "var(--primitives-color-amber-300)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-brand-gradient-rose": {
+        "value": "var(--primitives-color-rose-300)",
         "products": [
           "app",
           "website"

@@ -17,13 +17,14 @@
   --primitives-color-amber-50: #fdf6ec;
   --primitives-color-amber-100: #faebd4;
   --primitives-color-amber-200: #f5d9ae;
-  --primitives-color-amber-300: #f3d0a0;
+  --primitives-color-amber-300: #f8d197;
   --primitives-color-amber-400: #eab86a;
   --primitives-color-amber-500: #d99640;
   --primitives-color-amber-600: #b87a28;
   --primitives-color-amber-700: #8f5e1c;
   --primitives-color-amber-800: #634213;
   --primitives-color-amber-900: #3d280b;
+  --primitives-color-rose-300: #f39db0;
   --primitives-fontSize-xs: 10;
   --primitives-fontSize-sm: 11;
   --primitives-fontSize-base: 13;
@@ -119,6 +120,7 @@
   --semantic-color-brand-action-muted-hover: color-mix(in srgb, var(--semantic-color-brand-action) 25%, transparent);
   --semantic-color-brand-action-muted-active: color-mix(in srgb, var(--semantic-color-brand-action) 35%, transparent);
   --semantic-color-brand-amber: var(--primitives-color-amber-300);
+  --semantic-color-brand-gradient-rose: var(--primitives-color-rose-300);
   --semantic-color-brand-amber-dark: var(--primitives-color-amber-500);
   --semantic-color-brand-ink: #151416;
   --semantic-color-brand-ink-hover: #2a2830;
@@ -308,6 +310,7 @@
   --semantic-color-brand-action-muted-hover: color-mix(in srgb, var(--semantic-color-brand-action) 25%, transparent);
   --semantic-color-brand-action-muted-active: color-mix(in srgb, var(--semantic-color-brand-action) 35%, transparent);
   --semantic-color-brand-amber: var(--primitives-color-amber-300);
+  --semantic-color-brand-gradient-rose: var(--primitives-color-rose-300);
   --semantic-color-brand-amber-dark: var(--primitives-color-amber-500);
   --semantic-color-brand-ink: #151416;
   --semantic-color-brand-ink-hover: #2a2830;
