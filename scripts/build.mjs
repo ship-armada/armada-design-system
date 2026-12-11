@@ -131,12 +131,16 @@ function buildTypographyCss(groups) {
   return { css: `${lines.join("\n")}\n`, variantSlugs }
 }
 
+function tokenEntry(name, token) {
+  return [name, cssValue(token, name), token.comment]
+}
+
 function buildTokensCss() {
-  const rootEntries = Object.entries(doc.cssTokens[":root"]).map(([name, token]) => [name, cssValue(token, name)])
+  const rootEntries = Object.entries(doc.cssTokens[":root"]).map(([name, token]) => tokenEntry(name, token))
   rootEntries.push(...aliasEntries(":root"))
   const themeBlocks = ["dark", "light"].map((theme) => {
     const selector = `[data-theme="${theme}"]`
-    const entries = Object.entries(doc.cssTokens[selector]).map(([name, token]) => [name, cssValue(token, name)])
+    const entries = Object.entries(doc.cssTokens[selector]).map(([name, token]) => tokenEntry(name, token))
     entries.push(...aliasEntries(selector))
     return block(selector, entries)
   })

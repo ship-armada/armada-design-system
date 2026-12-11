@@ -857,6 +857,35 @@
           "website"
         ]
       },
+      "--semantic-color-gradient-sunrise-start": {
+        "value": "var(--semantic-color-brand-lavender)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-gradient-sunrise-mid": {
+        "value": "var(--semantic-color-brand-gradient-rose)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-gradient-sunrise-end": {
+        "value": "var(--semantic-color-brand-amber)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-gradient-rest-strength": {
+        "value": "80%",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled."
+      },
       "--semantic-color-surface-bg": {
         "products": [
           "app",
@@ -2309,6 +2338,35 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-color-gradient-sunrise-start": {
+        "value": "var(--semantic-color-brand-lavender)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-gradient-sunrise-mid": {
+        "value": "var(--semantic-color-brand-gradient-rose)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-gradient-sunrise-end": {
+        "value": "var(--semantic-color-brand-amber)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-gradient-rest-strength": {
+        "value": "80%",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled."
       },
       "--semantic-color-surface-bg": {
         "products": [

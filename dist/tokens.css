@@ -136,6 +136,10 @@
   --semantic-color-control-tint: var(--semantic-color-frost-control);
   --semantic-color-control-tint-hover: var(--semantic-color-frost-hover);
   --semantic-color-control-tint-pressed: var(--semantic-color-frost-pressed);
+  --semantic-color-gradient-sunrise-start: var(--semantic-color-brand-lavender);
+  --semantic-color-gradient-sunrise-mid: var(--semantic-color-brand-gradient-rose);
+  --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
+  --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
@@ -337,6 +341,10 @@
   --semantic-color-control-tint: var(--primitives-color-lavender-50);
   --semantic-color-control-tint-hover: var(--primitives-color-lavender-100);
   --semantic-color-control-tint-pressed: var(--primitives-color-lavender-200);
+  --semantic-color-gradient-sunrise-start: var(--semantic-color-brand-lavender);
+  --semantic-color-gradient-sunrise-mid: var(--semantic-color-brand-gradient-rose);
+  --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
+  --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
