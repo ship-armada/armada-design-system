@@ -1302,6 +1302,20 @@
           "website"
         ]
       },
+      "--semantic-color-control-disabled-bg": {
+        "value": "var(--primitives-color-neutral-100)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-control-disabled-text": {
+        "value": "var(--primitives-color-neutral-400)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -2961,6 +2975,20 @@
       },
       "--semantic-size-tap-target": {
         "value": "var(--primitives-spacing-11)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-control-disabled-bg": {
+        "value": "var(--primitives-color-neutral-100)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-control-disabled-text": {
+        "value": "var(--primitives-color-neutral-400)",
         "products": [
           "app",
           "website"

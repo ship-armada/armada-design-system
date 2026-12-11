@@ -196,6 +196,8 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
+  --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
@@ -427,6 +429,8 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
+  --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
