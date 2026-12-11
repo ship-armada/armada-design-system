@@ -59,7 +59,7 @@
   left: 50%;
   width: var(--tick-width);
   height: var(--tick-length);
-  border-radius: 50%;
+  border-radius: calc(var(--tick-width) / 2);
   background: currentColor;
   opacity: 0.4;
   transform: translateX(-50%);
