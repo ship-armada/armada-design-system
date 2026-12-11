@@ -1,190 +1,196 @@
-/* ABOUTME: Styles for the IconButton — variant surfaces, focus ring, and disabled states. */
-/* ABOUTME: Ported from the armada-app design mockup. */
-
-/* Shared fill for round icon buttons — IconButton, and other controls that reuse its classes (payments/SendRecipientStep). */
-.frostedFill,
-.frosted {
-  background: var(--semantic-color-frost-control);
-  border: none;
-}
-
-.tintedFill,
-.tinted {
-  background: var(--semantic-color-control-tint);
-  border: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .frostedFill:hover:not(:disabled),
-  .frosted:hover:not(:disabled) {
-    background: var(--semantic-color-frost-pressed);
-  }
-
-  .tintedFill:hover:not(:disabled),
-  .tinted:hover:not(:disabled) {
-    background: var(--semantic-color-control-tint-hover);
-  }
-}
-
-.tintedFill:active:not(:disabled),
-.tinted:active:not(:disabled) {
-  background: var(--semantic-color-control-tint-pressed);
-}
-
-.frosted,
-.tinted {
-  border-radius: calc(var(--primitives-borderRadius-full) * 1px);
-  color: var(--semantic-color-text-primary);
-}
+/* A round icon button: one size scale, four roles, two surfaces for secondary. */
+/* Colour, size, radius, focus, and motion all come from tokens. */
 
 .button {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
+  box-sizing: border-box;
+  margin: 0;
   padding: 0;
-  border: calc(var(--primitives-borderWidth-default) * 1px) solid transparent;
+  border: none;
   border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  color: var(--semantic-color-text-primary);
   cursor: pointer;
   outline: none;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition:
+    background-color var(--semantic-motion-duration-base),
+    background var(--semantic-motion-duration-base),
+    color var(--semantic-motion-duration-base),
+    transform var(--semantic-motion-duration-fast);
 }
 
-.sizeSm {
-  width: var(--primitives-spacing-10);
-  height: var(--primitives-spacing-10);
+.sm {
+  position: relative;
+  width: var(--semantic-component-iconButton-sm-size);
+  height: var(--semantic-component-iconButton-sm-size);
 }
 
-.sizeMd {
-  width: var(--primitives-spacing-11);
-  height: var(--primitives-spacing-11);
+.sm::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--semantic-size-tap-target);
+  height: var(--semantic-size-tap-target);
+  transform: translate(-50%, -50%);
 }
 
-.sizeLg {
-  width: calc(var(--primitives-spacing-12) + var(--primitives-spacing-2));
-  height: calc(var(--primitives-spacing-12) + var(--primitives-spacing-2));
+.md {
+  width: var(--semantic-component-iconButton-md-size);
+  height: var(--semantic-component-iconButton-md-size);
 }
 
-.button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.button:focus-visible {
-  outline: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-focus);
-  outline-offset: calc(var(--primitives-spacing-1) * 1px);
-}
-
-.button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-  transform: none;
+.lg {
+  width: var(--semantic-component-iconButton-lg-size);
+  height: var(--semantic-component-iconButton-lg-size);
 }
 
 .icon {
   display: flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: var(--primitives-spacing-6);
-  height: var(--primitives-spacing-6);
+  width: var(--semantic-component-iconButton-md-icon-size);
+  height: var(--semantic-component-iconButton-md-icon-size);
   color: currentColor;
 }
 
-.icon :global(svg) {
-  display: block;
+.sm .icon {
+  width: var(--semantic-component-iconButton-sm-icon-size);
+  height: var(--semantic-component-iconButton-sm-icon-size);
+}
+
+.lg .icon {
+  width: var(--semantic-component-iconButton-lg-icon-size);
+  height: var(--semantic-component-iconButton-lg-icon-size);
+}
+
+.icon > * {
   width: 100%;
   height: 100%;
 }
 
-.solid {
+.spinner {
+  display: block;
+  box-sizing: border-box;
+  border: var(--semantic-component-button-spinner-stroke) solid currentColor;
+  border-top-color: transparent;
+  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  animation: buttonSpin var(--semantic-motion-duration-spin) linear infinite;
+}
+
+@keyframes buttonSpin {
+  to { transform: rotate(360deg); }
+}
+
+.primary {
   background: var(--semantic-component-button-primary-bg);
   color: var(--semantic-component-button-primary-text);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .solid:hover:not(:disabled) {
-    background: var(--semantic-component-button-primary-bg-hover);
-  }
-}
-
-.solid:active:not(:disabled) {
-  background: var(--semantic-component-button-primary-bg-active);
-}
-
-.solid:disabled {
-  background: var(--semantic-component-button-primary-bg-disabled);
-  color: var(--semantic-component-button-primary-text-disabled);
-}
-
-.gradient {
-  border: none;
+.hero {
   background: linear-gradient(
-    to right,
-    var(--semantic-component-button-gradient-default-from) 0%,
-    var(--semantic-component-button-gradient-default-to) 100%
+    135deg,
+    color-mix(in srgb, var(--semantic-color-gradient-sunrise-start) var(--semantic-gradient-rest-strength), transparent),
+    color-mix(in srgb, var(--semantic-color-gradient-sunrise-mid) var(--semantic-gradient-rest-strength), transparent),
+    color-mix(in srgb, var(--semantic-color-gradient-sunrise-end) var(--semantic-gradient-rest-strength), transparent)
   );
   color: var(--semantic-component-button-gradient-text);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .gradient:hover:not(:disabled) {
-    background: linear-gradient(
-      to right,
-      var(--semantic-component-button-gradient-hover-from) 0%,
-      var(--semantic-component-button-gradient-hover-to) 100%
-    );
-  }
+.secondary {
+  background: var(--semantic-color-frost-raised);
+  color: var(--semantic-color-text-primary);
 }
 
-.gradient:active:not(:disabled) {
-  background: linear-gradient(
-    to right,
-    var(--semantic-component-button-gradient-active-from) 0%,
-    var(--semantic-component-button-gradient-active-to) 100%
-  );
-}
-
-.gradient:disabled {
-  color: var(--semantic-component-button-gradient-text-disabled);
+.secondary.panel {
+  background: var(--semantic-color-control-tint);
+  color: var(--semantic-color-text-primary);
 }
 
 .ghost {
   background: transparent;
-  border-color: var(--semantic-color-border-lavender);
-  color: var(--semantic-component-button-ghost-text);
+  color: var(--semantic-color-text-primary);
 }
 
-.ghostActive:not(:disabled) {
-  background: var(--semantic-component-button-primary-bg);
-  border-color: transparent;
-  color: var(--semantic-component-button-primary-text);
+.loading {
+  cursor: wait;
+  pointer-events: none;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .ghost:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--semantic-color-brand-lavender) 12%, transparent);
+.notReady {
+  cursor: pointer;
+}
+
+.button:disabled,
+.button.disabled {
+  background: var(--semantic-color-control-disabled-bg);
+  color: var(--semantic-color-control-disabled-text);
+  cursor: default;
+  transform: none;
+}
+
+.button:focus-visible {
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
+@media (hover: hover) {
+  .primary:hover:not(:disabled):not(.disabled) {
+    background: var(--semantic-component-button-primary-bg-hover);
+  }
+
+  .hero:hover:not(:disabled):not(.disabled) {
+    background: linear-gradient(
+      135deg,
+      var(--semantic-color-gradient-sunrise-start),
+      var(--semantic-color-gradient-sunrise-mid),
+      var(--semantic-color-gradient-sunrise-end)
+    );
+  }
+
+  .secondary:hover:not(:disabled):not(.disabled) {
+    background: var(--semantic-color-frost-hover);
+  }
+
+  .secondary.panel:hover:not(:disabled):not(.disabled) {
+    background: var(--semantic-color-control-tint-hover);
+  }
+
+  .ghost:hover:not(:disabled):not(.disabled) {
+    background: var(--semantic-component-button-ghost-bg-hover);
   }
 }
 
-.ghost:active:not(:disabled) {
+.primary:active:not(:disabled):not(.disabled) {
+  background: var(--semantic-component-button-primary-bg-active);
+}
+
+.secondary:active:not(:disabled):not(.disabled) {
+  background: var(--semantic-color-frost-pressed);
+}
+
+.secondary.panel:active:not(:disabled):not(.disabled) {
+  background: var(--semantic-color-control-tint-pressed);
+}
+
+.ghost:active:not(:disabled):not(.disabled) {
   background: var(--semantic-component-button-ghost-bg-active);
 }
 
-.secondary {
-  border: none;
-  background: var(--primitives-color-purple-200);
-  color: var(--semantic-component-button-gradient-text);
+.button:active:not(:disabled):not(.disabled) {
+  transform: translateY(var(--semantic-motion-press-offset));
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .secondary:hover:not(:disabled) {
-    background: var(--primitives-color-purple-300);
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .button:active:not(:disabled):not(.disabled) {
+    transform: none;
+    transition: none;
   }
-}
 
-.secondary:active:not(:disabled) {
-  background: var(--primitives-color-purple-400);
-}
-
-.secondary:disabled {
-  color: var(--semantic-component-button-gradient-text-disabled);
+  .spinner {
+    animation: none;
+  }
 }
