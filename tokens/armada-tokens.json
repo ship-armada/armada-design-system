@@ -1226,6 +1226,49 @@
           "website"
         ]
       },
+      "--semantic-component-spinner-sm-size": {
+        "value": "75%",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "optical size of a small tick ring inside an icon slot, centred."
+      },
+      "--semantic-component-spinner-md-size": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-sm-tick-length": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-md-tick-length": {
+        "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-sm-tick-width": {
+        "value": "1px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-md-tick-width": {
+        "value": "1.5px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-label-sm-font-size": {
         "value": "12px",
         "products": [
@@ -1361,6 +1404,13 @@
       },
       "--semantic-motion-duration-spin": {
         "value": "700ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-sweep": {
+        "value": "2.1s",
         "products": [
           "app",
           "website"
@@ -2961,6 +3011,49 @@
           "website"
         ]
       },
+      "--semantic-component-spinner-sm-size": {
+        "value": "75%",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "optical size of a small tick ring inside an icon slot, centred."
+      },
+      "--semantic-component-spinner-md-size": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-sm-tick-length": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-md-tick-length": {
+        "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-sm-tick-width": {
+        "value": "1px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-spinner-md-tick-width": {
+        "value": "1.5px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-label-sm-font-size": {
         "value": "12px",
         "products": [
@@ -3096,6 +3189,13 @@
       },
       "--semantic-motion-duration-spin": {
         "value": "700ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-sweep": {
+        "value": "2.1s",
         "products": [
           "app",
           "website"

@@ -76,4 +76,23 @@ declare type IconButtonWithLabel = IconButtonShared & {
     'aria-label'?: string;
 };
 
+export declare function Spinner({ size, tone, variant }: SpinnerProps): JSX.Element;
+
+export declare interface SpinnerProps {
+    size?: SpinnerSize;
+    tone?: SpinnerTone;
+    variant?: SpinnerVariant;
+}
+
+export declare type SpinnerSize = keyof typeof TICKS;
+
+export declare type SpinnerTone = "lavender" | "current";
+
+export declare type SpinnerVariant = "sweep" | "static";
+
+declare const TICKS: {
+    readonly sm: 12;
+    readonly md: 24;
+};
+
 export { }

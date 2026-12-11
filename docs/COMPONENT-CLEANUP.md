@@ -122,6 +122,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 - Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
+- `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused, delete when the products connect.
 
 ## Missing token families
 

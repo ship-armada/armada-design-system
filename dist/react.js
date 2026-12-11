@@ -1,166 +1,189 @@
-import { jsx as t, jsxs as k, Fragment as C } from "react/jsx-runtime";
-import { forwardRef as S } from "react";
-const x = "_btn_azb9s_4", B = "_sm_azb9s_28", j = "_md_azb9s_35", w = "_lg_azb9s_42", D = "_leading_azb9s_49", F = "_trailing_azb9s_52", T = "_icon_azb9s_56", q = "_spinner_azb9s_80", A = "_buttonSpin_azb9s_1", E = "_primary_azb9s_93", G = "_hero_azb9s_98", H = "_secondary_azb9s_108", I = "_panel_azb9s_113", J = "_ghost_azb9s_118", K = "_loading_azb9s_123", L = "_notReady_azb9s_128", M = "_disabled_azb9s_133", s = {
-  btn: x,
-  sm: B,
-  md: j,
-  lg: w,
-  leading: D,
+import { jsx as s, jsxs as S, Fragment as w } from "react/jsx-runtime";
+import { forwardRef as C, useMemo as R } from "react";
+const B = "_btn_azb9s_4", x = "_sm_azb9s_28", D = "_md_azb9s_35", T = "_lg_azb9s_42", A = "_leading_azb9s_49", F = "_trailing_azb9s_52", I = "_icon_azb9s_56", K = "_spinner_azb9s_80", M = "_buttonSpin_azb9s_1", q = "_primary_azb9s_93", E = "_hero_azb9s_98", G = "_secondary_azb9s_108", H = "_panel_azb9s_113", J = "_ghost_azb9s_118", L = "_loading_azb9s_123", O = "_notReady_azb9s_128", P = "_disabled_azb9s_133", e = {
+  btn: B,
+  sm: x,
+  md: D,
+  lg: T,
+  leading: A,
   trailing: F,
-  icon: T,
-  spinner: q,
-  buttonSpin: A,
-  primary: E,
-  hero: G,
-  secondary: H,
-  panel: I,
+  icon: I,
+  spinner: K,
+  buttonSpin: M,
+  primary: q,
+  hero: E,
+  secondary: G,
+  panel: H,
   ghost: J,
-  loading: K,
-  notReady: L,
-  disabled: M
+  loading: L,
+  notReady: O,
+  disabled: P
 };
-function pn({
-  variant: $ = "primary",
-  size: b = "md",
-  surface: m = "wash",
-  label: h,
-  leadingIcon: l,
+function zn({
+  variant: i = "primary",
+  size: d = "md",
+  surface: p = "wash",
+  label: o,
+  leadingIcon: c,
   trailingIcon: r,
-  loading: e = !1,
+  loading: t = !1,
   disabled: n = !1,
-  notReady: o = !1,
-  onNotReadyClick: i,
-  href: c,
-  target: y,
-  rel: f,
-  onClick: g,
+  notReady: _ = !1,
+  onNotReadyClick: m,
+  href: b,
+  target: f,
+  rel: $,
+  onClick: v,
   type: z = "button",
-  className: p
+  className: h
 }) {
-  const d = r != null || e, u = o && !n, _ = [
-    s.btn,
-    s[$],
-    s[b],
-    m === "panel" && s.panel,
-    l != null && s.leading,
-    d && s.trailing,
-    e && s.loading,
-    n && s.disabled,
-    u && !e && s.notReady,
-    p ?? ""
-  ].filter(Boolean).join(" "), v = (R) => {
-    if (e || n) {
-      R.preventDefault();
+  const g = r != null || t, y = _ && !n, u = [
+    e.btn,
+    e[i],
+    e[d],
+    p === "panel" && e.panel,
+    c != null && e.leading,
+    g && e.trailing,
+    t && e.loading,
+    n && e.disabled,
+    y && !t && e.notReady,
+    h ?? ""
+  ].filter(Boolean).join(" "), k = (N) => {
+    if (t || n) {
+      N.preventDefault();
       return;
     }
-    if (o) {
-      R.preventDefault(), i?.();
+    if (_) {
+      N.preventDefault(), m?.();
       return;
     }
-    g?.();
-  }, N = /* @__PURE__ */ k(C, { children: [
-    l != null ? /* @__PURE__ */ t("span", { className: s.icon, "aria-hidden": "true", children: l }) : null,
-    /* @__PURE__ */ t("span", { children: h }),
-    d ? /* @__PURE__ */ t("span", { className: s.icon, "aria-hidden": "true", children: e ? /* @__PURE__ */ t("span", { className: s.spinner }) : r }) : null
+    v?.();
+  }, j = /* @__PURE__ */ S(w, { children: [
+    c != null ? /* @__PURE__ */ s("span", { className: e.icon, "aria-hidden": "true", children: c }) : null,
+    /* @__PURE__ */ s("span", { children: o }),
+    g ? /* @__PURE__ */ s("span", { className: e.icon, "aria-hidden": "true", children: t ? /* @__PURE__ */ s("span", { className: e.spinner }) : r }) : null
   ] });
-  return c !== void 0 ? /* @__PURE__ */ t(
+  return b !== void 0 ? /* @__PURE__ */ s(
     "a",
     {
-      className: _,
-      href: n ? void 0 : c,
-      target: y,
-      rel: f,
-      "aria-disabled": n || u ? !0 : void 0,
-      "aria-busy": e ? !0 : void 0,
+      className: u,
+      href: n ? void 0 : b,
+      target: f,
+      rel: $,
+      "aria-disabled": n || y ? !0 : void 0,
+      "aria-busy": t ? !0 : void 0,
       tabIndex: n ? -1 : void 0,
-      onClick: v,
-      children: N
+      onClick: k,
+      children: j
     }
-  ) : /* @__PURE__ */ t(
+  ) : /* @__PURE__ */ s(
     "button",
     {
       type: z,
-      className: _,
+      className: u,
       disabled: n,
-      "aria-disabled": u ? !0 : void 0,
-      "aria-busy": e ? !0 : void 0,
-      onClick: v,
-      children: N
+      "aria-disabled": y ? !0 : void 0,
+      "aria-busy": t ? !0 : void 0,
+      onClick: k,
+      children: j
     }
   );
 }
-const O = "_button_106pl_4", P = "_circle_106pl_22", Q = "_sm_106pl_36", U = "_md_106pl_52", V = "_lg_106pl_57", W = "_icon_106pl_62", X = "_spinner_106pl_87", Y = "_buttonSpin_106pl_1", Z = "_label_106pl_100", nn = "_primary_106pl_104", sn = "_hero_106pl_109", an = "_secondary_106pl_119", tn = "_panel_106pl_124", en = "_ghost_106pl_129", on = "_loading_106pl_134", ln = "_notReady_106pl_139", rn = "_disabled_106pl_144", a = {
-  button: O,
-  circle: P,
-  sm: Q,
-  md: U,
-  lg: V,
-  icon: W,
-  spinner: X,
-  buttonSpin: Y,
-  label: Z,
-  primary: nn,
-  hero: sn,
+const Q = "_button_106pl_4", U = "_circle_106pl_22", V = "_sm_106pl_36", W = "_md_106pl_52", X = "_lg_106pl_57", Y = "_icon_106pl_62", Z = "_spinner_106pl_87", nn = "_buttonSpin_106pl_1", tn = "_label_106pl_100", sn = "_primary_106pl_104", en = "_hero_106pl_109", an = "_secondary_106pl_119", on = "_panel_106pl_124", cn = "_ghost_106pl_129", rn = "_loading_106pl_134", _n = "_notReady_106pl_139", ln = "_disabled_106pl_144", a = {
+  button: Q,
+  circle: U,
+  sm: V,
+  md: W,
+  lg: X,
+  icon: Y,
+  spinner: Z,
+  buttonSpin: nn,
+  label: tn,
+  primary: sn,
+  hero: en,
   secondary: an,
-  panel: tn,
-  ghost: en,
-  loading: on,
-  notReady: ln,
-  disabled: rn
-}, dn = S(function({
-  variant: b = "primary",
-  size: m = "md",
-  surface: h = "wash",
-  icon: l,
+  panel: on,
+  ghost: cn,
+  loading: rn,
+  notReady: _n,
+  disabled: ln
+}, kn = C(function({
+  variant: d = "primary",
+  size: p = "md",
+  surface: o = "wash",
+  icon: c,
   label: r,
-  "aria-label": e,
+  "aria-label": t,
   loading: n = !1,
-  disabled: o = !1,
-  notReady: i = !1,
-  onNotReadyClick: c,
-  onClick: y,
-  type: f = "button",
-  className: g
+  disabled: _ = !1,
+  notReady: m = !1,
+  onNotReadyClick: b,
+  onClick: f,
+  type: $ = "button",
+  className: v
 }, z) {
-  const p = i && !o, d = [
+  const h = m && !_, g = [
     a.button,
-    a[b],
-    a[m],
-    h === "panel" && a.panel,
+    a[d],
+    a[p],
+    o === "panel" && a.panel,
     n && a.loading,
-    o && a.disabled,
-    p && !n && a.notReady,
-    g ?? ""
+    _ && a.disabled,
+    h && !n && a.notReady,
+    v ?? ""
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ k(
+  return /* @__PURE__ */ S(
     "button",
     {
       ref: z,
-      type: f,
-      className: d,
-      onClick: (_) => {
-        if (n || o) {
-          _.preventDefault();
+      type: $,
+      className: g,
+      onClick: (u) => {
+        if (n || _) {
+          u.preventDefault();
           return;
         }
-        if (i) {
-          _.preventDefault(), c?.();
+        if (m) {
+          u.preventDefault(), b?.();
           return;
         }
-        y?.();
+        f?.();
       },
-      disabled: o,
-      "aria-label": e,
-      "aria-disabled": p ? !0 : void 0,
+      disabled: _,
+      "aria-label": t,
+      "aria-disabled": h ? !0 : void 0,
       "aria-busy": n ? !0 : void 0,
       children: [
-        /* @__PURE__ */ t("span", { className: a.circle, children: /* @__PURE__ */ t("span", { className: a.icon, "aria-hidden": "true", children: n ? /* @__PURE__ */ t("span", { className: a.spinner }) : l }) }),
-        r !== void 0 ? /* @__PURE__ */ t("span", { className: `${a.label} armada-text-ui-label-md`, children: r }) : null
+        /* @__PURE__ */ s("span", { className: a.circle, children: /* @__PURE__ */ s("span", { className: a.icon, "aria-hidden": "true", children: n ? /* @__PURE__ */ s("span", { className: a.spinner }) : c }) }),
+        r !== void 0 ? /* @__PURE__ */ s("span", { className: `${a.label} armada-text-ui-label-md`, children: r }) : null
       ]
     }
   );
-});
+}), dn = "_spinner_1gjtd_3", pn = "_ring_1gjtd_10", un = "_md_1gjtd_14", mn = "_sm_1gjtd_24", bn = "_lavender_1gjtd_34", hn = "_current_1gjtd_38", gn = "_tick_1gjtd_42", yn = "_tickSweep_1gjtd_1", l = {
+  spinner: dn,
+  ring: pn,
+  md: un,
+  sm: mn,
+  lavender: bn,
+  current: hn,
+  tick: gn,
+  tickSweep: yn,
+  static: "_static_1gjtd_92"
+}, fn = { sm: 12, md: 24 };
+function jn({ size: i = "md", tone: d = "lavender", variant: p = "sweep" }) {
+  const o = fn[i], c = R(() => Array.from({ length: o }, (t, n) => n), [o]), r = [l.spinner, l[i], l[d], p === "static" ? l.static : ""].filter(Boolean).join(" ");
+  return /* @__PURE__ */ s(
+    "span",
+    {
+      className: r,
+      style: { "--tick-count": o },
+      "aria-hidden": "true",
+      children: /* @__PURE__ */ s("span", { className: l.ring, children: c.map((t) => /* @__PURE__ */ s("span", { className: l.tick, style: { "--i": t } }, t)) })
+    }
+  );
+}
 export {
-  pn as Button,
-  dn as IconButton
+  zn as Button,
+  kn as IconButton,
+  jn as Spinner
 };
