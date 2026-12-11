@@ -1,4 +1,4 @@
-// A round button for one action, shown as an icon.
+// A round button for one action, shown as an icon, with an optional label under it.
 // Secondary follows the surface under it, wash or panel.
 
 import { forwardRef, type MouseEvent, type ReactNode } from 'react'
@@ -8,13 +8,12 @@ export type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
 export type IconButtonSize = 'sm' | 'md' | 'lg'
 export type IconButtonSurface = 'wash' | 'panel'
 
-export interface IconButtonProps {
+type IconButtonShared = {
   variant?: IconButtonVariant
   size?: IconButtonSize
   /** Only secondary uses this. Wash is frost. Panel is the control tint. */
   surface?: IconButtonSurface
   icon: ReactNode
-  'aria-label': string
   /** Keeps the variant colours, replaces the icon with a spinner, and blocks the click. */
   loading?: boolean
   /** Truly unavailable: native disabled and the grey look. */
@@ -28,12 +27,26 @@ export interface IconButtonProps {
   className?: string
 }
 
+type IconButtonWithLabel = IconButtonShared & {
+  /** Visible name under the circle. The button's accessible name when aria-label is omitted. */
+  label: string
+  'aria-label'?: string
+}
+
+type IconButtonIconOnly = IconButtonShared & {
+  label?: undefined
+  'aria-label': string
+}
+
+export type IconButtonProps = IconButtonWithLabel | IconButtonIconOnly
+
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
   {
     variant = 'primary',
     size = 'md',
     surface = 'wash',
     icon,
+    label,
     'aria-label': ariaLabel,
     loading = false,
     disabled = false,
@@ -84,9 +97,14 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       aria-disabled={nudge ? true : undefined}
       aria-busy={loading ? true : undefined}
     >
-      <span className={styles.icon} aria-hidden="true">
-        {loading ? <span className={styles.spinner} /> : icon}
+      <span className={styles.circle}>
+        <span className={styles.icon} aria-hidden="true">
+          {loading ? <span className={styles.spinner} /> : icon}
+        </span>
       </span>
+      {label !== undefined ? (
+        <span className={`${styles.label} armada-text-ui-label-md`}>{label}</span>
+      ) : null}
     </button>
   )
 })

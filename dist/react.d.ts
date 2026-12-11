@@ -38,13 +38,19 @@ export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 
 export declare const IconButton: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>;
 
-export declare interface IconButtonProps {
+declare type IconButtonIconOnly = IconButtonShared & {
+    label?: undefined;
+    'aria-label': string;
+};
+
+export declare type IconButtonProps = IconButtonWithLabel | IconButtonIconOnly;
+
+declare type IconButtonShared = {
     variant?: IconButtonVariant;
     size?: IconButtonSize;
     /** Only secondary uses this. Wash is frost. Panel is the control tint. */
     surface?: IconButtonSurface;
     icon: ReactNode;
-    'aria-label': string;
     /** Keeps the variant colours, replaces the icon with a spinner, and blocks the click. */
     loading?: boolean;
     /** Truly unavailable: native disabled and the grey look. */
@@ -56,12 +62,18 @@ export declare interface IconButtonProps {
     type?: 'button' | 'submit' | 'reset';
     /** Layout only. */
     className?: string;
-}
+};
 
 export declare type IconButtonSize = 'sm' | 'md' | 'lg';
 
 export declare type IconButtonSurface = 'wash' | 'panel';
 
 export declare type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
+
+declare type IconButtonWithLabel = IconButtonShared & {
+    /** Visible name under the circle. The button's accessible name when aria-label is omitted. */
+    label: string;
+    'aria-label'?: string;
+};
 
 export { }
