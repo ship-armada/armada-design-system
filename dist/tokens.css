@@ -133,6 +133,9 @@
   --semantic-color-frost-pressed: color-mix(in srgb, var(--semantic-color-frost-pigment) 24%, transparent);
   --semantic-color-frost-hero-from: var(--semantic-color-frost-raised);
   --semantic-color-frost-hero-to: color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent);
+  --semantic-color-control-tint: var(--semantic-color-frost-control);
+  --semantic-color-control-tint-hover: var(--semantic-color-frost-hover);
+  --semantic-color-control-tint-pressed: var(--semantic-color-frost-pressed);
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
@@ -331,6 +334,9 @@
   --semantic-color-frost-pressed: color-mix(in srgb, var(--semantic-color-frost-pigment) 80%, transparent);
   --semantic-color-frost-hero-from: var(--semantic-color-frost-raised);
   --semantic-color-frost-hero-to: var(--semantic-color-frost);
+  --semantic-color-control-tint: var(--primitives-color-lavender-50);
+  --semantic-color-control-tint-hover: var(--primitives-color-lavender-100);
+  --semantic-color-control-tint-pressed: var(--primitives-color-lavender-200);
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
