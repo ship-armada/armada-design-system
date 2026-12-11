@@ -183,6 +183,7 @@
   --semantic-component-button-md-icon-size: 16px;
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-1);
+  --semantic-component-button-spinner-stroke: 2px;
   --semantic-component-button-label-sm-font-size: 12px;
   --semantic-component-button-label-md-font-size: 14px;
   --semantic-component-button-label-lg-font-size: calc(var(--primitives-fontSize-md) * 1px);
@@ -202,6 +203,7 @@
   --semantic-focus-ring-offset: 0px;
   --semantic-motion-duration-fast: 100ms;
   --semantic-motion-duration-base: 150ms;
+  --semantic-motion-duration-spin: 700ms;
   --semantic-motion-press-offset: 1px;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
@@ -421,6 +423,7 @@
   --semantic-component-button-md-icon-size: 16px;
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-1);
+  --semantic-component-button-spinner-stroke: 2px;
   --semantic-component-button-label-sm-font-size: 12px;
   --semantic-component-button-label-md-font-size: 14px;
   --semantic-component-button-label-lg-font-size: calc(var(--primitives-fontSize-md) * 1px);
@@ -440,6 +443,7 @@
   --semantic-focus-ring-offset: 0px;
   --semantic-motion-duration-fast: 100ms;
   --semantic-motion-duration-base: 150ms;
+  --semantic-motion-duration-spin: 700ms;
   --semantic-motion-press-offset: 1px;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);

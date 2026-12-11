@@ -80,9 +80,10 @@
 .spinner {
   display: block;
   box-sizing: border-box;
+  border: var(--semantic-component-button-spinner-stroke) solid currentColor;
+  border-top-color: transparent;
   border-radius: calc(var(--semantic-borderRadius-button) * 1px);
-  background: conic-gradient(transparent, currentColor);
-  animation: buttonSpin var(--semantic-motion-duration-base) linear infinite;
+  animation: buttonSpin var(--semantic-motion-duration-spin) linear infinite;
 }
 
 @keyframes buttonSpin {

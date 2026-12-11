@@ -1211,6 +1211,13 @@
           "website"
         ]
       },
+      "--semantic-component-button-spinner-stroke": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-label-sm-font-size": {
         "value": "12px",
         "products": [
@@ -1339,6 +1346,13 @@
       },
       "--semantic-motion-duration-base": {
         "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-spin": {
+        "value": "700ms",
         "products": [
           "app",
           "website"
@@ -2924,6 +2938,13 @@
           "website"
         ]
       },
+      "--semantic-component-button-spinner-stroke": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-label-sm-font-size": {
         "value": "12px",
         "products": [
@@ -3052,6 +3073,13 @@
       },
       "--semantic-motion-duration-base": {
         "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-spin": {
+        "value": "700ms",
         "products": [
           "app",
           "website"
