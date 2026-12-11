@@ -112,10 +112,11 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 **Keep:** real `<button>` (and an `<a>` when `href` is set), `type="button"` default, closed variant and size lists, icon colour follows `currentColor`, spinner sits in the icon slot, focus ring per theme, mouse-only hover, press offset from `motion-press-offset`.
 
+[x] Spinner: `button-spinner-stroke` (2px) and `motion-duration-spin` (700ms), same in both themes. The spinner is a ring on the icon slot, and reduced motion stops the animation.
+
 ### Not done, and why
 
 - The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css`. Same consumption as the app.
-- There is no spinner stroke token and no spinner duration token. The spinner is a conic sweep in the icon slot, timed by `motion-duration-base` (150ms). The old 2px / 700ms ring was not copied, because that would hardcode px and ms.
 - IconButton, BalanceActionButton, close buttons, and SendButton are still separate components.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
