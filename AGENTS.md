@@ -38,6 +38,12 @@ One size scale for every button variant. The older per-variant size tokens stay 
 
 Buttons have no borders. Disabled is grey, with no opacity fade. A not-ready button keeps its full colour.
 
+## Button
+
+A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
+
+A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
+
 ## Commands
 
 Build the CSS and JavaScript in `dist/`:

@@ -37,20 +37,21 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 | Decision | Why | How to apply |
 |---|---|---|
-| **Violet is the primary for every CTA. The gradient is `hero`, only for the main action (Shield)** | Keeps the gradient special | Button / IconButton `primary` = violet; `gradient` renamed `hero`; SendButton folds into Button `hero` |
-| **Secondary = frost**, on Button and IconButton. Ghost = no fill, no border | One word, one meaning on every button | IconButton `frosted` → `secondary`; old lavender `secondary` (raw `purple-200`) goes |
-| **Tinted is a surface, not a variant:** `variant="secondary" surface="panel"` (default surface = wash) | Same role, different background | Remove IconButton `tinted`; `control-tint*` becomes the panel value of the secondary tokens |
-| **No borders on buttons**, any variant, any state. Focus ring stays (outline) | Hierarchy from fill only | Remove all button borders, including Button's invisible 1px transparent border |
+| [x] **Violet is the primary for every CTA. The gradient is `hero`, only for the main action (Shield)** | Keeps the gradient special | Button done: `primary` is violet; `gradient` is `hero`. Still open: IconButton, and SendButton folding into Button `hero` |
+| [x] **Secondary = frost**, on Button and IconButton. Ghost = no fill, no border | One word, one meaning on every button | Button done: secondary wash is frost, ghost has no fill and no border. Still open: IconButton `frosted` → `secondary` |
+| [x] **Tinted is a surface, not a variant:** `variant="secondary" surface="panel"` (default surface = wash) | Same role, different background | Button done: `surface="panel"` uses `control-tint`. Still open: IconButton `tinted` |
+| [x] **No borders on buttons**, any variant, any state. Focus ring stays (outline) | Hierarchy from fill only | Button done, including the old 1px transparent border. Focus ring stays. Button border colour tokens stay until the products switch |
 | **BalanceActionButton is rebuilt on IconButton** (IconButton + label). `primary` → `hero`, `subtle` → `secondary`, `surface="tint"` → `surface="panel"` | Two components drew the same round chip | Check its `compact` layout (80px tile) |
 | **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton defaults to md (or size required) |
 | **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | Replace SidePanel, BottomSheet, ModalShell closes |
-| **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | `button-label-sm/md/lg` |
-| **lg padding-x = 32** (was 28). padding-x-icon stays 24 | Every flow screen overrode it to 32 | Delete those overrides later |
-| **Padding follows the icon:** icon side uses the icon padding token | Already how the code works | Keep |
-| **Trailing arrow off by default** | Cancel buttons shipped arrows | Opt in |
-| **"Don't disable, guide":** a "not ready" button keeps full colour, says what's missing, and clicking it nudges to what's missing. Pointer cursor | A button that explains beats a dead one | Explicit not-ready state in Button, separate from disabled |
-| **True disabled = grey colours, no opacity fade.** No disabled gradient: `hero` disabled is the same grey | Opacity looks muddy on frost and gradients | Shared grey disabled tokens (fill + text). Remove the 0.4 / 0.5 fades |
-| **No XL size.** Delete the website Button `ink` variant (unused) | Leftovers | Drop `ink` and its playground entry |
+| [x] **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | Button uses `button-label-*`. Letter spacing is normal |
+| [x] **lg padding-x = 32** (was 28). padding-x-icon stays 24 | Every flow screen overrode it to 32 | Button uses the shared padding tokens. Product overrides go later |
+| [x] **Padding follows the icon:** icon side uses the icon padding token | Already how the code works | Either side with an icon uses padding-x-icon. Loading uses it on the spinner side |
+| [x] **Trailing arrow off by default** | Cancel buttons shipped arrows | Opt in via `trailingIcon` |
+| [x] **A trailing arrow-right means this takes you somewhere else** (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow | The arrow is a destination, not a flourish | Pass an arrow only when the action leaves the current flow |
+| [x] **"Don't disable, guide":** a "not ready" button keeps full colour, says what's missing, and clicking it nudges to what's missing. Pointer cursor | A button that explains beats a dead one | Button: `notReady` + `onNotReadyClick`, separate from `disabled` |
+| [x] **True disabled = grey colours, no opacity fade.** No disabled gradient: `hero` disabled is the same grey | Opacity looks muddy on frost and gradients | Button uses `control-disabled-bg` / `control-disabled-text` for every variant, including hero |
+| [x] **No XL size.** Delete the website Button `ink` variant (unused) | Leftovers | This Button has no `xl` and no `ink`. The website playground entry is still there |
 | **Connect wallet looks the same everywhere** | Same action, same look | No special header variant |
 | **Website header "Armada App":** frost secondary over the hero image, violet primary after scroll | Over the hero, "Integrate Armada" is the primary | Delete the white-pill override (website, later) |
 
@@ -70,7 +71,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 - **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app).
 - **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, IconButton `.tintedFill` and `testingClickId`, ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
-- **Shared Button supports both APIs:** website `href` (renders a link) and `dimWhenDisabled` (check: conflicts with grey disabled); app `loading` and `leadingIcon`.
+- **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
 - **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props.
 - **Hooks move with components:** useFineHover, useBodyScrollLock (shared scroll lock), useEscapeKey, useFocusTrap, useRestoreFocus, useNestedDialogCount, useNudgeShake.
 - **Dependency:** `@floating-ui/react` (Tooltip).
@@ -90,8 +91,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 | Component | Bug |
 |---|---|
-| Button | Pressed colour never shows with a mouse (hover wins). Loading styles never run. Disabled dimmed twice; aria-disabled still hovers |
-| Button + ModalShell | "Not ready" full colour only works because ModalShell's footer animation (`fill-mode: both`) overrides the 40% fade. Under reduced motion users see the faded button |
+| [x] Button | Pressed colour never shows with a mouse (hover wins). Loading styles never run. Disabled dimmed twice; aria-disabled still hovers. Fixed in the package: pressed rules follow hover, loading is keyed off `.loading`, disabled is grey with no opacity, and not-ready is allowed to hover |
+| Button + ModalShell | "Not ready" full colour only works because ModalShell's footer animation (`fill-mode: both`) overrides the 40% fade. Under reduced motion users see the faded button. The package button no longer fades, so this override is not required once the app uses it |
 | ModalShell | `actionRowEnter` holds its final frame and overrides button styles; check `transform` (press nudge) |
 | Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token |
 | SidePanel | No visible focus on the panel |
@@ -105,11 +106,19 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ## Button detail (older copy, line numbers approximate)
 
-**Button.tsx:** neutral header comment; delete the "participate" label rule; four overlapping icon settings (`showIcon`, `icon`, `leadingIcon`, participate) become one trailing and one leading setting; consider children instead of `label`; label required, no "Button" default; not-ready as an explicit state (e.g. `notReady` + `onNotReadyClick`) instead of `disabled` + `onDisabledClick`; keep `className` for layout only, consider dropping `style`; icon sizes 14 / 16 / 18 from tokens.
+[x] **Button.tsx:** neutral header comment; delete the "participate" label rule; four overlapping icon settings (`showIcon`, `icon`, `leadingIcon`, participate) become one trailing and one leading setting; label required, no "Button" default; not-ready as `notReady` + `onNotReadyClick` instead of `disabled` + `onDisabledClick`; `className` is layout only; `style` dropped; icon sizes 14 / 16 / 18 from the icon-slot tokens. Children instead of `label` was considered and not taken: `label` stays required.
 
-**Button.module.css:** pressed rules after hover rules; loading keyed off `.loading` for every variant; `hero` from the gradient tokens; split not-ready (full colour, pointer) from disabled (grey); per-theme pressed value in secondary tokens (no `[data-theme]` in the component); one shared size scale instead of tokens per variant and theme; icon gap token 4px (token says 6px); replace hardcoded radius, font, motion, focus width, spinner values with tokens; add reduced motion; ghost gets its own tokens.
+[x] **Button.module.css:** pressed rules after hover rules; loading keyed off `.loading` for every variant; `hero` from the Sunrise stops; not-ready (full colour, pointer) split from disabled (grey); pressed colours come from the per-theme frost and control-tint tokens, with no `[data-theme]` in the component; one shared size scale; icon gap is `button-icon-gap`; radius, type, motion, and focus width come from tokens; reduced motion drops the press and stops the spinner. Ghost uses the existing ghost hover and active fills, and `text-primary` at rest.
 
-**Keep:** real `<button>`, `type="button"` default, closed variant and size lists, arrow uses `currentColor`, spinner matches arrow size, focus ring per theme, mouse-only hover, 1px press nudge.
+**Keep:** real `<button>` (and an `<a>` when `href` is set), `type="button"` default, closed variant and size lists, icon colour follows `currentColor`, spinner sits in the icon slot, focus ring per theme, mouse-only hover, press offset from `motion-press-offset`.
+
+### Not done, and why
+
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css`. Same consumption as the app.
+- There is no spinner stroke token and no spinner duration token. The spinner is a conic sweep in the icon slot, timed by `motion-duration-base` (150ms). The old 2px / 700ms ring was not copied, because that would hardcode px and ms.
+- IconButton, BalanceActionButton, close buttons, and SendButton are still separate components.
+- The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
+- Old per-variant button tokens are still emitted. They stay until the products switch.
 
 ## Missing token families
 
