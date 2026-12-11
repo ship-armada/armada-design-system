@@ -2,6 +2,7 @@
 // Secondary follows the surface under it, wash or panel.
 
 import { forwardRef, type MouseEvent, type ReactNode } from 'react'
+import { Spinner } from '../Spinner'
 import styles from './IconButton.module.css'
 
 export type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
@@ -99,7 +100,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     >
       <span className={styles.circle}>
         <span className={styles.icon} aria-hidden="true">
-          {loading ? <span className={styles.spinner} /> : icon}
+          {loading ? <Spinner size="sm" tone="current" /> : icon}
         </span>
       </span>
       {label !== undefined ? (

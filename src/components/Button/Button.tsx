@@ -2,6 +2,7 @@
 // Secondary follows the surface under it, wash or panel. Icons are optional on either side.
 
 import type { MouseEvent, ReactNode } from 'react'
+import { Spinner } from '../Spinner'
 import styles from './Button.module.css'
 
 export type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
@@ -92,7 +93,7 @@ export function Button({
       <span>{label}</span>
       {showTrailing ? (
         <span className={styles.icon} aria-hidden="true">
-          {loading ? <span className={styles.spinner} /> : trailingIcon}
+          {loading ? <Spinner size="sm" tone="current" /> : trailingIcon}
         </span>
       ) : null}
     </>

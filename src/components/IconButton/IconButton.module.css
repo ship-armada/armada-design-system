@@ -84,19 +84,6 @@
   height: 100%;
 }
 
-.spinner {
-  display: block;
-  box-sizing: border-box;
-  border: var(--semantic-component-button-spinner-stroke) solid currentColor;
-  border-top-color: transparent;
-  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
-  animation: buttonSpin var(--semantic-motion-duration-spin) linear infinite;
-}
-
-@keyframes buttonSpin {
-  to { transform: rotate(360deg); }
-}
-
 .label {
   color: var(--semantic-color-text-secondary);
 }
@@ -217,9 +204,5 @@
 
   .circle {
     transition: none;
-  }
-
-  .spinner {
-    animation: none;
   }
 }
