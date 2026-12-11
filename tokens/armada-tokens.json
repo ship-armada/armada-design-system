@@ -1242,7 +1242,7 @@
         ]
       },
       "--semantic-component-spinner-sm-tick-length": {
-        "value": "3px",
+        "value": "4px",
         "products": [
           "app",
           "website"
@@ -3027,7 +3027,7 @@
         ]
       },
       "--semantic-component-spinner-sm-tick-length": {
-        "value": "3px",
+        "value": "4px",
         "products": [
           "app",
           "website"
