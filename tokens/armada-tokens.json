@@ -1253,6 +1253,55 @@
           "website"
         ]
       },
+      "--semantic-component-iconButton-sm-size": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-md-size": {
+        "value": "var(--primitives-spacing-12)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-lg-size": {
+        "value": "var(--primitives-spacing-16)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-sm-icon-size": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-md-icon-size": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-lg-icon-size": {
+        "value": "24px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-size-tap-target": {
+        "value": "var(--primitives-spacing-11)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -2863,6 +2912,55 @@
       },
       "--semantic-component-button-label-letter-spacing": {
         "value": "var(--primitives-letterSpacing-normal)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-sm-size": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-md-size": {
+        "value": "var(--primitives-spacing-12)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-lg-size": {
+        "value": "var(--primitives-spacing-16)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-sm-icon-size": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-md-icon-size": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-iconButton-lg-icon-size": {
+        "value": "24px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-size-tap-target": {
+        "value": "var(--primitives-spacing-11)",
         "products": [
           "app",
           "website"
