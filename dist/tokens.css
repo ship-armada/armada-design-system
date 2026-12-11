@@ -185,11 +185,11 @@
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-2);
   --semantic-component-button-spinner-stroke: 2px;
-  --semantic-component-spinner-sm-size: 75%; /* optical size of a small tick ring inside an icon slot, centred. */
+  --semantic-component-spinner-sm-size: 90%; /* optical size of a small tick ring inside an icon slot, centred. */
   --semantic-component-spinner-md-size: var(--primitives-spacing-8);
-  --semantic-component-spinner-sm-tick-length: 2px;
+  --semantic-component-spinner-sm-tick-length: 3px;
   --semantic-component-spinner-md-tick-length: var(--primitives-spacing-1);
-  --semantic-component-spinner-sm-tick-width: 1px;
+  --semantic-component-spinner-sm-tick-width: 1.5px;
   --semantic-component-spinner-md-tick-width: 1.5px;
   --semantic-component-button-label-sm-font-size: 12px;
   --semantic-component-button-label-md-font-size: 14px;
@@ -433,11 +433,11 @@
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-2);
   --semantic-component-button-spinner-stroke: 2px;
-  --semantic-component-spinner-sm-size: 75%; /* optical size of a small tick ring inside an icon slot, centred. */
+  --semantic-component-spinner-sm-size: 90%; /* optical size of a small tick ring inside an icon slot, centred. */
   --semantic-component-spinner-md-size: var(--primitives-spacing-8);
-  --semantic-component-spinner-sm-tick-length: 2px;
+  --semantic-component-spinner-sm-tick-length: 3px;
   --semantic-component-spinner-md-tick-length: var(--primitives-spacing-1);
-  --semantic-component-spinner-sm-tick-width: 1px;
+  --semantic-component-spinner-sm-tick-width: 1.5px;
   --semantic-component-spinner-md-tick-width: 1.5px;
   --semantic-component-button-label-sm-font-size: 12px;
   --semantic-component-button-label-md-font-size: 14px;
