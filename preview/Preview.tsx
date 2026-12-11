@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react"
-import { ArrowRightIcon, PlusIcon } from "@heroicons/react/24/outline"
+import {
+  ArrowRightIcon,
+  ArrowTopRightOnSquareIcon,
+  ClipboardDocumentIcon,
+  PaperAirplaneIcon,
+  PlusIcon,
+  ShieldCheckIcon,
+} from "@heroicons/react/24/outline"
 import { Button, IconButton } from "../dist/react.js"
 import type {
   ButtonSize,
@@ -187,7 +194,34 @@ function IconMatrix({
           </tbody>
         </table>
       </div>
+      <LabeledRow tone={tone} />
     </section>
+  )
+}
+
+function LabeledRow({ tone }: { tone: "wash" | "panel" }) {
+  return (
+    <div className="labeled">
+      <p className="labeledName">IconButton with label</p>
+      {tone === "wash" ? (
+        <>
+          <IconButton variant="hero" size="lg" icon={<ShieldCheckIcon />} label="Shield" />
+          <IconButton variant="secondary" size="lg" icon={<PaperAirplaneIcon />} label="Send" />
+        </>
+      ) : (
+        <>
+          <IconButton variant="secondary" size="md" surface="panel" icon={<ClipboardDocumentIcon />} label="Copy" />
+          <IconButton
+            variant="secondary"
+            size="md"
+            surface="panel"
+            icon={<ArrowTopRightOnSquareIcon />}
+            label="Explorer"
+            disabled
+          />
+        </>
+      )}
+    </div>
   )
 }
 

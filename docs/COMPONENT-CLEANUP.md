@@ -41,7 +41,9 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Secondary = frost**, on Button and IconButton. Ghost = no fill, no border | One word, one meaning on every button | Button and IconButton done: secondary wash is frost, ghost has no fill and no border. `frosted` is `secondary` |
 | [x] **Tinted is a surface, not a variant:** `variant="secondary" surface="panel"` (default surface = wash) | Same role, different background | Button and IconButton done: `tinted` is `secondary` with `surface="panel"` |
 | [x] **No borders on buttons**, any variant, any state. Focus ring stays (outline) | Hierarchy from fill only | Button and IconButton done. Focus ring stays. Button border colour tokens stay until the products switch |
-| **BalanceActionButton is rebuilt on IconButton** (IconButton + label). `primary` → `hero`, `subtle` → `secondary`, `surface="tint"` → `surface="panel"` | Two components drew the same round chip | Check its `compact` layout (80px tile) |
+| [x] **BalanceActionButton** is absorbed into IconButton with label. `primary` → `hero`, `subtle` → `secondary`, `surface="frost"` → `wash`, `surface="tint"` → `panel`. `layout="compact"` is unused and removed. `testingClickId` is removed | Two components drew the same round chip | WalletMenu's `.labeledAction` size override is `size="md"` |
+| [x] **Shield hero uses the Sunrise order** (lavender → rose → amber), the same as every gradient | It flips from today's amber-first look | IconButton `hero` uses the shared Sunrise gradient |
+| [x] **Click-tracking ids are removed everywhere** (`testingClickId`, `data-testing-click`) | The design system does not carry test hooks | DepositTooltip and SendButton included when the app connects |
 | [x] **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton uses those tokens and defaults to md. Small extends its hit area to the 44px tap target |
 | **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | Replace SidePanel, BottomSheet, ModalShell closes |
 | [x] **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | Button uses `button-label-*`. Letter spacing is normal |
@@ -100,7 +102,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex |
 | WalletButton | Hover on disabled; hover not mouse-only |
 | [x] IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200`. Fixed in the package: pressed frost and control-tint, loading spinner, grey disabled with no opacity, and the lavender secondary is gone |
-| BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId` |
+| [x] BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId`. Absorbed into IconButton with label |
 | SettingsModal | Dropdown arrow SVG hardcodes `#c491e5` |
 | SidePanel, BottomSheet | Under reduced motion, unmount timers still wait 240 / 320ms |
 
@@ -117,7 +119,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 ### Not done, and why
 
 - The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css` and `IconButton.module.css`. Same consumption as the app.
-- BalanceActionButton, close buttons, and SendButton are still in the app. IconButton is in the package. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
+- Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 

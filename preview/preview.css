@@ -127,6 +127,19 @@ h3 {
   gap: var(--primitives-spacing-1);
 }
 
+.labeled {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-6);
+  margin-top: var(--primitives-spacing-6);
+}
+
+.labeledName {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .sr {
   position: absolute;
   width: 1px;

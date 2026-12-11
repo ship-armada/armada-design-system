@@ -49,3 +49,7 @@ Components compile with Vite library mode, beside `scripts/build.mjs`. The token
 React is a peer dependency, `^18.3.0 || ^19.0.0`, and is not bundled. The website is React 18 and the app baseline is React 19, so both can install the package. `react`, `react-dom`, and `react/jsx-runtime` stay external.
 
 `dist/` stays committed, including the component output. There is still no `prepare` script. Products pin a commit and import the built files, the same way they import the token CSS.
+
+## 2026-12-11 — IconButton carries the label
+
+BalanceActionButton was a second round chip: a circle with a caption under it, used for the dashboard actions and the wallet panel. IconButton already owns that circle, the size scale, the frost and hero fills, and the focus, press, and disabled behaviour. An optional label keeps those actions as one control. The caption is part of the button, so hovering the word lights the circle. A separate component would have to repeat all of that.
