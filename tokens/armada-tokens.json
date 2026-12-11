@@ -1330,6 +1330,27 @@
           "website"
         ]
       },
+      "--semantic-motion-duration-fast": {
+        "value": "100ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-base": {
+        "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-press-offset": {
+        "value": "1px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -3017,6 +3038,27 @@
       },
       "--semantic-focus-ring-offset": {
         "value": "0px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-fast": {
+        "value": "100ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-base": {
+        "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-press-offset": {
+        "value": "1px",
         "products": [
           "app",
           "website"

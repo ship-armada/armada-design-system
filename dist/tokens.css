@@ -200,6 +200,9 @@
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-focus-ring-width: 2px;
   --semantic-focus-ring-offset: 0px;
+  --semantic-motion-duration-fast: 100ms;
+  --semantic-motion-duration-base: 150ms;
+  --semantic-motion-press-offset: 1px;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
@@ -435,6 +438,9 @@
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-focus-ring-width: 2px;
   --semantic-focus-ring-offset: 0px;
+  --semantic-motion-duration-fast: 100ms;
+  --semantic-motion-duration-base: 150ms;
+  --semantic-motion-press-offset: 1px;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
