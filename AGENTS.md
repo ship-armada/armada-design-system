@@ -31,7 +31,7 @@ One size scale for every button variant. The older per-variant size tokens stay 
 - Height: `button-sm-height`, `button-md-height`, `button-lg-height` (spacing-8 / spacing-10 / spacing-12).
 - Horizontal padding: `button-{sm,md,lg}-padding-x` (spacing-4 / spacing-6 / spacing-8). Large is 32px.
 - Icon-side padding: `button-{sm,md,lg}-padding-x-icon` (spacing-4 / spacing-5 / spacing-6).
-- Icon size: `button-{sm,md,lg}-icon-size` (14 / 16 / 18). Gap: `button-icon-gap` (spacing-1).
+- Icon size: `button-{sm,md,lg}-icon-size` (14 / 16 / 18). Gap: `button-icon-gap` (spacing-2).
 - Label: `button-label-{sm,md,lg}-font-size` (12 / 14 / 15), `button-label-font-family` (fontFamily-ui), `button-label-font-weight` (fontWeight-medium), `button-label-letter-spacing` (letterSpacing-normal). No tracking.
 - Round buttons: `iconButton-{sm,md,lg}-size` (40 / 48 / 64) and `iconButton-{sm,md,lg}-icon-size` (20 / 20 / 24). Tap target: `size-tap-target` (spacing-11, 44px).
 - Disabled: `control-disabled-bg` (neutral-100) and `control-disabled-text` (neutral-400), including hero.

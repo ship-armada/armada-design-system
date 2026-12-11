@@ -1213,7 +1213,7 @@
         ]
       },
       "--semantic-component-button-icon-gap": {
-        "value": "var(--primitives-spacing-1)",
+        "value": "var(--primitives-spacing-2)",
         "products": [
           "app",
           "website"
@@ -2948,7 +2948,7 @@
         ]
       },
       "--semantic-component-button-icon-gap": {
-        "value": "var(--primitives-spacing-1)",
+        "value": "var(--primitives-spacing-2)",
         "products": [
           "app",
           "website"
