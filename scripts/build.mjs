@@ -18,7 +18,10 @@ const SITE_TITLE_TO_BODY_RATIO = 0.5
 const SITE_BODY_TO_CTA_RATIO = 1.6
 
 function cssValue(token, name) {
-  if (Object.prototype.hasOwnProperty.call(token, "values")) return token.values.app
+  if (Object.prototype.hasOwnProperty.call(token, "values")) {
+    if (Object.prototype.hasOwnProperty.call(token.values, "website")) return token.values.website
+    if (Object.prototype.hasOwnProperty.call(token.values, "app")) return token.values.app
+  }
   if (Object.prototype.hasOwnProperty.call(token, "value")) return token.value
   throw new Error(`Token ${name} has no value`)
 }

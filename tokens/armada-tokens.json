@@ -518,12 +518,6 @@
           "app",
           "website"
         ]
-      },
-      "--semantic-color-surface-paper": {
-        "value": "#ffffff",
-        "products": [
-          "app"
-        ]
       }
     },
     "[data-theme=\"dark\"]": {
@@ -534,142 +528,165 @@
           "website"
         ]
       },
-      "--semantic-color-neutral-0": {
+      "--primitives-color-neutral-0": {
         "value": "#0e0d0f",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-50": {
+      "--primitives-color-neutral-50": {
         "value": "#151416",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-100": {
+      "--primitives-color-neutral-100": {
         "value": "#1d1c1f",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-300": {
+      "--primitives-color-neutral-300": {
         "value": "#3d3a45",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-400": {
+      "--primitives-color-neutral-400": {
         "value": "#5c5869",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-500": {
+      "--primitives-color-neutral-500": {
         "value": "#7d7a8a",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-600": {
+      "--primitives-color-neutral-600": {
         "value": "#9d9aaa",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-700": {
+      "--primitives-color-neutral-700": {
         "value": "#c0bece",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-800": {
+      "--primitives-color-neutral-800": {
         "value": "#e0deea",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-50": {
+      "--primitives-color-gray-50": {
         "value": "#121316",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-100": {
+      "--primitives-color-gray-100": {
         "value": "#1a1c21",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-200": {
+      "--primitives-color-gray-200": {
         "value": "#262930",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-300": {
+      "--primitives-color-gray-300": {
         "value": "#3a3e48",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-400": {
+      "--primitives-color-gray-400": {
         "value": "#5c6270",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-500": {
+      "--primitives-color-gray-500": {
         "value": "#8b919e",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-600": {
+      "--primitives-color-gray-600": {
         "value": "#a8adb8",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-700": {
+      "--primitives-color-gray-700": {
         "value": "#c5c9d1",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-800": {
+      "--primitives-color-gray-800": {
         "value": "#e2e4e8",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-low": {
+      "--primitives-color-white-low": {
         "value": "rgba(255,255,255,0.18)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-mid": {
+      "--primitives-color-white-mid": {
         "value": "rgba(255,255,255,0.45)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-high": {
+      "--primitives-color-white-high": {
         "value": "rgba(255,255,255,0.87)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-70": {
+      "--primitives-color-white-70": {
         "value": "rgba(255,255,255,0.7)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-full": {
+      "--primitives-color-white-full": {
         "value": "#ffffff",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
       "--semantic-color-brand-deep": {
@@ -755,7 +772,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-0)",
+          "app": "var(--primitives-color-neutral-0)",
           "website": "var(--primitives-color-neutral-0)"
         }
       },
@@ -765,7 +782,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-50)",
+          "app": "var(--primitives-color-neutral-50)",
           "website": "var(--primitives-color-neutral-50)"
         }
       },
@@ -775,7 +792,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -785,21 +802,9 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
-      },
-      "--semantic-color-surface-table-body": {
-        "value": "var(--semantic-color-gray-50)",
-        "products": [
-          "app"
-        ]
-      },
-      "--semantic-color-surface-table-emphasized": {
-        "value": "var(--semantic-color-gray-100)",
-        "products": [
-          "app"
-        ]
       },
       "--semantic-color-border-default": {
         "value": "rgba(255,255,255,0.07)",
@@ -835,7 +840,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -845,7 +850,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-70)",
+          "app": "var(--primitives-color-white-70)",
           "website": "var(--primitives-color-white-70)"
         }
       },
@@ -855,7 +860,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-mid)",
+          "app": "var(--primitives-color-white-mid)",
           "website": "var(--primitives-color-white-mid)"
         }
       },
@@ -865,7 +870,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-low)",
+          "app": "var(--primitives-color-white-low)",
           "website": "var(--primitives-color-white-low)"
         }
       },
@@ -1022,7 +1027,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -1039,7 +1044,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -1189,7 +1194,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -1206,7 +1211,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -1216,7 +1221,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -1373,7 +1378,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -1537,7 +1542,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -1610,7 +1615,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -1627,7 +1632,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -1637,7 +1642,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-50)",
+          "app": "var(--primitives-color-neutral-50)",
           "website": "var(--primitives-color-neutral-50)"
         }
       },
@@ -1682,7 +1687,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-mid)",
+          "app": "var(--primitives-color-white-mid)",
           "website": "var(--primitives-color-white-mid)"
         }
       },
@@ -1692,7 +1697,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -1709,7 +1714,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -1761,7 +1766,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -1854,6 +1859,34 @@
         "products": [
           "website"
         ]
+      },
+      "--primitives-color-status-success": {
+        "value": "#34d399",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-warning": {
+        "value": "#fbbf24",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-error": {
+        "value": "#f87171",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-info": {
+        "value": "#60a5fa",
+        "products": [
+          "app",
+          "website"
+        ]
       }
     },
     "[data-theme=\"light\"]": {
@@ -1864,142 +1897,165 @@
           "website"
         ]
       },
-      "--semantic-color-neutral-0": {
+      "--primitives-color-neutral-0": {
         "value": "#f1eeee",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-50": {
+      "--primitives-color-neutral-50": {
         "value": "#ffffff",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-100": {
+      "--primitives-color-neutral-100": {
         "value": "#f7f5f5",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-300": {
+      "--primitives-color-neutral-300": {
         "value": "#ccc1c1",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-400": {
+      "--primitives-color-neutral-400": {
         "value": "#a99393",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-500": {
+      "--primitives-color-neutral-500": {
         "value": "#8d7272",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-600": {
+      "--primitives-color-neutral-600": {
         "value": "#6c5656",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-700": {
+      "--primitives-color-neutral-700": {
         "value": "#4b3a3a",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-neutral-800": {
+      "--primitives-color-neutral-800": {
         "value": "#2e2323",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-50": {
+      "--primitives-color-gray-50": {
         "value": "#f8f9fb",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-100": {
+      "--primitives-color-gray-100": {
         "value": "#f1f3f6",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-200": {
+      "--primitives-color-gray-200": {
         "value": "#e5e8ed",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-300": {
+      "--primitives-color-gray-300": {
         "value": "#c9ced6",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-400": {
+      "--primitives-color-gray-400": {
         "value": "#9aa1ad",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-500": {
+      "--primitives-color-gray-500": {
         "value": "#6b7280",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-600": {
+      "--primitives-color-gray-600": {
         "value": "#525866",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-700": {
+      "--primitives-color-gray-700": {
         "value": "#3d4450",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-gray-800": {
+      "--primitives-color-gray-800": {
         "value": "#2a2f38",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-low": {
+      "--primitives-color-white-low": {
         "value": "rgba(0,0,0,0.08)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-mid": {
+      "--primitives-color-white-mid": {
         "value": "rgba(0,0,0,0.45)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-high": {
+      "--primitives-color-white-high": {
         "value": "rgba(0,0,0,0.78)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-70": {
+      "--primitives-color-white-70": {
         "value": "rgba(0,0,0,0.70)",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
-      "--semantic-color-ink-full": {
+      "--primitives-color-white-full": {
         "value": "#2e2323",
         "products": [
-          "app"
+          "app",
+          "website"
         ]
       },
       "--semantic-color-brand-deep": {
@@ -2085,7 +2141,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-0)",
+          "app": "var(--primitives-color-neutral-0)",
           "website": "var(--primitives-color-neutral-0)"
         }
       },
@@ -2095,7 +2151,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-50)",
+          "app": "var(--primitives-color-neutral-50)",
           "website": "var(--primitives-color-neutral-50)"
         }
       },
@@ -2105,7 +2161,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -2115,21 +2171,9 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
-      },
-      "--semantic-color-surface-table-body": {
-        "value": "var(--semantic-color-gray-50)",
-        "products": [
-          "app"
-        ]
-      },
-      "--semantic-color-surface-table-emphasized": {
-        "value": "var(--semantic-color-gray-100)",
-        "products": [
-          "app"
-        ]
       },
       "--semantic-color-border-default": {
         "value": "rgba(46,35,35,0.10)",
@@ -2165,7 +2209,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -2175,7 +2219,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-70)",
+          "app": "var(--primitives-color-white-70)",
           "website": "var(--primitives-color-white-70)"
         }
       },
@@ -2185,7 +2229,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-mid)",
+          "app": "var(--primitives-color-white-mid)",
           "website": "var(--primitives-color-white-mid)"
         }
       },
@@ -2195,7 +2239,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-low)",
+          "app": "var(--primitives-color-white-low)",
           "website": "var(--primitives-color-white-low)"
         }
       },
@@ -2352,7 +2396,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -2369,7 +2413,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -2519,7 +2563,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -2536,7 +2580,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -2546,7 +2590,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -2703,7 +2747,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -2867,7 +2911,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -2940,7 +2984,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-100)",
+          "app": "var(--primitives-color-neutral-100)",
           "website": "var(--primitives-color-neutral-100)"
         }
       },
@@ -2957,7 +3001,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-400)",
+          "app": "var(--primitives-color-neutral-400)",
           "website": "var(--primitives-color-neutral-400)"
         }
       },
@@ -2967,7 +3011,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-neutral-50)",
+          "app": "var(--primitives-color-neutral-50)",
           "website": "var(--primitives-color-neutral-50)"
         }
       },
@@ -3012,7 +3056,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-mid)",
+          "app": "var(--primitives-color-white-mid)",
           "website": "var(--primitives-color-white-mid)"
         }
       },
@@ -3022,7 +3066,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -3039,7 +3083,7 @@
           "website"
         ],
         "values": {
-          "app": "var(--semantic-color-ink-full)",
+          "app": "var(--primitives-color-white-full)",
           "website": "var(--primitives-color-white-full)"
         }
       },
@@ -3181,335 +3225,38 @@
         "products": [
           "website"
         ]
+      },
+      "--primitives-color-status-success": {
+        "value": "#1aab74",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-warning": {
+        "value": "#b8860f",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-error": {
+        "value": "#dc2626",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-status-info": {
+        "value": "#2563eb",
+        "products": [
+          "app",
+          "website"
+        ]
       }
     }
   },
-  "legacyAliases": [
-    {
-      "name": "--primitives-color-neutral-0",
-      "aliasOf": "--semantic-color-neutral-0",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-50",
-      "aliasOf": "--semantic-color-neutral-50",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-100",
-      "aliasOf": "--semantic-color-neutral-100",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-300",
-      "aliasOf": "--semantic-color-neutral-300",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-400",
-      "aliasOf": "--semantic-color-neutral-400",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-500",
-      "aliasOf": "--semantic-color-neutral-500",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-600",
-      "aliasOf": "--semantic-color-neutral-600",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-700",
-      "aliasOf": "--semantic-color-neutral-700",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-neutral-800",
-      "aliasOf": "--semantic-color-neutral-800",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-50",
-      "aliasOf": "--semantic-color-gray-50",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-100",
-      "aliasOf": "--semantic-color-gray-100",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-200",
-      "aliasOf": "--semantic-color-gray-200",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-300",
-      "aliasOf": "--semantic-color-gray-300",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-400",
-      "aliasOf": "--semantic-color-gray-400",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-500",
-      "aliasOf": "--semantic-color-gray-500",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-600",
-      "aliasOf": "--semantic-color-gray-600",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-700",
-      "aliasOf": "--semantic-color-gray-700",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-gray-800",
-      "aliasOf": "--semantic-color-gray-800",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-white-low",
-      "aliasOf": "--semantic-color-ink-low",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-white-mid",
-      "aliasOf": "--semantic-color-ink-mid",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-white-high",
-      "aliasOf": "--semantic-color-ink-high",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-white-70",
-      "aliasOf": "--semantic-color-ink-70",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-white-full",
-      "aliasOf": "--semantic-color-ink-full",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-status-success",
-      "aliasOf": "--semantic-color-status-success",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-status-warning",
-      "aliasOf": "--semantic-color-status-warning",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-status-error",
-      "aliasOf": "--semantic-color-status-error",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    },
-    {
-      "name": "--primitives-color-status-info",
-      "aliasOf": "--semantic-color-status-info",
-      "products": [
-        "website"
-      ],
-      "scopes": [
-        "[data-theme=\"dark\"]",
-        "[data-theme=\"light\"]"
-      ],
-      "deprecated": true
-    }
-  ],
+  "legacyAliases": [],
   "typography": {
     "primitives": {
       "fontSize": {

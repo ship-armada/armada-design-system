@@ -33,3 +33,11 @@ When a token stores both an app reference and a website reference, the generator
 `npm run check:parity` rebuilds, then resolves `tokens.css` plus `typography.css` for dark and light against the website and the app. Comparison normalizes whitespace and hex case only. Extra variables in `dist` are counted and are not failures.
 
 `theme-overrides.css` stays out of the parity check on purpose: the package replaces only `tokens.css` and `typography.css`, and each product keeps loading its own overrides after them.
+
+## 2026-12-11 — Primitive names are the real tokens
+
+The rename of `--primitives-color-white-*`, `--primitives-color-neutral-*`, and `--primitives-color-gray-*` to `--semantic-color-ink-*`, `--semantic-color-neutral-*`, and `--semantic-color-gray-*` lived only on an old app branch. It never reached main. The parity baseline is `armada-interface-baseline` (`feature/ui-improvement-sweep`). Both live products still use the primitive names, including `--primitives-color-status-*`.
+
+Those primitive names are the tokens again, on each theme, with the colours the old aliases resolved to. Deleted: `--semantic-color-ink-*`, `--semantic-color-gray-*`, `--semantic-color-neutral-*`, `--semantic-color-surface-paper`, `--semantic-color-surface-table-body`, and `--semantic-color-surface-table-emphasized`. `legacyAliases` is empty. `--primitives-fontWeight-bold` stays, because the website uses it.
+
+When a token stores both an app reference and a website reference, the generator emits the website reference. That reference is the primitive name. This replaces the 2026-12-09 rule that emitted the app reference. Resolved colours of every token that remains are unchanged.
