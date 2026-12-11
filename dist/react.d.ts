@@ -1,40 +1,37 @@
 import { JSX } from 'react';
 import { ReactNode } from 'react';
 
-export declare function Button({ variant, size, label, showIcon, icon, disabled, loading, onClick, onDisabledClick, className, type, style, leadingIcon, }: ButtonProps): JSX.Element;
-
-export declare type ButtonIcon = 'arrow-right' | 'arrow-right-micro';
+export declare function Button({ variant, size, surface, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
 
 export declare interface ButtonProps {
     variant?: ButtonVariant;
     size?: ButtonSize;
-    label?: string;
-    showIcon?: boolean;
-    /** Default `arrow-right`, or `arrow-right-micro` for Participate CTAs (Heroicons 16/solid). */
-    icon?: ButtonIcon;
-    disabled?: boolean;
-    /** Keeps the default variant colors and shows a spinner (does not apply muted disabled styles). */
-    loading?: boolean;
-    onClick?: () => void;
-    /**
-     * Fired when the control is disabled/incomplete; keeps the button clickable so a nudge (shake +
-     * focus the missing field) can run instead of the button being an inert dead-zone. When set and
-     * `disabled`, the click routes here instead of `onClick`.
-     */
-    onDisabledClick?: () => void;
-    style?: React.CSSProperties;
-    className?: string;
-    type?: 'button' | 'submit' | 'reset';
-    /**
-     * Optional icon rendered before the label. Mockup buttons are label-only or
-     * label + trailing arrow; armada-interface's "Wrong network" pill carries a leading warning
-     * glyph. Same design-system-deviation precedent as `WalletButton.disabled`.
-     */
+    /** Only secondary uses this. Wash is frost. Panel is the control tint. */
+    surface?: ButtonSurface;
+    label: string;
     leadingIcon?: ReactNode;
+    trailingIcon?: ReactNode;
+    /** Keeps the variant colours, shows a spinner, and blocks the click. */
+    loading?: boolean;
+    /** Truly unavailable: native disabled and the grey look. */
+    disabled?: boolean;
+    /** Full colour. The click calls onNotReadyClick instead of onClick. */
+    notReady?: boolean;
+    onNotReadyClick?: () => void;
+    /** When set, renders a link with the same classes. */
+    href?: string;
+    target?: string;
+    rel?: string;
+    onClick?: () => void;
+    type?: 'button' | 'submit' | 'reset';
+    /** Layout only. */
+    className?: string;
 }
 
 export declare type ButtonSize = 'sm' | 'md' | 'lg';
 
-export declare type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'gradient';
+export declare type ButtonSurface = 'wash' | 'panel';
+
+export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 
 export { }

@@ -1,126 +1,129 @@
-// ABOUTME: Pill-shaped button primitive with primary/secondary/ghost/gradient variants and three sizes.
-// ABOUTME: Ported from the armada-crowdfund mockup (plus the app's `leadingIcon`); restyle via tokens, not edits here.
+// A pill button for one action: hero, primary, secondary, or ghost.
+// Secondary follows the surface under it, wash or panel. Icons are optional on either side.
 
-import type { ReactNode } from 'react'
-import { ArrowRightIcon as ArrowRightMicroIcon } from '@heroicons/react/16/solid'
-import { ArrowRightIcon } from '@heroicons/react/24/outline'
+import type { MouseEvent, ReactNode } from 'react'
 import styles from './Button.module.css'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'gradient'
+export type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
 export type ButtonSize = 'sm' | 'md' | 'lg'
-export type ButtonIcon = 'arrow-right' | 'arrow-right-micro'
+export type ButtonSurface = 'wash' | 'panel'
 
 export interface ButtonProps {
   variant?: ButtonVariant
   size?: ButtonSize
-  label?: string
-  showIcon?: boolean
-  /** Default `arrow-right`, or `arrow-right-micro` for Participate CTAs (Heroicons 16/solid). */
-  icon?: ButtonIcon
-  disabled?: boolean
-  /** Keeps the default variant colors and shows a spinner (does not apply muted disabled styles). */
-  loading?: boolean
-  onClick?: () => void
-  /**
-   * Fired when the control is disabled/incomplete; keeps the button clickable so a nudge (shake +
-   * focus the missing field) can run instead of the button being an inert dead-zone. When set and
-   * `disabled`, the click routes here instead of `onClick`.
-   */
-  onDisabledClick?: () => void
-  style?: React.CSSProperties
-  className?: string
-  type?: 'button' | 'submit' | 'reset'
-  /**
-   * Optional icon rendered before the label. Mockup buttons are label-only or
-   * label + trailing arrow; armada-interface's "Wrong network" pill carries a leading warning
-   * glyph. Same design-system-deviation precedent as `WalletButton.disabled`.
-   */
+  /** Only secondary uses this. Wash is frost. Panel is the control tint. */
+  surface?: ButtonSurface
+  label: string
   leadingIcon?: ReactNode
-}
-
-const ICON_PX: Record<ButtonSize, number> = { sm: 14, md: 16, lg: 18 }
-const MICRO_ICON_PX = 16
-
-function resolveIcon(label: string, icon: ButtonIcon | undefined, showIcon: boolean): ButtonIcon {
-  if (!showIcon) return 'arrow-right'
-  if (icon) return icon
-  if (label.trim().toLowerCase() === 'participate') return 'arrow-right-micro'
-  return 'arrow-right'
+  trailingIcon?: ReactNode
+  /** Keeps the variant colours, shows a spinner, and blocks the click. */
+  loading?: boolean
+  /** Truly unavailable: native disabled and the grey look. */
+  disabled?: boolean
+  /** Full colour. The click calls onNotReadyClick instead of onClick. */
+  notReady?: boolean
+  onNotReadyClick?: () => void
+  /** When set, renders a link with the same classes. */
+  href?: string
+  target?: string
+  rel?: string
+  onClick?: () => void
+  type?: 'button' | 'submit' | 'reset'
+  /** Layout only. */
+  className?: string
 }
 
 export function Button({
   variant = 'primary',
   size = 'md',
-  label = 'Button',
-  showIcon = true,
-  icon,
-  disabled = false,
-  loading = false,
-  onClick,
-  onDisabledClick,
-  className,
-  type = 'button',
-  style,
+  surface = 'wash',
+  label,
   leadingIcon,
+  trailingIcon,
+  loading = false,
+  disabled = false,
+  notReady = false,
+  onNotReadyClick,
+  href,
+  target,
+  rel,
+  onClick,
+  type = 'button',
+  className,
 }: ButtonProps) {
-  const resolvedIcon = resolveIcon(label, icon, showIcon)
-  const iconPx = resolvedIcon === 'arrow-right-micro' ? MICRO_ICON_PX : ICON_PX[size]
-  // Loading occupies the trailing slot even when showIcon is false, so the spinner has room.
-  const showTrailing = showIcon || loading
-
-  // When disabled with an `onDisabledClick` handler (and not loading), keep the button clickable so a
-  // nudge can run; the native `disabled` attribute would swallow the click and make the CTA inert.
-  const interceptDisabledClick = Boolean(disabled && onDisabledClick && !loading)
+  const showTrailing = trailingIcon != null || loading
+  const nudge = notReady && !disabled
 
   const cls = [
     styles.btn,
     styles[variant],
     styles[size],
-    !showTrailing && styles.noIcon,
+    surface === 'panel' && styles.panel,
+    leadingIcon != null && styles.leading,
+    showTrailing && styles.trailing,
     loading && styles.loading,
-    leadingIcon && styles.leading,
+    nudge && !loading && styles.notReady,
     className ?? '',
   ]
     .filter(Boolean)
     .join(' ')
 
-  return (
-    <button
-      type={type}
-      className={cls}
-      disabled={disabled && !loading && !interceptDisabledClick}
-      aria-disabled={disabled || undefined}
-      aria-busy={loading || undefined}
-      onClick={
-        loading
-          ? undefined
-          : () => {
-              if (disabled) {
-                onDisabledClick?.()
-                return
-              }
-              onClick?.()
-            }
-      }
-      style={style}
-    >
-      {leadingIcon ? (
-        <span className={styles.iconWrap} aria-hidden>
+  const handleClick = (event: MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => {
+    if (loading || disabled) {
+      event.preventDefault()
+      return
+    }
+    if (notReady) {
+      event.preventDefault()
+      onNotReadyClick?.()
+      return
+    }
+    onClick?.()
+  }
+
+  const content = (
+    <>
+      {leadingIcon != null ? (
+        <span className={styles.icon} aria-hidden="true">
           {leadingIcon}
         </span>
       ) : null}
       <span>{label}</span>
-      {showTrailing && (
-        <span className={styles.iconWrap} aria-hidden={loading}>
-          {loading ? (
-            <span className={styles.spinner} />
-          ) : resolvedIcon === 'arrow-right-micro' ? (
-            <ArrowRightMicroIcon className={styles.iconSvg} width={iconPx} height={iconPx} />
-          ) : (
-            <ArrowRightIcon className={styles.iconSvg} width={iconPx} height={iconPx} />
-          )}
+      {showTrailing ? (
+        <span className={styles.icon} aria-hidden="true">
+          {loading ? <span className={styles.spinner} /> : trailingIcon}
         </span>
-      )}
+      ) : null}
+    </>
+  )
+
+  if (href !== undefined) {
+    return (
+      <a
+        className={cls}
+        href={disabled ? undefined : href}
+        target={target}
+        rel={rel}
+        aria-disabled={disabled || nudge ? true : undefined}
+        aria-busy={loading ? true : undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={handleClick}
+      >
+        {content}
+      </a>
+    )
+  }
+
+  return (
+    <button
+      type={type}
+      className={cls}
+      disabled={disabled}
+      aria-disabled={nudge ? true : undefined}
+      aria-busy={loading ? true : undefined}
+      onClick={handleClick}
+    >
+      {content}
     </button>
   )
 }

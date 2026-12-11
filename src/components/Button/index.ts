@@ -1,5 +1,5 @@
-// ABOUTME: Barrel for the Button primitive.
-// ABOUTME: Re-exports the component along with its prop, variant, size, and icon types.
+// Pill button for one action.
+// Exports the component and its variant, size, and surface types.
 
 export { Button } from './Button'
-export type { ButtonProps, ButtonVariant, ButtonSize, ButtonIcon } from './Button'
+export type { ButtonProps, ButtonVariant, ButtonSize, ButtonSurface } from './Button'
