@@ -780,6 +780,62 @@
           "website"
         ]
       },
+      "--semantic-color-frost-pigment": {
+        "value": "var(--primitives-color-white-full)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 3%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-raised": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 8%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-control": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 10%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hover": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 16%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-pressed": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 24%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hero-from": {
+        "value": "var(--semantic-color-frost-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hero-to": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-surface-bg": {
         "products": [
           "app",
@@ -2151,6 +2207,62 @@
       },
       "--semantic-color-brand-ink-active": {
         "value": "#0e0d0f",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-pigment": {
+        "value": "var(--primitives-color-neutral-50)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 20%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-raised": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 40%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-control": {
+        "value": "var(--semantic-color-frost-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hover": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 60%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-pressed": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 80%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hero-from": {
+        "value": "var(--semantic-color-frost-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-frost-hero-to": {
+        "value": "var(--semantic-color-frost)",
         "products": [
           "app",
           "website"
