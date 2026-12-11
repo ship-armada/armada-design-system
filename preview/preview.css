@@ -139,6 +139,22 @@ h3 {
   gap: var(--primitives-spacing-1);
 }
 
+.spinners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--primitives-spacing-6);
+  margin-top: var(--primitives-spacing-4);
+}
+
+.spinnerSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--semantic-component-button-md-icon-size);
+  height: var(--semantic-component-button-md-icon-size);
+}
+
 .labeled {
   display: flex;
   flex-wrap: wrap;

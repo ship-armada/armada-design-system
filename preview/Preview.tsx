@@ -7,7 +7,7 @@ import {
   PlusIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline"
-import { Button, IconButton } from "../dist/react.js"
+import { Button, IconButton, Spinner } from "../dist/react.js"
 import type {
   ButtonSize,
   ButtonSurface,
@@ -225,6 +225,44 @@ function LabeledRow({ tone }: { tone: "wash" | "panel" }) {
   )
 }
 
+function SpinnerStage({
+  title,
+  id,
+  tone,
+}: {
+  title: string
+  id: string
+  tone: "wash" | "panel"
+}) {
+  return (
+    <section className={`stage ${tone}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="spinners">
+        <div className="state">
+          <span className="stateName">Small sweep</span>
+          <span className="spinnerSlot">
+            <Spinner size="sm" />
+          </span>
+        </div>
+        <div className="state">
+          <span className="stateName">Small static</span>
+          <span className="spinnerSlot">
+            <Spinner size="sm" variant="static" />
+          </span>
+        </div>
+        <div className="state">
+          <span className="stateName">Medium sweep</span>
+          <Spinner size="md" />
+        </div>
+        <div className="state">
+          <span className="stateName">Medium static</span>
+          <Spinner size="md" variant="static" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -259,6 +297,13 @@ export function Preview() {
         </div>
         <IconMatrix title="Page (wash in light, solid in dark)" id="icon-sunrise-wash" tone="wash" />
         <IconMatrix title="Panel" id="icon-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="spinner">
+        <div className="bar">
+          <h2 id="spinner">Spinner</h2>
+        </div>
+        <SpinnerStage title="Page (wash in light, solid in dark)" id="spinner-page" tone="wash" />
+        <SpinnerStage title="Panel" id="spinner-panel" tone="panel" />
       </section>
     </>
   )

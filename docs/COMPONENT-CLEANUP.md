@@ -114,7 +114,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 **Keep:** real `<button>` (and an `<a>` when `href` is set), `type="button"` default, closed variant and size lists, icon colour follows `currentColor`, spinner sits in the icon slot, focus ring per theme, mouse-only hover, press offset from `motion-press-offset`.
 
-[x] Spinner: `button-spinner-stroke` (2px) and `motion-duration-spin` (700ms), same in both themes. The spinner is a ring on the icon slot, and reduced motion stops the animation.
+[x] Spinner: loading buttons use `Spinner` at `size="sm"` and `tone="current"`. Medium is the 24-tick activity ring. Reduced motion shows the ticks still.
 
 ### Not done, and why
 
@@ -123,6 +123,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused, delete when the products connect.
+- ActivityTickSpinner in the app is replaced by Spinner when the app connects.
 
 ## Missing token families
 

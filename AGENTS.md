@@ -54,6 +54,10 @@ Old names: `gradient` is `hero`, `solid` is `primary`, `frosted` is `secondary`,
 
 The app's BalanceActionButton is this component with a label. `variant="primary"` is `hero`, `subtle` is `secondary`, `surface="frost"` is `wash`, `tint` is `panel`. `layout="compact"` is removed (unused). `testingClickId` is removed. WalletMenu's `.labeledAction` size override is replaced by `size="md"`.
 
+## Spinner
+
+A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. The component is `aria-hidden`.
+
 ## Commands
 
 Build the CSS and JavaScript in `dist/`:
