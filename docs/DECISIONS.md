@@ -41,3 +41,11 @@ The rename of `--primitives-color-white-*`, `--primitives-color-neutral-*`, and 
 Those primitive names are the tokens again, on each theme, with the colours the old aliases resolved to. Deleted: `--semantic-color-ink-*`, `--semantic-color-gray-*`, `--semantic-color-neutral-*`, `--semantic-color-surface-paper`, `--semantic-color-surface-table-body`, and `--semantic-color-surface-table-emphasized`. `legacyAliases` is empty. `--primitives-fontWeight-bold` stays, because the website uses it.
 
 When a token stores both an app reference and a website reference, the generator emits the website reference. That reference is the primitive name. This replaces the 2026-12-09 rule that emitted the app reference. Resolved colours of every token that remains are unchanged.
+
+## 2026-12-11 — Component build
+
+Components compile with Vite library mode, beside `scripts/build.mjs`. The token script stays dependency-free and still writes `tokens.css`, `typography.css`, `variants.js`, `variants.d.ts`, and `tokens.js`. Vite only compiles `src/index.ts` to `dist/react.js`, `dist/react.d.ts`, and `dist/components.css`. `emptyOutDir` is false, so a component build does not wipe the token files.
+
+React is a peer dependency, `^18.3.0 || ^19.0.0`, and is not bundled. The website is React 18 and the app baseline is React 19, so both can install the package. `react`, `react-dom`, and `react/jsx-runtime` stay external.
+
+`dist/` stays committed, including the component output. There is still no `prepare` script. Products pin a commit and import the built files, the same way they import the token CSS.

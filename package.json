@@ -2,7 +2,9 @@
   "name": "@armada/design-system",
   "version": "0.0.0",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./typography.css": "./dist/typography.css",
@@ -11,10 +13,28 @@
       "import": "./dist/variants.js",
       "default": "./dist/variants.js"
     },
-    "./tokens": "./dist/tokens.js"
+    "./tokens": "./dist/tokens.js",
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./components.css": "./dist/components.css"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && vite build",
+    "typecheck": "tsc --noEmit",
     "check:parity": "node scripts/check-parity.mjs"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0",
+    "react-dom": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-dts": "^4.5.4"
   }
 }
