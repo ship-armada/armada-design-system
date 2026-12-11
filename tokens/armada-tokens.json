@@ -1316,6 +1316,20 @@
           "website"
         ]
       },
+      "--semantic-focus-ring-width": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-focus-ring-offset": {
+        "value": "0px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -2989,6 +3003,20 @@
       },
       "--semantic-color-control-disabled-text": {
         "value": "var(--primitives-color-neutral-400)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-focus-ring-width": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-focus-ring-offset": {
+        "value": "0px",
         "products": [
           "app",
           "website"
