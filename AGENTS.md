@@ -22,6 +22,8 @@ Frost is the translucent surface on buttons, cards, sheets, inputs, and selects.
 
 Sunrise is the brand gradient, the same in both themes: lavender, then rose, then amber (`gradient-sunrise-start`, `gradient-sunrise-mid`, `gradient-sunrise-end`). `gradient-rest-strength` is 80%. At rest, mix each stop toward transparent by that amount so the label stays solid. Hover uses the stops at full strength. The component sets the angle: 135 degrees on a round button, 90 degrees on a pill. Do not use this gradient for a disabled control.
 
+The page wash is those same stops, vertical (to bottom), over `surface-bg`. It shows in light only, at `gradient-wash-strength` (0.4). In dark that token is 0, so the page is solid `surface-bg`.
+
 ## Buttons and controls
 
 One size scale for every button variant. The older per-variant size tokens stay until the Button component step.
