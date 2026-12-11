@@ -1211,6 +1211,48 @@
           "website"
         ]
       },
+      "--semantic-component-button-label-sm-font-size": {
+        "value": "12px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-md-font-size": {
+        "value": "14px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-lg-font-size": {
+        "value": "calc(var(--primitives-fontSize-md) * 1px)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-font-family": {
+        "value": "var(--primitives-fontFamily-ui)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-font-weight": {
+        "value": "var(--primitives-fontWeight-medium)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-letter-spacing": {
+        "value": "var(--primitives-letterSpacing-normal)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -2779,6 +2821,48 @@
       },
       "--semantic-component-button-icon-gap": {
         "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-sm-font-size": {
+        "value": "12px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-md-font-size": {
+        "value": "14px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-lg-font-size": {
+        "value": "calc(var(--primitives-fontSize-md) * 1px)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-font-family": {
+        "value": "var(--primitives-fontFamily-ui)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-font-weight": {
+        "value": "var(--primitives-fontWeight-medium)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-label-letter-spacing": {
+        "value": "var(--primitives-letterSpacing-normal)",
         "products": [
           "app",
           "website"

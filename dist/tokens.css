@@ -183,6 +183,12 @@
   --semantic-component-button-md-icon-size: 16px;
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-1);
+  --semantic-component-button-label-sm-font-size: 12px;
+  --semantic-component-button-label-md-font-size: 14px;
+  --semantic-component-button-label-lg-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  --semantic-component-button-label-font-family: var(--primitives-fontFamily-ui);
+  --semantic-component-button-label-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-component-button-label-letter-spacing: var(--primitives-letterSpacing-normal);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
@@ -401,6 +407,12 @@
   --semantic-component-button-md-icon-size: 16px;
   --semantic-component-button-lg-icon-size: 18px;
   --semantic-component-button-icon-gap: var(--primitives-spacing-1);
+  --semantic-component-button-label-sm-font-size: 12px;
+  --semantic-component-button-label-md-font-size: 14px;
+  --semantic-component-button-label-lg-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  --semantic-component-button-label-font-family: var(--primitives-fontFamily-ui);
+  --semantic-component-button-label-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-component-button-label-letter-spacing: var(--primitives-letterSpacing-normal);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
