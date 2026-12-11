@@ -12,11 +12,18 @@
  */
 import { spawnSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
-import { dirname, join } from "node:path"
+import { basename, dirname, isAbsolute, join } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
 import { normalize } from "./css-vars.mjs"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
+
+/** App baseline. Override with APP_DIR (absolute, or relative to this package). */
+const appDir = process.env.APP_DIR
+  ? isAbsolute(process.env.APP_DIR)
+    ? process.env.APP_DIR
+    : join(root, process.env.APP_DIR)
+  : join(root, "../armada-interface-baseline")
 
 function selectorApplies(selector, theme) {
   return selector.split(",").some((part) => {
@@ -250,7 +257,7 @@ function countName(text, name) {
 function reportLegacyUsage(aliases) {
   const products = [
     { label: "Website (armada-homepage)", src: join(root, "../armada-homepage/src") },
-    { label: "App (armada-interface)", src: join(root, "../armada-interface/src") },
+    { label: `App (${basename(appDir)})`, src: join(appDir, "src") },
   ]
   const names = aliases.map((alias) => alias.name).sort()
   console.log("Legacy names still in use")
@@ -279,10 +286,10 @@ function main() {
       ],
     },
     app: {
-      label: "App (armada-interface)",
+      label: `App (${basename(appDir)})`,
       files: [
-        join(root, "../armada-interface/src/design/styles/tokens.css"),
-        join(root, "../armada-interface/src/design/styles/typography.css"),
+        join(appDir, "src/design/styles/tokens.css"),
+        join(appDir, "src/design/styles/typography.css"),
       ],
     },
   }
