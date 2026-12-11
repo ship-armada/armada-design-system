@@ -37,20 +37,20 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 | Decision | Why | How to apply |
 |---|---|---|
-| [x] **Violet is the primary for every CTA. The gradient is `hero`, only for the main action (Shield)** | Keeps the gradient special | Button done: `primary` is violet; `gradient` is `hero`. Still open: IconButton, and SendButton folding into Button `hero` |
-| [x] **Secondary = frost**, on Button and IconButton. Ghost = no fill, no border | One word, one meaning on every button | Button done: secondary wash is frost, ghost has no fill and no border. Still open: IconButton `frosted` → `secondary` |
-| [x] **Tinted is a surface, not a variant:** `variant="secondary" surface="panel"` (default surface = wash) | Same role, different background | Button done: `surface="panel"` uses `control-tint`. Still open: IconButton `tinted` |
-| [x] **No borders on buttons**, any variant, any state. Focus ring stays (outline) | Hierarchy from fill only | Button done, including the old 1px transparent border. Focus ring stays. Button border colour tokens stay until the products switch |
+| [x] **Violet is the primary for every CTA. The gradient is `hero`, only for the main action (Shield)** | Keeps the gradient special | Button and IconButton done: `primary` is violet; `gradient` is `hero`. Still open: SendButton folding into Button `hero` |
+| [x] **Secondary = frost**, on Button and IconButton. Ghost = no fill, no border | One word, one meaning on every button | Button and IconButton done: secondary wash is frost, ghost has no fill and no border. `frosted` is `secondary` |
+| [x] **Tinted is a surface, not a variant:** `variant="secondary" surface="panel"` (default surface = wash) | Same role, different background | Button and IconButton done: `tinted` is `secondary` with `surface="panel"` |
+| [x] **No borders on buttons**, any variant, any state. Focus ring stays (outline) | Hierarchy from fill only | Button and IconButton done. Focus ring stays. Button border colour tokens stay until the products switch |
 | **BalanceActionButton is rebuilt on IconButton** (IconButton + label). `primary` → `hero`, `subtle` → `secondary`, `surface="tint"` → `surface="panel"` | Two components drew the same round chip | Check its `compact` layout (80px tile) |
-| **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton defaults to md (or size required) |
+| [x] **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton uses those tokens and defaults to md. Small extends its hit area to the 44px tap target |
 | **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | Replace SidePanel, BottomSheet, ModalShell closes |
 | [x] **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | Button uses `button-label-*`. Letter spacing is normal |
 | [x] **lg padding-x = 32** (was 28). padding-x-icon stays 24 | Every flow screen overrode it to 32 | Button uses the shared padding tokens. Product overrides go later |
 | [x] **Padding follows the icon:** icon side uses the icon padding token | Already how the code works | Either side with an icon uses padding-x-icon. Loading uses it on the spinner side |
 | [x] **Trailing arrow off by default** | Cancel buttons shipped arrows | Opt in via `trailingIcon` |
 | [x] **A trailing arrow-right means this takes you somewhere else** (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow | The arrow is a destination, not a flourish | Pass an arrow only when the action leaves the current flow |
-| [x] **"Don't disable, guide":** a "not ready" button keeps full colour, says what's missing, and clicking it nudges to what's missing. Pointer cursor | A button that explains beats a dead one | Button: `notReady` + `onNotReadyClick`, separate from `disabled` |
-| [x] **True disabled = grey colours, no opacity fade.** No disabled gradient: `hero` disabled is the same grey | Opacity looks muddy on frost and gradients | Button uses `control-disabled-bg` / `control-disabled-text` for every variant, including hero |
+| [x] **"Don't disable, guide":** a "not ready" button keeps full colour, says what's missing, and clicking it nudges to what's missing. Pointer cursor | A button that explains beats a dead one | Button and IconButton: `notReady` + `onNotReadyClick`, separate from `disabled` |
+| [x] **True disabled = grey colours, no opacity fade.** No disabled gradient: `hero` disabled is the same grey | Opacity looks muddy on frost and gradients | Button and IconButton use `control-disabled-bg` / `control-disabled-text` for every variant, including hero |
 | [x] **No XL size.** Delete the website Button `ink` variant (unused) | Leftovers | This Button has no `xl` and no `ink`. The website playground entry is still there |
 | **Connect wallet looks the same everywhere** | Same action, same look | No special header variant |
 | **Website header "Armada App":** frost secondary over the hero image, violet primary after scroll | Over the hero, "Integrate Armada" is the primary | Delete the white-pill override (website, later) |
@@ -69,10 +69,10 @@ The decisions and findings that guide moving tokens and components into `@armada
 ## Scope
 
 - **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app).
-- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, IconButton `.tintedFill` and `testingClickId`, ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
+- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
-- **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props.
+- **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects.
 - **Hooks move with components:** useFineHover, useBodyScrollLock (shared scroll lock), useEscapeKey, useFocusTrap, useRestoreFocus, useNestedDialogCount, useNudgeShake.
 - **Dependency:** `@floating-ui/react` (Tooltip).
 - **Reference component:** ModalShell (full reduced-motion support, brand tokens for its gradient).
@@ -99,7 +99,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min` |
 | ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex |
 | WalletButton | Hover on disabled; hover not mouse-only |
-| IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200` |
+| [x] IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200`. Fixed in the package: pressed frost and control-tint, loading spinner, grey disabled with no opacity, and the lavender secondary is gone |
 | BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId` |
 | SettingsModal | Dropdown arrow SVG hardcodes `#c491e5` |
 | SidePanel, BottomSheet | Under reduced motion, unmount timers still wait 240 / 320ms |
@@ -116,8 +116,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ### Not done, and why
 
-- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css`. Same consumption as the app.
-- IconButton, BalanceActionButton, close buttons, and SendButton are still separate components.
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css` and `IconButton.module.css`. Same consumption as the app.
+- BalanceActionButton, close buttons, and SendButton are still in the app. IconButton is in the package. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 

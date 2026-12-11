@@ -18,7 +18,8 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0;
   font-family: var(--semantic-typography-ui-heading-sm-font-family);
   font-weight: var(--semantic-typography-ui-heading-sm-font-weight);
@@ -29,8 +30,35 @@ h1 {
   font-size: var(--semantic-typography-ui-heading-sm-font-size);
 }
 
-h2 {
+h2,
+h3 {
   font-size: var(--semantic-typography-ui-body-lg-font-size);
+}
+
+.tapToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitives-spacing-2);
+  min-height: var(--semantic-size-tap-target);
+  cursor: pointer;
+}
+
+.tapSm {
+  position: relative;
+  display: inline-flex;
+}
+
+.showTap .tapSm::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--semantic-size-tap-target);
+  height: var(--semantic-size-tap-target);
+  transform: translate(-50%, -50%);
+  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+  pointer-events: none;
 }
 
 .theme {

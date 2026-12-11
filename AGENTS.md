@@ -44,6 +44,12 @@ A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
 
+## IconButton
+
+A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `icon` is a required node. `aria-label` is a required string. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.
+
+Old names: `gradient` is `hero`, `solid` is `primary`, `frosted` is `secondary`, `tinted` is `secondary` with `surface="panel"`. The old lavender `secondary` is gone. Small is 40px with a 44px tap area; medium and large are already at least 44px.
+
 ## Commands
 
 Build the CSS and JavaScript in `dist/`:
