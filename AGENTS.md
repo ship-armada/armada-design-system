@@ -2,6 +2,8 @@
 
 Read `docs/COMPONENT-CLEANUP.md` before changing tokens or components.
 
+Products must load Geist and Geist Mono, and set font smoothing on `html`. The package does not do this.
+
 ## Tokens
 
 Never use a legacy token name in new code. Use `lavender-*`, never `purple-*`. Never use a name listed in `legacyAliases` in `tokens/armada-tokens.json`.
