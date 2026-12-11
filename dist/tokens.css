@@ -140,6 +140,7 @@
   --semantic-color-gradient-sunrise-mid: var(--semantic-color-brand-gradient-rose);
   --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
+  --semantic-gradient-wash-strength: 0; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
@@ -380,6 +381,7 @@
   --semantic-color-gradient-sunrise-mid: var(--semantic-color-brand-gradient-rose);
   --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
+  --semantic-gradient-wash-strength: 0.4; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);

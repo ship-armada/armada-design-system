@@ -886,6 +886,14 @@
         ],
         "comment": "angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled."
       },
+      "--semantic-gradient-wash-strength": {
+        "value": "0",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash."
+      },
       "--semantic-color-surface-bg": {
         "products": [
           "app",
@@ -2612,6 +2620,14 @@
           "website"
         ],
         "comment": "angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled."
+      },
+      "--semantic-gradient-wash-strength": {
+        "value": "0.4",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash."
       },
       "--semantic-color-surface-bg": {
         "products": [
