@@ -1,0 +1,112 @@
+body {
+  margin: 0;
+  background: var(--semantic-color-surface-bg);
+  color: var(--semantic-color-text-primary);
+  font-family: var(--semantic-typography-ui-body-sm-font-family);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  font-weight: var(--semantic-typography-ui-body-sm-font-weight);
+  letter-spacing: var(--semantic-typography-ui-body-sm-letter-spacing);
+  line-height: var(--semantic-typography-ui-body-sm-line-height);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primitives-spacing-4);
+  padding: var(--primitives-spacing-6);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: var(--semantic-typography-ui-heading-sm-font-family);
+  font-weight: var(--semantic-typography-ui-heading-sm-font-weight);
+  letter-spacing: var(--semantic-typography-ui-heading-sm-letter-spacing);
+}
+
+h1 {
+  font-size: var(--semantic-typography-ui-heading-sm-font-size);
+}
+
+h2 {
+  font-size: var(--semantic-typography-ui-body-lg-font-size);
+}
+
+.theme {
+  min-height: var(--semantic-size-tap-target);
+  padding-inline: var(--primitives-spacing-4);
+  border: none;
+  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  background: var(--semantic-color-surface-default);
+  color: var(--semantic-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
+.stage {
+  padding: var(--primitives-spacing-6);
+}
+
+.stage.wash {
+  background: linear-gradient(
+    90deg,
+    var(--semantic-color-gradient-sunrise-start),
+    var(--semantic-color-gradient-sunrise-mid),
+    var(--semantic-color-gradient-sunrise-end)
+  );
+  color: var(--semantic-component-button-gradient-text);
+}
+
+.stage.panel {
+  background: var(--semantic-color-surface-default);
+  color: var(--semantic-color-text-primary);
+}
+
+.scroll {
+  overflow: auto;
+  margin-top: var(--primitives-spacing-4);
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--primitives-spacing-3);
+  vertical-align: top;
+  text-align: start;
+}
+
+.states {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-4);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-1);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
