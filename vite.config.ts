@@ -1,3 +1,4 @@
+import { rmSync } from "node:fs"
 import { resolve } from "node:path"
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
@@ -5,6 +6,12 @@ import dts from "vite-plugin-dts"
 
 export default defineConfig({
   plugins: [
+    {
+      name: "clear-stale-react-dts",
+      buildStart() {
+        rmSync(resolve(import.meta.dirname, "dist/react.d.ts"), { force: true })
+      },
+    },
     react(),
     dts({
       rollupTypes: true,
