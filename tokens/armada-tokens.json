@@ -1120,6 +1120,97 @@
           "website"
         ]
       },
+      "--semantic-component-button-sm-height": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-height": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-height": {
+        "value": "var(--primitives-spacing-12)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-padding-x": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-padding-x": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-padding-x": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-padding-x-icon": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-padding-x-icon": {
+        "value": "var(--primitives-spacing-5)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-padding-x-icon": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-icon-size": {
+        "value": "14px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-icon-size": {
+        "value": "16px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-icon-size": {
+        "value": "18px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-icon-gap": {
+        "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -2597,6 +2688,97 @@
       },
       "--semantic-borderRadius-badge": {
         "value": "var(--primitives-borderRadius-sm)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-height": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-height": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-height": {
+        "value": "var(--primitives-spacing-12)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-padding-x": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-padding-x": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-padding-x": {
+        "value": "var(--primitives-spacing-8)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-padding-x-icon": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-padding-x-icon": {
+        "value": "var(--primitives-spacing-5)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-padding-x-icon": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-sm-icon-size": {
+        "value": "14px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-md-icon-size": {
+        "value": "16px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-lg-icon-size": {
+        "value": "18px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-button-icon-gap": {
+        "value": "var(--primitives-spacing-1)",
         "products": [
           "app",
           "website"
