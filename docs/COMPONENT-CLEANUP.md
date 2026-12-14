@@ -67,6 +67,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Logo `tone="auto"`:** gem on dark, deep on light | Removes the double-logo trick. Gradient stops from tokens, not hex. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark` |
 | [x] **One focus style for all controls:** 2px outline outside, shared tokens | TextField and TextArea use `box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus)`. The 1px inset line is gone |
 | [x] **TextField and TextArea go into the package** with `surface: wash \| panel` | `frost` and `frostRaised` are `wash`. `raised` is `panel`. The unused `hover` surface is gone |
+| [x] **Field text is 15px** | Value and placeholder use `fontSize-md` on TextField, both sizes, and on TextArea. Under a narrow width the type steps up to `fontSize-lg` so iOS does not zoom |
+| [x] **Floating label is optional and large only** | `label` requires `size="lg"`. The field stays 56px: 11 padding + 16 label + 20 value + 9 padding. Top padding is 2px larger than the bottom (optical balance), in Material 3's filled-field proportions. The label animates with translate and scale |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope

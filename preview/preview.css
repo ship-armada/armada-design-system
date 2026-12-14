@@ -219,6 +219,11 @@ h3 {
   gap: var(--primitives-spacing-2);
 }
 
+.fieldNote {
+  margin: 0;
+  color: var(--semantic-color-text-secondary);
+}
+
 .sr {
   position: absolute;
   width: 1px;

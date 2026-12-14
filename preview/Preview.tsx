@@ -406,16 +406,15 @@ function FieldStage({
   title,
   id,
   tone,
-  focusExample,
 }: {
   title: string
   id: string
   tone: "wash" | "panel"
-  focusExample?: boolean
 }) {
   const surface = tone
   const [clearableMd, setClearableMd] = useState("armada.eth")
   const [clearableLg, setClearableLg] = useState("0xabc")
+  const [labelledClear, setLabelledClear] = useState("armada.eth")
   const [note, setNote] = useState("Pay the invoice")
 
   return (
@@ -460,14 +459,6 @@ function FieldStage({
             onClear={() => setClearableMd("")}
           />
         </div>
-        {focusExample ? (
-          <div className="fieldExample">
-            <label className="stateName" htmlFor={`${id}-focused`}>
-              Focused
-            </label>
-            <TextField id={`${id}-focused`} size="md" surface={surface} defaultValue="Focused" autoFocus />
-          </div>
-        ) : null}
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-md-disabled`}>
             Medium disabled
@@ -517,6 +508,57 @@ function FieldStage({
             Large disabled
           </label>
           <TextField id={`${id}-lg-disabled`} size="lg" surface={surface} defaultValue="Unavailable" disabled />
+        </div>
+        <p className="fieldNote">Click a field to see focus.</p>
+        <div className="fieldExample">
+          <span className="stateName">Large with label, empty</span>
+          <TextField id={`${id}-label-empty`} size="lg" surface={surface} label="Recipient" placeholder="Name" />
+        </div>
+        <div className="fieldExample">
+          <span className="stateName">Large with label, filled</span>
+          <TextField
+            id={`${id}-label-filled`}
+            size="lg"
+            surface={surface}
+            label="Amount"
+            defaultValue="128.00"
+          />
+        </div>
+        <div className="fieldExample">
+          <span className="stateName">Large with label, leading icon</span>
+          <TextField
+            id={`${id}-label-leading`}
+            size="lg"
+            surface={surface}
+            label="Search"
+            placeholder="Name"
+            leading={<MagnifyingGlassIcon />}
+          />
+        </div>
+        <div className="fieldExample">
+          <span className="stateName">Large with label, clearable</span>
+          <TextField
+            id={`${id}-label-clear`}
+            size="lg"
+            surface={surface}
+            label="Address"
+            placeholder="Name"
+            value={labelledClear}
+            onChange={(event) => setLabelledClear(event.target.value)}
+            clearable
+            onClear={() => setLabelledClear("")}
+          />
+        </div>
+        <div className="fieldExample">
+          <span className="stateName">Large with label, disabled</span>
+          <TextField
+            id={`${id}-label-disabled`}
+            size="lg"
+            surface={surface}
+            label="Recipient"
+            defaultValue="Unavailable"
+            disabled
+          />
         </div>
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-area`}>
@@ -609,7 +651,7 @@ export function Preview() {
         <div className="bar">
           <h2 id="fields">TextField and TextArea</h2>
         </div>
-        <FieldStage title="Page (wash in light, solid in dark)" id="field-page" tone="wash" focusExample />
+        <FieldStage title="Page (wash in light, solid in dark)" id="field-page" tone="wash" />
         <FieldStage title="Panel" id="field-panel" tone="panel" />
       </section>
     </>

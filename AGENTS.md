@@ -74,7 +74,7 @@ Use `centered` for a one-line name or a confirmation. Use `rich` when the tip ne
 
 ## TextField
 
-A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). In the app, `frostRaised` and `frost` are `wash`, and `raised` is `panel`. Both sizes use `field-radius`. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton.
+A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). In the app, `frostRaised` and `frost` are `wash`, and `raised` is `panel`. Both sizes use `field-radius`. Value and placeholder are `fontSize-md` (15px) on both sizes. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton. `label` is optional and only allowed with `size="lg"`. It is a real label linked to the input. Empty and unfocused, it sits centred at the value size. Focused or filled, it floats to the top at the label size and the value sits below. The move is a transform (translate and scale), over `motion-duration-base` with `motion-ease-out`. Reduced motion switches with no transition. Use a label on form fields where the user needs to keep seeing what the field is for. Search and compact fields stay unlabelled, with a placeholder.
 
 ## ClearButton
 
@@ -82,7 +82,7 @@ Clears a field without moving focus out of it. `surface` is `wash` or `panel` (d
 
 ## TextArea
 
-A multiline field. `surface` is `wash` or `panel` (default `wash`). Wash and panel use the same fills as TextField. In the app, `frostRaised` is `wash`. The unused `hover` surface is gone. Radius and focus match TextField. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
+A multiline field. `surface` is `wash` or `panel` (default `wash`). Wash and panel use the same fills as TextField. In the app, `frostRaised` is `wash`. The unused `hover` surface is gone. Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
 
 ## Spinner
 
