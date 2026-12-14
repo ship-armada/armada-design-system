@@ -1256,7 +1256,7 @@
         ]
       },
       "--semantic-component-spinner-sm-tick-width": {
-        "value": "1.5px",
+        "value": "1px",
         "products": [
           "app",
           "website"
@@ -3041,7 +3041,7 @@
         ]
       },
       "--semantic-component-spinner-sm-tick-width": {
-        "value": "1.5px",
+        "value": "1px",
         "products": [
           "app",
           "website"
