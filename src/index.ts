@@ -1,3 +1,5 @@
+import incompleteCtaNudgeStyles from "./styles/incompleteCtaNudge.module.css"
+
 export { Button } from "./components/Button"
 export type { ButtonProps, ButtonVariant, ButtonSize, ButtonSurface } from "./components/Button"
 export { IconButton } from "./components/IconButton"
@@ -20,3 +22,21 @@ export type {
 } from "./components/TextField"
 export { TextArea } from "./components/TextArea"
 export type { TextAreaProps, TextAreaSurface } from "./components/TextArea"
+export { NumericKeypad } from "./components/NumericKeypad/NumericKeypad"
+export type { NumericKeypadProps, NumericKeypadKey } from "./components/NumericKeypad/NumericKeypad"
+export {
+  sanitizeAmountInput,
+  sanitizeAmountEdit,
+  formatAmountInputDisplay,
+  applyKeypadDigit,
+  applyKeypadDecimal,
+  applyKeypadBackspace,
+  hasActiveAmount,
+} from "./utils/amountInput"
+export { useAmountEntryMode } from "./hooks/useAmountEntryMode"
+export type { AmountEntryMode } from "./hooks/useAmountEntryMode"
+export { useMobileLayout, MOBILE_LAYOUT_MAX_WIDTH_PX, MOBILE_LAYOUT_QUERY } from "./hooks/useMobileLayout"
+export { useNudgeShake } from "./hooks/useNudgeShake"
+
+/** One-shot nudge shake class. Pair with useNudgeShake. */
+export const incompleteCtaShakeClass = incompleteCtaNudgeStyles.shake

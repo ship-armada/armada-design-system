@@ -1,3 +1,4 @@
+import { AnimationEvent as AnimationEvent_2 } from 'react';
 import { ButtonHTMLAttributes } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
@@ -7,6 +8,17 @@ import { JSX } from 'react';
 import { ReactNode } from 'react';
 import { RefAttributes } from 'react';
 import { TextareaHTMLAttributes } from 'react';
+
+export declare type AmountEntryMode = 'input' | 'keypad';
+
+/** Delete the last character from keypad entry. */
+export declare function applyKeypadBackspace(current: string): string;
+
+/** Insert one decimal point from the on-screen keypad. A leading point becomes `0.`. */
+export declare function applyKeypadDecimal(current: string): string;
+
+/** Append a digit from the on-screen keypad. USDC keeps at most 6 decimal places. */
+export declare function applyKeypadDigit(current: string, digit: string): string;
 
 export declare function ArmadaLogo({ variant, tone, size, className, decorative, }: ArmadaLogoProps): JSX.Element;
 
@@ -72,6 +84,17 @@ export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTML
 
 export declare type ClearButtonSurface = 'wash' | 'panel';
 
+/**
+ * Format a sanitized amount for display with en-US thousand grouping (1,000 / 1,000,000). The
+ * decimal suffix is preserved verbatim (so mid-entry "1,000." keeps its trailing dot), and a bare
+ * fraction gains a leading zero for display (".5" → "0.5"). The stored value stays ungrouped —
+ * `sanitizeAmountInput` strips the commas back out on the next keystroke.
+ */
+export declare function formatAmountInputDisplay(sanitized: string): string;
+
+/** True when the user has a non-zero amount or is mid-decimal entry (e.g. "0."). */
+export declare function hasActiveAmount(value: string): boolean;
+
 export declare const IconButton: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>;
 
 declare type IconButtonIconOnly = IconButtonShared & {
@@ -111,6 +134,33 @@ declare type IconButtonWithLabel = IconButtonShared & {
     label: string;
     'aria-label'?: string;
 };
+
+/** One-shot nudge shake class. Pair with useNudgeShake. */
+export declare const incompleteCtaShakeClass: string | undefined;
+
+export declare const MOBILE_LAYOUT_MAX_WIDTH_PX = 479;
+
+export declare const MOBILE_LAYOUT_QUERY = "(max-width: 479px)";
+
+export declare function NumericKeypad({ onKey, className, fullWidth }: NumericKeypadProps): JSX.Element;
+
+export declare type NumericKeypadKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '.' | 'backspace';
+
+export declare interface NumericKeypadProps {
+    onKey: (key: NumericKeypadKey) => void;
+    className?: string;
+    fullWidth?: boolean;
+}
+
+/**
+ * Sanitise an amount-field edit: `raw` is the field's new text, `previousDisplay` the text it showed
+ * before the edit (what `formatAmountInputDisplay` rendered). Reads a typed / pasted comma as the
+ * decimal point where that's the user's intent, then applies `sanitizeAmountInput`.
+ */
+export declare function sanitizeAmountEdit(raw: string, previousDisplay: string): string;
+
+/** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
+export declare function sanitizeAmountInput(raw: string): string;
 
 export declare function Spinner({ size, tone, variant }: SpinnerProps): JSX.Element;
 
@@ -217,5 +267,17 @@ declare interface TooltipSimpleProps {
 }
 
 export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 'display-hero-sm' | 'display-xl' | 'display-lg' | 'display-md' | 'ui-heading-lg' | 'ui-heading-xl' | 'ui-heading-sm' | 'ui-body-lg' | 'ui-body-sm' | 'ui-label-md' | 'ui-label-sm' | 'ui-label-xs' | 'ui-label-tag' | 'ui-button' | 'mono-lg' | 'mono-md' | 'mono-sm' | 'mono-xs' | 'title' | 'body' | 'detail';
+
+export declare function useAmountEntryMode(search?: string): AmountEntryMode;
+
+/** True when viewport width is ≤479px (touch-first mobile layout). */
+export declare function useMobileLayout(): boolean;
+
+/** One-shot CSS shake class; skipped when the user prefers reduced motion. */
+export declare function useNudgeShake(): {
+    shaking: boolean;
+    nudge: () => void;
+    onShakeAnimationEnd: (event: AnimationEvent_2<HTMLElement>) => void;
+};
 
 export { }
