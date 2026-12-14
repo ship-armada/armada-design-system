@@ -1,5 +1,5 @@
-// ABOUTME: On-screen numeric keypad for the phone amount step — digits, a decimal point, and delete.
-// ABOUTME: The amount card owns the value; this control only reports which key was pressed.
+// On-screen digits, a decimal point, and delete.
+// Reports which key was pressed. The amount field owns the value.
 
 import { BackspaceIcon } from '@heroicons/react/24/outline'
 import styles from './NumericKeypad.module.css'

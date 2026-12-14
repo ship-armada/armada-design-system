@@ -167,7 +167,9 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
       const boxStyle = getComputedStyle(root)
       const padX = (parseFloat(boxStyle.paddingLeft) || 0) + (parseFloat(boxStyle.paddingRight) || 0)
       const available = root.clientWidth - padX
-      const max = Number(boxStyle.getPropertyValue('--primitives-fontSize-4xl'))
+      const max =
+        Number(boxStyle.getPropertyValue('--semantic-component-amount-font-size')) ||
+        Number(boxStyle.getPropertyValue('--primitives-fontSize-4xl'))
       const next = fittedAmountFontSize(measure.scrollWidth, available, max)
       setFittedFont((current) => (current === next ? current : next))
     }

@@ -1577,6 +1577,64 @@
           "website"
         ]
       },
+      "--semantic-component-amount-font-size": {
+        "value": "var(--primitives-fontSize-4xl)",
+        "comment": "Unitless, on the font-size scale. A long amount sets a smaller --amount-font-size so the value fits the field.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-amount-caret-width": {
+        "value": "calc(var(--primitives-spacing-1) / 2)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-amount-caret-height": {
+        "value": "0.74",
+        "comment": "Share of the amount's font size. The caret is shorter than the digits.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-caret": {
+        "value": "1.06s",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-nudge": {
+        "value": "400ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-size": {
+        "value": "calc(var(--primitives-spacing-12) + var(--primitives-spacing-1))",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-hover": {
+        "value": "color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-pressed": {
+        "value": "color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -3511,6 +3569,64 @@
       },
       "--semantic-component-field-label-padding-bottom": {
         "value": "9px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-amount-font-size": {
+        "value": "var(--primitives-fontSize-4xl)",
+        "comment": "Unitless, on the font-size scale. A long amount sets a smaller --amount-font-size so the value fits the field.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-amount-caret-width": {
+        "value": "calc(var(--primitives-spacing-1) / 2)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-amount-caret-height": {
+        "value": "0.74",
+        "comment": "Share of the amount's font size. The caret is shorter than the digits.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-caret": {
+        "value": "1.06s",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-nudge": {
+        "value": "400ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-size": {
+        "value": "calc(var(--primitives-spacing-12) + var(--primitives-spacing-1))",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-hover": {
+        "value": "color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-keypad-key-pressed": {
+        "value": "color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent)",
         "products": [
           "app",
           "website"

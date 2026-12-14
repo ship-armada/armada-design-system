@@ -37,16 +37,16 @@
   pointer-events: none;
   font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
   font-weight: var(--primitives-fontWeight-regular);
-  font-size: calc(var(--primitives-fontSize-4xl) * 1px);
-  letter-spacing: 0;
+  font-size: calc(var(--semantic-component-amount-font-size) * 1px);
+  letter-spacing: var(--primitives-letterSpacing-normal);
 }
 
 .display,
 .input {
   font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
-  font-size: calc(var(--amount-font-size, var(--primitives-fontSize-4xl)) * 1px);
+  font-size: calc(var(--amount-font-size, var(--semantic-component-amount-font-size)) * 1px);
   font-weight: var(--primitives-fontWeight-regular);
-  line-height: calc(var(--primitives-fontSize-4xl) * 1px);
+  line-height: calc(var(--semantic-component-amount-font-size) * 1px);
   font-variant-numeric: tabular-nums;
 }
 
@@ -105,12 +105,15 @@
   position: absolute;
   top: 50%;
   z-index: 1;
-  width: calc(var(--primitives-spacing-1) * 0.5);
-  height: calc(var(--amount-font-size, var(--primitives-fontSize-4xl)) * 0.74 * 1px);
+  width: var(--semantic-component-amount-caret-width);
+  height: calc(
+    var(--amount-font-size, var(--semantic-component-amount-font-size)) *
+      var(--semantic-component-amount-caret-height) * 1px
+  );
   transform: translateY(-50%);
   background: var(--semantic-color-text-primary);
   pointer-events: none;
-  animation: amountCaretBlink 1.06s steps(1, end) infinite;
+  animation: amountCaretBlink var(--semantic-motion-duration-caret) steps(1, end) infinite;
 }
 
 .fieldHasValue .caret {
@@ -140,12 +143,12 @@
 
 .describedBy {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: var(--primitives-spacing-1);
+  height: var(--primitives-spacing-1);
+  margin: 0;
   padding: 0;
-  margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
   border: 0;
 }

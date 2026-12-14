@@ -1,7 +1,6 @@
-/* ABOUTME: Shared one-shot "nudge" shake for an incomplete/disabled CTA — shakes the field card the CTA points at. */
-/* ABOUTME: Ported from the armada-app mockup (incompleteCtaNudge.module.css); paired with useNudgeShake. Reduced-motion no-op. */
+/* One-shot nudge for an incomplete action. Pair with useNudgeShake. */
 .shake {
-  animation: incompleteCtaShake 400ms ease-in-out;
+  animation: incompleteCtaShake var(--semantic-motion-duration-nudge) ease-in-out;
 }
 
 @keyframes incompleteCtaShake {

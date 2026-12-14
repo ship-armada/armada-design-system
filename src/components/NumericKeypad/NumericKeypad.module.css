@@ -1,5 +1,4 @@
-/* ABOUTME: NumericKeypad — three-column key grid, transparent keys, full-width option for the phone dock. */
-/* ABOUTME: Key size uses the spacing and type tokens; the active state is a press, not a color-only change. */
+/* Three columns of keys. Rest is transparent. Press uses the shared offset. */
 
 .root {
   display: grid;
@@ -19,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: calc(var(--primitives-spacing-12) + var(--primitives-spacing-1));
+  min-height: var(--semantic-component-keypad-key-size);
   padding: 0;
   border: none;
   border-radius: calc(var(--semantic-borderRadius-button) * 1px);
@@ -27,27 +26,29 @@
   font-family: var(--primitives-fontFamily-ui), sans-serif;
   font-size: calc(var(--primitives-fontSize-2xl) * 1px);
   font-weight: var(--primitives-fontWeight-medium);
-  line-height: 1;
+  line-height: var(--primitives-lineHeight-none);
   color: var(--semantic-color-text-primary);
   cursor: pointer;
-  transition: background 0.12s ease, transform 0.08s ease;
+  transition:
+    background var(--semantic-motion-duration-fast),
+    transform var(--semantic-motion-duration-fast);
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   .key:hover {
-    background: color-mix(in srgb, var(--semantic-color-text-primary) 6%, transparent);
+    background: var(--semantic-component-keypad-key-hover);
   }
 }
 
 .key:active {
-  transform: scale(0.96);
-  background: color-mix(in srgb, var(--semantic-color-text-primary) 10%, transparent);
+  transform: translateY(var(--semantic-motion-press-offset));
+  background: var(--semantic-component-keypad-key-pressed);
 }
 
 .key:focus-visible {
-  outline: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-focus);
-  outline-offset: calc(var(--primitives-spacing-1) * 0.5);
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
 }
 
 .keyBackspace {
