@@ -114,6 +114,10 @@
   --primitives-color-white-70: rgba(255,255,255,0.7);
   --primitives-color-white-full: #ffffff;
   --semantic-color-brand-deep: var(--primitives-color-lavender-900);
+  --semantic-color-logo-auto-start: var(--semantic-color-gradient-sunrise-start); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-mid: var(--semantic-color-gradient-sunrise-mid); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-end: var(--semantic-color-gradient-sunrise-end); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-wordmark: var(--semantic-color-text-primary); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
   --semantic-color-brand-lavender: var(--primitives-color-lavender-500);
   --semantic-color-brand-action: var(--primitives-color-violet-500);
   --semantic-color-brand-action-muted: color-mix(in srgb, var(--semantic-color-brand-action) 15%, transparent);
@@ -362,6 +366,10 @@
   --primitives-color-white-70: rgba(0,0,0,0.70);
   --primitives-color-white-full: #2e2323;
   --semantic-color-brand-deep: var(--primitives-color-lavender-900);
+  --semantic-color-logo-auto-start: var(--semantic-color-brand-deep); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-mid: var(--semantic-color-brand-deep); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-end: var(--semantic-color-brand-deep); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
+  --semantic-color-logo-auto-wordmark: var(--semantic-color-brand-deep); /* tone="auto" on ArmadaLogo reads these; gem in dark, deep in light. */
   --semantic-color-brand-lavender: var(--primitives-color-lavender-500);
   --semantic-color-brand-action: var(--primitives-color-violet-500);
   --semantic-color-brand-action-muted: color-mix(in srgb, var(--semantic-color-brand-action) 15%, transparent);

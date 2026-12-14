@@ -703,6 +703,38 @@
           "website"
         ]
       },
+      "--semantic-color-logo-auto-start": {
+        "value": "var(--semantic-color-gradient-sunrise-start)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-mid": {
+        "value": "var(--semantic-color-gradient-sunrise-mid)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-end": {
+        "value": "var(--semantic-color-gradient-sunrise-end)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-wordmark": {
+        "value": "var(--semantic-color-text-primary)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
       "--semantic-color-brand-lavender": {
         "value": "var(--primitives-color-lavender-500)",
         "products": [
@@ -2487,6 +2519,38 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-color-logo-auto-start": {
+        "value": "var(--semantic-color-brand-deep)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-mid": {
+        "value": "var(--semantic-color-brand-deep)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-end": {
+        "value": "var(--semantic-color-brand-deep)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
+      },
+      "--semantic-color-logo-auto-wordmark": {
+        "value": "var(--semantic-color-brand-deep)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"auto\" on ArmadaLogo reads these; gem in dark, deep in light."
       },
       "--semantic-color-brand-lavender": {
         "value": "var(--primitives-color-lavender-500)",
