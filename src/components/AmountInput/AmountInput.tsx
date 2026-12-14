@@ -126,9 +126,12 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
 
   useEffect(() => {
     if (opened.current) return
-    opened.current = true
-    if (!focusOnOpen || keypad) return
+    if (!focusOnOpen || keypad) {
+      opened.current = true
+      return
+    }
     const id = window.setTimeout(() => {
+      opened.current = true
       const input = innerRef.current
       input?.focus({ preventScroll: true })
       if (input && document.activeElement === input) setFocused(true)

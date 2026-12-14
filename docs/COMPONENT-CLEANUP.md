@@ -69,11 +69,14 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **TextField and TextArea go into the package** with `surface: wash \| panel` | `frost` and `frostRaised` are `wash`. `raised` is `panel`. The unused `hover` surface is gone |
 | [x] **Field text is 15px** | Value and placeholder use `fontSize-md` on TextField, both sizes, and on TextArea. Under a narrow width the type steps up to `fontSize-lg` so iOS does not zoom |
 | [x] **Floating label is optional and large only** | `label` requires `size="lg"`. The field stays 56px: 11 padding + 16 label + 20 value + 9 padding. Top padding is 2px larger than the bottom (optical balance), in Material 3's filled-field proportions. The label animates with translate and scale |
+| [x] **DepositAmountCard stays in the app**, rebuilt on AmountInput | Wallet, chain, fees, the percent menu, and the rolling balance stay product logic |
+| [x] **Request's amount uses AmountInput** | It gets the keypad on phones, like Shield, Send, and Earn |
+| [x] **Focus on open is a default** | AmountInput focuses on the next tick in input mode. The screen turns it off with `focusOnOpen={false}` |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope
 
-- **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app).
+- **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app), DepositAmountCard (stays in the app, rebuilt on AmountInput).
 - **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
@@ -121,7 +124,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ### Not done, and why
 
-- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, and `TextArea.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type uses the same `* 1px`.
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, `TextArea.module.css`, `NumericKeypad.module.css`, and `AmountInput.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type and the amount use the same `* 1px`.
 - Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.

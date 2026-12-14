@@ -1,6 +1,6 @@
 import { jsx as i, jsxs as k, Fragment as ce } from "react/jsx-runtime";
 import * as S from "react";
-import { useMemo as ye, forwardRef as G, useId as F, useSyncExternalStore as le, useRef as O, useState as q, useEffect as Q, isValidElement as be, cloneElement as ve, useCallback as K, useLayoutEffect as oe } from "react";
+import { useMemo as ye, forwardRef as J, useId as F, useSyncExternalStore as le, useRef as O, useState as q, useEffect as G, isValidElement as be, cloneElement as ve, useCallback as K, useLayoutEffect as oe } from "react";
 import { useFloating as ke, autoUpdate as Le, offset as we, flip as xe, shift as Ce } from "@floating-ui/react";
 const $e = "_shake_1hdv3_2", de = {
   shake: $e
@@ -130,7 +130,7 @@ const Qe = "_button_2bqdl_4", Ge = "_circle_2bqdl_22", Je = "_sm_2bqdl_36", et =
   loading: lt,
   notReady: dt,
   disabled: ut
-}, co = G(function({
+}, co = J(function({
   variant: t = "primary",
   size: n = "md",
   surface: o = "wash",
@@ -277,16 +277,16 @@ const jt = "_wrapper_g3fmr_4", Ht = "_tooltip_g3fmr_10", Mt = "_enter_g3fmr_30",
   action: Dt,
   actionText: Vt,
   tail: Wt
-}, Y = 8;
+}, Q = 8;
 function _o(e) {
   const t = F(), n = O(null), o = e.variant === "action", s = e.variant === "centered" && e.announce, r = e.open !== void 0, a = Nt(), [c, d] = q(!1), l = r ? !!e.open : c, p = () => d(!0), h = () => d(!1), { refs: f, floatingStyles: w, isPositioned: _, placement: C } = ke({
     open: l,
     placement: "top",
     strategy: "absolute",
-    middleware: [we(Y), xe({ padding: Y }), Ce({ padding: Y })],
+    middleware: [we(Q), xe({ padding: Q }), Ce({ padding: Q })],
     whileElementsMounted: Le
   });
-  Q(() => {
+  G(() => {
     if (r || a || !l) return;
     function u(y) {
       const j = n.current;
@@ -465,7 +465,7 @@ const en = "_field_x0w5g_3", tn = "_input_x0w5g_28", nn = "_slot_x0w5g_35", on =
 }, pn = {
   wash: v.surfaceWash,
   panel: v.surfacePanel
-}, fo = G(function({
+}, fo = J(function({
   size: t = "md",
   surface: n = "wash",
   valueFont: o = "ui",
@@ -731,7 +731,7 @@ function ae(e, t) {
   }
   e && (e.current = t);
 }
-const yo = G(function({
+const yo = J(function({
   value: t,
   onChange: n,
   "aria-label": o,
@@ -748,10 +748,15 @@ const yo = G(function({
       g.current = m, ae(h, m), ae(c, m);
     },
     [h, c]
-  ), J = O(!1);
-  Q(() => {
-    if (J.current || (J.current = !0, !a || _)) return;
+  ), Y = O(!1);
+  G(() => {
+    if (Y.current) return;
+    if (!a || _) {
+      Y.current = !0;
+      return;
+    }
     const m = window.setTimeout(() => {
+      Y.current = !0;
       const M = g.current;
       M?.focus({ preventScroll: !0 }), M && document.activeElement === M && y(!0);
     }, 0);
@@ -763,7 +768,7 @@ const yo = G(function({
     const M = oo(m);
     Z((V) => Math.abs(V - M) < 0.5 ? V : M);
   }, []);
-  return Q(() => {
+  return G(() => {
     if (!u) return;
     const m = () => {
       document.activeElement === g.current && D();

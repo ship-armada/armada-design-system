@@ -8,7 +8,20 @@ import {
   PlusIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline"
-import { ArmadaLogo, Button, IconButton, Spinner, Text, TextArea, TextField, Tooltip } from "../dist/react.js"
+import {
+  AmountInput,
+  applyKeypadKey,
+  ArmadaLogo,
+  Button,
+  IconButton,
+  NumericKeypad,
+  Spinner,
+  Text,
+  TextArea,
+  TextField,
+  Tooltip,
+  useNudgeShake,
+} from "../dist/react.js"
 import type {
   ArmadaLogoTone,
   ButtonSize,
@@ -621,6 +634,83 @@ function FieldStage({
   )
 }
 
+function AmountStage() {
+  const [empty, setEmpty] = useState("")
+  const [filled, setFilled] = useState("128.5")
+  const [long, setLong] = useState("123456789012.45")
+  const [bad, setBad] = useState("0.5")
+  const [confirm, setConfirm] = useState("")
+  const [keypad, setKeypad] = useState("")
+  const { shaking, nudge, onShakeAnimationEnd } = useNudgeShake()
+
+  return (
+    <div className="amounts">
+      <div className="fieldExample">
+        <span className="stateName">Empty, input</span>
+        <AmountInput aria-label="Amount" value={empty} onChange={setEmpty} mode="input" />
+      </div>
+      <div className="fieldExample">
+        <span className="stateName">Filled, input</span>
+        <AmountInput
+          aria-label="Filled amount"
+          value={filled}
+          onChange={setFilled}
+          mode="input"
+          focusOnOpen={false}
+        />
+      </div>
+      <div className="fieldExample amountNarrow">
+        <span className="stateName">Long number, input</span>
+        <AmountInput
+          aria-label="Long amount"
+          value={long}
+          onChange={setLong}
+          mode="input"
+          focusOnOpen={false}
+        />
+      </div>
+      <div className="fieldExample">
+        <span className="stateName">Error, input</span>
+        <AmountInput
+          aria-label="Amount with an error"
+          value={bad}
+          onChange={setBad}
+          mode="input"
+          focusOnOpen={false}
+          error="Not enough to send"
+        />
+        <p className="fieldNote" aria-hidden="true">
+          Not enough to send
+        </p>
+      </div>
+      <div className="fieldExample">
+        <span className="stateName">Shake, input</span>
+        <AmountInput
+          aria-label="Amount to confirm"
+          value={confirm}
+          onChange={setConfirm}
+          mode="input"
+          focusOnOpen={false}
+          shaking={shaking}
+          onShakeAnimationEnd={onShakeAnimationEnd}
+        />
+        <Button label="Continue" onClick={nudge} />
+      </div>
+      <div className="fieldExample">
+        <span className="stateName">Keypad</span>
+        <AmountInput
+          aria-label="Amount on the keypad"
+          value={keypad}
+          onChange={setKeypad}
+          mode="keypad"
+          focusOnOpen={false}
+        />
+        <NumericKeypad onKey={(key) => setKeypad((current) => applyKeypadKey(current, key))} />
+      </div>
+    </div>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -690,6 +780,12 @@ export function Preview() {
         </div>
         <FieldStage title="Page (wash in light, solid in dark)" id="field-page" tone="wash" />
         <FieldStage title="Panel" id="field-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="amount">
+        <div className="bar">
+          <h2 id="amount">Amount</h2>
+        </div>
+        <AmountStage />
       </section>
     </>
   )
