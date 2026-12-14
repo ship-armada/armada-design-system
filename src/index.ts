@@ -5,7 +5,7 @@ export type { IconButtonProps, IconButtonVariant, IconButtonSize, IconButtonSurf
 export { Spinner } from "./components/Spinner"
 export type { SpinnerProps, SpinnerSize, SpinnerTone, SpinnerVariant } from "./components/Spinner"
 export { Text } from "./components/Text"
-export type { TextProps, TypographyVariant } from "./components/Text"
+export type { TextProps, TextTone, TypographyVariant } from "./components/Text"
 export { ArmadaLogo } from "./components/ArmadaLogo"
 export type { ArmadaLogoProps } from "./components/ArmadaLogo"
 export { ArmadaSymbol } from "./components/ArmadaSymbol/ArmadaSymbol"

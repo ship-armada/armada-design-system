@@ -1,199 +1,208 @@
-import { jsx as n, jsxs as s, Fragment as $ } from "react/jsx-runtime";
-import { useMemo as Z, forwardRef as N, useId as U } from "react";
-const q = "_spinner_1ijdj_3", S = "_ring_1ijdj_10", B = "_md_1ijdj_14", V = "_sm_1ijdj_24", E = "_lavender_1ijdj_34", F = "_current_1ijdj_38", G = "_tick_1ijdj_42", O = "_tickSweep_1ijdj_1", u = {
-  spinner: q,
-  ring: S,
-  md: B,
-  sm: V,
-  lavender: E,
-  current: F,
-  tick: G,
-  tickSweep: O,
+import { jsx as n, jsxs as s, Fragment as D } from "react/jsx-runtime";
+import { useMemo as N, forwardRef as U, useId as q } from "react";
+const S = "_spinner_1ijdj_3", B = "_ring_1ijdj_10", V = "_md_1ijdj_14", E = "_sm_1ijdj_24", F = "_lavender_1ijdj_34", G = "_current_1ijdj_38", O = "_tick_1ijdj_42", R = "_tickSweep_1ijdj_1", m = {
+  spinner: S,
+  ring: B,
+  md: V,
+  sm: E,
+  lavender: F,
+  current: G,
+  tick: O,
+  tickSweep: R,
   static: "_static_1ijdj_92"
-}, R = { sm: 12, md: 24 };
-function D({ size: o = "md", tone: t = "lavender", variant: i = "sweep" }) {
-  const e = R[o], a = Z(() => Array.from({ length: e }, (l, r) => r), [e]), _ = [u.spinner, u[o], u[t], i === "static" ? u.static : ""].filter(Boolean).join(" ");
+}, I = { sm: 12, md: 24 };
+function Z({ size: r = "md", tone: t = "lavender", variant: i = "sweep" }) {
+  const e = I[r], a = N(() => Array.from({ length: e }, (o, l) => l), [e]), c = [m.spinner, m[r], m[t], i === "static" ? m.static : ""].filter(Boolean).join(" ");
   return /* @__PURE__ */ n(
     "span",
     {
-      className: _,
+      className: c,
       style: { "--tick-count": e },
       "aria-hidden": "true",
-      children: /* @__PURE__ */ n("span", { className: u.ring, children: a.map((l) => /* @__PURE__ */ n("span", { className: u.tick, style: { "--i": l } }, l)) })
+      children: /* @__PURE__ */ n("span", { className: m.ring, children: a.map((o) => /* @__PURE__ */ n("span", { className: m.tick, style: { "--i": o } }, o)) })
     }
   );
 }
-const I = "_btn_1gxj9_4", T = "_sm_1gxj9_28", K = "_md_1gxj9_35", z = "_lg_1gxj9_42", J = "_leading_1gxj9_49", P = "_trailing_1gxj9_52", Q = "_icon_1gxj9_56", W = "_primary_1gxj9_80", X = "_hero_1gxj9_85", Y = "_secondary_1gxj9_95", n1 = "_panel_1gxj9_100", t1 = "_ghost_1gxj9_105", e1 = "_loading_1gxj9_110", o1 = "_notReady_1gxj9_115", a1 = "_disabled_1gxj9_120", d = {
-  btn: I,
-  sm: T,
-  md: K,
-  lg: z,
-  leading: J,
-  trailing: P,
-  icon: Q,
-  primary: W,
-  hero: X,
-  secondary: Y,
-  panel: n1,
-  ghost: t1,
-  loading: e1,
-  notReady: o1,
-  disabled: a1
+const T = "_btn_1gxj9_4", K = "_sm_1gxj9_28", z = "_md_1gxj9_35", J = "_lg_1gxj9_42", P = "_leading_1gxj9_49", Q = "_trailing_1gxj9_52", W = "_icon_1gxj9_56", X = "_primary_1gxj9_80", Y = "_hero_1gxj9_85", n1 = "_secondary_1gxj9_95", t1 = "_panel_1gxj9_100", e1 = "_ghost_1gxj9_105", r1 = "_loading_1gxj9_110", a1 = "_notReady_1gxj9_115", o1 = "_disabled_1gxj9_120", d = {
+  btn: T,
+  sm: K,
+  md: z,
+  lg: J,
+  leading: P,
+  trailing: Q,
+  icon: W,
+  primary: X,
+  hero: Y,
+  secondary: n1,
+  panel: t1,
+  ghost: e1,
+  loading: r1,
+  notReady: a1,
+  disabled: o1
 };
-function M1({
-  variant: o = "primary",
+function D1({
+  variant: r = "primary",
   size: t = "md",
   surface: i = "wash",
   label: e,
   leadingIcon: a,
-  trailingIcon: _,
-  loading: l = !1,
-  disabled: r = !1,
+  trailingIcon: c,
+  loading: o = !1,
+  disabled: l = !1,
   notReady: p = !1,
   onNotReadyClick: g,
   href: f,
-  target: H,
-  rel: y,
+  target: y,
+  rel: H,
   onClick: b,
   type: x = "button",
   className: h
 }) {
-  const C = _ != null || l, L = p && !r, m = [
+  const C = c != null || o, L = p && !l, u = [
     d.btn,
-    d[o],
+    d[r],
     d[t],
     i === "panel" && d.panel,
     a != null && d.leading,
     C && d.trailing,
-    l && d.loading,
-    r && d.disabled,
-    L && !l && d.notReady,
+    o && d.loading,
+    l && d.disabled,
+    L && !o && d.notReady,
     h ?? ""
-  ].filter(Boolean).join(" "), w = (v) => {
-    if (l || r) {
-      v.preventDefault();
+  ].filter(Boolean).join(" "), v = (A) => {
+    if (o || l) {
+      A.preventDefault();
       return;
     }
     if (p) {
-      v.preventDefault(), g?.();
+      A.preventDefault(), g?.();
       return;
     }
     b?.();
-  }, A = /* @__PURE__ */ s($, { children: [
+  }, w = /* @__PURE__ */ s(D, { children: [
     a != null ? /* @__PURE__ */ n("span", { className: d.icon, "aria-hidden": "true", children: a }) : null,
     /* @__PURE__ */ n("span", { children: e }),
-    C ? /* @__PURE__ */ n("span", { className: d.icon, "aria-hidden": "true", children: l ? /* @__PURE__ */ n(D, { size: "sm", tone: "current" }) : _ }) : null
+    C ? /* @__PURE__ */ n("span", { className: d.icon, "aria-hidden": "true", children: o ? /* @__PURE__ */ n(Z, { size: "sm", tone: "current" }) : c }) : null
   ] });
   return f !== void 0 ? /* @__PURE__ */ n(
     "a",
     {
-      className: m,
-      href: r ? void 0 : f,
-      target: H,
-      rel: y,
-      "aria-disabled": r || L ? !0 : void 0,
-      "aria-busy": l ? !0 : void 0,
-      tabIndex: r ? -1 : void 0,
-      onClick: w,
-      children: A
+      className: u,
+      href: l ? void 0 : f,
+      target: y,
+      rel: H,
+      "aria-disabled": l || L ? !0 : void 0,
+      "aria-busy": o ? !0 : void 0,
+      tabIndex: l ? -1 : void 0,
+      onClick: v,
+      children: w
     }
   ) : /* @__PURE__ */ n(
     "button",
     {
       type: x,
-      className: m,
-      disabled: r,
+      className: u,
+      disabled: l,
       "aria-disabled": L ? !0 : void 0,
-      "aria-busy": l ? !0 : void 0,
-      onClick: w,
-      children: A
+      "aria-busy": o ? !0 : void 0,
+      onClick: v,
+      children: w
     }
   );
 }
-const l1 = "_button_2bqdl_4", r1 = "_circle_2bqdl_22", s1 = "_sm_2bqdl_36", i1 = "_md_2bqdl_52", d1 = "_lg_2bqdl_57", c1 = "_icon_2bqdl_62", _1 = "_label_2bqdl_87", p1 = "_primary_2bqdl_91", u1 = "_hero_2bqdl_96", m1 = "_secondary_2bqdl_106", g1 = "_panel_2bqdl_111", f1 = "_ghost_2bqdl_116", h1 = "_loading_2bqdl_121", C1 = "_notReady_2bqdl_126", L1 = "_disabled_2bqdl_131", c = {
+const l1 = "_button_2bqdl_4", s1 = "_circle_2bqdl_22", i1 = "_sm_2bqdl_36", d1 = "_md_2bqdl_52", c1 = "_lg_2bqdl_57", _1 = "_icon_2bqdl_62", p1 = "_label_2bqdl_87", m1 = "_primary_2bqdl_91", u1 = "_hero_2bqdl_96", g1 = "_secondary_2bqdl_106", f1 = "_panel_2bqdl_111", h1 = "_ghost_2bqdl_116", C1 = "_loading_2bqdl_121", L1 = "_notReady_2bqdl_126", y1 = "_disabled_2bqdl_131", _ = {
   button: l1,
-  circle: r1,
-  sm: s1,
-  md: i1,
-  lg: d1,
-  icon: c1,
-  label: _1,
-  primary: p1,
+  circle: s1,
+  sm: i1,
+  md: d1,
+  lg: c1,
+  icon: _1,
+  label: p1,
+  primary: m1,
   hero: u1,
-  secondary: m1,
-  panel: g1,
-  ghost: f1,
-  loading: h1,
-  notReady: C1,
-  disabled: L1
-}, k1 = N(function({
+  secondary: g1,
+  panel: f1,
+  ghost: h1,
+  loading: C1,
+  notReady: L1,
+  disabled: y1
+}, Z1 = U(function({
   variant: t = "primary",
   size: i = "md",
   surface: e = "wash",
   icon: a,
-  label: _,
-  "aria-label": l,
-  loading: r = !1,
+  label: c,
+  "aria-label": o,
+  loading: l = !1,
   disabled: p = !1,
   notReady: g = !1,
   onNotReadyClick: f,
-  onClick: H,
-  type: y = "button",
+  onClick: y,
+  type: H = "button",
   className: b
 }, x) {
   const h = g && !p, C = [
-    c.button,
-    c[t],
-    c[i],
-    e === "panel" && c.panel,
-    r && c.loading,
-    p && c.disabled,
-    h && !r && c.notReady,
+    _.button,
+    _[t],
+    _[i],
+    e === "panel" && _.panel,
+    l && _.loading,
+    p && _.disabled,
+    h && !l && _.notReady,
     b ?? ""
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ s(
     "button",
     {
       ref: x,
-      type: y,
+      type: H,
       className: C,
-      onClick: (m) => {
-        if (r || p) {
-          m.preventDefault();
+      onClick: (u) => {
+        if (l || p) {
+          u.preventDefault();
           return;
         }
         if (g) {
-          m.preventDefault(), f?.();
+          u.preventDefault(), f?.();
           return;
         }
-        H?.();
+        y?.();
       },
       disabled: p,
-      "aria-label": l,
+      "aria-label": o,
       "aria-disabled": h ? !0 : void 0,
-      "aria-busy": r ? !0 : void 0,
+      "aria-busy": l ? !0 : void 0,
       children: [
-        /* @__PURE__ */ n("span", { className: c.circle, children: /* @__PURE__ */ n("span", { className: c.icon, "aria-hidden": "true", children: r ? /* @__PURE__ */ n(D, { size: "sm", tone: "current" }) : a }) }),
-        _ !== void 0 ? /* @__PURE__ */ n("span", { className: `${c.label} armada-text-ui-label-md`, children: _ }) : null
+        /* @__PURE__ */ n("span", { className: _.circle, children: /* @__PURE__ */ n("span", { className: _.icon, "aria-hidden": "true", children: l ? /* @__PURE__ */ n(Z, { size: "sm", tone: "current" }) : a }) }),
+        c !== void 0 ? /* @__PURE__ */ n("span", { className: `${_.label} armada-text-ui-label-md`, children: c }) : null
       ]
     }
   );
 });
-function H1(o) {
-  return `armada-text-${o}`;
+function H1(r) {
+  return `armada-text-${r}`;
 }
-const y1 = "_root_1e64c_3", b1 = {
-  root: y1
+const b1 = "_root_14vmn_3", x1 = "_primary_14vmn_7", j1 = "_secondary_14vmn_11", v1 = "_muted_14vmn_15", M = {
+  root: b1,
+  primary: x1,
+  secondary: j1,
+  muted: v1
 };
-function $1({ variant: o, as: t = "p", className: i, ...e }) {
-  const a = [H1(o), b1.root, i].filter(Boolean).join(" ");
-  return /* @__PURE__ */ n(t, { className: a, ...e });
+function N1({
+  variant: r,
+  as: t = "p",
+  tone: i = "primary",
+  className: e,
+  ...a
+}) {
+  const c = [H1(r), M.root, M[i], e].filter(Boolean).join(" ");
+  return /* @__PURE__ */ n(t, { className: c, ...a });
 }
-const x1 = "_wordmark_1de2p_4", j1 = "_markDeep_1de2p_8", w1 = "_fullDeep_1de2p_9", j = {
-  wordmark: x1,
-  markDeep: j1,
-  fullDeep: w1
-}, M = /* @__PURE__ */ s("defs", { children: [
+const w1 = "_wordmark_1de2p_4", A1 = "_markDeep_1de2p_8", M1 = "_fullDeep_1de2p_9", j = {
+  wordmark: w1,
+  markDeep: A1,
+  fullDeep: M1
+}, $ = /* @__PURE__ */ s("defs", { children: [
   /* @__PURE__ */ s("linearGradient", { id: "armada-lg0", x1: "16", y1: "32", x2: "16", y2: "0", gradientUnits: "userSpaceOnUse", children: [
     /* @__PURE__ */ n("stop", { stopColor: "#F8D197" }),
     /* @__PURE__ */ n("stop", { offset: "1", stopColor: "#CA8AEA" })
@@ -223,9 +232,9 @@ const x1 = "_wordmark_1de2p_4", j1 = "_markDeep_1de2p_8", w1 = "_fullDeep_1de2p_
     /* @__PURE__ */ n("stop", { offset: "1", stopColor: "#CA8AEA" })
   ] })
 ] });
-function k({ tone: o = "brand" }) {
-  const t = o === "brand" ? void 0 : "currentColor";
-  return /* @__PURE__ */ s($, { children: [
+function k({ tone: r = "brand" }) {
+  const t = r === "brand" ? void 0 : "currentColor";
+  return /* @__PURE__ */ s(D, { children: [
     /* @__PURE__ */ n(
       "path",
       {
@@ -277,13 +286,13 @@ function k({ tone: o = "brand" }) {
     )
   ] });
 }
-function D1({ variant: o = "full", markTone: t = "brand", className: i } = {}) {
-  if (o === "mark") {
-    const l = [i, t === "deep" && j.markDeep].filter(Boolean).join(" ");
+function U1({ variant: r = "full", markTone: t = "brand", className: i } = {}) {
+  if (r === "mark") {
+    const o = [i, t === "deep" && j.markDeep].filter(Boolean).join(" ");
     return /* @__PURE__ */ s(
       "svg",
       {
-        className: l || void 0,
+        className: o || void 0,
         width: "32",
         height: "32",
         viewBox: "0 0 32 32",
@@ -293,7 +302,7 @@ function D1({ variant: o = "full", markTone: t = "brand", className: i } = {}) {
         role: "img",
         children: [
           /* @__PURE__ */ n(k, { tone: t }),
-          t === "brand" ? M : null
+          t === "brand" ? $ : null
         ]
       }
     );
@@ -311,7 +320,7 @@ function D1({ variant: o = "full", markTone: t = "brand", className: i } = {}) {
       "aria-label": "Armada",
       role: "img",
       children: [
-        /* @__PURE__ */ n(k, { tone: e ? "deep" : o === "mono" ? "white" : "brand" }),
+        /* @__PURE__ */ n(k, { tone: e ? "deep" : r === "mono" ? "white" : "brand" }),
         /* @__PURE__ */ n(
           "path",
           {
@@ -320,13 +329,13 @@ function D1({ variant: o = "full", markTone: t = "brand", className: i } = {}) {
             fill: e ? "currentColor" : void 0
           }
         ),
-        o === "mono" || e ? null : M
+        r === "mono" || e ? null : $
       ]
     }
   );
 }
-function Z1({ className: o, size: t = 32 }) {
-  const i = U().replace(/:/g, ""), e = (a) => `url(#${i}-lg${a})`;
+function q1({ className: r, size: t = 32 }) {
+  const i = q().replace(/:/g, ""), e = (a) => `url(#${i}-lg${a})`;
   return /* @__PURE__ */ s(
     "svg",
     {
@@ -335,7 +344,7 @@ function Z1({ className: o, size: t = 32 }) {
       viewBox: "0 0 32 32",
       fill: "none",
       xmlns: "http://www.w3.org/2000/svg",
-      className: o,
+      className: r,
       "aria-hidden": !0,
       children: [
         /* @__PURE__ */ n("path", { d: "M16.0001 32L13.405 29.405H18.5951L16.0001 32Z", fill: e(0) }),
@@ -366,10 +375,10 @@ function Z1({ className: o, size: t = 32 }) {
   );
 }
 export {
-  D1 as ArmadaLogo,
-  Z1 as ArmadaSymbol,
-  M1 as Button,
-  k1 as IconButton,
-  D as Spinner,
-  $1 as Text
+  U1 as ArmadaLogo,
+  q1 as ArmadaSymbol,
+  D1 as Button,
+  Z1 as IconButton,
+  Z as Spinner,
+  N1 as Text
 };

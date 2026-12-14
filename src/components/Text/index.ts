@@ -1,5 +1,5 @@
-// ABOUTME: Barrel for the Text typography primitive.
-// ABOUTME: Re-exports the component, its props type and the generated TypographyVariant union.
+// Text in a typography variant, coloured by tone.
+// Exports the component, its props, the tone, and the variant union.
 
 export { Text } from './Text'
-export type { TextProps, TypographyVariant } from './Text'
+export type { TextProps, TextTone, TypographyVariant } from './Text'

@@ -1,6 +1,17 @@
-/* ABOUTME: Text primitive — layout/color only; type metrics come from generated .armada-text-* classes. */
+/* Colour only. The type metrics come from the generated typography class. */
 
 .root {
-  color: var(--semantic-color-text-primary);
   margin: 0;
+}
+
+.primary {
+  color: var(--semantic-color-text-primary);
+}
+
+.secondary {
+  color: var(--semantic-color-text-secondary);
+}
+
+.muted {
+  color: var(--semantic-color-text-muted);
 }

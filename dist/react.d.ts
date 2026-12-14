@@ -114,13 +114,16 @@ export declare type SpinnerTone = "lavender" | "current";
 
 export declare type SpinnerVariant = "sweep" | "static";
 
-declare function Text_2({ variant, as: Component, className, ...props }: TextProps): JSX.Element;
+declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
 
 export declare interface TextProps extends HTMLAttributes<HTMLElement> {
     variant: TypographyVariant;
     as?: ElementType;
+    tone?: TextTone;
 }
+
+export declare type TextTone = 'primary' | 'secondary' | 'muted';
 
 declare const TICKS: {
     readonly sm: 12;
