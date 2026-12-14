@@ -37,12 +37,26 @@
   box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
 }
 
+.input:disabled {
+  background: var(--semantic-color-control-disabled-bg);
+  color: var(--semantic-color-control-disabled-text);
+  cursor: default;
+}
+
+.input:disabled:focus {
+  box-shadow: none;
+}
+
 .input::placeholder {
   color: var(--semantic-color-text-muted);
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
+}
+
+.input:disabled::placeholder {
+  color: var(--semantic-color-control-disabled-text);
 }
 
 /* fontSize-lg below this width, so iOS does not zoom the field. No breakpoint token exists. */

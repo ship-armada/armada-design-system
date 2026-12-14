@@ -16,6 +16,27 @@
   box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
 }
 
+.field:has(input:disabled) {
+  background: var(--semantic-color-control-disabled-bg);
+  cursor: default;
+}
+
+.field:has(input:disabled):focus-within {
+  box-shadow: none;
+}
+
+.field:has(input:disabled) .input,
+.field:has(input:disabled) .slot,
+.field:has(input:disabled) .label {
+  color: var(--semantic-color-control-disabled-text);
+  cursor: default;
+}
+
+.field:has(input:disabled) .input::placeholder,
+.labelled:has(input:disabled) .input::placeholder {
+  color: var(--semantic-color-control-disabled-text);
+}
+
 .sizeMd {
   height: var(--primitives-spacing-12);
   padding: 0 var(--primitives-spacing-4);
@@ -180,10 +201,6 @@
 .labelled:focus-within .label,
 .floating .label {
   transform: translateY(0) scale(1);
-}
-
-.labelled:has(input:disabled) .label {
-  color: var(--semantic-color-control-disabled-text);
 }
 
 @media (prefers-reduced-motion: reduce) {

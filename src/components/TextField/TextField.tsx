@@ -57,6 +57,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     defaultValue,
     label,
     onInput,
+    disabled,
     'aria-label': ariaLabel,
     ...inputProps
   },
@@ -78,6 +79,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       type={type}
       value={value}
       defaultValue={defaultValue}
+      disabled={disabled}
       aria-label={label ? undefined : ariaLabel}
       onInput={(event) => {
         if (value === undefined) setUncontrolledFilled(event.currentTarget.value.length > 0)
@@ -95,7 +97,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         SURFACE_CLASS[surface],
         label ? styles.labelled : '',
         label && filled ? styles.floating : '',
-        clearable || trailing ? styles.insetEnd : '',
+        (clearable && !disabled) || trailing ? styles.insetEnd : '',
         className,
       ]
         .filter(Boolean)
@@ -116,7 +118,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       ) : (
         input
       )}
-      {clearable ? (
+      {clearable && !disabled ? (
         <ClearButton surface={surface} label={clearAriaLabel} hidden={!hasValue} onClear={onClear} />
       ) : null}
       {trailing ? (
