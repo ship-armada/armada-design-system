@@ -1,15 +1,33 @@
-/* ABOUTME: CSS Module for ArmadaLogo — theme-aware wordmark fill. */
-/* ABOUTME: Wordmark tracks text-primary (white in dark, dark ink in light) so the logo reads on either page surface. */
+/* One vertical Sunrise gradient on the mark. auto reads the logo-auto tokens, so light is solid deep. */
+
+.gem {
+  --logo-stop-start: var(--semantic-color-gradient-sunrise-start);
+  --logo-stop-mid: var(--semantic-color-gradient-sunrise-mid);
+  --logo-stop-end: var(--semantic-color-gradient-sunrise-end);
+  --logo-wordmark: var(--semantic-color-text-primary);
+}
+
+.deep {
+  --logo-stop-start: var(--semantic-color-brand-deep);
+  --logo-stop-mid: var(--semantic-color-brand-deep);
+  --logo-stop-end: var(--semantic-color-brand-deep);
+  --logo-wordmark: var(--semantic-color-brand-deep);
+}
+
+.current {
+  --logo-stop-start: currentColor;
+  --logo-stop-mid: currentColor;
+  --logo-stop-end: currentColor;
+  --logo-wordmark: currentColor;
+}
+
+.auto {
+  --logo-stop-start: var(--semantic-color-logo-auto-start);
+  --logo-stop-mid: var(--semantic-color-logo-auto-mid);
+  --logo-stop-end: var(--semantic-color-logo-auto-end);
+  --logo-wordmark: var(--semantic-color-logo-auto-wordmark);
+}
 
 .wordmark {
-  fill: var(--semantic-color-text-primary);
-}
-
-.markDeep,
-.fullDeep {
-  color: var(--semantic-color-brand-deep);
-}
-
-.fullDeep svg {
-  display: block;
+  fill: var(--logo-wordmark);
 }

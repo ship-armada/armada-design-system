@@ -1,5 +1,5 @@
-// ABOUTME: Barrel for the ArmadaLogo primitive.
-// ABOUTME: Re-exports the component along with its prop types.
+// The Armada mark, alone or with the wordmark.
+// Exports the component and its variant and tone types.
 
 export { ArmadaLogo } from './ArmadaLogo'
-export type { ArmadaLogoProps } from './ArmadaLogo'
+export type { ArmadaLogoProps, ArmadaLogoVariant, ArmadaLogoTone } from './ArmadaLogo'

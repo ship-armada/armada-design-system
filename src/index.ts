@@ -7,6 +7,4 @@ export type { SpinnerProps, SpinnerSize, SpinnerTone, SpinnerVariant } from "./c
 export { Text } from "./components/Text"
 export type { TextProps, TextTone, TypographyVariant } from "./components/Text"
 export { ArmadaLogo } from "./components/ArmadaLogo"
-export type { ArmadaLogoProps } from "./components/ArmadaLogo"
-export { ArmadaSymbol } from "./components/ArmadaSymbol/ArmadaSymbol"
-export type { ArmadaSymbolProps } from "./components/ArmadaSymbol/ArmadaSymbol"
+export type { ArmadaLogoProps, ArmadaLogoVariant, ArmadaLogoTone } from "./components/ArmadaLogo"

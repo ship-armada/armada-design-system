@@ -5,27 +5,22 @@ import { JSX } from 'react';
 import { ReactNode } from 'react';
 import { RefAttributes } from 'react';
 
-export declare function ArmadaLogo({ variant, markTone, className }?: ArmadaLogoProps): JSX.Element;
+export declare function ArmadaLogo({ variant, tone, size, className, decorative, }: ArmadaLogoProps): JSX.Element;
 
 export declare interface ArmadaLogoProps {
-    /**
-     * `mark` — diamond symbol only (mobile header). `full` — symbol + wordmark.
-     * `mono` — full layout with every flotilla path in `currentColor`, so the parent's
-     * CSS color drives the glyph (armada-interface's all-white dashboard logo).
-     */
-    variant?: 'full' | 'mark' | 'mono';
-    /** Mark fill. `brand` — gem gradient (default). `white` — currentColor (dark chrome). `deep` — brand deep. */
-    markTone?: 'brand' | 'white' | 'deep';
-    className?: string;
-}
-
-export declare function ArmadaSymbol({ className, size }: ArmadaSymbolProps): JSX.Element;
-
-export declare interface ArmadaSymbolProps {
-    className?: string;
-    /** Render size in CSS pixels. Default 32. */
+    variant?: ArmadaLogoVariant;
+    tone?: ArmadaLogoTone;
+    /** Mark only. Rendered size in px. */
     size?: number;
+    /** Layout only. */
+    className?: string;
+    /** Hides the logo from assistive technology. */
+    decorative?: boolean;
 }
+
+export declare type ArmadaLogoTone = 'gem' | 'deep' | 'current' | 'auto';
+
+export declare type ArmadaLogoVariant = 'full' | 'mark';
 
 export declare function Button({ variant, size, surface, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
 
