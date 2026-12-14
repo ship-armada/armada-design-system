@@ -1002,6 +1002,35 @@
           "website"
         ]
       },
+      "--semantic-color-tooltip-bg": {
+        "value": "color-mix(in srgb, var(--primitives-color-white-full) 16%, var(--semantic-color-surface-bg))",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "light tooltips are a near-black ink bubble; dark keeps a raised grey bubble. Do not use button-ink tokens for tooltips."
+      },
+      "--semantic-color-tooltip-text": {
+        "value": "var(--semantic-color-text-primary)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-tooltip-text-secondary": {
+        "value": "var(--semantic-color-text-secondary)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-tooltip-border": {
+        "value": "var(--semantic-color-border-default)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-text-primary": {
         "products": [
           "app",
@@ -1400,6 +1429,13 @@
           "website"
         ]
       },
+      "--semantic-size-tooltip-rich-width": {
+        "value": "260px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-control-disabled-bg": {
         "value": "var(--primitives-color-neutral-100)",
         "products": [
@@ -1458,6 +1494,27 @@
       },
       "--semantic-motion-press-offset": {
         "value": "1px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-enter": {
+        "value": "160ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-ease-out": {
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-zIndex-tooltip": {
+        "value": "100",
         "products": [
           "app",
           "website"
@@ -2827,6 +2884,35 @@
           "website"
         ]
       },
+      "--semantic-color-tooltip-bg": {
+        "value": "var(--semantic-color-brand-ink)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "light tooltips are a near-black ink bubble; dark keeps a raised grey bubble. Do not use button-ink tokens for tooltips."
+      },
+      "--semantic-color-tooltip-text": {
+        "value": "#ffffff",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-tooltip-text-secondary": {
+        "value": "rgba(255,255,255,0.72)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-tooltip-border": {
+        "value": "rgba(255,255,255,0.14)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-text-primary": {
         "products": [
           "app",
@@ -3225,6 +3311,13 @@
           "website"
         ]
       },
+      "--semantic-size-tooltip-rich-width": {
+        "value": "260px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-control-disabled-bg": {
         "value": "var(--primitives-color-neutral-100)",
         "products": [
@@ -3283,6 +3376,27 @@
       },
       "--semantic-motion-press-offset": {
         "value": "1px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-enter": {
+        "value": "160ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-ease-out": {
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-zIndex-tooltip": {
+        "value": "100",
         "products": [
           "app",
           "website"

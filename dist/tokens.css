@@ -154,6 +154,10 @@
   --semantic-color-border-lavender: rgba(196,145,229,0.14);
   --semantic-color-border-amber: rgba(243,208,160,0.14);
   --semantic-color-border-focus: var(--primitives-color-lavender-500);
+  --semantic-color-tooltip-bg: color-mix(in srgb, var(--primitives-color-white-full) 16%, var(--semantic-color-surface-bg)); /* light tooltips are a near-black ink bubble; dark keeps a raised grey bubble. Do not use button-ink tokens for tooltips. */
+  --semantic-color-tooltip-text: var(--semantic-color-text-primary);
+  --semantic-color-tooltip-text-secondary: var(--semantic-color-text-secondary);
+  --semantic-color-tooltip-border: var(--semantic-color-border-default);
   --semantic-color-text-primary: var(--primitives-color-white-full);
   --semantic-color-text-secondary: rgba(255,255,255,0.60);
   --semantic-color-text-muted: var(--primitives-color-white-mid);
@@ -209,6 +213,7 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-focus-ring-width: 2px;
@@ -218,6 +223,9 @@
   --semantic-motion-duration-spin: 700ms;
   --semantic-motion-duration-sweep: 2.1s;
   --semantic-motion-press-offset: 1px;
+  --semantic-motion-duration-enter: 160ms;
+  --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-zIndex-tooltip: 100;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
@@ -407,6 +415,10 @@
   --semantic-color-border-lavender: rgba(107,63,160,0.18);
   --semantic-color-border-amber: rgba(143,94,28,0.18);
   --semantic-color-border-focus: var(--primitives-color-lavender-700);
+  --semantic-color-tooltip-bg: var(--semantic-color-brand-ink); /* light tooltips are a near-black ink bubble; dark keeps a raised grey bubble. Do not use button-ink tokens for tooltips. */
+  --semantic-color-tooltip-text: #ffffff;
+  --semantic-color-tooltip-text-secondary: rgba(255,255,255,0.72);
+  --semantic-color-tooltip-border: rgba(255,255,255,0.14);
   --semantic-color-text-primary: var(--primitives-color-white-full);
   --semantic-color-text-secondary: rgba(0,0,0,0.60);
   --semantic-color-text-muted: var(--primitives-color-white-mid);
@@ -462,6 +474,7 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
   --semantic-focus-ring-width: 2px;
@@ -471,6 +484,9 @@
   --semantic-motion-duration-spin: 700ms;
   --semantic-motion-duration-sweep: 2.1s;
   --semantic-motion-press-offset: 1px;
+  --semantic-motion-duration-enter: 160ms;
+  --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-zIndex-tooltip: 100;
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
