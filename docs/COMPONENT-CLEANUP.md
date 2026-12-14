@@ -61,7 +61,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 | Decision | How to apply |
 |---|---|
-| **One Tooltip:** keep `design/components/Tooltip` (Floating UI), retire `components/ui/Tooltip` | Move its four users (RestoreFlow, FeeInfo, FeeBreakdownTooltip, InfoTip). AmountFieldWarning gets a real variant instead of borrowing Tooltip CSS |
+| [x] **One Tooltip:** keep `design/components/Tooltip` (Floating UI), retire `components/ui/Tooltip` | This package's Tooltip. When the app connects, retire `components/ui/Tooltip` and move RestoreFlow, FeeInfo, FeeBreakdownTooltip, and InfoTip onto this one. AmountFieldWarning needs a proper option instead of importing Tooltip's CSS. Its comment says it stays on the light surface in light mode: decide then |
+| [x] **Light tooltips are ink, dark tooltips are raised grey** | `tooltip-bg` is `brand-ink` in light and a raised grey mix in dark. Text, secondary text, and the border are the tooltip tokens. Do not use button-ink tokens |
 | [x] **Text gets `tone`: primary / secondary / muted** | Replaces ~30 colour overrides. Text uses `text-primary`, `text-secondary`, and `text-muted` |
 | [x] **Logo `tone="auto"`:** gem on dark, deep on light | Removes the double-logo trick. Gradient stops from tokens, not hex. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark` |
 | **One focus style for all controls:** 2px outline outside, shared tokens | TextField drops its 1px inset line |
@@ -96,7 +97,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] Button | Pressed colour never shows with a mouse (hover wins). Loading styles never run. Disabled dimmed twice; aria-disabled still hovers. Fixed in the package: pressed rules follow hover, loading is keyed off `.loading`, disabled is grey with no opacity, and not-ready is allowed to hover |
 | Button + ModalShell | "Not ready" full colour only works because ModalShell's footer animation (`fill-mode: both`) overrides the 40% fade. Under reduced motion users see the faded button. The package button no longer fades, so this override is not required once the app uses it |
 | ModalShell | `actionRowEnter` holds its final frame and overrides button styles; check `transform` (press nudge) |
-| Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token |
+| [x] Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token. Fixed: `:focus-within` with `focus-ring-width` and `border-focus` |
 | SidePanel | No visible focus on the panel |
 | BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min` |
 | [x] ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex. Fixed: one Sunrise gradient per logo, stops from tokens, and `auto` from the logo-auto tokens |
@@ -118,13 +119,15 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ### Not done, and why
 
-- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is the only px in `Button.module.css` and `IconButton.module.css`. Same consumption as the app.
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, and `Tooltip.module.css`. Same consumption as the app.
 - Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused, delete when the products connect.
 - ActivityTickSpinner in the app is replaced by Spinner when the app connects.
 - ArmadaSymbol in the app is replaced by ArmadaLogo at `variant="mark"` when the app connects. `mono` and `white` are `tone="current"`.
+- `components/ui/Tooltip` in the app is retired when the app connects. RestoreFlow, FeeInfo, FeeBreakdownTooltip, and InfoTip move to this Tooltip. AmountFieldWarning needs a proper option instead of importing Tooltip's CSS (its comment says it stays on the light surface in light mode: decide then).
+- Tooltip borders and the bullet radius use `calc(var(--token) * 1px)`. `borderWidth-default` and `borderRadius-full` are unitless, same as the pill radius.
 
 ## Missing token families
 

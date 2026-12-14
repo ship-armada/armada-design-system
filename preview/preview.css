@@ -187,6 +187,18 @@ h3 {
   margin: 0;
 }
 
+.tooltips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-8);
+  padding-top: calc(var(--primitives-spacing-24) + var(--primitives-spacing-20));
+}
+
+.tooltips .state {
+  flex-direction: column-reverse;
+}
+
 .sr {
   position: absolute;
   width: 1px;

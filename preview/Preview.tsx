@@ -7,7 +7,7 @@ import {
   PlusIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline"
-import { ArmadaLogo, Button, IconButton, Spinner, Text } from "../dist/react.js"
+import { ArmadaLogo, Button, IconButton, Spinner, Text, Tooltip } from "../dist/react.js"
 import type {
   ArmadaLogoTone,
   ButtonSize,
@@ -329,6 +329,72 @@ function SpinnerStage({
   )
 }
 
+function TooltipStage({
+  title,
+  id,
+  tone,
+}: {
+  title: string
+  id: string
+  tone: "wash" | "panel"
+}) {
+  const surface = tone
+  return (
+    <section className={`stage ${tone}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="tooltips">
+        <div className="state">
+          <span className="stateName">Centered</span>
+          <Tooltip variant="centered" content="Copied to clipboard">
+            <Button label="Copy" variant="secondary" surface={surface} />
+          </Tooltip>
+        </div>
+        <div className="state">
+          <span className="stateName">Centered open</span>
+          <Tooltip variant="centered" content="Copied to clipboard" open>
+            <Button label="Copy" variant="secondary" surface={surface} />
+          </Tooltip>
+        </div>
+        <div className="state">
+          <span className="stateName">Rich</span>
+          <Tooltip
+            variant="rich"
+            title="Network fee"
+            description="Paid to the relayer."
+            bullets={["Included in the quote", "Same on both chains"]}
+          >
+            <Button label="Fee" variant="secondary" surface={surface} />
+          </Tooltip>
+        </div>
+        <div className="state">
+          <span className="stateName">Rich open</span>
+          <Tooltip
+            variant="rich"
+            title="Network fee"
+            description="Paid to the relayer."
+            bullets={["Included in the quote", "Same on both chains"]}
+            open
+          >
+            <Button label="Fee" variant="secondary" surface={surface} />
+          </Tooltip>
+        </div>
+        <div className="state">
+          <span className="stateName">Action</span>
+          <Tooltip variant="action" content="Shield">
+            <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
+          </Tooltip>
+        </div>
+        <div className="state">
+          <span className="stateName">Action open</span>
+          <Tooltip variant="action" content="Shield" open>
+            <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
+          </Tooltip>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -384,6 +450,13 @@ export function Preview() {
         </div>
         <LogoStage title="Page (wash in light, solid in dark)" id="logo-page" tone="wash" showPair />
         <LogoStage title="Panel" id="logo-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="tooltip">
+        <div className="bar">
+          <h2 id="tooltip">Tooltip</h2>
+        </div>
+        <TooltipStage title="Page (wash in light, solid in dark)" id="tooltip-page" tone="wash" />
+        <TooltipStage title="Panel" id="tooltip-panel" tone="panel" />
       </section>
     </>
   )

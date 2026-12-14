@@ -64,6 +64,12 @@ A line of text. `variant` is a `TypographyVariant` and is required. `as` is the 
 
 The mark, with the wordmark or on its own. ArmadaSymbol is this component at `variant="mark"`. `variant` is `full` or `mark` (default `full`). `tone` is `gem`, `deep`, `current`, or `auto` (default `auto`). `gem` paints the mark with the Sunrise gradient, vertical, lavender at the top, rose in the middle, amber at the bottom, and the wordmark in `text-primary`. `deep` is deep in light and light in dark (`logo-deep`). `current` paints both in `currentColor`, which replaces `white` and `mono`. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark`: the gem in dark, and deep in light, where all three stops are `brand-deep` so the mark is solid. One gradient per logo, with its own id. `size` is the mark in px (default 32) and does not change the full logo. The logo is `role="img"` named Armada. `decorative` hides it and drops the name.
 
+## Tooltip
+
+A short explanation on a control. `variant` is `centered`, `rich`, or `action`. `centered` takes `content` (one string), optional `announce` (a polite live region when the text changes), and optional `open` (shown exactly while true). `rich` takes `title`, optional `description`, and optional `bullets`. `action` takes `content`, a short label for an icon button. `open` works on every variant. The child is the trigger, and it carries `aria-describedby` except on `action`. Fine pointers open on hover and focus. Coarse pointers toggle on tap, and a tap outside closes. Escape closes. Light is an ink bubble (`tooltip-bg` is `brand-ink`, text is white). Dark is a raised grey bubble (`tooltip-bg` mixes white into `surface-bg`). Do not use button-ink tokens.
+
+Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button.
+
 ## Spinner
 
 A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. The component is `aria-hidden`.
