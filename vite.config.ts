@@ -27,7 +27,7 @@ export default defineConfig({
       fileName: "react",
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime"],
+      external: ["react", "react-dom", "react/jsx-runtime", "@floating-ui/react"],
       output: {
         assetFileNames: "components.css",
       },

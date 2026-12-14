@@ -39,6 +39,7 @@
     "vite-plugin-dts": "^4.5.4"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.20",
     "@heroicons/react": "^2.2.0"
   }
 }

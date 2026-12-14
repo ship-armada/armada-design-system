@@ -125,6 +125,34 @@ declare const TICKS: {
     readonly md: 24;
 };
 
+export declare function Tooltip(props: TooltipProps): JSX.Element;
+
+declare interface TooltipActionProps {
+    variant: 'action';
+    content: string;
+    children: React.ReactNode;
+}
+
+declare type TooltipProps = TooltipSimpleProps | TooltipRichProps | TooltipActionProps;
+
+declare interface TooltipRichProps {
+    variant: 'rich';
+    title: string;
+    description?: string;
+    bullets?: string[];
+    children: React.ReactNode;
+}
+
+declare interface TooltipSimpleProps {
+    variant: 'centered';
+    content: string;
+    children: React.ReactNode;
+    /** Announce content changes. Used when the tip is also the action confirmation. */
+    announce?: boolean;
+    /** When set, the tip is shown exactly while this is true. */
+    open?: boolean;
+}
+
 export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 'display-hero-sm' | 'display-xl' | 'display-lg' | 'display-md' | 'ui-heading-lg' | 'ui-heading-xl' | 'ui-heading-sm' | 'ui-body-lg' | 'ui-body-sm' | 'ui-label-md' | 'ui-label-sm' | 'ui-label-xs' | 'ui-label-tag' | 'ui-button' | 'mono-lg' | 'mono-md' | 'mono-sm' | 'mono-xs' | 'title' | 'body' | 'detail';
 
 export { }
