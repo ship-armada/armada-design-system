@@ -7,14 +7,16 @@ import {
   PlusIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline"
-import { Button, IconButton, Spinner } from "../dist/react.js"
+import { ArmadaLogo, Button, IconButton, Spinner, Text } from "../dist/react.js"
 import type {
+  ArmadaLogoTone,
   ButtonSize,
   ButtonSurface,
   ButtonVariant,
   IconButtonSize,
   IconButtonSurface,
   IconButtonVariant,
+  TextTone,
 } from "../dist/react.js"
 
 const rows: Array<{ name: string; variant: ButtonVariant; surface: ButtonSurface }> = [
@@ -225,6 +227,63 @@ function LabeledRow({ tone }: { tone: "wash" | "panel" }) {
   )
 }
 
+const textTones: TextTone[] = ["primary", "secondary", "muted"]
+const logoTones: ArmadaLogoTone[] = ["gem", "deep", "current", "auto"]
+
+function TextStage({
+  title,
+  id,
+  tone,
+}: {
+  title: string
+  id: string
+  tone: "wash" | "panel"
+}) {
+  return (
+    <section className={`stage ${tone}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="spinners">
+        {textTones.map((textTone) => (
+          <Text key={textTone} variant="ui-body-lg" tone={textTone}>
+            {textTone}
+          </Text>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function LogoStage({
+  title,
+  id,
+  tone,
+}: {
+  title: string
+  id: string
+  tone: "wash" | "panel"
+}) {
+  return (
+    <section className={`stage ${tone}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="logos">
+        {logoTones.map((logoTone) => (
+          <div key={logoTone} className="state">
+            <span className="stateName">{logoTone}</span>
+            <div className="logoPair">
+              <ArmadaLogo variant="full" tone={logoTone} />
+              <ArmadaLogo variant="full" tone={logoTone} />
+            </div>
+            <div className="logoPair">
+              <ArmadaLogo variant="mark" tone={logoTone} />
+              <ArmadaLogo variant="mark" tone={logoTone} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 function SpinnerStage({
   title,
   id,
@@ -304,6 +363,20 @@ export function Preview() {
         </div>
         <SpinnerStage title="Page (wash in light, solid in dark)" id="spinner-page" tone="wash" />
         <SpinnerStage title="Panel" id="spinner-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="text">
+        <div className="bar">
+          <h2 id="text">Text</h2>
+        </div>
+        <TextStage title="Page (wash in light, solid in dark)" id="text-page" tone="wash" />
+        <TextStage title="Panel" id="text-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="logo">
+        <div className="bar">
+          <h2 id="logo">ArmadaLogo</h2>
+        </div>
+        <LogoStage title="Page (wash in light, solid in dark)" id="logo-page" tone="wash" />
+        <LogoStage title="Panel" id="logo-panel" tone="panel" />
       </section>
     </>
   )

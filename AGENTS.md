@@ -56,6 +56,14 @@ Old names: `gradient` is `hero`, `solid` is `primary`, `frosted` is `secondary`,
 
 The app's BalanceActionButton is this component with a label. `variant="primary"` is `hero`, `subtle` is `secondary`, `surface="frost"` is `wash`, `tint` is `panel`. `layout="compact"` is removed (unused). `testingClickId` is removed. WalletMenu's `.labeledAction` size override is replaced by `size="md"`.
 
+## Text
+
+A line of text. `variant` is a `TypographyVariant` and is required. `as` is the element (default `p`). `tone` is `primary`, `secondary`, or `muted` (default `primary`): `text-primary`, `text-secondary`, and `text-muted`. `className` is for layout only. Any other attribute is passed to the element.
+
+## ArmadaLogo
+
+The mark, with the wordmark or on its own. ArmadaSymbol is this component at `variant="mark"`. `variant` is `full` or `mark` (default `full`). `tone` is `gem`, `deep`, `current`, or `auto` (default `auto`). `gem` paints the mark with the Sunrise gradient, vertical, lavender at the top, rose in the middle, amber at the bottom, and the wordmark in `text-primary`. `deep` paints the mark and the wordmark in `brand-deep`. `current` paints both in `currentColor`, which replaces `white` and `mono`. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark`: the gem in dark, and deep in light, where all three stops are `brand-deep` so the mark is solid. One gradient per logo, with its own id. `size` is the mark in px (default 32) and does not change the full logo. The logo is `role="img"` named Armada. `decorative` hides it and drops the name.
+
 ## Spinner
 
 A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. The component is `aria-hidden`.

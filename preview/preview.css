@@ -160,6 +160,20 @@ h3 {
   height: var(--semantic-component-button-md-icon-size);
 }
 
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--primitives-spacing-6);
+  margin-top: var(--primitives-spacing-4);
+}
+
+.logoPair {
+  display: flex;
+  align-items: center;
+  gap: var(--primitives-spacing-4);
+}
+
 .labeled {
   display: flex;
   flex-wrap: wrap;

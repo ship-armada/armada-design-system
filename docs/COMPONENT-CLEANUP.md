@@ -62,8 +62,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | Decision | How to apply |
 |---|---|
 | **One Tooltip:** keep `design/components/Tooltip` (Floating UI), retire `components/ui/Tooltip` | Move its four users (RestoreFlow, FeeInfo, FeeBreakdownTooltip, InfoTip). AmountFieldWarning gets a real variant instead of borrowing Tooltip CSS |
-| **Text gets `tone`: primary / secondary / muted** | Replaces ~30 colour overrides |
-| **Logo `tone="auto"`:** gem on dark, deep on light | Removes the double-logo trick. Gradient stops from tokens, not hex |
+| [x] **Text gets `tone`: primary / secondary / muted** | Replaces ~30 colour overrides. Text uses `text-primary`, `text-secondary`, and `text-muted` |
+| [x] **Logo `tone="auto"`:** gem on dark, deep on light | Removes the double-logo trick. Gradient stops from tokens, not hex. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark` |
 | **One focus style for all controls:** 2px outline outside, shared tokens | TextField drops its 1px inset line |
 | **TextField and TextArea go into the package** with `surface: wash \| panel` | Drop unused `frost` and `hover` surfaces |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
@@ -71,7 +71,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 ## Scope
 
 - **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app).
-- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
+- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
 - **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects.
@@ -99,7 +99,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token |
 | SidePanel | No visible focus on the panel |
 | BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min` |
-| ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex |
+| [x] ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex. Fixed: one Sunrise gradient per logo, stops from tokens, and `auto` from the logo-auto tokens |
 | WalletButton | Hover on disabled; hover not mouse-only |
 | [x] IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200`. Fixed in the package: pressed frost and control-tint, loading spinner, grey disabled with no opacity, and the lavender secondary is gone |
 | [x] BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId`. Absorbed into IconButton with label |
@@ -124,9 +124,10 @@ The decisions and findings that guide moving tokens and components into `@armada
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused, delete when the products connect.
 - ActivityTickSpinner in the app is replaced by Spinner when the app connects.
+- ArmadaSymbol in the app is replaced by ArmadaLogo at `variant="mark"` when the app connects. `mono` and `white` are `tone="current"`.
 
 ## Missing token families
 
-Button text style (family, weight, no tracking, label sizes), pill radius, field radius per size, motion durations and press offset, focus ring width and offset (buttons and inputs), icon and spinner sizes, round button sizes (40 / 48 / 64, icons 20 / 20 / 24) and tap area (44), grey disabled colours (fill + text), Frost family, gradient stops and rest strength (80%), rose primitive, text tones, logo tones (gem / deep / auto), blur, shadow mix, z-index.
+Button text style (family, weight, no tracking, label sizes), pill radius, field radius per size, motion durations and press offset, focus ring width and offset (buttons and inputs), icon and spinner sizes, round button sizes (40 / 48 / 64, icons 20 / 20 / 24) and tap area (44), grey disabled colours (fill + text), Frost family, gradient stops and rest strength (80%), rose primitive, text tones, blur, shadow mix, z-index.
 
 Check for existing tokens before creating new ones: many components hardcode values that already have tokens. Off-scale tracking values are leftovers, except the eyebrow's 0.12em (intentional).
