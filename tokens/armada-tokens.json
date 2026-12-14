@@ -1520,6 +1520,27 @@
           "website"
         ]
       },
+      "--semantic-component-field-radius": {
+        "value": "var(--primitives-borderRadius-xl)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-bg-wash": {
+        "value": "var(--semantic-color-frost-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-bg-panel": {
+        "value": "var(--semantic-color-surface-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -3397,6 +3418,27 @@
       },
       "--semantic-zIndex-tooltip": {
         "value": "100",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-radius": {
+        "value": "var(--primitives-borderRadius-xl)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-bg-wash": {
+        "value": "var(--semantic-color-frost-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-bg-panel": {
+        "value": "var(--semantic-color-surface-raised)",
         "products": [
           "app",
           "website"

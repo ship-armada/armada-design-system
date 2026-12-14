@@ -226,6 +226,9 @@
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --semantic-zIndex-tooltip: 100;
+  --semantic-component-field-radius: var(--primitives-borderRadius-xl);
+  --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
+  --semantic-component-field-bg-panel: var(--semantic-color-surface-raised);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
@@ -487,6 +490,9 @@
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --semantic-zIndex-tooltip: 100;
+  --semantic-component-field-radius: var(--primitives-borderRadius-xl);
+  --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
+  --semantic-component-field-bg-panel: var(--semantic-color-surface-raised);
   --semantic-component-button-primary-bg: var(--semantic-color-brand-action);
   --semantic-component-button-primary-bg-hover: var(--primitives-color-violet-600);
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
