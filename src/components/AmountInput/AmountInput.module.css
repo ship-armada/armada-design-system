@@ -1,0 +1,151 @@
+/* A large amount. The measure span stays at the full size so a long value can shrink to fit. */
+
+.root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding-left: var(--primitives-spacing-1);
+}
+
+.keypad {
+  display: flex;
+  justify-content: center;
+  padding-left: 0;
+}
+
+.field {
+  position: relative;
+  display: inline-block;
+  width: max-content;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.keypad .field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.measure {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  visibility: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
+  font-weight: var(--primitives-fontWeight-regular);
+  font-size: calc(var(--primitives-fontSize-4xl) * 1px);
+  letter-spacing: 0;
+}
+
+.display,
+.input {
+  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
+  font-size: calc(var(--amount-font-size, var(--primitives-fontSize-4xl)) * 1px);
+  font-weight: var(--primitives-fontWeight-regular);
+  line-height: calc(var(--primitives-fontSize-4xl) * 1px);
+  font-variant-numeric: tabular-nums;
+}
+
+.display {
+  display: block;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--semantic-color-text-primary);
+  opacity: 1;
+  transform: translateX(-0.05em);
+  pointer-events: none;
+  user-select: none;
+}
+
+.keypad .display {
+  width: max-content;
+  max-width: 100%;
+  text-align: center;
+}
+
+.field:focus-within:not(.fieldHasValue) .display {
+  opacity: 0.15;
+}
+
+.displayActive {
+  color: var(--semantic-color-text-primary);
+  opacity: 1;
+}
+
+.displayError {
+  color: var(--semantic-color-status-error);
+  opacity: 1;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  color: transparent;
+  caret-color: transparent;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.inputInert {
+  pointer-events: none;
+}
+
+.caret {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: calc(var(--primitives-spacing-1) * 0.5);
+  height: calc(var(--amount-font-size, var(--primitives-fontSize-4xl)) * 0.74 * 1px);
+  transform: translateY(-50%);
+  background: var(--semantic-color-text-primary);
+  pointer-events: none;
+  animation: amountCaretBlink 1.06s steps(1, end) infinite;
+}
+
+.fieldHasValue .caret {
+  background: var(--semantic-color-brand-lavender);
+}
+
+.caretError {
+  background: var(--semantic-color-status-error);
+}
+
+@keyframes amountCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}
+
+.describedBy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

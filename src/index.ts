@@ -32,11 +32,14 @@ export {
   applyKeypadDecimal,
   applyKeypadBackspace,
   hasActiveAmount,
+  applyKeypadKey,
 } from "./utils/amountInput"
 export { useAmountEntryMode } from "./hooks/useAmountEntryMode"
 export type { AmountEntryMode } from "./hooks/useAmountEntryMode"
 export { useMobileLayout, MOBILE_LAYOUT_MAX_WIDTH_PX, MOBILE_LAYOUT_QUERY } from "./hooks/useMobileLayout"
 export { useNudgeShake } from "./hooks/useNudgeShake"
+export { AmountInput } from "./components/AmountInput/AmountInput"
+export type { AmountInputProps, AmountInputMode } from "./components/AmountInput/AmountInput"
 
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export const incompleteCtaShakeClass = incompleteCtaNudgeStyles.shake

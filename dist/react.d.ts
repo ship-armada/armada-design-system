@@ -6,10 +6,32 @@ import { HTMLAttributes } from 'react';
 import { InputHTMLAttributes } from 'react';
 import { JSX } from 'react';
 import { ReactNode } from 'react';
+import { Ref } from 'react';
 import { RefAttributes } from 'react';
 import { TextareaHTMLAttributes } from 'react';
 
 export declare type AmountEntryMode = 'input' | 'keypad';
+
+export declare const AmountInput: ForwardRefExoticComponent<AmountInputProps & RefAttributes<HTMLInputElement>>;
+
+export declare type AmountInputMode = 'auto' | AmountEntryMode;
+
+export declare interface AmountInputProps {
+    value: string;
+    onChange: (value: string) => void;
+    /** Accessible name. Required, because the big numeral is decorative. */
+    'aria-label': string;
+    /** When set, the field is invalid and described by this text. The screen draws the message. */
+    error?: string;
+    /** auto follows the phone layout, with ?keypad=1 or ?keypad=0 overriding it. */
+    mode?: AmountInputMode;
+    /** Focus on the next tick after mount, in input mode only. */
+    focusOnOpen?: boolean;
+    inputRef?: Ref<HTMLInputElement>;
+    shaking?: boolean;
+    onShakeAnimationEnd?: (event: AnimationEvent_2<HTMLDivElement>) => void;
+    className?: string;
+}
 
 /** Delete the last character from keypad entry. */
 export declare function applyKeypadBackspace(current: string): string;
@@ -19,6 +41,9 @@ export declare function applyKeypadDecimal(current: string): string;
 
 /** Append a digit from the on-screen keypad. USDC keeps at most 6 decimal places. */
 export declare function applyKeypadDigit(current: string, digit: string): string;
+
+/** Apply one keypad key: a digit, the decimal point, or backspace. */
+export declare function applyKeypadKey(value: string, key: string): string;
 
 export declare function ArmadaLogo({ variant, tone, size, className, decorative, }: ArmadaLogoProps): JSX.Element;
 

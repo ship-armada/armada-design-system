@@ -113,6 +113,13 @@ export function applyKeypadBackspace(current: string): string {
   return sanitizeAmountInput(current.slice(0, -1))
 }
 
+/** Apply one keypad key: a digit, the decimal point, or backspace. */
+export function applyKeypadKey(value: string, key: string): string {
+  if (key === 'backspace') return applyKeypadBackspace(value)
+  if (key === '.') return applyKeypadDecimal(value)
+  return applyKeypadDigit(value, key)
+}
+
 /** True when the user has a non-zero amount or is mid-decimal entry (e.g. "0."). */
 export function hasActiveAmount(value: string): boolean {
   const trimmed = value.trim()
