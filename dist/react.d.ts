@@ -1,7 +1,31 @@
+import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
+import { HTMLAttributes } from 'react';
 import { JSX } from 'react';
 import { ReactNode } from 'react';
 import { RefAttributes } from 'react';
+
+export declare function ArmadaLogo({ variant, markTone, className }?: ArmadaLogoProps): JSX.Element;
+
+export declare interface ArmadaLogoProps {
+    /**
+     * `mark` — diamond symbol only (mobile header). `full` — symbol + wordmark.
+     * `mono` — full layout with every flotilla path in `currentColor`, so the parent's
+     * CSS color drives the glyph (armada-interface's all-white dashboard logo).
+     */
+    variant?: 'full' | 'mark' | 'mono';
+    /** Mark fill. `brand` — gem gradient (default). `white` — currentColor (dark chrome). `deep` — brand deep. */
+    markTone?: 'brand' | 'white' | 'deep';
+    className?: string;
+}
+
+export declare function ArmadaSymbol({ className, size }: ArmadaSymbolProps): JSX.Element;
+
+export declare interface ArmadaSymbolProps {
+    className?: string;
+    /** Render size in CSS pixels. Default 32. */
+    size?: number;
+}
 
 export declare function Button({ variant, size, surface, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
 
@@ -90,9 +114,19 @@ export declare type SpinnerTone = "lavender" | "current";
 
 export declare type SpinnerVariant = "sweep" | "static";
 
+declare function Text_2({ variant, as: Component, className, ...props }: TextProps): JSX.Element;
+export { Text_2 as Text }
+
+export declare interface TextProps extends HTMLAttributes<HTMLElement> {
+    variant: TypographyVariant;
+    as?: ElementType;
+}
+
 declare const TICKS: {
     readonly sm: 12;
     readonly md: 24;
 };
+
+export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 'display-hero-sm' | 'display-xl' | 'display-lg' | 'display-md' | 'ui-heading-lg' | 'ui-heading-xl' | 'ui-heading-sm' | 'ui-body-lg' | 'ui-body-sm' | 'ui-label-md' | 'ui-label-sm' | 'ui-label-xs' | 'ui-label-tag' | 'ui-button' | 'mono-lg' | 'mono-md' | 'mono-sm' | 'mono-xs' | 'title' | 'body' | 'detail'
 
 export { }
