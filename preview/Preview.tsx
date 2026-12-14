@@ -466,6 +466,19 @@ function FieldStage({
           <TextField id={`${id}-md-disabled`} size="md" surface={surface} defaultValue="Unavailable" disabled />
         </div>
         <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-disabled-leading`}>
+            Medium disabled with leading icon
+          </label>
+          <TextField
+            id={`${id}-md-disabled-leading`}
+            size="md"
+            surface={surface}
+            defaultValue="Unavailable"
+            leading={<MagnifyingGlassIcon />}
+            disabled
+          />
+        </div>
+        <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-lg-empty`}>
             Large empty
           </label>
@@ -508,6 +521,17 @@ function FieldStage({
             Large disabled
           </label>
           <TextField id={`${id}-lg-disabled`} size="lg" surface={surface} defaultValue="Unavailable" disabled />
+        </div>
+        <div className="fieldExample">
+          <span className="stateName">Large disabled with label</span>
+          <TextField
+            id={`${id}-lg-disabled-label`}
+            size="lg"
+            surface={surface}
+            label="Recipient"
+            defaultValue="Unavailable"
+            disabled
+          />
         </div>
         <p className="fieldNote">Click a field to see focus.</p>
         <div className="fieldExample">
