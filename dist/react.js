@@ -1,36 +1,36 @@
-import { jsx as t, jsxs as g, Fragment as V } from "react/jsx-runtime";
+import { jsx as t, jsxs as h, Fragment as V } from "react/jsx-runtime";
 import * as B from "react";
 import { useMemo as O, forwardRef as P, useId as T, useSyncExternalStore as K, useRef as G, useState as Z, useEffect as Q, isValidElement as X, cloneElement as Y } from "react";
 import { useFloating as J, autoUpdate as ee, offset as te, flip as ne, shift as oe } from "@floating-ui/react";
-const se = "_spinner_1ijdj_3", ae = "_ring_1ijdj_10", ie = "_md_1ijdj_14", re = "_sm_1ijdj_24", le = "_lavender_1ijdj_34", ce = "_current_1ijdj_38", de = "_tick_1ijdj_42", _e = "_tickSweep_1ijdj_1", k = {
+const se = "_spinner_1ijdj_3", ae = "_ring_1ijdj_10", ie = "_md_1ijdj_14", re = "_sm_1ijdj_24", ce = "_lavender_1ijdj_34", le = "_current_1ijdj_38", de = "_tick_1ijdj_42", _e = "_tickSweep_1ijdj_1", N = {
   spinner: se,
   ring: ae,
   md: ie,
   sm: re,
-  lavender: le,
-  current: ce,
+  lavender: ce,
+  current: le,
   tick: de,
   tickSweep: _e,
   static: "_static_1ijdj_92"
 }, ue = { sm: 12, md: 24 };
 function D({ size: e = "md", tone: i = "lavender", variant: s = "sweep" }) {
-  const a = ue[e], l = O(() => Array.from({ length: a }, (o, r) => r), [a]), n = [k.spinner, k[e], k[i], s === "static" ? k.static : ""].filter(Boolean).join(" ");
+  const a = ue[e], c = O(() => Array.from({ length: a }, (o, r) => r), [a]), n = [N.spinner, N[e], N[i], s === "static" ? N.static : ""].filter(Boolean).join(" ");
   return /* @__PURE__ */ t(
     "span",
     {
       className: n,
       style: { "--tick-count": a },
       "aria-hidden": "true",
-      children: /* @__PURE__ */ t("span", { className: k.ring, children: l.map((o) => /* @__PURE__ */ t("span", { className: k.tick, style: { "--i": o } }, o)) })
+      children: /* @__PURE__ */ t("span", { className: N.ring, children: c.map((o) => /* @__PURE__ */ t("span", { className: N.tick, style: { "--i": o } }, o)) })
     }
   );
 }
-const me = "_btn_1gxj9_4", fe = "_sm_1gxj9_28", pe = "_md_1gxj9_35", he = "_lg_1gxj9_42", ge = "_leading_1gxj9_49", be = "_trailing_1gxj9_52", we = "_icon_1gxj9_56", ve = "_primary_1gxj9_80", ye = "_hero_1gxj9_85", Le = "_secondary_1gxj9_95", xe = "_panel_1gxj9_100", je = "_ghost_1gxj9_105", He = "_loading_1gxj9_110", Ce = "_notReady_1gxj9_115", Ne = "_disabled_1gxj9_120", v = {
+const me = "_btn_1gxj9_4", fe = "_sm_1gxj9_28", pe = "_md_1gxj9_35", ge = "_lg_1gxj9_42", he = "_leading_1gxj9_49", be = "_trailing_1gxj9_52", we = "_icon_1gxj9_56", ve = "_primary_1gxj9_80", ye = "_hero_1gxj9_85", Le = "_secondary_1gxj9_95", xe = "_panel_1gxj9_100", je = "_ghost_1gxj9_105", He = "_loading_1gxj9_110", Ce = "_notReady_1gxj9_115", ke = "_disabled_1gxj9_120", v = {
   btn: me,
   sm: fe,
   md: pe,
-  lg: he,
-  leading: ge,
+  lg: ge,
+  leading: he,
   trailing: be,
   icon: we,
   primary: ve,
@@ -40,24 +40,24 @@ const me = "_btn_1gxj9_4", fe = "_sm_1gxj9_28", pe = "_md_1gxj9_35", he = "_lg_1
   ghost: je,
   loading: He,
   notReady: Ce,
-  disabled: Ne
+  disabled: ke
 };
 function Yt({
   variant: e = "primary",
   size: i = "md",
   surface: s = "wash",
   label: a,
-  leadingIcon: l,
+  leadingIcon: c,
   trailingIcon: n,
   loading: o = !1,
   disabled: r = !1,
   notReady: d = !1,
-  onNotReadyClick: c,
+  onNotReadyClick: l,
   href: p,
   target: b,
   rel: f,
   onClick: y,
-  type: h = "button",
+  type: g = "button",
   className: H
 }) {
   const L = n != null || o, C = d && !r, j = [
@@ -65,24 +65,24 @@ function Yt({
     v[e],
     v[i],
     s === "panel" && v.panel,
-    l != null && v.leading,
+    c != null && v.leading,
     L && v.trailing,
     o && v.loading,
     r && v.disabled,
     C && !o && v.notReady,
     H ?? ""
-  ].filter(Boolean).join(" "), _ = (N) => {
+  ].filter(Boolean).join(" "), _ = (k) => {
     if (o || r) {
-      N.preventDefault();
+      k.preventDefault();
       return;
     }
     if (d) {
-      N.preventDefault(), c?.();
+      k.preventDefault(), l?.();
       return;
     }
     y?.();
-  }, w = /* @__PURE__ */ g(V, { children: [
-    l != null ? /* @__PURE__ */ t("span", { className: v.icon, "aria-hidden": "true", children: l }) : null,
+  }, w = /* @__PURE__ */ h(V, { children: [
+    c != null ? /* @__PURE__ */ t("span", { className: v.icon, "aria-hidden": "true", children: c }) : null,
     /* @__PURE__ */ t("span", { children: a }),
     L ? /* @__PURE__ */ t("span", { className: v.icon, "aria-hidden": "true", children: o ? /* @__PURE__ */ t(D, { size: "sm", tone: "current" }) : n }) : null
   ] });
@@ -102,7 +102,7 @@ function Yt({
   ) : /* @__PURE__ */ t(
     "button",
     {
-      type: h,
+      type: g,
       className: j,
       disabled: r,
       "aria-disabled": C ? !0 : void 0,
@@ -112,8 +112,8 @@ function Yt({
     }
   );
 }
-const ke = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te = "_md_2bqdl_52", Be = "_lg_2bqdl_57", Ee = "_icon_2bqdl_62", qe = "_label_2bqdl_87", Se = "_primary_2bqdl_91", Re = "_hero_2bqdl_96", Ie = "_secondary_2bqdl_106", Fe = "_panel_2bqdl_111", Ve = "_ghost_2bqdl_116", Pe = "_loading_2bqdl_121", Ze = "_notReady_2bqdl_126", De = "_disabled_2bqdl_131", x = {
-  button: ke,
+const Ne = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te = "_md_2bqdl_52", Be = "_lg_2bqdl_57", Ee = "_icon_2bqdl_62", qe = "_label_2bqdl_87", Se = "_primary_2bqdl_91", Re = "_hero_2bqdl_96", Ie = "_secondary_2bqdl_106", Fe = "_panel_2bqdl_111", Ve = "_ghost_2bqdl_116", Pe = "_loading_2bqdl_121", Ze = "_notReady_2bqdl_126", De = "_disabled_2bqdl_131", x = {
+  button: Ne,
   circle: $e,
   sm: Me,
   md: Te,
@@ -132,18 +132,18 @@ const ke = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te =
   variant: i = "primary",
   size: s = "md",
   surface: a = "wash",
-  icon: l,
+  icon: c,
   label: n,
   "aria-label": o,
   loading: r = !1,
   disabled: d = !1,
-  notReady: c = !1,
+  notReady: l = !1,
   onNotReadyClick: p,
   onClick: b,
   type: f = "button",
   className: y
-}, h) {
-  const H = c && !d, L = [
+}, g) {
+  const H = l && !d, L = [
     x.button,
     x[i],
     x[s],
@@ -153,10 +153,10 @@ const ke = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te =
     H && !r && x.notReady,
     y ?? ""
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ g(
+  return /* @__PURE__ */ h(
     "button",
     {
-      ref: h,
+      ref: g,
       type: f,
       className: L,
       onClick: (j) => {
@@ -164,7 +164,7 @@ const ke = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te =
           j.preventDefault();
           return;
         }
-        if (c) {
+        if (l) {
           j.preventDefault(), p?.();
           return;
         }
@@ -175,19 +175,19 @@ const ke = "_button_2bqdl_4", $e = "_circle_2bqdl_22", Me = "_sm_2bqdl_36", Te =
       "aria-disabled": H ? !0 : void 0,
       "aria-busy": r ? !0 : void 0,
       children: [
-        /* @__PURE__ */ t("span", { className: x.circle, children: /* @__PURE__ */ t("span", { className: x.icon, "aria-hidden": "true", children: r ? /* @__PURE__ */ t(D, { size: "sm", tone: "current" }) : l }) }),
+        /* @__PURE__ */ t("span", { className: x.circle, children: /* @__PURE__ */ t("span", { className: x.icon, "aria-hidden": "true", children: r ? /* @__PURE__ */ t(D, { size: "sm", tone: "current" }) : c }) }),
         n !== void 0 ? /* @__PURE__ */ t("span", { className: `${x.label} armada-text-ui-label-md`, children: n }) : null
       ]
     }
   );
 });
-function Ae(e) {
+function ze(e) {
   return `armada-text-${e}`;
 }
-const Ue = "_root_14vmn_3", We = "_primary_14vmn_7", ze = "_secondary_14vmn_11", Oe = "_muted_14vmn_15", I = {
-  root: Ue,
-  primary: We,
-  secondary: ze,
+const Ae = "_root_14vmn_3", Ue = "_primary_14vmn_7", We = "_secondary_14vmn_11", Oe = "_muted_14vmn_15", I = {
+  root: Ae,
+  primary: Ue,
+  secondary: We,
   muted: Oe
 };
 function en({
@@ -195,10 +195,10 @@ function en({
   as: i = "p",
   tone: s = "primary",
   className: a,
-  ...l
+  ...c
 }) {
-  const n = [Ae(e), I.root, I[s], a].filter(Boolean).join(" ");
-  return /* @__PURE__ */ t(i, { className: n, ...l });
+  const n = [ze(e), I.root, I[s], a].filter(Boolean).join(" ");
+  return /* @__PURE__ */ t(i, { className: n, ...c });
 }
 const Ke = "_gem_11k5t_3", Ge = "_deep_11k5t_10", Qe = "_current_11k5t_17", Xe = "_auto_11k5t_24", Ye = "_wordmark_11k5t_31", F = {
   gem: Ke,
@@ -220,10 +220,10 @@ function tn({
   tone: i = "auto",
   size: s = 32,
   className: a,
-  decorative: l = !1
+  decorative: c = !1
 }) {
   const n = `${T().replace(/:/g, "")}-sunrise`, o = `url(#${n})`, r = [F[i], a].filter(Boolean).join(" ");
-  return /* @__PURE__ */ g(
+  return /* @__PURE__ */ h(
     "svg",
     {
       className: r,
@@ -232,11 +232,11 @@ function tn({
       viewBox: e === "mark" ? "0 0 32 32" : "0 0 132 32",
       fill: "none",
       xmlns: "http://www.w3.org/2000/svg",
-      ...l ? { "aria-hidden": !0 } : { role: "img", "aria-label": "Armada" },
+      ...c ? { "aria-hidden": !0 } : { role: "img", "aria-label": "Armada" },
       children: [
-        Je.map((c) => /* @__PURE__ */ t("path", { d: c, fill: o }, c)),
+        Je.map((l) => /* @__PURE__ */ t("path", { d: l, fill: o }, l)),
         e === "full" ? /* @__PURE__ */ t("path", { d: et, className: F.wordmark }) : null,
-        /* @__PURE__ */ t("defs", { children: /* @__PURE__ */ g("linearGradient", { id: n, x1: "16", y1: "0", x2: "16", y2: "32", gradientUnits: "userSpaceOnUse", children: [
+        /* @__PURE__ */ t("defs", { children: /* @__PURE__ */ h("linearGradient", { id: n, x1: "16", y1: "0", x2: "16", y2: "32", gradientUnits: "userSpaceOnUse", children: [
           /* @__PURE__ */ t("stop", { offset: "0", stopColor: "var(--logo-stop-start)" }),
           /* @__PURE__ */ t("stop", { offset: "0.5", stopColor: "var(--logo-stop-mid)" }),
           /* @__PURE__ */ t("stop", { offset: "1", stopColor: "var(--logo-stop-end)" })
@@ -245,13 +245,13 @@ function tn({
     }
   );
 }
-const A = "(hover: hover) and (pointer: fine)";
+const z = "(hover: hover) and (pointer: fine)";
 function tt(e) {
-  const i = window.matchMedia(A);
+  const i = window.matchMedia(z);
   return i.addEventListener("change", e), () => i.removeEventListener("change", e);
 }
 function nt() {
-  return window.matchMedia(A).matches;
+  return window.matchMedia(z).matches;
 }
 function ot() {
   return !0;
@@ -259,43 +259,43 @@ function ot() {
 function st() {
   return K(tt, nt, ot);
 }
-const at = "_wrapper_g3fmr_4", it = "_tooltip_g3fmr_10", rt = "_enter_g3fmr_30", lt = "_centered_g3fmr_47", ct = "_centeredText_g3fmr_58", dt = "_rich_g3fmr_69", _t = "_title_g3fmr_77", ut = "_description_g3fmr_85", mt = "_bulletList_g3fmr_94", ft = "_bulletItem_g3fmr_103", pt = "_bulletDot_g3fmr_109", ht = "_bulletText_g3fmr_118", gt = "_action_g3fmr_126", bt = "_actionText_g3fmr_142", wt = "_tail_g3fmr_154", u = {
+const at = "_wrapper_g3fmr_4", it = "_tooltip_g3fmr_10", rt = "_enter_g3fmr_30", ct = "_centered_g3fmr_47", lt = "_centeredText_g3fmr_58", dt = "_rich_g3fmr_69", _t = "_title_g3fmr_77", ut = "_description_g3fmr_85", mt = "_bulletList_g3fmr_94", ft = "_bulletItem_g3fmr_103", pt = "_bulletDot_g3fmr_109", gt = "_bulletText_g3fmr_118", ht = "_action_g3fmr_126", bt = "_actionText_g3fmr_142", wt = "_tail_g3fmr_154", u = {
   wrapper: at,
   tooltip: it,
   enter: rt,
-  centered: lt,
-  centeredText: ct,
+  centered: ct,
+  centeredText: lt,
   rich: dt,
   title: _t,
   description: ut,
   bulletList: mt,
   bulletItem: ft,
   bulletDot: pt,
-  bulletText: ht,
-  action: gt,
+  bulletText: gt,
+  action: ht,
   actionText: bt,
   tail: wt
 }, E = 8;
 function nn(e) {
-  const i = T(), s = G(null), a = e.variant === "action", l = e.variant === "centered" && e.announce, n = e.open !== void 0, o = st(), [r, d] = Z(!1), c = n ? !!e.open : r, p = () => d(!0), b = () => d(!1), { refs: f, floatingStyles: y, isPositioned: h, placement: H } = J({
-    open: c,
+  const i = T(), s = G(null), a = e.variant === "action", c = e.variant === "centered" && e.announce, n = e.open !== void 0, o = st(), [r, d] = Z(!1), l = n ? !!e.open : r, p = () => d(!0), b = () => d(!1), { refs: f, floatingStyles: y, isPositioned: g, placement: H } = J({
+    open: l,
     placement: "top",
     strategy: "absolute",
     middleware: [te(E), ne({ padding: E }), oe({ padding: E })],
     whileElementsMounted: ee
   });
   Q(() => {
-    if (n || o || !c) return;
+    if (n || o || !l) return;
     function _(w) {
-      const N = s.current;
-      N && (w.target instanceof Node && N.contains(w.target) || d(!1));
+      const k = s.current;
+      k && (w.target instanceof Node && k.contains(w.target) || d(!1));
     }
     return document.addEventListener("pointerdown", _), () => document.removeEventListener("pointerdown", _);
-  }, [n, o, c]);
+  }, [n, o, l]);
   const [L, C = "center"] = H.split("-"), j = (_) => {
     _.key === "Escape" && (d(!1), s.current?.focus());
   };
-  return /* @__PURE__ */ g(
+  return /* @__PURE__ */ h(
     "div",
     {
       className: u.wrapper,
@@ -313,32 +313,32 @@ function nn(e) {
         f.setReference(w ?? _);
       },
       children: [
-        vt(e.children, c && !a ? i : void 0),
-        c && /* @__PURE__ */ g(
+        vt(e.children, l && !a ? i : void 0),
+        l && /* @__PURE__ */ h(
           "div",
           {
             id: i,
             ref: f.setFloating,
-            style: { ...y, visibility: h ? "visible" : "hidden" },
+            style: { ...y, visibility: g ? "visible" : "hidden" },
             className: [
               u.tooltip,
               u.tail,
-              h && u.enter,
+              g && u.enter,
               e.variant === "centered" && u.centered,
               e.variant === "rich" && u.rich,
               e.variant === "action" && u.action
             ].filter(Boolean).join(" "),
             role: "tooltip",
-            "aria-live": l ? "polite" : void 0,
+            "aria-live": c ? "polite" : void 0,
             "data-side": L,
             "data-align": C,
             children: [
               e.variant === "centered" && /* @__PURE__ */ t("p", { className: u.centeredText, children: e.content }),
               e.variant === "action" && /* @__PURE__ */ t("p", { className: u.actionText, children: e.content }),
-              e.variant === "rich" && /* @__PURE__ */ g(V, { children: [
+              e.variant === "rich" && /* @__PURE__ */ h(V, { children: [
                 /* @__PURE__ */ t("p", { className: u.title, children: e.title }),
                 e.description && /* @__PURE__ */ t("p", { className: u.description, children: e.description }),
-                e.bullets && e.bullets.length > 0 && /* @__PURE__ */ t("ul", { className: u.bulletList, children: e.bullets.map((_, w) => /* @__PURE__ */ g("li", { className: u.bulletItem, children: [
+                e.bullets && e.bullets.length > 0 && /* @__PURE__ */ t("ul", { className: u.bulletList, children: e.bullets.map((_, w) => /* @__PURE__ */ h("li", { className: u.bulletItem, children: [
                   /* @__PURE__ */ t("span", { className: u.bulletDot, "aria-hidden": "true" }),
                   /* @__PURE__ */ t("span", { className: u.bulletText, children: _ })
                 ] }, w)) })
@@ -378,19 +378,19 @@ function yt({
     d: "M6 18 18 6M6 6l12 12"
   }));
 }
-const Lt = /* @__PURE__ */ B.forwardRef(yt), xt = "_clear_1qww1_3", jt = "_hidden_1qww1_22", Ht = "_wash_1qww1_28", Ct = "_panel_1qww1_33", Nt = "_icon_1qww1_48", $ = {
+const Lt = /* @__PURE__ */ B.forwardRef(yt), xt = "_clear_1qww1_3", jt = "_hidden_1qww1_22", Ht = "_wash_1qww1_28", Ct = "_panel_1qww1_33", kt = "_icon_1qww1_48", $ = {
   clear: xt,
   hidden: jt,
   wash: Ht,
   panel: Ct,
-  icon: Nt
+  icon: kt
 };
-function kt({
+function Nt({
   surface: e = "wash",
   label: i = "Clear",
   hidden: s = !1,
   onClear: a,
-  onMouseDown: l,
+  onMouseDown: c,
   onClick: n,
   className: o,
   disabled: r,
@@ -411,17 +411,17 @@ function kt({
       "aria-hidden": s || void 0,
       tabIndex: s ? -1 : 0,
       disabled: s || r,
-      onMouseDown: (c) => {
-        c.preventDefault(), l?.(c);
+      onMouseDown: (l) => {
+        l.preventDefault(), c?.(l);
       },
-      onClick: (c) => {
-        a?.(), n?.(c);
+      onClick: (l) => {
+        a?.(), n?.(l);
       },
       children: /* @__PURE__ */ t(Lt, { className: $.icon, strokeWidth: 2, "aria-hidden": !0 })
     }
   );
 }
-const $t = "_field_7hpfw_3", Mt = "_input_7hpfw_28", Tt = "_slot_7hpfw_29", Bt = "_label_7hpfw_30", Et = "_labelled_7hpfw_36", qt = "_sizeMd_7hpfw_40", St = "_sizeLg_7hpfw_45", Rt = "_insetEnd_7hpfw_52", It = "_surfaceWash_7hpfw_64", Ft = "_surfacePanel_7hpfw_68", Vt = "_inputUi_7hpfw_109", Pt = "_inputMono_7hpfw_116", Zt = "_control_7hpfw_156", Dt = "_floating_7hpfw_177", m = {
+const $t = "_field_x0w5g_3", Mt = "_input_x0w5g_28", Tt = "_slot_x0w5g_35", Bt = "_label_x0w5g_36", Et = "_labelled_x0w5g_42", qt = "_sizeMd_x0w5g_46", St = "_sizeLg_x0w5g_51", Rt = "_insetEnd_x0w5g_58", It = "_surfaceWash_x0w5g_70", Ft = "_surfacePanel_x0w5g_74", Vt = "_inputUi_x0w5g_115", Pt = "_inputMono_x0w5g_122", Zt = "_control_x0w5g_162", Dt = "_floating_x0w5g_183", m = {
   field: $t,
   input: Mt,
   slot: Tt,
@@ -436,75 +436,75 @@ const $t = "_field_7hpfw_3", Mt = "_input_7hpfw_28", Tt = "_slot_7hpfw_29", Bt =
   inputMono: Pt,
   control: Zt,
   floating: Dt
-}, At = {
+}, zt = {
   wash: m.surfaceWash,
   panel: m.surfacePanel
 }, on = P(function({
   size: i = "md",
   surface: s = "wash",
   valueFont: a = "ui",
-  leading: l,
+  leading: c,
   trailing: n,
   clearable: o = !1,
   clearAriaLabel: r = "Clear",
   onClear: d,
-  className: c,
+  className: l,
   id: p,
   type: b = "text",
   value: f,
   defaultValue: y,
-  label: h,
+  label: g,
   onInput: H,
   disabled: L,
   "aria-label": C,
   ...j
 }, _) {
-  const w = T(), N = p ?? (h ? w : void 0), q = String(f ?? "").length > 0, [U, W] = Z(
+  const w = T(), k = p ?? (g ? w : void 0), q = String(f ?? "").length > 0, [A, U] = Z(
     () => String(y ?? "").length > 0
-  ), z = f !== void 0 ? q : U, S = /* @__PURE__ */ t(
+  ), W = f !== void 0 ? q : A, S = /* @__PURE__ */ t(
     "input",
     {
       ...j,
       ref: _,
-      id: N,
+      id: k,
       type: b,
       value: f,
       defaultValue: y,
       disabled: L,
-      "aria-label": h ? void 0 : C,
+      "aria-label": g ? void 0 : C,
       onInput: (R) => {
-        f === void 0 && W(R.currentTarget.value.length > 0), H?.(R);
+        f === void 0 && U(R.currentTarget.value.length > 0), H?.(R);
       },
       className: [m.input, a === "mono" ? m.inputMono : m.inputUi].join(" ")
     }
   );
-  return /* @__PURE__ */ g(
+  return /* @__PURE__ */ h(
     "span",
     {
       className: [
         m.field,
         i === "lg" ? m.sizeLg : m.sizeMd,
-        At[s],
-        h ? m.labelled : "",
-        h && z ? m.floating : "",
+        zt[s],
+        g ? m.labelled : "",
+        g && W ? m.floating : "",
         o && !L || n ? m.insetEnd : "",
-        c
+        l
       ].filter(Boolean).join(" "),
       children: [
-        l ? /* @__PURE__ */ t("span", { className: m.slot, "aria-hidden": !0, children: l }) : null,
-        h ? /* @__PURE__ */ g("span", { className: m.control, children: [
+        c ? /* @__PURE__ */ t("span", { className: m.slot, "aria-hidden": !0, children: c }) : null,
+        g ? /* @__PURE__ */ h("span", { className: m.control, children: [
           S,
-          /* @__PURE__ */ t("label", { className: m.label, htmlFor: N, children: h })
+          /* @__PURE__ */ t("label", { className: m.label, htmlFor: k, children: g })
         ] }) : S,
-        o && !L ? /* @__PURE__ */ t(kt, { surface: s, label: r, hidden: !q, onClear: d }) : null,
+        o && !L ? /* @__PURE__ */ t(Nt, { surface: s, label: r, hidden: !q, onClear: d }) : null,
         n ? /* @__PURE__ */ t("span", { className: m.slot, "aria-hidden": !0, children: n }) : null
       ]
     }
   );
-}), Ut = "_root_xe7xs_3", Wt = "_input_xe7xs_10", zt = "_surfaceWash_xe7xs_27", Ot = "_surfacePanel_xe7xs_31", Kt = "_count_xe7xs_69", M = {
-  root: Ut,
-  input: Wt,
-  surfaceWash: zt,
+}), At = "_root_k3c5z_3", Ut = "_input_k3c5z_10", Wt = "_surfaceWash_k3c5z_27", Ot = "_surfacePanel_k3c5z_31", Kt = "_count_k3c5z_71", M = {
+  root: At,
+  input: Ut,
+  surfaceWash: Wt,
   surfacePanel: Ot,
   count: Kt
 };
@@ -513,35 +513,35 @@ function sn({
   showCount: i = !1,
   className: s,
   id: a,
-  maxLength: l,
+  maxLength: c,
   value: n,
   "aria-describedby": o,
   ...r
 }) {
-  const d = T(), c = a ?? d, p = T(), b = String(n ?? "").length, f = i && l != null, y = [o, f ? p : void 0].filter(Boolean).join(" ") || void 0;
-  return /* @__PURE__ */ g("div", { className: [M.root, s].filter(Boolean).join(" "), children: [
+  const d = T(), l = a ?? d, p = T(), b = String(n ?? "").length, f = i && c != null, y = [o, f ? p : void 0].filter(Boolean).join(" ") || void 0;
+  return /* @__PURE__ */ h("div", { className: [M.root, s].filter(Boolean).join(" "), children: [
     /* @__PURE__ */ t(
       "textarea",
       {
         ...r,
-        id: c,
+        id: l,
         value: n,
-        maxLength: l,
+        maxLength: c,
         "aria-describedby": y,
         className: [M.input, e === "panel" ? M.surfacePanel : M.surfaceWash].join(" ")
       }
     ),
-    f ? /* @__PURE__ */ g("p", { id: p, className: M.count, children: [
+    f ? /* @__PURE__ */ h("p", { id: p, className: M.count, children: [
       b,
       "/",
-      l
+      c
     ] }) : null
   ] });
 }
 export {
   tn as ArmadaLogo,
   Yt as Button,
-  kt as ClearButton,
+  Nt as ClearButton,
   Jt as IconButton,
   D as Spinner,
   en as Text,

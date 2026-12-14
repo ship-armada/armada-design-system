@@ -25,7 +25,13 @@
   box-shadow: none;
 }
 
-.field:has(input:disabled) .input,
+.field:has(input:disabled) .input {
+  color: var(--semantic-color-control-disabled-text);
+  -webkit-text-fill-color: var(--semantic-color-control-disabled-text);
+  opacity: 1;
+  cursor: default;
+}
+
 .field:has(input:disabled) .slot,
 .field:has(input:disabled) .label {
   color: var(--semantic-color-control-disabled-text);
