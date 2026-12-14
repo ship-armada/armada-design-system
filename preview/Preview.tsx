@@ -257,10 +257,12 @@ function LogoStage({
   title,
   id,
   tone,
+  showPair = false,
 }: {
   title: string
   id: string
   tone: "wash" | "panel"
+  showPair?: boolean
 }) {
   return (
     <section className={`stage ${tone}`} aria-labelledby={id}>
@@ -271,14 +273,19 @@ function LogoStage({
             <span className="stateName">{logoTone}</span>
             <div className="logoPair">
               <ArmadaLogo variant="full" tone={logoTone} />
-              <ArmadaLogo variant="full" tone={logoTone} />
-            </div>
-            <div className="logoPair">
-              <ArmadaLogo variant="mark" tone={logoTone} />
               <ArmadaLogo variant="mark" tone={logoTone} />
             </div>
           </div>
         ))}
+        {showPair ? (
+          <div className="state">
+            <span className="stateName">Two on one page</span>
+            <div className="logoPair">
+              <ArmadaLogo variant="mark" tone="gem" />
+              <ArmadaLogo variant="mark" tone="gem" />
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   )
@@ -375,7 +382,7 @@ export function Preview() {
         <div className="bar">
           <h2 id="logo">ArmadaLogo</h2>
         </div>
-        <LogoStage title="Page (wash in light, solid in dark)" id="logo-page" tone="wash" />
+        <LogoStage title="Page (wash in light, solid in dark)" id="logo-page" tone="wash" showPair />
         <LogoStage title="Panel" id="logo-panel" tone="panel" />
       </section>
     </>
