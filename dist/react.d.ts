@@ -1,9 +1,11 @@
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
+import { InputHTMLAttributes } from 'react';
 import { JSX } from 'react';
 import { ReactNode } from 'react';
 import { RefAttributes } from 'react';
+import { TextareaHTMLAttributes } from 'react';
 
 export declare function ArmadaLogo({ variant, tone, size, className, decorative, }: ArmadaLogoProps): JSX.Element;
 
@@ -111,6 +113,36 @@ export declare type SpinnerVariant = "sweep" | "static";
 
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
+
+export declare function TextArea({ surface, showCount, className, id, maxLength, value, ...textareaProps }: TextAreaProps): JSX.Element;
+
+export declare interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
+    surface?: TextAreaSurface;
+    showCount?: boolean;
+    className?: string;
+}
+
+export declare type TextAreaSurface = 'frostRaised' | 'hover';
+
+export declare const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes<HTMLInputElement>>;
+
+export declare interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> {
+    size?: TextFieldSize;
+    surface?: TextFieldSurface;
+    valueFont?: TextFieldValueFont;
+    leading?: ReactNode;
+    trailing?: ReactNode;
+    clearable?: boolean;
+    clearAriaLabel?: string;
+    onClear?: () => void;
+    className?: string;
+}
+
+export declare type TextFieldSize = 'md' | 'lg';
+
+export declare type TextFieldSurface = 'frost' | 'raised' | 'frostRaised';
+
+export declare type TextFieldValueFont = 'ui' | 'mono';
 
 export declare interface TextProps extends HTMLAttributes<HTMLElement> {
     variant: TypographyVariant;
