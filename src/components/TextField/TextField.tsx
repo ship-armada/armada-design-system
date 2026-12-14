@@ -1,7 +1,8 @@
 // A single-line field. surface is wash or panel. valueFont is ui or mono.
 // leading and trailing are decorative only (aria-hidden). Put interactive controls outside the field.
+// label is optional and only on large. It floats when the field is focused or has a value.
 
-import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { ClearButton } from './ClearButton'
 import styles from './TextField.module.css'
 
@@ -9,9 +10,7 @@ export type TextFieldSize = 'md' | 'lg'
 export type TextFieldSurface = 'wash' | 'panel'
 export type TextFieldValueFont = 'ui' | 'mono'
 
-export interface TextFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> {
-  size?: TextFieldSize
+type TextFieldShared = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> & {
   /** Wash is frost-raised. Panel is the raised surface. */
   surface?: TextFieldSurface
   valueFont?: TextFieldValueFont
@@ -24,6 +23,17 @@ export interface TextFieldProps
   onClear?: () => void
   className?: string
 }
+
+export type TextFieldProps =
+  | (TextFieldShared & {
+      size?: TextFieldSize
+      label?: undefined
+    })
+  | (TextFieldShared & {
+      size: 'lg'
+      /** Names the field. Floats while focused or filled. */
+      label: string
+    })
 
 const SURFACE_CLASS: Record<TextFieldSurface, string> = {
   wash: styles.surfaceWash!,
@@ -44,11 +54,38 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     id,
     type = 'text',
     value,
+    defaultValue,
+    label,
+    onInput,
+    'aria-label': ariaLabel,
     ...inputProps
   },
   ref,
 ) {
+  const generatedId = useId()
+  const inputId = id ?? (label ? generatedId : undefined)
   const hasValue = String(value ?? '').length > 0
+  const [uncontrolledFilled, setUncontrolledFilled] = useState(
+    () => String(defaultValue ?? '').length > 0,
+  )
+  const filled = value !== undefined ? hasValue : uncontrolledFilled
+
+  const input = (
+    <input
+      {...inputProps}
+      ref={ref}
+      id={inputId}
+      type={type}
+      value={value}
+      defaultValue={defaultValue}
+      aria-label={label ? undefined : ariaLabel}
+      onInput={(event) => {
+        if (value === undefined) setUncontrolledFilled(event.currentTarget.value.length > 0)
+        onInput?.(event)
+      }}
+      className={[styles.input, valueFont === 'mono' ? styles.inputMono : styles.inputUi].join(' ')}
+    />
+  )
 
   return (
     <span
@@ -56,6 +93,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         styles.field,
         size === 'lg' ? styles.sizeLg : styles.sizeMd,
         SURFACE_CLASS[surface],
+        label ? styles.labelled : '',
+        label && filled ? styles.floating : '',
         className,
       ]
         .filter(Boolean)
@@ -66,14 +105,16 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           {leading}
         </span>
       ) : null}
-      <input
-        {...inputProps}
-        ref={ref}
-        id={id}
-        type={type}
-        value={value}
-        className={[styles.input, valueFont === 'mono' ? styles.inputMono : styles.inputUi].join(' ')}
-      />
+      {label ? (
+        <span className={styles.control}>
+          {input}
+          <label className={styles.label} htmlFor={inputId}>
+            {label}
+          </label>
+        </span>
+      ) : (
+        input
+      )}
       {clearable ? (
         <ClearButton surface={surface} label={clearAriaLabel} hidden={!hasValue} onClear={onClear} />
       ) : null}

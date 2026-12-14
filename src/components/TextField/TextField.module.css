@@ -22,7 +22,8 @@
 }
 
 .sizeLg {
-  height: calc(var(--primitives-spacing-12) + var(--primitives-spacing-2));
+  --field-block-size: calc(var(--primitives-spacing-12) + var(--primitives-spacing-2));
+  height: var(--field-block-size);
   padding: 0 var(--primitives-spacing-5);
 }
 
@@ -104,5 +105,76 @@
   .inputMono,
   .sizeLg .inputMono {
     font-size: calc(var(--primitives-fontSize-lg) * 1px);
+  }
+}
+
+/* Label sits at the small size and scales up to the value size while resting. */
+.labelled {
+  --field-label-rest-scale: calc(
+    (var(--primitives-fontSize-md) * 1px) / var(--semantic-component-field-label-font-size)
+  );
+  --field-label-rest-shift: calc(
+    (var(--field-block-size) / 2) - var(--semantic-component-field-label-padding-top) -
+      (var(--semantic-component-field-label-line-height) / 2)
+  );
+}
+
+.control {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+}
+
+.labelled .input {
+  padding-top: calc(
+    var(--semantic-component-field-label-padding-top) + var(--semantic-component-field-label-line-height)
+  );
+  padding-bottom: var(--semantic-component-field-label-padding-bottom);
+  line-height: var(--semantic-component-field-value-line-height);
+}
+
+.labelled .input::placeholder {
+  color: transparent;
+}
+
+.labelled:focus-within .input::placeholder,
+.labelled.floating .input::placeholder {
+  color: var(--semantic-color-text-muted);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: var(--semantic-component-field-label-padding-top);
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-size: var(--semantic-component-field-label-font-size);
+  font-weight: var(--primitives-fontWeight-regular);
+  line-height: var(--semantic-component-field-label-line-height);
+  color: var(--semantic-color-text-secondary);
+  transform-origin: left center;
+  transform: translateY(var(--field-label-rest-shift)) scale(var(--field-label-rest-scale));
+  transition: transform var(--semantic-motion-duration-base) var(--semantic-motion-ease-out);
+}
+
+.labelled:focus-within .label,
+.floating .label {
+  transform: translateY(0) scale(1);
+}
+
+.labelled:has(input:disabled) .label {
+  color: var(--semantic-color-control-disabled-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    transition: none;
   }
 }

@@ -142,8 +142,16 @@ export declare type TextAreaSurface = 'wash' | 'panel';
 
 export declare const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes<HTMLInputElement>>;
 
-export declare interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> {
+export declare type TextFieldProps = (TextFieldShared & {
     size?: TextFieldSize;
+    label?: undefined;
+}) | (TextFieldShared & {
+    size: 'lg';
+    /** Names the field. Floats while focused or filled. */
+    label: string;
+});
+
+declare type TextFieldShared = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> & {
     /** Wash is frost-raised. Panel is the raised surface. */
     surface?: TextFieldSurface;
     valueFont?: TextFieldValueFont;
@@ -155,7 +163,7 @@ export declare interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInp
     clearAriaLabel?: string;
     onClear?: () => void;
     className?: string;
-}
+};
 
 export declare type TextFieldSize = 'md' | 'lg';
 
