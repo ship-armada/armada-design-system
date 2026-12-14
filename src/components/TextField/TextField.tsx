@@ -95,6 +95,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         SURFACE_CLASS[surface],
         label ? styles.labelled : '',
         label && filled ? styles.floating : '',
+        clearable || trailing ? styles.insetEnd : '',
         className,
       ]
         .filter(Boolean)

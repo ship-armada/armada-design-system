@@ -27,6 +27,19 @@
   padding: 0 var(--primitives-spacing-5);
 }
 
+/* The clear control is wider than its glyph. Pull the end padding in by half that difference so the glyph matches the leading icon. */
+.sizeMd.insetEnd {
+  padding-right: calc(
+    var(--primitives-spacing-4) - (var(--primitives-spacing-8) - var(--primitives-spacing-4)) / 2
+  );
+}
+
+.sizeLg.insetEnd {
+  padding-right: calc(
+    var(--primitives-spacing-5) - (var(--primitives-spacing-8) - var(--primitives-spacing-4)) / 2
+  );
+}
+
 .surfaceWash {
   background: var(--semantic-component-field-bg-wash);
 }
