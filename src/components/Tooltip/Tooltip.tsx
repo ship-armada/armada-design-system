@@ -1,6 +1,6 @@
-// ABOUTME: Hover/focus tooltip with centered, rich, and action variants.
-// ABOUTME: Ported from the armada-app design mockup.
-import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement } from 'react'
+// A tip on a control. Centered is one line, rich is a short explanation, action is a label.
+// Fine pointers open on hover. Coarse pointers toggle on tap. Escape closes.
+import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactElement, type ReactNode } from 'react'
 import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react'
 import { useFineHover } from '../../hooks/useFineHover'
 import styles from './Tooltip.module.css'
@@ -11,7 +11,7 @@ const TOOLTIP_GAP_PX = 8
 interface TooltipSimpleProps {
   variant: 'centered'
   content: string
-  children: React.ReactNode
+  children: ReactNode
   /** Announce content changes. Used when the tip is also the action confirmation. */
   announce?: boolean
   /** When set, the tip is shown exactly while this is true. */
@@ -23,13 +23,17 @@ interface TooltipRichProps {
   title: string
   description?: string
   bullets?: string[]
-  children: React.ReactNode
+  children: ReactNode
+  /** When set, the tip is shown exactly while this is true. */
+  open?: boolean
 }
 
 interface TooltipActionProps {
   variant: 'action'
   content: string
-  children: React.ReactNode
+  children: ReactNode
+  /** When set, the tip is shown exactly while this is true. */
+  open?: boolean
 }
 
 type TooltipProps = TooltipSimpleProps | TooltipRichProps | TooltipActionProps
@@ -39,7 +43,7 @@ export default function Tooltip(props: TooltipProps) {
   const triggerRef = useRef<HTMLDivElement | null>(null)
   const isAction = props.variant === 'action'
   const announce = props.variant === 'centered' && props.announce
-  const controlledOpen = props.variant === 'centered' && props.open !== undefined
+  const controlledOpen = props.open !== undefined
   const fineHover = useFineHover()
   const [uncontrolledVisible, setUncontrolledVisible] = useState(false)
   const visible = controlledOpen ? Boolean(props.open) : uncontrolledVisible
@@ -70,7 +74,7 @@ export default function Tooltip(props: TooltipProps) {
 
   const [side, align = 'center'] = resolvedPlacement.split('-')
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape') {
       setUncontrolledVisible(false)
       triggerRef.current?.focus()
@@ -156,7 +160,7 @@ export default function Tooltip(props: TooltipProps) {
  * The trigger (the tooltip's one child, usually a button) is what a screen reader focuses, so it carries `aria-describedby`
  * — on the wrapper the description never reached it. Merged with any description the trigger already has.
  */
-function describedByTip(children: React.ReactNode, tipId: string | undefined): React.ReactNode {
+function describedByTip(children: ReactNode, tipId: string | undefined): ReactNode {
   if (!isValidElement(children)) return children
   const trigger = children as ReactElement<{ 'aria-describedby'?: string }>
   const describedBy = [trigger.props['aria-describedby'], tipId].filter(Boolean).join(' ')

@@ -1,18 +1,25 @@
-/* ABOUTME: Styles for the Tooltip — base chrome plus centered, rich, and action variants. */
-/* ABOUTME: Ported from the armada-app design mockup. */
+/* A tip on a control: centered, rich, or action. */
+/* Light is an ink bubble. Dark is a raised grey bubble. Colour, type, and motion come from tokens. */
+
 .wrapper {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
 
-/* ── Tooltip base ── */
+.wrapper:focus-within {
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
 .tooltip {
   position: absolute;
-  z-index: 100;
+  z-index: var(--semantic-zIndex-tooltip);
   padding: var(--primitives-spacing-5);
-  background: var(--semantic-color-surface-tooltip);
-  border: 1px solid var(--semantic-color-border-default);
+  background: var(--semantic-color-tooltip-bg);
+  color: var(--semantic-color-tooltip-text);
+  border-style: solid;
+  border-width: calc(var(--primitives-borderWidth-default) * 1px);
+  border-color: var(--semantic-color-tooltip-border);
   border-radius: calc(var(--semantic-borderRadius-item) * 1px);
   box-shadow:
     0 var(--primitives-spacing-1) var(--primitives-spacing-2)
@@ -23,9 +30,9 @@
   white-space: normal;
 }
 
-/* Same entrance as the balance portion menu: fade in and rise 4px. `translate` stays off Floating UI's `transform`. */
+/* Fade in and rise. translate stays off Floating UI's transform. */
 .enter {
-  animation: tooltipIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: tooltipIn var(--semantic-motion-duration-enter) var(--semantic-motion-ease-out);
 }
 
 @keyframes tooltipIn {
@@ -41,27 +48,30 @@
   }
 }
 
-/* ── Centered variant — compact copy tooltips (matches action tooltip chrome) ── */
 .centered {
   width: max-content;
   max-width: calc(var(--primitives-spacing-20) * 3);
   padding: var(--primitives-spacing-2) var(--primitives-spacing-3);
   text-align: center;
-  background: var(--semantic-color-surface-tooltip);
-  border: 1px solid var(--semantic-color-border-default);
+  background: var(--semantic-color-tooltip-bg);
+  border-style: solid;
+  border-width: calc(var(--primitives-borderWidth-default) * 1px);
+  border-color: var(--semantic-color-tooltip-border);
 }
 
 .centeredText {
-  composes: bodySm from '../../styles/typographyComposites.module.css';
-  color: var(--semantic-color-text-primary);
   margin: 0;
-  line-height: var(--primitives-lineHeight-normal);
+  font-family: var(--semantic-typography-ui-body-sm-font-family);
+  font-weight: var(--semantic-typography-ui-body-sm-font-weight);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  line-height: var(--semantic-typography-ui-body-sm-line-height);
+  letter-spacing: var(--semantic-typography-ui-body-sm-letter-spacing);
+  color: var(--semantic-color-tooltip-text);
   white-space: pre-line;
 }
 
-/* ── Rich variant ── */
 .rich {
-  width: 260px;
+  width: var(--semantic-size-tooltip-rich-width);
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -69,20 +79,20 @@
 }
 
 .title {
-  font-family: var(--primitives-fontFamily-ui);
-  font-size: calc(var(--primitives-fontSize-base) * 1px);
-  font-weight: var(--primitives-fontWeight-medium);
-  color: var(--semantic-color-text-primary);
   margin: 0;
+  font-family: var(--primitives-fontFamily-ui);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  font-weight: var(--primitives-fontWeight-medium);
+  color: var(--semantic-color-tooltip-text);
 }
 
 .description {
-  font-family: var(--primitives-fontFamily-ui);
-  font-size: calc(var(--primitives-fontSize-base) * 1px);
-  font-weight: var(--primitives-fontWeight-regular);
-  color: var(--semantic-color-text-muted);
   margin: 0;
-  line-height: 1.5;
+  font-family: var(--primitives-fontFamily-ui);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  font-weight: var(--primitives-fontWeight-regular);
+  line-height: var(--primitives-lineHeight-normal);
+  color: var(--semantic-color-tooltip-text-secondary);
 }
 
 .bulletList {
@@ -101,23 +111,22 @@
 }
 
 .bulletDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 9999px;
-  background: var(--semantic-color-text-primary);
+  width: var(--primitives-spacing-1);
+  height: var(--primitives-spacing-1);
+  border-radius: calc(var(--primitives-borderRadius-full) * 1px);
+  background: var(--semantic-color-tooltip-text);
   flex-shrink: 0;
-  margin-top: 7px;
+  margin-top: var(--primitives-spacing-2);
 }
 
 .bulletText {
   font-family: var(--primitives-fontFamily-ui);
-  font-size: calc(var(--primitives-fontSize-base) * 1px);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
   font-weight: var(--primitives-fontWeight-regular);
-  color: var(--semantic-color-text-muted);
-  line-height: 1.5;
+  line-height: var(--primitives-lineHeight-normal);
+  color: var(--semantic-color-tooltip-text-secondary);
 }
 
-/* ── Action label (balance card icon buttons) ── */
 .action {
   display: inline-flex;
   flex-direction: row;
@@ -127,10 +136,11 @@
   width: max-content;
   height: calc(var(--primitives-spacing-5) + var(--primitives-spacing-3) - var(--primitives-spacing-1) * 0.5);
   padding: 0 var(--primitives-spacing-4);
-  background: var(--semantic-color-surface-tooltip);
-  border: 1px solid var(--semantic-color-border-default);
+  background: var(--semantic-color-tooltip-bg);
+  border-style: solid;
+  border-width: calc(var(--primitives-borderWidth-default) * 1px);
+  border-color: var(--semantic-color-tooltip-border);
   border-radius: calc(var(--semantic-borderRadius-item) * 1px);
-  opacity: 1;
 }
 
 .actionText {
@@ -140,7 +150,7 @@
   font-size: var(--semantic-typography-ui-label-md-font-size);
   line-height: var(--primitives-spacing-4);
   letter-spacing: var(--semantic-typography-ui-label-md-letter-spacing);
-  color: var(--semantic-color-text-primary);
+  color: var(--semantic-color-tooltip-text);
   white-space: nowrap;
 }
 
@@ -201,33 +211,8 @@
   bottom: var(--primitives-spacing-3);
 }
 
-/* Light-mode trial: ink bubble, light type. The amount warning stays on the light surface. */
-:global([data-theme='light']) .tooltip[role='tooltip'] {
-  background: var(--semantic-component-button-ink-bg);
-  border-color: color-mix(in srgb, var(--semantic-component-button-ink-text) 14%, transparent);
-  color: var(--semantic-component-button-ink-text);
-}
-
-:global([data-theme='light']) .tooltip[role='tooltip'] :is(.centeredText, .title, .actionText) {
-  color: var(--semantic-component-button-ink-text);
-}
-
-:global([data-theme='light']) .tooltip[role='tooltip'] :is(.description, .bulletText) {
-  color: color-mix(in srgb, var(--semantic-component-button-ink-text) 72%, transparent);
-}
-
-:global([data-theme='light']) .tooltip[role='tooltip'] .bulletDot {
-  background: var(--semantic-component-button-ink-text);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .enter {
     animation: none;
   }
-}
-
-.wrapper:focus-visible {
-  outline: 2px solid var(--semantic-color-brand-lavender);
-  outline-offset: 2px;
-  border-radius: 2px;
 }

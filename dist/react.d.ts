@@ -130,7 +130,9 @@ export declare function Tooltip(props: TooltipProps): JSX.Element;
 declare interface TooltipActionProps {
     variant: 'action';
     content: string;
-    children: React.ReactNode;
+    children: ReactNode;
+    /** When set, the tip is shown exactly while this is true. */
+    open?: boolean;
 }
 
 declare type TooltipProps = TooltipSimpleProps | TooltipRichProps | TooltipActionProps;
@@ -140,13 +142,15 @@ declare interface TooltipRichProps {
     title: string;
     description?: string;
     bullets?: string[];
-    children: React.ReactNode;
+    children: ReactNode;
+    /** When set, the tip is shown exactly while this is true. */
+    open?: boolean;
 }
 
 declare interface TooltipSimpleProps {
     variant: 'centered';
     content: string;
-    children: React.ReactNode;
+    children: ReactNode;
     /** Announce content changes. Used when the tip is also the action confirmation. */
     announce?: boolean;
     /** When set, the tip is shown exactly while this is true. */
