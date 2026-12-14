@@ -8,10 +8,10 @@
 }
 
 .deep {
-  --logo-stop-start: var(--semantic-color-brand-deep);
-  --logo-stop-mid: var(--semantic-color-brand-deep);
-  --logo-stop-end: var(--semantic-color-brand-deep);
-  --logo-wordmark: var(--semantic-color-brand-deep);
+  --logo-stop-start: var(--semantic-color-logo-deep);
+  --logo-stop-mid: var(--semantic-color-logo-deep);
+  --logo-stop-end: var(--semantic-color-logo-deep);
+  --logo-wordmark: var(--semantic-color-logo-deep);
 }
 
 .current {

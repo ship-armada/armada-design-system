@@ -703,6 +703,14 @@
           "website"
         ]
       },
+      "--semantic-color-logo-deep": {
+        "value": "var(--semantic-color-text-primary)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"deep\" on ArmadaLogo reads this; deep in light, light in dark."
+      },
       "--semantic-color-logo-auto-start": {
         "value": "var(--semantic-color-gradient-sunrise-start)",
         "products": [
@@ -2519,6 +2527,14 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-color-logo-deep": {
+        "value": "var(--semantic-color-brand-deep)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "tone=\"deep\" on ArmadaLogo reads this; deep in light, light in dark."
       },
       "--semantic-color-logo-auto-start": {
         "value": "var(--semantic-color-brand-deep)",
