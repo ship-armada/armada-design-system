@@ -1,5 +1,4 @@
-// ABOUTME: Barrel for the TextField primitive.
-// ABOUTME: Ported from the armada-app design mockup.
+// TextField and the clear control that sits inside it.
 
 export { TextField } from './TextField'
 export type {
@@ -8,3 +7,5 @@ export type {
   TextFieldSurface,
   TextFieldValueFont,
 } from './TextField'
+export { ClearButton } from './ClearButton'
+export type { ClearButtonProps, ClearButtonSurface } from './ClearButton'

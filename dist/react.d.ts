@@ -1,3 +1,4 @@
+import { ButtonHTMLAttributes } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
@@ -56,6 +57,20 @@ export declare type ButtonSize = 'sm' | 'md' | 'lg';
 export declare type ButtonSurface = 'wash' | 'panel';
 
 export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
+
+export declare function ClearButton({ surface, label, hidden, onClear, onMouseDown, onClick, className, disabled, ...props }: ClearButtonProps): JSX.Element;
+
+export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> {
+    /** Wash hovers with frost. Panel hovers with the surface hover fill. */
+    surface?: ClearButtonSurface;
+    /** Accessible name. */
+    label?: string;
+    /** Empty field: hidden and removed from the tab order. */
+    hidden?: boolean;
+    onClear?: () => void;
+}
+
+export declare type ClearButtonSurface = 'wash' | 'panel';
 
 export declare const IconButton: ForwardRefExoticComponent<IconButtonProps & RefAttributes<HTMLButtonElement>>;
 
@@ -128,9 +143,12 @@ export declare const TextField: ForwardRefExoticComponent<TextFieldProps & RefAt
 
 export declare interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> {
     size?: TextFieldSize;
+    /** Wash is frost-raised. Panel is the raised surface. */
     surface?: TextFieldSurface;
     valueFont?: TextFieldValueFont;
+    /** Decorative. Hidden from assistive technology. */
     leading?: ReactNode;
+    /** Decorative. Hidden from assistive technology. */
     trailing?: ReactNode;
     clearable?: boolean;
     clearAriaLabel?: string;
@@ -140,7 +158,7 @@ export declare interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInp
 
 export declare type TextFieldSize = 'md' | 'lg';
 
-export declare type TextFieldSurface = 'frost' | 'raised' | 'frostRaised';
+export declare type TextFieldSurface = 'wash' | 'panel';
 
 export declare type TextFieldValueFont = 'ui' | 'mono';
 

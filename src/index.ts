@@ -9,7 +9,14 @@ export type { TextProps, TextTone, TypographyVariant } from "./components/Text"
 export { ArmadaLogo } from "./components/ArmadaLogo"
 export type { ArmadaLogoProps, ArmadaLogoVariant, ArmadaLogoTone } from "./components/ArmadaLogo"
 export { default as Tooltip } from "./components/Tooltip/Tooltip"
-export { TextField } from "./components/TextField"
-export type { TextFieldProps, TextFieldSize, TextFieldSurface, TextFieldValueFont } from "./components/TextField"
+export { TextField, ClearButton } from "./components/TextField"
+export type {
+  TextFieldProps,
+  TextFieldSize,
+  TextFieldSurface,
+  TextFieldValueFont,
+  ClearButtonProps,
+  ClearButtonSurface,
+} from "./components/TextField"
 export { TextArea } from "./components/TextArea"
 export type { TextAreaProps, TextAreaSurface } from "./components/TextArea"

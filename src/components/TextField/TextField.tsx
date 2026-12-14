@@ -1,20 +1,23 @@
-// ABOUTME: Shared text input chrome — frost/raised surfaces, optional leading/trailing slots + clear.
-// ABOUTME: Ported from the armada-app design mockup; presentational only (labels live with callers).
+// A single-line field. surface is wash or panel. valueFont is ui or mono.
+// leading and trailing are decorative only (aria-hidden). Put interactive controls outside the field.
 
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
-import { XMarkIcon } from '@heroicons/react/24/outline'
+import { ClearButton } from './ClearButton'
 import styles from './TextField.module.css'
 
 export type TextFieldSize = 'md' | 'lg'
-export type TextFieldSurface = 'frost' | 'raised' | 'frostRaised'
+export type TextFieldSurface = 'wash' | 'panel'
 export type TextFieldValueFont = 'ui' | 'mono'
 
 export interface TextFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'className'> {
   size?: TextFieldSize
+  /** Wash is frost-raised. Panel is the raised surface. */
   surface?: TextFieldSurface
   valueFont?: TextFieldValueFont
+  /** Decorative. Hidden from assistive technology. */
   leading?: ReactNode
+  /** Decorative. Hidden from assistive technology. */
   trailing?: ReactNode
   clearable?: boolean
   clearAriaLabel?: string
@@ -23,15 +26,14 @@ export interface TextFieldProps
 }
 
 const SURFACE_CLASS: Record<TextFieldSurface, string> = {
-  frost: styles.surfaceFrost!,
-  raised: styles.surfaceRaised!,
-  frostRaised: styles.surfaceFrostRaised!,
+  wash: styles.surfaceWash!,
+  panel: styles.surfacePanel!,
 }
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
   {
     size = 'md',
-    surface = 'raised',
+    surface = 'wash',
     valueFont = 'ui',
     leading,
     trailing,
@@ -73,18 +75,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         className={[styles.input, valueFont === 'mono' ? styles.inputMono : styles.inputUi].join(' ')}
       />
       {clearable ? (
-        <button
-          type="button"
-          className={[styles.clearButton, !hasValue ? styles.clearButtonHidden : ''].filter(Boolean).join(' ')}
-          aria-label={clearAriaLabel}
-          aria-hidden={!hasValue}
-          tabIndex={hasValue ? 0 : -1}
-          disabled={!hasValue}
-          onMouseDown={(event) => event.preventDefault()}
-          onClick={() => onClear?.()}
-        >
-          <XMarkIcon className={styles.clearIcon} strokeWidth={2} aria-hidden />
-        </button>
+        <ClearButton surface={surface} label={clearAriaLabel} hidden={!hasValue} onClear={onClear} />
       ) : null}
       {trailing ? (
         <span className={styles.slot} aria-hidden>
