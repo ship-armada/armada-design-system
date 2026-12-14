@@ -18,7 +18,7 @@
   overflow: auto;
   field-sizing: fixed;
   font-family: var(--primitives-fontFamily-ui), sans-serif;
-  font-size: calc(var(--primitives-fontSize-base) * 1px);
+  font-size: calc(var(--primitives-fontSize-md) * 1px);
   font-weight: var(--primitives-fontWeight-regular);
   line-height: var(--primitives-lineHeight-normal);
   color: var(--semantic-color-text-primary);
@@ -43,6 +43,13 @@
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
+}
+
+/* fontSize-lg below this width, so iOS does not zoom the field. No breakpoint token exists. */
+@media (max-width: 479px) {
+  .input {
+    font-size: calc(var(--primitives-fontSize-lg) * 1px);
+  }
 }
 
 .count {

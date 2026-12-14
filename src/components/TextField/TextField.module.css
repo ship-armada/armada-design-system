@@ -73,20 +73,19 @@
 
 .inputUi {
   font-family: var(--primitives-fontFamily-ui), sans-serif;
-  font-size: calc(var(--primitives-fontSize-sm) * 1px);
+  font-size: calc(var(--primitives-fontSize-md) * 1px);
   font-weight: var(--primitives-fontWeight-regular);
   line-height: var(--primitives-spacing-5);
 }
 
 .inputMono {
   font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
-  font-size: calc(var(--primitives-fontSize-sm) * 1px);
+  font-size: calc(var(--primitives-fontSize-md) * 1px);
   font-weight: var(--primitives-fontWeight-regular);
   line-height: var(--primitives-spacing-5);
 }
 
 .sizeLg .inputMono {
-  font-size: calc(var(--primitives-fontSize-base) * 1px);
   font-weight: var(--primitives-fontWeight-medium);
   letter-spacing: var(--primitives-letterSpacing-normal);
 }
@@ -99,7 +98,7 @@
   line-height: inherit;
 }
 
-/* 16px type below this width, so iOS does not zoom the field. No breakpoint token exists. */
+/* fontSize-lg below this width, so iOS does not zoom the field. No breakpoint token exists. */
 @media (max-width: 479px) {
   .inputUi,
   .inputMono,
