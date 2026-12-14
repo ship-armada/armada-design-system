@@ -414,7 +414,8 @@ function FieldStage({
   const surface = tone
   const [clearableMd, setClearableMd] = useState("armada.eth")
   const [clearableLg, setClearableLg] = useState("0xabc")
-  const [labelledClear, setLabelledClear] = useState("armada.eth")
+  const recipientAddress = "0zk1qyqszq…qszqgpqy"
+  const [labelledClear, setLabelledClear] = useState(recipientAddress)
   const [note, setNote] = useState("Pay the invoice")
 
   return (
@@ -441,7 +442,7 @@ function FieldStage({
             id={`${id}-md-leading`}
             size="md"
             surface={surface}
-            placeholder="Search"
+            placeholder="Search address, amount or tx hash"
             leading={<MagnifyingGlassIcon />}
           />
         </div>
@@ -498,7 +499,7 @@ function FieldStage({
             id={`${id}-lg-leading`}
             size="lg"
             surface={surface}
-            placeholder="Search"
+            placeholder="Search address, amount or tx hash"
             leading={<MagnifyingGlassIcon />}
           />
         </div>
@@ -529,14 +530,22 @@ function FieldStage({
             size="lg"
             surface={surface}
             label="Recipient"
-            defaultValue="Unavailable"
+            placeholder="0zk… or 0x… address"
+            defaultValue={recipientAddress}
+            valueFont="mono"
             disabled
           />
         </div>
         <p className="fieldNote">Click a field to see focus.</p>
         <div className="fieldExample">
           <span className="stateName">Large with label, empty</span>
-          <TextField id={`${id}-label-empty`} size="lg" surface={surface} label="Recipient" placeholder="Name" />
+          <TextField
+            id={`${id}-label-empty`}
+            size="lg"
+            surface={surface}
+            label="Recipient"
+            placeholder="0zk… or 0x… address"
+          />
         </div>
         <div className="fieldExample">
           <span className="stateName">Large with label, filled</span>
@@ -545,6 +554,7 @@ function FieldStage({
             size="lg"
             surface={surface}
             label="Amount"
+            placeholder="0.00"
             defaultValue="128.00"
           />
         </div>
@@ -554,8 +564,8 @@ function FieldStage({
             id={`${id}-label-leading`}
             size="lg"
             surface={surface}
-            label="Search"
-            placeholder="Name"
+            label="Recipient"
+            placeholder="0zk… or 0x… address"
             leading={<MagnifyingGlassIcon />}
           />
         </div>
@@ -565,8 +575,9 @@ function FieldStage({
             id={`${id}-label-clear`}
             size="lg"
             surface={surface}
-            label="Address"
-            placeholder="Name"
+            label="Recipient"
+            placeholder="0zk… or 0x… address"
+            valueFont="mono"
             value={labelledClear}
             onChange={(event) => setLabelledClear(event.target.value)}
             clearable
@@ -579,24 +590,26 @@ function FieldStage({
             id={`${id}-label-disabled`}
             size="lg"
             surface={surface}
-            label="Recipient"
-            defaultValue="Unavailable"
+            label="Amount"
+            placeholder="0.00"
+            defaultValue="128.00"
             disabled
           />
         </div>
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-area`}>
-            Text area
+            Note
           </label>
-          <TextArea id={`${id}-area`} surface={surface} placeholder="Note" />
+          <TextArea id={`${id}-area`} surface={surface} placeholder="What's it for?" />
         </div>
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-area-count`}>
-            Text area with count
+            Note with count
           </label>
           <TextArea
             id={`${id}-area-count`}
             surface={surface}
+            placeholder="What's it for?"
             value={note}
             onChange={(event) => setNote(event.target.value)}
             showCount
