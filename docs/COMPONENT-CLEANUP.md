@@ -65,8 +65,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Light tooltips are ink, dark tooltips are raised grey** | `tooltip-bg` is `brand-ink` in light and a raised grey mix in dark. Text, secondary text, and the border are the tooltip tokens. Do not use button-ink tokens |
 | [x] **Text gets `tone`: primary / secondary / muted** | Replaces ~30 colour overrides. Text uses `text-primary`, `text-secondary`, and `text-muted` |
 | [x] **Logo `tone="auto"`:** gem on dark, deep on light | Removes the double-logo trick. Gradient stops from tokens, not hex. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark` |
-| **One focus style for all controls:** 2px outline outside, shared tokens | TextField drops its 1px inset line |
-| **TextField and TextArea go into the package** with `surface: wash \| panel` | Drop unused `frost` and `hover` surfaces |
+| [x] **One focus style for all controls:** 2px outline outside, shared tokens | TextField and TextArea use `box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus)`. The 1px inset line is gone |
+| [x] **TextField and TextArea go into the package** with `surface: wash \| panel` | `frost` and `frostRaised` are `wash`. `raised` is `panel`. The unused `hover` surface is gone |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope
@@ -75,7 +75,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 - **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
-- **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects.
+- **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects. SendRecipientStep uses ClearButton instead of TextField's CSS when the app connects.
 - **Hooks move with components:** useFineHover, useBodyScrollLock (shared scroll lock), useEscapeKey, useFocusTrap, useRestoreFocus, useNestedDialogCount, useNudgeShake.
 - **Dependency:** `@floating-ui/react` (Tooltip).
 - **Reference component:** ModalShell (full reduced-motion support, brand tokens for its gradient).
@@ -84,11 +84,11 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 | Component | Issue | Fix |
 |---|---|---|
-| TextField | md radius is `spacing-5 / 2`; lg uses `borderRadius-xl` | One radius token per size |
-| TextField | Slots always `aria-hidden` | Keep slots decorative (document it) or drop `aria-hidden` on `trailing` |
-| TextField | Clear button: hover not mouse-only, raw 0.15s, `surface-hover` / `surface-raised` | Mouse-only hover, motion token, fill from the surface model |
-| TextArea | Character count not linked (`aria-describedby`) | Link it |
-| Both | Product-specific comments | Neutral comments |
+| [x] TextField | md radius is `spacing-5 / 2`; lg uses `borderRadius-xl` | One radius: `field-radius` (`borderRadius-xl`) for md and lg |
+| [x] TextField | Slots always `aria-hidden` | Kept decorative (`aria-hidden`). Interactive controls go outside the field |
+| [x] TextField | Clear button: hover not mouse-only, raw 0.15s, `surface-hover` / `surface-raised` | ClearButton: transparent at rest, mouse-only hover, `motion-duration-base`, `frost-hover` on wash and `surface-hover` on panel |
+| [x] TextArea | Character count not linked (`aria-describedby`) | Linked with a generated id |
+| [x] Both | Product-specific comments | Neutral comments |
 
 ## Real bugs (older copy; re-check)
 
@@ -119,7 +119,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ### Not done, and why
 
-- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, and `Tooltip.module.css`. Same consumption as the app.
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, and `TextArea.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type uses the same `* 1px`.
 - Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.

@@ -72,6 +72,18 @@ Tooltip triggers must be focusable controls; the tooltip draws no focus ring of 
 
 Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button.
 
+## TextField
+
+A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). In the app, `frostRaised` and `frost` are `wash`, and `raised` is `panel`. Both sizes use `field-radius`. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton.
+
+## ClearButton
+
+Clears a field without moving focus out of it. `surface` is `wash` or `panel` (default `wash`). Rest is transparent. Hover is mouse-only: `frost-hover` on wash, `surface-hover` on panel. Colour motion is `motion-duration-base`. `hidden` hides it and removes it from the tab order. `label` is the accessible name (default `Clear`). `onClear` runs the clear. SendRecipientStep uses this instead of TextField's CSS when the app connects.
+
+## TextArea
+
+A multiline field. `surface` is `wash` or `panel` (default `wash`). Wash and panel use the same fills as TextField. In the app, `frostRaised` is `wash`. The unused `hover` surface is gone. Radius and focus match TextField. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
+
 ## Spinner
 
 A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. The component is `aria-hidden`.

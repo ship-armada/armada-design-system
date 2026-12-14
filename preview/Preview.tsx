@@ -3,11 +3,12 @@ import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
   ClipboardDocumentIcon,
+  MagnifyingGlassIcon,
   PaperAirplaneIcon,
   PlusIcon,
   ShieldCheckIcon,
 } from "@heroicons/react/24/outline"
-import { ArmadaLogo, Button, IconButton, Spinner, Text, Tooltip } from "../dist/react.js"
+import { ArmadaLogo, Button, IconButton, Spinner, Text, TextArea, TextField, Tooltip } from "../dist/react.js"
 import type {
   ArmadaLogoTone,
   ButtonSize,
@@ -401,6 +402,146 @@ function TooltipStage({
   )
 }
 
+function FieldStage({
+  title,
+  id,
+  tone,
+  focusExample,
+}: {
+  title: string
+  id: string
+  tone: "wash" | "panel"
+  focusExample?: boolean
+}) {
+  const surface = tone
+  const [clearableMd, setClearableMd] = useState("armada.eth")
+  const [clearableLg, setClearableLg] = useState("0xabc")
+  const [note, setNote] = useState("Pay the invoice")
+
+  return (
+    <section className={`stage ${tone}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="fields">
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-empty`}>
+            Medium empty
+          </label>
+          <TextField id={`${id}-md-empty`} size="md" surface={surface} placeholder="Amount" />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-filled`}>
+            Medium filled
+          </label>
+          <TextField id={`${id}-md-filled`} size="md" surface={surface} defaultValue="128.00" />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-leading`}>
+            Medium leading icon
+          </label>
+          <TextField
+            id={`${id}-md-leading`}
+            size="md"
+            surface={surface}
+            placeholder="Search"
+            leading={<MagnifyingGlassIcon />}
+          />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-clear`}>
+            Medium clearable
+          </label>
+          <TextField
+            id={`${id}-md-clear`}
+            size="md"
+            surface={surface}
+            value={clearableMd}
+            onChange={(event) => setClearableMd(event.target.value)}
+            clearable
+            onClear={() => setClearableMd("")}
+          />
+        </div>
+        {focusExample ? (
+          <div className="fieldExample">
+            <label className="stateName" htmlFor={`${id}-focused`}>
+              Focused
+            </label>
+            <TextField id={`${id}-focused`} size="md" surface={surface} defaultValue="Focused" autoFocus />
+          </div>
+        ) : null}
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-md-disabled`}>
+            Medium disabled
+          </label>
+          <TextField id={`${id}-md-disabled`} size="md" surface={surface} defaultValue="Unavailable" disabled />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-lg-empty`}>
+            Large empty
+          </label>
+          <TextField id={`${id}-lg-empty`} size="lg" surface={surface} placeholder="Amount" />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-lg-filled`}>
+            Large filled
+          </label>
+          <TextField id={`${id}-lg-filled`} size="lg" surface={surface} defaultValue="128.00" />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-lg-leading`}>
+            Large leading icon
+          </label>
+          <TextField
+            id={`${id}-lg-leading`}
+            size="lg"
+            surface={surface}
+            placeholder="Search"
+            leading={<MagnifyingGlassIcon />}
+          />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-lg-clear`}>
+            Large clearable
+          </label>
+          <TextField
+            id={`${id}-lg-clear`}
+            size="lg"
+            surface={surface}
+            value={clearableLg}
+            onChange={(event) => setClearableLg(event.target.value)}
+            clearable
+            onClear={() => setClearableLg("")}
+          />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-lg-disabled`}>
+            Large disabled
+          </label>
+          <TextField id={`${id}-lg-disabled`} size="lg" surface={surface} defaultValue="Unavailable" disabled />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-area`}>
+            Text area
+          </label>
+          <TextArea id={`${id}-area`} surface={surface} placeholder="Note" />
+        </div>
+        <div className="fieldExample">
+          <label className="stateName" htmlFor={`${id}-area-count`}>
+            Text area with count
+          </label>
+          <TextArea
+            id={`${id}-area-count`}
+            surface={surface}
+            value={note}
+            onChange={(event) => setNote(event.target.value)}
+            showCount
+            maxLength={80}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -463,6 +604,13 @@ export function Preview() {
         </div>
         <TooltipStage title="Page (wash in light, solid in dark)" id="tooltip-page" tone="wash" />
         <TooltipStage title="Panel" id="tooltip-panel" tone="panel" />
+      </section>
+      <section aria-labelledby="fields">
+        <div className="bar">
+          <h2 id="fields">TextField and TextArea</h2>
+        </div>
+        <FieldStage title="Page (wash in light, solid in dark)" id="field-page" tone="wash" focusExample />
+        <FieldStage title="Panel" id="field-panel" tone="panel" />
       </section>
     </>
   )
