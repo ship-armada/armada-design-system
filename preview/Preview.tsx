@@ -343,52 +343,58 @@ function TooltipStage({
     <section className={`stage ${tone}`} aria-labelledby={id}>
       <h3 id={id}>{title}</h3>
       <div className="tooltips">
-        <div className="state">
-          <span className="stateName">Centered</span>
-          <Tooltip variant="centered" content="Copied to clipboard">
-            <Button label="Copy" variant="secondary" surface={surface} />
-          </Tooltip>
+        <div className="tooltipRow">
+          <div className="state">
+            <span className="stateName">Centered</span>
+            <Tooltip variant="centered" content="Copied to clipboard">
+              <Button label="Copy" variant="secondary" surface={surface} />
+            </Tooltip>
+          </div>
+          <div className="state">
+            <span className="stateName">Centered open</span>
+            <Tooltip variant="centered" content="Copied to clipboard" open>
+              <Button label="Copy" variant="secondary" surface={surface} />
+            </Tooltip>
+          </div>
         </div>
-        <div className="state">
-          <span className="stateName">Centered open</span>
-          <Tooltip variant="centered" content="Copied to clipboard" open>
-            <Button label="Copy" variant="secondary" surface={surface} />
-          </Tooltip>
+        <div className="tooltipRow">
+          <div className="state">
+            <span className="stateName">Rich</span>
+            <Tooltip
+              variant="rich"
+              title="Network fee"
+              description="Paid to the relayer."
+              bullets={["Included in the quote", "Same on both chains"]}
+            >
+              <Button label="Fee" variant="secondary" surface={surface} />
+            </Tooltip>
+          </div>
+          <div className="state">
+            <span className="stateName">Rich open</span>
+            <Tooltip
+              variant="rich"
+              title="Network fee"
+              description="Paid to the relayer."
+              bullets={["Included in the quote", "Same on both chains"]}
+              open
+            >
+              <Button label="Fee" variant="secondary" surface={surface} />
+            </Tooltip>
+          </div>
         </div>
-        <div className="state">
-          <span className="stateName">Rich</span>
-          <Tooltip
-            variant="rich"
-            title="Network fee"
-            description="Paid to the relayer."
-            bullets={["Included in the quote", "Same on both chains"]}
-          >
-            <Button label="Fee" variant="secondary" surface={surface} />
-          </Tooltip>
-        </div>
-        <div className="state">
-          <span className="stateName">Rich open</span>
-          <Tooltip
-            variant="rich"
-            title="Network fee"
-            description="Paid to the relayer."
-            bullets={["Included in the quote", "Same on both chains"]}
-            open
-          >
-            <Button label="Fee" variant="secondary" surface={surface} />
-          </Tooltip>
-        </div>
-        <div className="state">
-          <span className="stateName">Action</span>
-          <Tooltip variant="action" content="Shield">
-            <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
-          </Tooltip>
-        </div>
-        <div className="state">
-          <span className="stateName">Action open</span>
-          <Tooltip variant="action" content="Shield" open>
-            <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
-          </Tooltip>
+        <div className="tooltipRow">
+          <div className="state">
+            <span className="stateName">Action</span>
+            <Tooltip variant="action" content="Shield">
+              <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
+            </Tooltip>
+          </div>
+          <div className="state">
+            <span className="stateName">Action open</span>
+            <Tooltip variant="action" content="Shield" open>
+              <IconButton variant="secondary" surface={surface} icon={<ShieldCheckIcon />} aria-label="Shield" />
+            </Tooltip>
+          </div>
         </div>
       </div>
     </section>

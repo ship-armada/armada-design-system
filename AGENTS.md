@@ -68,6 +68,8 @@ The mark, with the wordmark or on its own. ArmadaSymbol is this component at `va
 
 A short explanation on a control. `variant` is `centered`, `rich`, or `action`. `centered` takes `content` (one string), optional `announce` (a polite live region when the text changes), and optional `open` (shown exactly while true). `rich` takes `title`, optional `description`, and optional `bullets`. `action` takes `content`, a short label for an icon button. `open` works on every variant. The child is the trigger, and it carries `aria-describedby` except on `action`. Fine pointers open on hover and focus. Coarse pointers toggle on tap, and a tap outside closes. Escape closes. Light is an ink bubble (`tooltip-bg` is `brand-ink`, text is white). Dark is a raised grey bubble (`tooltip-bg` mixes white into `surface-bg`). Do not use button-ink tokens.
 
+Tooltip triggers must be focusable controls; the tooltip draws no focus ring of its own.
+
 Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button.
 
 ## Spinner

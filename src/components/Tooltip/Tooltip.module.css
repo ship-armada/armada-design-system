@@ -7,10 +7,6 @@
   align-items: center;
 }
 
-.wrapper:focus-within {
-  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
-}
-
 .tooltip {
   position: absolute;
   z-index: var(--semantic-zIndex-tooltip);
