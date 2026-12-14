@@ -1541,6 +1541,42 @@
           "website"
         ]
       },
+      "--semantic-component-field-label-font-size": {
+        "value": "12px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-line-height": {
+        "value": "16px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-value-line-height": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-padding-top": {
+        "value": "11px",
+        "comment": "labelled fields are lg (56px): 11 + 16 (label) + 20 (value) + 9 = 56. Top padding is 2px larger than bottom on purpose (optical balance). Matches Material 3's filled field proportions.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-padding-bottom": {
+        "value": "9px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-button-primary-bg": {
         "value": "var(--semantic-color-brand-action)",
         "products": [
@@ -3439,6 +3475,42 @@
       },
       "--semantic-component-field-bg-panel": {
         "value": "var(--semantic-color-surface-raised)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-font-size": {
+        "value": "12px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-line-height": {
+        "value": "16px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-value-line-height": {
+        "value": "20px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-padding-top": {
+        "value": "11px",
+        "comment": "labelled fields are lg (56px): 11 + 16 (label) + 20 (value) + 9 = 56. Top padding is 2px larger than bottom on purpose (optical balance). Matches Material 3's filled field proportions.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-field-label-padding-bottom": {
+        "value": "9px",
         "products": [
           "app",
           "website"
