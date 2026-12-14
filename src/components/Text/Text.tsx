@@ -2,7 +2,7 @@
 // variant is the type style. as is the element. tone is the colour. className is for layout only.
 
 import type { ElementType, HTMLAttributes } from 'react'
-import { typographyClassName, type TypographyVariant } from '../../../dist/variants'
+import { typographyClassName, type TypographyVariant } from '../../generated/variants'
 import styles from './Text.module.css'
 
 export type { TypographyVariant }

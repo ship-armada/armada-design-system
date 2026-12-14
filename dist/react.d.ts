@@ -130,6 +130,6 @@ declare const TICKS: {
     readonly md: 24;
 };
 
-export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 'display-hero-sm' | 'display-xl' | 'display-lg' | 'display-md' | 'ui-heading-lg' | 'ui-heading-xl' | 'ui-heading-sm' | 'ui-body-lg' | 'ui-body-sm' | 'ui-label-md' | 'ui-label-sm' | 'ui-label-xs' | 'ui-label-tag' | 'ui-button' | 'mono-lg' | 'mono-md' | 'mono-sm' | 'mono-xs' | 'title' | 'body' | 'detail'
+export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 'display-hero-sm' | 'display-xl' | 'display-lg' | 'display-md' | 'ui-heading-lg' | 'ui-heading-xl' | 'ui-heading-sm' | 'ui-body-lg' | 'ui-body-sm' | 'ui-label-md' | 'ui-label-sm' | 'ui-label-xs' | 'ui-label-tag' | 'ui-button' | 'mono-lg' | 'mono-md' | 'mono-sm' | 'mono-xs' | 'title' | 'body' | 'detail';
 
 export { }
