@@ -1,29 +1,34 @@
-// ABOUTME: Shared multiline text control with frost surfaces and optional character count.
-// ABOUTME: Ported from the armada-app design mockup; presentational only (labels live with callers).
+// A multiline field. surface is wash or panel.
+// When the count is shown, it describes the field so the limit is announced.
 
 import { useId, type TextareaHTMLAttributes } from 'react'
 import styles from './TextArea.module.css'
 
-export type TextAreaSurface = 'frostRaised' | 'hover'
+export type TextAreaSurface = 'wash' | 'panel'
 
 export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
+  /** Wash is frost-raised. Panel is the raised surface. */
   surface?: TextAreaSurface
   showCount?: boolean
   className?: string
 }
 
 export function TextArea({
-  surface = 'frostRaised',
+  surface = 'wash',
   showCount = false,
   className,
   id,
   maxLength,
   value,
+  'aria-describedby': describedBy,
   ...textareaProps
 }: TextAreaProps) {
   const generatedId = useId()
   const inputId = id ?? generatedId
+  const countId = useId()
   const length = String(value ?? '').length
+  const counted = showCount && maxLength != null
+  const description = [describedBy, counted ? countId : undefined].filter(Boolean).join(' ') || undefined
 
   return (
     <div className={[styles.root, className].filter(Boolean).join(' ')}>
@@ -32,13 +37,11 @@ export function TextArea({
         id={inputId}
         value={value}
         maxLength={maxLength}
-        className={[
-          styles.input,
-          surface === 'hover' ? styles.surfaceHover : styles.surfaceFrostRaised,
-        ].join(' ')}
+        aria-describedby={description}
+        className={[styles.input, surface === 'panel' ? styles.surfacePanel : styles.surfaceWash].join(' ')}
       />
-      {showCount && maxLength != null ? (
-        <p className={styles.count}>
+      {counted ? (
+        <p id={countId} className={styles.count}>
           {length}/{maxLength}
         </p>
       ) : null}

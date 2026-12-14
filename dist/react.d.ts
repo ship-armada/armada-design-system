@@ -129,15 +129,16 @@ export declare type SpinnerVariant = "sweep" | "static";
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
 
-export declare function TextArea({ surface, showCount, className, id, maxLength, value, ...textareaProps }: TextAreaProps): JSX.Element;
+export declare function TextArea({ surface, showCount, className, id, maxLength, value, 'aria-describedby': describedBy, ...textareaProps }: TextAreaProps): JSX.Element;
 
 export declare interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
+    /** Wash is frost-raised. Panel is the raised surface. */
     surface?: TextAreaSurface;
     showCount?: boolean;
     className?: string;
 }
 
-export declare type TextAreaSurface = 'frostRaised' | 'hover';
+export declare type TextAreaSurface = 'wash' | 'panel';
 
 export declare const TextField: ForwardRefExoticComponent<TextFieldProps & RefAttributes<HTMLInputElement>>;
 

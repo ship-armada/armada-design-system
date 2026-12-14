@@ -1,4 +1,4 @@
-/* ABOUTME: TextArea surfaces + focus ring — ported from the armada-app design mockup. */
+/* A multiline field. Same radius and focus as TextField. Wash or panel. */
 
 .root {
   display: flex;
@@ -12,7 +12,7 @@
   min-height: var(--primitives-spacing-16);
   padding: var(--primitives-spacing-4) var(--primitives-spacing-5);
   border: none;
-  border-radius: calc(var(--primitives-borderRadius-xl) * 1px);
+  border-radius: calc(var(--semantic-component-field-radius) * 1px);
   box-sizing: border-box;
   resize: vertical;
   overflow: auto;
@@ -24,17 +24,17 @@
   color: var(--semantic-color-text-primary);
 }
 
-.surfaceFrostRaised {
-  background: var(--semantic-color-frost-raised);
+.surfaceWash {
+  background: var(--semantic-component-field-bg-wash);
 }
 
-.surfaceHover {
-  background: var(--semantic-color-surface-hover);
+.surfacePanel {
+  background: var(--semantic-component-field-bg-panel);
 }
 
 .input:focus {
-  outline: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-focus);
-  outline-offset: calc(var(--primitives-spacing-1) * 1px);
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
 }
 
 .input::placeholder {
