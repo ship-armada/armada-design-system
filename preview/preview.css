@@ -156,6 +156,67 @@ h3 {
   gap: var(--primitives-spacing-2);
 }
 
+.listRowStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+  width: 100%;
+  max-width: var(--semantic-size-content-column);
+}
+
+.listRowTile {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--primitives-spacing-10);
+  height: var(--primitives-spacing-10);
+}
+
+.listRowTile svg,
+.listRowChevron,
+.listRowTrailing svg {
+  width: var(--primitives-spacing-4);
+  height: var(--primitives-spacing-4);
+}
+
+.listRowTrailing {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitives-spacing-2);
+}
+
+.listRowHoverWash {
+  background: var(--semantic-color-frost-hover);
+}
+
+.listRowHoverPanel {
+  background: var(--semantic-color-surface-raised-hover);
+}
+
+.walletRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primitives-spacing-3);
+}
+
+.walletHover {
+  background:
+    linear-gradient(
+        var(--semantic-component-navitem-default-bg-hover),
+        var(--semantic-component-navitem-default-bg-hover)
+      )
+      padding-box,
+    linear-gradient(
+      90deg,
+      var(--semantic-color-gradient-sunrise-start),
+      var(--semantic-color-gradient-sunrise-mid),
+      var(--semantic-color-gradient-sunrise-end)
+    )
+    border-box;
+}
+
 .tagRow {
   display: flex;
   flex-wrap: wrap;

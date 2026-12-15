@@ -28,12 +28,14 @@ import {
   Button,
   BottomSheet,
   CopyButton,
+  Dialog,
   FlowFooter,
   FlowShell,
   hasActiveAmount,
   modalActionRowEnter,
   SidePanel,
   IconButton,
+  ListRow,
   Notice,
   NumericKeypad,
   RollingBalanceValue,
@@ -50,6 +52,7 @@ import {
   TextField,
   Tooltip,
   useNudgeShake,
+  WalletButton,
 } from "../dist/react.js"
 import type {
   ArmadaLogoTone,
@@ -65,6 +68,7 @@ import type {
 const SHIELDED_ADDRESS = "0zk1qyqk8f3a91c2b7d4e6f80a1b2c3d4e5f6a7b8c9d05xlt"
 const EVM_ADDRESS = "0x7a3f91c2b4d8e6a1c0f5b2d9e8a7c6b5d4e3f2a1"
 const TX_HASH = "0x6c62a1b4d8e6f09c3a7b2d1e5f8a4c6b9d0e1f2a3b4c5d6e7fc0ffee0187b9ab"
+const RECOVERY_SECRET = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
 const rows: Array<{ name: string; variant: ButtonVariant; surface: ButtonSurface }> = [
   { name: "Hero", variant: "hero", surface: "wash" },
@@ -1622,6 +1626,165 @@ function AddressStage() {
   )
 }
 
+function ListRowTile({ surface }: { surface: "wash" | "panel" }) {
+  return (
+    <Surface
+      level="item"
+      surface={surface}
+      className="listRowTile"
+      style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+      aria-hidden
+    >
+      <ChartBarIcon />
+    </Surface>
+  )
+}
+
+function ListRowValue() {
+  return (
+    <span className="listRowTrailing">
+      <Text as="span" variant="ui-body-sm">
+        1,250.00
+      </Text>
+      <ChevronRightIcon />
+    </span>
+  )
+}
+
+function ListRowStage({ surface }: { surface: "wash" | "panel" }) {
+  const hoverClass = surface === "wash" ? "listRowHoverWash" : "listRowHoverPanel"
+  return (
+    <div className={`stage ${surface}`}>
+      <h3>{surface === "wash" ? "Wash" : "Panel"}</h3>
+      <div className="listRowStack">
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Clickable · TokenBadge
+        </Text>
+        <ListRow
+          surface={surface}
+          leading={<TokenBadge />}
+          title="USDC"
+          subtitle="Shielded balance"
+          trailing={<ListRowValue />}
+          onClick={() => undefined}
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Plain · item tile
+        </Text>
+        <ListRow
+          surface={surface}
+          leading={<ListRowTile surface={surface} />}
+          title="Received"
+          subtitle="From a shielded address"
+          trailing={<ListRowValue />}
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Hover
+        </Text>
+        <ListRow
+          surface={surface}
+          className={hoverClass}
+          leading={<TokenBadge />}
+          title="Ethereum"
+          subtitle="Send on this network"
+          trailing={<ChevronRightIcon className="listRowChevron" />}
+          onClick={() => undefined}
+        />
+      </div>
+    </div>
+  )
+}
+
+function DialogStage() {
+  const [which, setWhich] = useState<"clear" | "reset" | "export" | null>(null)
+  const [typed, setTyped] = useState("")
+  const close = () => setWhich(null)
+
+  return (
+    <div className="stage wash">
+      <div className="walletRow">
+        <Button variant="secondary" label="Clear local history" onClick={() => setWhich("clear")} />
+        <Button variant="secondary" label="Reset private wallet" onClick={() => setWhich("reset")} />
+        <Button variant="secondary" label="Export recovery secret" onClick={() => setWhich("export")} />
+      </div>
+      <Dialog
+        open={which === "clear"}
+        onClose={close}
+        title="Clear local history"
+        footer={
+          <FlowFooter
+            primary={{ label: "Clear history", onClick: close }}
+            secondary={{ label: "Cancel", onClick: close }}
+          />
+        }
+      >
+        <Text as="p" variant="ui-body-sm" tone="secondary">
+          This deletes the locally-stored activity records on this device. Your wallet stays intact and your funds
+          are unaffected. Past transactions that hit the chain will be re-scanned and reappear automatically;
+          locally-only state (pending/failed records that never reached the chain) cannot be recovered.
+        </Text>
+      </Dialog>
+      <Dialog
+        open={which === "reset"}
+        onClose={close}
+        title="Reset private wallet"
+        footer={
+          <FlowFooter
+            primary={{ label: "Reset wallet", onClick: close, disabled: typed.trim().toLowerCase() !== "reset" }}
+            secondary={{ label: "Cancel", onClick: close }}
+          />
+        }
+      >
+        <Text as="p" variant="ui-body-sm" tone="secondary">
+          This deletes your wallet and key material from this device. You&apos;ll need to re-sign with your EVM wallet
+          (or paste your recovery secret) afterwards. Anything not also preserved in an exported backup will be lost
+          permanently.
+        </Text>
+        <Text as="p" variant="ui-label-sm" tone="muted">
+          Type reset to confirm
+        </Text>
+        <TextField
+          surface="panel"
+          aria-label="Type reset to confirm"
+          value={typed}
+          onChange={(event) => setTyped(event.target.value)}
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+        />
+      </Dialog>
+      <Dialog
+        open={which === "export"}
+        onClose={close}
+        title="Export recovery secret"
+        footer={<FlowFooter primary={{ label: "Done", onClick: close }} />}
+      >
+        <Text as="p" variant="ui-body-sm" tone="secondary">
+          The raw recovery secret is 64 hexadecimal characters. Anyone with this value can spend your private balance
+          — never paste it into a website you don&apos;t fully trust.
+        </Text>
+        <AddressGroups value={RECOVERY_SECRET} />
+      </Dialog>
+    </div>
+  )
+}
+
+function WalletButtonStage() {
+  return (
+    <div className="stage wash">
+      <div className="walletRow">
+        <WalletButton label="Connect wallet" />
+        <WalletButton className="walletHover" label={shortAddress(EVM_ADDRESS)} icon={<WalletIcon />} />
+        <WalletButton label="Wallet" loading />
+        <WalletButton label="Connect wallet" disabled />
+      </div>
+      <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+        Default, hover, loading, disabled
+      </Text>
+    </div>
+  )
+}
+
 function NoticeStage() {
   return (
     <div className="stage wash">
@@ -1830,6 +1993,25 @@ export function Preview() {
           <h2 id="notices">Notice</h2>
         </div>
         <NoticeStage />
+      </section>
+      <section aria-labelledby="list-rows">
+        <div className="bar">
+          <h2 id="list-rows">ListRow</h2>
+        </div>
+        <ListRowStage surface="wash" />
+        <ListRowStage surface="panel" />
+      </section>
+      <section aria-labelledby="dialogs">
+        <div className="bar">
+          <h2 id="dialogs">Dialog</h2>
+        </div>
+        <DialogStage />
+      </section>
+      <section aria-labelledby="wallet-button">
+        <div className="bar">
+          <h2 id="wallet-button">WalletButton</h2>
+        </div>
+        <WalletButtonStage />
       </section>
       <section aria-labelledby="motion">
         <div className="bar">
