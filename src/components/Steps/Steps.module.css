@@ -1,5 +1,5 @@
-/* ABOUTME: Styles for the Steps progress indicator — header row typography and segmented progress-bar states.
-   ABOUTME: Ported from the armada-app design mockup. */
+/* The step name, the count, and the segmented bar. */
+/* Capitals are a type style on the name and the count. */
 .container {
   display: flex;
   flex-direction: column;
@@ -39,8 +39,8 @@
 
 .segment {
   flex: 1;
-  height: calc(var(--primitives-borderWidth-default) * 3px);
-  border-radius: calc(var(--primitives-borderWidth-default) * 2px);
+  height: var(--semantic-component-steps-bar-height);
+  border-radius: var(--semantic-component-steps-bar-radius);
   background-color: var(--semantic-color-border-default);
 }
 

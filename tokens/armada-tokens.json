@@ -1592,6 +1592,22 @@
         ],
         "comment": "Optical drop of the mark in the modal header. 3px is not on the spacing scale."
       },
+      "--semantic-component-steps-bar-height": {
+        "value": "3px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Step bar thickness. 3px is not on the spacing scale."
+      },
+      "--semantic-component-steps-bar-radius": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Step bar radius. 2px is not on the spacing scale."
+      },
       "--semantic-zIndex-tooltip": {
         "value": "100",
         "products": [
@@ -3667,6 +3683,22 @@
           "website"
         ],
         "comment": "Optical drop of the mark in the modal header. 3px is not on the spacing scale."
+      },
+      "--semantic-component-steps-bar-height": {
+        "value": "3px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Step bar thickness. 3px is not on the spacing scale."
+      },
+      "--semantic-component-steps-bar-radius": {
+        "value": "2px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Step bar radius. 2px is not on the spacing scale."
       },
       "--semantic-zIndex-tooltip": {
         "value": "100",

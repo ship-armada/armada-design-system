@@ -125,7 +125,7 @@ export function ModalShell({
                   steps={steps}
                   currentStep={currentStep}
                   status={status}
-                  flowLabel={status === 'confirmed' ? undefined : title}
+                  label={status === 'confirmed' ? undefined : title}
                   hideStepCount={hideStepCount}
                 />
               </div>

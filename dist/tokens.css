@@ -236,6 +236,8 @@
   --semantic-motion-duration-modal-exit: 260ms;
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
+  --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
+  --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
   --semantic-zIndex-tooltip: 100;
   --semantic-component-field-radius: var(--primitives-borderRadius-xl);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
@@ -524,6 +526,8 @@
   --semantic-motion-duration-modal-exit: 260ms;
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
+  --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
+  --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
   --semantic-zIndex-tooltip: 100;
   --semantic-component-field-radius: var(--primitives-borderRadius-xl);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);

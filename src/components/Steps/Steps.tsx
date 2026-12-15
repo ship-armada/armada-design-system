@@ -1,13 +1,13 @@
-// ABOUTME: Progress indicator for multi-step flows — step name/count header row plus a segmented progress bar.
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Progress indicator for a multi-step flow: the current name, the count, and a segmented bar.
+// ABOUTME: The name comes from the label, or from the current step. Capitals are a type style.
 import styles from './Steps.module.css'
 
 export interface StepsProps {
   steps: string[]
   currentStep: number
   status?: 'default' | 'error' | 'confirmed'
-  /** Fixed flow title (e.g. "Deposit") — when set, shown left instead of the active step name. */
-  flowLabel?: string
+  /** Shown in place of the current step name. The screen passes the final name when the flow is confirmed. */
+  label?: string
   hideStepCount?: boolean
 }
 
@@ -15,18 +15,14 @@ export function Steps({
   steps,
   currentStep,
   status = 'default',
-  flowLabel,
+  label,
   hideStepCount = false,
 }: StepsProps) {
-  const stepName = flowLabel
-    ? flowLabel.toUpperCase()
-    : status === 'confirmed'
-      ? 'CONFIRMATION'
-      : (steps[currentStep - 1]?.toUpperCase() ?? '')
+  const stepName = label ?? steps[currentStep - 1] ?? ''
   const stepCount =
     status === 'confirmed'
-      ? `STEP ${steps.length} OF ${steps.length}`
-      : `STEP ${currentStep} OF ${steps.length}`
+      ? `Step ${steps.length} of ${steps.length}`
+      : `Step ${currentStep} of ${steps.length}`
 
   return (
     <div className={styles.container}>

@@ -267,14 +267,14 @@ export declare type SpinnerTone = "lavender" | "current";
 
 export declare type SpinnerVariant = "sweep" | "static";
 
-export declare function Steps({ steps, currentStep, status, flowLabel, hideStepCount, }: StepsProps): JSX.Element;
+export declare function Steps({ steps, currentStep, status, label, hideStepCount, }: StepsProps): JSX.Element;
 
 export declare interface StepsProps {
     steps: string[];
     currentStep: number;
     status?: 'default' | 'error' | 'confirmed';
-    /** Fixed flow title (e.g. "Deposit") — when set, shown left instead of the active step name. */
-    flowLabel?: string;
+    /** Shown in place of the current step name. The screen passes the final name when the flow is confirmed. */
+    label?: string;
     hideStepCount?: boolean;
 }
 
