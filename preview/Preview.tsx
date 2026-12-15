@@ -20,11 +20,14 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline"
 import {
+  Address,
+  AddressGroups,
   AmountInput,
   applyKeypadKey,
   ArmadaLogo,
   Button,
   BottomSheet,
+  CopyButton,
   FlowFooter,
   FlowShell,
   hasActiveAmount,
@@ -34,6 +37,8 @@ import {
   Notice,
   NumericKeypad,
   RollingBalanceValue,
+  formatHash,
+  shortAddress,
   SegmentedControl,
   Spinner,
   Surface,
@@ -56,6 +61,10 @@ import type {
   IconButtonVariant,
   TextTone,
 } from "../dist/react.js"
+
+const SHIELDED_ADDRESS = "0zk1qyqk8f3a91c2b7d4e6f80a1b2c3d4e5f6a7b8c9d05xlt"
+const EVM_ADDRESS = "0x7a3f91c2b4d8e6a1c0f5b2d9e8a7c6b5d4e3f2a1"
+const TX_HASH = "0x6c62a1b4d8e6f09c3a7b2d1e5f8a4c6b9d0e1f2a3b4c5d6e7fc0ffee0187b9ab"
 
 const rows: Array<{ name: string; variant: ButtonVariant; surface: ButtonSurface }> = [
   { name: "Hero", variant: "hero", surface: "wash" },
@@ -847,10 +856,12 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
             variant="centered"
             content={"This is your shielded address.\nClick to copy."}
           >
-            <button type="button" className="addressChip" aria-label="Copy Armada address 0zk4a3f…91c2">
-              <Text as="span" variant="mono-sm">
-                0zk4a3f…91c2
-              </Text>
+            <button
+              type="button"
+              className="addressChip"
+              aria-label={`Copy Armada address ${shortAddress(SHIELDED_ADDRESS)}`}
+            >
+              <Address address={SHIELDED_ADDRESS} />
             </button>
           </Tooltip>
           <div className="balanceStack">
@@ -1589,6 +1600,28 @@ function MotionStage({
   )
 }
 
+function AddressStage() {
+  return (
+    <div className="stage wash">
+      <div className="noticeStack">
+        <div id="address-shielded" className="addressRow">
+          <Address address={SHIELDED_ADDRESS} />
+          <CopyButton value={SHIELDED_ADDRESS} label="Copy shielded address" copiedLabel="Shielded address copied" />
+        </div>
+        <div id="address-evm">
+          <Address address={EVM_ADDRESS} />
+        </div>
+        <div id="address-hash">
+          <Text as="span" variant="mono-sm" title={TX_HASH}>
+            {formatHash(TX_HASH)}
+          </Text>
+        </div>
+        <AddressGroups value={SHIELDED_ADDRESS} />
+      </div>
+    </div>
+  )
+}
+
 function NoticeStage() {
   return (
     <div className="stage wash">
@@ -1785,6 +1818,12 @@ export function Preview() {
         </div>
         <SurfaceStage title="Page (wash in light, solid in dark)" id="surfaces-page" surface="wash" />
         <SurfaceStage title="Panel" id="surfaces-panel" surface="panel" />
+      </section>
+      <section aria-labelledby="addresses">
+        <div className="bar">
+          <h2 id="addresses">Address</h2>
+        </div>
+        <AddressStage />
       </section>
       <section aria-labelledby="notices">
         <div className="bar">

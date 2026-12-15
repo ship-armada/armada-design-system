@@ -142,8 +142,18 @@ h3 {
 
 .segmentFilter,
 .noticeStack,
-#notice-oneline {
+#notice-oneline,
+.addressRow,
+#address-shielded,
+#address-evm,
+#address-hash {
   width: 100%;
+}
+
+.addressRow {
+  display: flex;
+  align-items: center;
+  gap: var(--primitives-spacing-2);
 }
 
 .tagRow {
