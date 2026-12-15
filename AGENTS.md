@@ -26,7 +26,7 @@ Sunrise is the brand gradient, the same in both themes: lavender, then rose, the
 
 Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -end, three stops). If you find a gradient with only lavender and amber, or any other copy of the brand gradient, replace it with the Sunrise tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces.
 
-Surfaces come in four levels: hero (40, hero gradient: the balance panel, side panel), featured (20, opaque: banners, bottom sheet), subtle (12, frost: activity cards, fields), item (8: icon tiles, image tiles, chips). Pick a level, not a radius.
+Surfaces come in four levels: hero (40, hero gradient: the balance panel, side panel), featured (20: banners), subtle (12, frost: activity cards, fields), item (8: icon tiles, image tiles, chips). Pick a level, not a radius.
 Nested surfaces are concentric: inner radius = outer radius − the padding between them, never below the item radius (8). Write it as calc(var(--semantic-radius-surface-…) - var(--padding-token)).
 A featured surface is a banner: one message and at most one action (title, one or two lines, an image tile or info icon). If it needs more, it is a screen, a sheet or a panel, not a featured surface.
 
@@ -187,6 +187,8 @@ A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `it
 `surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12): `surface-subtle` on a wash, `surface-raised` on a panel. Item radius is `surface-item` (8). On a wash the fill is `surface-thumb`. On a panel it is `surface-default`.
 
 Hero and featured sit on the page. Inside an opaque panel (side panel, sheet, dialog), use subtle or item with surface='panel'.
+
+Featured is a page surface: opaque in light, frost in dark. Panels (side panel, sheet, dialog) share a radius with a level, never its fill.
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
