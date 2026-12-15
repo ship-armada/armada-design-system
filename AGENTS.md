@@ -50,7 +50,7 @@ A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
 
-A footer pair is primary + secondary, same size. Side by side everywhere, primary on the right; equal width on phones. Stack only when a label is too long for half the width: primary on top, secondary below. Ghost is never the pair of a primary.
+A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary.
 
 ## IconButton
 
@@ -120,11 +120,19 @@ The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immer
 
 In the app, `flowLabel` and `headerTitle` are `title`.
 
+## FlowShell
+
+The dialog a flow renders: the overlay, the modal chrome, and a centred content column. `title` is required. It is the dialog name, the step label, and the simple-chrome title. `steps` is required. `currentStep` is 1-based. `status`, `hideSteps`, `exiting`, `stepKey`, `chrome`, `headerCenter`, `onBack`, and `fill` are kept. `fill` drops the column cap so a keypad step can use the height. `stepKey` plays the step exit, then mounts the next step. `open` shows it. `onClose` is required.
+
+Flows use FlowShell: a centred 420px content column, the same width as the dashboard.
+
+In the app, `flowLabel` is `title`.
+
 ## FlowFooter
 
 A pair of actions at the end of a flow. `primary` is required. `secondary` is optional. Each action takes `label`, `onClick`, `loading`, `disabled`, `notReady`, `onNotReadyClick`, `variant`, `trailingIcon` (none unless the screen passes one), and `type`. `layout` is `row` (default) or `stack`. Secondary defaults to `secondary`. Ghost only when the action sets `variant`. `className` is for layout only.
 
-A footer pair is primary + secondary, same size. Side by side everywhere, primary on the right; equal width on phones. Stack only when a label is too long for half the width: primary on top, secondary below. Ghost is never the pair of a primary.
+A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary.
 
 ## FlowModalOverlay
 
