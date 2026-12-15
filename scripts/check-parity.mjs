@@ -5,7 +5,8 @@
  * so this check reads it last and those declarations win. Light and dark use
  * the same selector rules as the main token files.
  *
- * Rules inside @media are compared on their own, per media query and per theme.
+ * Rules inside @media are compared per media query and per theme. Their var()
+ * references resolve against the base values, then the media declarations.
  * A value that still contains var() after resolution is a failure, even when
  * both sides show the same text. A fallback with nested parentheses is part of
  * that resolution.
@@ -199,10 +200,14 @@ function stillHasVar(value) {
   return /var\s*\(/.test(value)
 }
 
-function resolvedMap(rules, theme) {
-  const vars = applicable(rules, theme)
+function resolvedMap(rules, theme, baseRules = null) {
+  const vars = applicable(baseRules ?? rules, theme)
+  const local = baseRules ? applicable(rules, theme) : vars
+  if (baseRules) {
+    for (const [name, value] of local) vars.set(name, value)
+  }
   const resolved = new Map()
-  for (const [name, value] of vars) resolved.set(name, normalize(resolveValue(value, vars)))
+  for (const [name, value] of local) resolved.set(name, normalize(resolveValue(value, vars)))
   return resolved
 }
 
@@ -343,8 +348,8 @@ function main() {
       for (const media of contexts) {
         const label = media === "" ? "base" : media
         const result = compare(
-          resolvedMap(liveContexts.get(media) ?? [], theme),
-          resolvedMap(distContexts.get(media) ?? [], theme),
+          resolvedMap(liveContexts.get(media) ?? [], theme, media === "" ? null : (liveContexts.get("") ?? [])),
+          resolvedMap(distContexts.get(media) ?? [], theme, media === "" ? null : (distContexts.get("") ?? [])),
           renames,
         )
         if (result.missing.length || result.different.length || result.unresolved.length) failed = true

@@ -121,6 +121,15 @@
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
 }
 
+@media (max-width: 767px) {
+  :root,
+  [data-theme="light"],
+  [data-theme="dark"] {
+    --semantic-typography-title-font-size: calc(var(--primitives-fontSize-3xl) * 1px);
+    --semantic-typography-body-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  }
+}
+
 .armada-text-display-hero-lg {
   font-family: var(--semantic-typography-display-hero-lg-font-family);
   font-weight: var(--semantic-typography-display-hero-lg-font-weight);

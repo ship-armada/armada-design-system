@@ -127,7 +127,20 @@ function buildTypographyCss(groups) {
     "",
   )
 
-  lines.push("}", "", ...classBlocks)
+  lines.push(
+    "}",
+    "",
+    "@media (max-width: 767px) {",
+    "  :root,",
+    '  [data-theme="light"],',
+    '  [data-theme="dark"] {',
+    "    --semantic-typography-title-font-size: calc(var(--primitives-fontSize-3xl) * 1px);",
+    "    --semantic-typography-body-font-size: calc(var(--primitives-fontSize-md) * 1px);",
+    "  }",
+    "}",
+    "",
+    ...classBlocks,
+  )
   return { css: `${lines.join("\n")}\n`, variantSlugs }
 }
 
