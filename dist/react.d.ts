@@ -12,6 +12,12 @@ import { RefAttributes } from 'react';
 import { RefObject } from 'react';
 import { TextareaHTMLAttributes } from 'react';
 
+export declare interface AddressDisplayParts {
+    prefix: string;
+    head: string;
+    tail: string;
+}
+
 export declare type AmountEntryMode = 'input' | 'keypad';
 
 export declare const AmountInput: ForwardRefExoticComponent<AmountInputProps & RefAttributes<HTMLInputElement>>;
@@ -218,6 +224,10 @@ export declare interface FlowShellProps {
  */
 export declare function formatAmountInputDisplay(sanitized: string): string;
 
+export declare function formatHash(hash: string): string;
+
+export declare function groupAddress(address: string, size?: number): string[];
+
 /** True when the user has a non-zero amount or is mid-decimal entry (e.g. "0."). */
 export declare function hasActiveAmount(value: string): boolean;
 
@@ -413,6 +423,8 @@ export declare type SegmentedControlSize = 'sm' | 'md';
 
 export declare type SegmentedControlSurface = 'wash' | 'panel';
 
+export declare function shortAddress(address: string): string;
+
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
 export declare const SIDE_PANEL_EXIT_MS = 240;
 
@@ -448,6 +460,8 @@ export declare type SpinnerSize = keyof typeof TICKS;
 export declare type SpinnerTone = "lavender" | "current";
 
 export declare type SpinnerVariant = "sweep" | "static";
+
+export declare function splitAddressForDisplay(address: string): AddressDisplayParts | null;
 
 export declare function Steps({ steps, currentStep, status, label, hideStepCount, }: StepsProps): JSX.Element;
 

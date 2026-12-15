@@ -34,6 +34,8 @@ export {
   hasActiveAmount,
   applyKeypadKey,
 } from "./utils/amountInput"
+export { splitAddressForDisplay, shortAddress, groupAddress, formatHash } from "./utils/address"
+export type { AddressDisplayParts } from "./utils/address"
 export { useAmountEntryMode } from "./hooks/useAmountEntryMode"
 export type { AmountEntryMode } from "./hooks/useAmountEntryMode"
 export { useMobileLayout, MOBILE_LAYOUT_MAX_WIDTH_PX, MOBILE_LAYOUT_QUERY } from "./hooks/useMobileLayout"
