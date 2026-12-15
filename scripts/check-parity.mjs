@@ -1,9 +1,9 @@
 /**
  * Compare dist/tokens.css and dist/typography.css with each product's copies.
  *
- * theme-overrides.css is excluded on purpose. This package replaces only
- * tokens.css and typography.css. Each product keeps loading its own
- * theme-overrides.css after those two files, so overrides are outside this check.
+ * Each product loads theme-overrides.css after tokens.css and typography.css,
+ * so this check reads it last and those declarations win. Light and dark use
+ * the same selector rules as the main token files.
  *
  * Rules inside @media are compared on their own, per media query and per theme.
  * A value that still contains var() after resolution is a failure, even when
@@ -283,6 +283,7 @@ function main() {
       files: [
         join(root, "../armada-homepage/src/styles/tokens.css"),
         join(root, "../armada-homepage/src/styles/typography.css"),
+        join(root, "../armada-homepage/src/styles/theme-overrides.css"),
       ],
     },
     app: {
@@ -290,6 +291,7 @@ function main() {
       files: [
         join(appDir, "src/design/styles/tokens.css"),
         join(appDir, "src/design/styles/typography.css"),
+        join(appDir, "src/design/styles/theme-overrides.css"),
       ],
     },
   }
