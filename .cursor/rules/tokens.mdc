@@ -16,3 +16,5 @@ Legacy names are deprecated aliases for products that have not migrated. They ar
 Never hardcode hex, px, or ms in a component when a token exists. Check `dist/tokens.css` first.
 
 Components are named by role (hero, primary, secondary, ghost). Tokens are named by material (the Frost family).
+
+Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -end, three stops). If you find a gradient with only lavender and amber, or any other copy of the brand gradient, replace it with the Sunrise tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces.
