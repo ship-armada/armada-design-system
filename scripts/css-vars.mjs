@@ -1,4 +1,4 @@
-/** Parse custom properties and resolve var() chains. Whitespace and hex case are normalized only at compare time. */
+/** Parse custom properties and resolve var() chains. Hex case and spaces inside a value are normalized only at compare time. */
 
 export function parseRules(css) {
   const stripped = css.replace(/\/\*[\s\S]*?\*\//g, "")
@@ -53,5 +53,7 @@ export function normalize(value) {
   return value
     .replace(/#([0-9a-fA-F]+)/g, (_, hex) => `#${hex.toLowerCase()}`)
     .replace(/\s+/g, " ")
+    .replace(/\(\s+/g, "(")
+    .replace(/\s+\)/g, ")")
     .trim()
 }

@@ -9,7 +9,8 @@
  * references resolve against the base values, then the media declarations.
  * A value that still contains var() after resolution is a failure, even when
  * both sides show the same text. A fallback with nested parentheses is part of
- * that resolution.
+ * that resolution. Spaces inside a value are ignored, so a broken color-mix
+ * matches the same colour written on one line.
  */
 import { spawnSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
