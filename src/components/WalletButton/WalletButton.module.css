@@ -1,0 +1,96 @@
+/* A pill for the connected wallet. The border is the Sunrise, left to right.
+   Disabled is the shared grey, with no fade. Loading keeps the colour. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--primitives-spacing-2);
+  height: var(--semantic-component-navitem-height);
+  margin: 0;
+  padding: 0 var(--semantic-component-button-primary-md-padding-x);
+  padding-left: var(--primitives-spacing-2);
+  box-sizing: border-box;
+  border: calc(var(--primitives-borderWidth-default) * 1px) solid transparent;
+  border-radius: var(--semantic-component-navitem-radius);
+  background:
+    linear-gradient(var(--semantic-component-navbar-bg), var(--semantic-component-navbar-bg)) padding-box,
+    linear-gradient(
+      90deg,
+      var(--semantic-color-gradient-sunrise-start),
+      var(--semantic-color-gradient-sunrise-mid),
+      var(--semantic-color-gradient-sunrise-end)
+    ) border-box;
+  color: var(--semantic-color-text-primary);
+  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-size: var(--semantic-component-navitem-font-size);
+  font-weight: var(--semantic-component-button-label-font-weight);
+  letter-spacing: var(--primitives-letterSpacing-wide);
+  cursor: pointer;
+  transition:
+    background var(--semantic-motion-duration-base) var(--semantic-motion-ease-out),
+    color var(--semantic-motion-duration-base) var(--semantic-motion-ease-out),
+    transform var(--semantic-motion-duration-fast) var(--semantic-motion-ease-out);
+}
+
+.icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--primitives-spacing-6);
+  height: var(--primitives-spacing-6);
+  overflow: hidden;
+  border-radius: calc(var(--primitives-borderRadius-full) * 1px);
+  background: color-mix(in srgb, var(--semantic-color-brand-lavender) 28%, transparent);
+}
+
+.text {
+  white-space: nowrap;
+}
+
+.loading {
+  cursor: wait;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not(.loading) {
+    background:
+      linear-gradient(
+          var(--semantic-component-navitem-default-bg-hover),
+          var(--semantic-component-navitem-default-bg-hover)
+        )
+        padding-box,
+      linear-gradient(
+        90deg,
+        var(--semantic-color-gradient-sunrise-start),
+        var(--semantic-color-gradient-sunrise-mid),
+        var(--semantic-color-gradient-sunrise-end)
+      )
+      border-box;
+  }
+}
+
+.btn:active:not(:disabled):not(.loading) {
+  transform: translateY(var(--semantic-motion-press-offset));
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
+.btn:disabled {
+  background: var(--semantic-color-control-disabled-bg);
+  color: var(--semantic-color-control-disabled-text);
+  cursor: default;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn:active:not(:disabled):not(.loading) {
+    transform: none;
+    transition: none;
+  }
+}

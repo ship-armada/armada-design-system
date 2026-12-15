@@ -693,4 +693,16 @@ export declare function useRegisterNestedDialog(active: boolean): boolean;
 /** Return focus to the element that was active when `active` became true. */
 export declare function useRestoreFocus(active: boolean): void;
 
+export declare function WalletButton({ label, icon, onClick, ariaLabel, disabled, loading, className, }: WalletButtonProps): JSX.Element;
+
+export declare interface WalletButtonProps {
+    label: string;
+    icon?: ReactNode;
+    onClick?: () => void;
+    ariaLabel?: string;
+    disabled?: boolean;
+    loading?: boolean;
+    className?: string;
+}
+
 export { }
