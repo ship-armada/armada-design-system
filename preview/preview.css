@@ -131,7 +131,8 @@ h3 {
 }
 
 .segmentStack,
-.surfaceStack {
+.surfaceStack,
+.noticeStack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -139,7 +140,9 @@ h3 {
   max-width: var(--semantic-size-content-column);
 }
 
-.segmentFilter {
+.segmentFilter,
+.noticeStack,
+#notice-oneline {
   width: 100%;
 }
 

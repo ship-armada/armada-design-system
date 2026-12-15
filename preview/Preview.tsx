@@ -31,6 +31,7 @@ import {
   modalActionRowEnter,
   SidePanel,
   IconButton,
+  Notice,
   NumericKeypad,
   RollingBalanceValue,
   SegmentedControl,
@@ -1588,6 +1589,76 @@ function MotionStage({
   )
 }
 
+function NoticeStage() {
+  return (
+    <div className="stage wash">
+      <div className="noticeStack">
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Error · title
+        </Text>
+        <Notice
+          tone="error"
+          title="No relayer configured"
+          body="This transaction can't be submitted right now."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Error
+        </Text>
+        <Notice
+          tone="error"
+          body="Couldn't find an available relayer, so this transaction can't be submitted right now — please try again in a moment."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Warning · title and action
+        </Text>
+        <Notice
+          tone="warning"
+          title="Too many small notes"
+          body="Your balance is spread across more small notes than this transaction can use. Merge them first, then continue."
+          action={<Button variant="secondary" size="sm" label="Merge notes" onClick={() => undefined} />}
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Warning · title
+        </Text>
+        <Notice
+          tone="warning"
+          title="New recipient"
+          body="You haven't sent to this address before. Check it carefully."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Warning · title
+        </Text>
+        <Notice
+          tone="warning"
+          title="Taking longer than usual"
+          body="The network may be busy. You can close this tab — we'll keep checking."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Warning
+        </Text>
+        <Notice
+          tone="warning"
+          body="Not enough ETH in your wallet to pay network gas. Add funds on this chain, then try again."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Info · title
+        </Text>
+        <Notice
+          tone="info"
+          title="You cancelled in your wallet, so nothing was shielded."
+          body="Confirm to try again."
+        />
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Info · one line
+        </Text>
+        <div id="notice-oneline">
+          <Notice tone="info" body="Looking for an available relayer…" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -1714,6 +1785,12 @@ export function Preview() {
         </div>
         <SurfaceStage title="Page (wash in light, solid in dark)" id="surfaces-page" surface="wash" />
         <SurfaceStage title="Panel" id="surfaces-panel" surface="panel" />
+      </section>
+      <section aria-labelledby="notices">
+        <div className="bar">
+          <h2 id="notices">Notice</h2>
+        </div>
+        <NoticeStage />
       </section>
       <section aria-labelledby="motion">
         <div className="bar">
