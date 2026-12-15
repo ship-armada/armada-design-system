@@ -5,6 +5,7 @@ import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
 import { InputHTMLAttributes } from 'react';
 import { JSX } from 'react';
+import { MouseEvent as MouseEvent_2 } from 'react';
 import { ReactNode } from 'react';
 import { ReactPortal } from 'react';
 import { Ref } from 'react';
@@ -297,6 +298,19 @@ declare type IconButtonWithLabel = IconButtonShared & {
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export declare const incompleteCtaShakeClass: string | undefined;
 
+export declare function ListRow({ leading, title, subtitle, trailing, surface, onClick, href, className, }: ListRowProps): JSX.Element;
+
+export declare interface ListRowProps {
+    leading?: ReactNode;
+    title: ReactNode;
+    subtitle?: ReactNode;
+    trailing?: ReactNode;
+    surface?: 'wash' | 'panel';
+    onClick?: (event: MouseEvent_2<HTMLElement>) => void;
+    href?: string;
+    className?: string;
+}
+
 export declare const MOBILE_LAYOUT_MAX_WIDTH_PX = 479;
 
 export declare const MOBILE_LAYOUT_QUERY = "(max-width: 479px)";
@@ -502,6 +516,10 @@ export declare function Surface({ level, surface, as: Component, className, chil
 declare type SurfaceDom = {
     as?: ElementType;
     className?: string;
+    href?: string;
+    target?: string;
+    rel?: string;
+    type?: 'button' | 'submit' | 'reset';
 } & Omit<HTMLAttributes<HTMLElement>, 'className'>;
 
 export declare type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item';

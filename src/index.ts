@@ -69,6 +69,8 @@ export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./componen
 export type { BottomSheetProps } from "./components/BottomSheet"
 export { Surface } from "./components/Surface"
 export type { SurfaceProps, SurfaceLevel } from "./components/Surface"
+export { ListRow } from "./components/ListRow"
+export type { ListRowProps } from "./components/ListRow"
 export { Notice } from "./components/Notice"
 export type { NoticeProps, NoticeTone } from "./components/Notice"
 export { Address, AddressGroups, CopyButton } from "./components/Address"

@@ -12,6 +12,10 @@ export type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item'
 type SurfaceDom = {
   as?: ElementType
   className?: string
+  href?: string
+  target?: string
+  rel?: string
+  type?: 'button' | 'submit' | 'reset'
 } & Omit<HTMLAttributes<HTMLElement>, 'className'>
 
 export type SurfaceProps =

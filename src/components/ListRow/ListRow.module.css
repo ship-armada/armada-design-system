@@ -1,0 +1,97 @@
+/* A subtle row. The surface level sets the rest fill and the nested radius.
+   Hover and press exist only when the row is a control. */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--primitives-spacing-3);
+  width: 100%;
+  min-height: var(--primitives-spacing-16);
+  margin: 0;
+  padding: var(--primitives-spacing-3);
+  box-sizing: border-box;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: default;
+  transition:
+    background var(--semantic-motion-duration-base) var(--semantic-motion-ease-out),
+    transform var(--semantic-motion-duration-fast) var(--semantic-motion-ease-out);
+}
+
+.interactive {
+  cursor: pointer;
+}
+
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--primitives-spacing-1);
+  min-width: 0;
+}
+
+.title,
+.subtitle {
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--semantic-typography-ui-body-sm-font-family);
+  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  font-weight: var(--primitives-fontWeight-medium);
+  line-height: var(--primitives-lineHeight-tight);
+  letter-spacing: var(--semantic-typography-ui-body-sm-letter-spacing);
+  color: var(--semantic-color-text-primary);
+}
+
+.subtitle {
+  font-family: var(--semantic-typography-ui-label-sm-font-family);
+  font-size: var(--semantic-typography-ui-label-sm-font-size);
+  font-weight: var(--primitives-fontWeight-regular);
+  line-height: var(--primitives-lineHeight-tight);
+  letter-spacing: var(--semantic-typography-ui-label-sm-letter-spacing);
+  color: var(--semantic-color-text-muted);
+}
+
+.trailing {
+  flex-shrink: 0;
+  color: var(--semantic-color-text-primary);
+}
+
+@media (hover: hover) {
+  .interactive.wash:hover {
+    background: var(--semantic-color-frost-hover);
+  }
+
+  .interactive.panel:hover {
+    background: var(--semantic-color-surface-raised-hover);
+  }
+}
+
+.interactive:active {
+  transform: translateY(var(--semantic-motion-press-offset));
+}
+
+.interactive.wash:active {
+  background: var(--semantic-color-frost-pressed);
+}
+
+.interactive.panel:active {
+  background: var(--semantic-color-surface-raised-pressed);
+}
+
+.interactive:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .interactive:active {
+    transform: none;
+    transition: none;
+  }
+}

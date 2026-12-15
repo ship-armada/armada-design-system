@@ -271,10 +271,6 @@ const INTENDED = [
     ]),
     reason: "Secondary stays on frost.",
   },
-  {
-    names: new Set(["--semantic-color-surface-raised-hover", "--semantic-color-surface-raised-pressed"]),
-    reason: "Decided with ListRow.",
-  },
 ]
 
 function intendedReason(name, productKey) {
