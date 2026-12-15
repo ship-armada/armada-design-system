@@ -23,7 +23,7 @@
   border: none;
   border-radius: calc(var(--semantic-borderRadius-button) * 1px);
   background: transparent;
-  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
   font-size: calc(var(--primitives-fontSize-2xl) * 1px);
   font-weight: var(--primitives-fontWeight-medium);
   line-height: var(--primitives-lineHeight-none);
