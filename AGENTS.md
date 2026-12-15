@@ -28,8 +28,8 @@ Sunrise is the brand gradient, the same in both themes: lavender, then rose, the
 
 Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -end, three stops). If you find a gradient with only lavender and amber, or any other copy of the brand gradient, replace it with the Sunrise tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces.
 
-Surfaces come in four levels: hero (40, hero gradient: the balance panel, side panel), featured (20: banners), subtle (12, frost: activity cards, fields), item (8: icon tiles, image tiles, chips). Pick a level, not a radius.
-Nested surfaces are concentric: inner radius = outer radius − the padding between them, never below the item radius (8). Write it as calc(var(--semantic-radius-surface-…) - var(--padding-token)).
+Three levels, halving: hero 40, featured 20, subtle 10. Item is always inside another surface: its radius is the parent's minus the padding between them, never below the floor (8). When the padding is larger than the parent's radius, the item sits at the floor.
+
 A featured surface is a banner: one message and at most one action (title, one or two lines, an image tile or info icon). If it needs more, it is a screen, a sheet or a panel, not a featured surface.
 
 The page wash is those same stops, vertical (to bottom), over `surface-bg`. It shows in light only, at `gradient-wash-strength` (0.4). In dark that token is 0, so the page is solid `surface-bg`.
@@ -186,7 +186,7 @@ The wallet network name is this component with no dot. The website uses it for U
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
-`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12): `surface-subtle` on a wash, `surface-raised` on a panel. Item radius is `surface-item` (8). On a wash the fill is `surface-thumb`. On a panel it is `surface-default`.
+`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. The hero fill is the frost hero wash, to bottom. The featured fill is `surface-featured`. Subtle is `surface-subtle` on a wash and `surface-raised` on a panel. An item is `surface-thumb` on a wash and `surface-default` on a panel.
 
 Hero and featured sit on the page. Inside an opaque panel (side panel, sheet, dialog), use subtle or item with surface='panel'.
 
@@ -194,7 +194,7 @@ Featured is a page surface: opaque in light, frost in dark. Panels (side panel, 
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
-An item's radius is the parent's minus `--surface-nested-pad`, never below `surface-floor` (8). Set `--surface-nested-pad` on the item. Each level stores its radius on its own variable, so the item inherits the parent's. Radii are unitless, so the calc multiplies by 1px.
+Three levels, halving: hero 40, featured 20, subtle 10. Item is always inside another surface: its radius is the parent's minus the padding between them, never below the floor (8). When the padding is larger than the parent's radius, the item sits at the floor. Set `--surface-nested-pad` to that padding.
 
 ## TokenBadge
 
