@@ -47,7 +47,7 @@ export function Notice({ tone, title, body, action, className }: NoticeProps) {
             {title}
           </Text>
         ) : null}
-        <Text as="span" variant="ui-body-sm" tone="secondary">
+        <Text as="span" variant="ui-body-sm" tone={title ? 'secondary' : 'primary'}>
           {body}
         </Text>
       </span>

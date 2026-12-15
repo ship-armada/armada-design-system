@@ -27,7 +27,7 @@
 }
 
 .warning {
-  color: var(--semantic-color-text-amber);
+  color: var(--semantic-color-status-warning);
 }
 
 .error {

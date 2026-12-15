@@ -202,7 +202,7 @@ A Notice is a message on the page inside a flow: one message, at most one action
 
 `tone` is `info`, `warning`, or `error`, and it is required. `title` is optional. `body` is the message. `action` is optional, usually a Button `secondary` `sm`. Info and warning are `role="status"` and polite. Error is `role="alert"`. `className` is for layout only.
 
-It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in text-amber, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border.
+It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in status-warning, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). Without a title the body is text-primary; with a title it is text-secondary. The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border.
 
 ## TokenBadge
 
