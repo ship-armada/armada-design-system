@@ -148,8 +148,14 @@ h3 {
   margin-bottom: var(--primitives-spacing-4);
 }
 
+.footerColumn {
+  width: 100%;
+  max-width: var(--semantic-size-content-column);
+}
+
 .footerNarrow {
-  max-width: calc(var(--primitives-spacing-24) * 5);
+  width: 100%;
+  max-width: calc(var(--primitives-spacing-24) * 3);
 }
 
 .states {
