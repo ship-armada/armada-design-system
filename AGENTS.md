@@ -82,7 +82,9 @@ A short explanation on a control. `variant` is `centered`, `rich`, or `action`. 
 
 Tooltip triggers must be focusable controls; the tooltip draws no focus ring of its own.
 
-Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button.
+Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button. `className` is for layout only.
+
+To position a tooltip trigger, put the position on the Tooltip's className, not on the trigger.
 
 ## TextField
 

@@ -562,7 +562,10 @@ declare interface TooltipActionProps {
     open?: boolean;
 }
 
-declare type TooltipProps = TooltipSimpleProps | TooltipRichProps | TooltipActionProps;
+declare type TooltipProps = (TooltipSimpleProps | TooltipRichProps | TooltipActionProps) & {
+    /** Layout only. Position this wrapper, not the trigger. */
+    className?: string;
+};
 
 declare interface TooltipRichProps {
     variant: 'rich';

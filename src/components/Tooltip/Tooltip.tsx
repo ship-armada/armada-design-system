@@ -36,7 +36,10 @@ interface TooltipActionProps {
   open?: boolean
 }
 
-type TooltipProps = TooltipSimpleProps | TooltipRichProps | TooltipActionProps
+type TooltipProps = (TooltipSimpleProps | TooltipRichProps | TooltipActionProps) & {
+  /** Layout only. Position this wrapper, not the trigger. */
+  className?: string
+}
 
 export default function Tooltip(props: TooltipProps) {
   const tooltipId = useId()
@@ -83,7 +86,7 @@ export default function Tooltip(props: TooltipProps) {
 
   return (
     <div
-      className={styles.wrapper}
+      className={[styles.wrapper, props.className].filter(Boolean).join(' ')}
       onMouseEnter={!controlledOpen && fineHover ? show : undefined}
       onMouseLeave={!controlledOpen && fineHover ? hide : undefined}
       onClick={
