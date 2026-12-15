@@ -1565,6 +1565,14 @@
         ],
         "comment": "Deprecated. Use semantic-size-tap-target."
       },
+      "--semantic-size-sheet-max": {
+        "value": "88dvh",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Tallest a bottom sheet grows."
+      },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
         "products": [
@@ -1734,6 +1742,14 @@
           "website"
         ],
         "comment": "Side panel scrim fade out."
+      },
+      "--semantic-motion-duration-sheet-scrim-out": {
+        "value": "280ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Bottom sheet scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
@@ -3822,6 +3838,14 @@
         ],
         "comment": "Deprecated. Use semantic-size-tap-target."
       },
+      "--semantic-size-sheet-max": {
+        "value": "88dvh",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Tallest a bottom sheet grows."
+      },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
         "products": [
@@ -3991,6 +4015,14 @@
           "website"
         ],
         "comment": "Side panel scrim fade out."
+      },
+      "--semantic-motion-duration-sheet-scrim-out": {
+        "value": "280ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Bottom sheet scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",

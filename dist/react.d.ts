@@ -64,24 +64,29 @@ export declare type ArmadaLogoTone = 'gem' | 'deep' | 'current' | 'auto';
 
 export declare type ArmadaLogoVariant = 'full' | 'mark';
 
-/** Matches `.sheetExit` slide duration. */
+/** Slide-out duration when motion is allowed. Matches the sheet exit token. */
 export declare const BOTTOM_SHEET_EXIT_MS = 320;
 
-export declare function BottomSheet({ open, onClose, onExited, title, ariaLabel, showClose, sheetClassName, headerClassName, bodyClassName, scrimClassName, children, }: BottomSheetProps): ReactPortal | null;
+export declare function BottomSheet({ open, onClose, onExited, title, ariaLabel, showClose, sheetClassName, headerClassName, bodyClassName, children, }: BottomSheetProps): ReactPortal | null;
+
+/** 0 when the user prefers reduced motion, so the sheet unmounts without waiting. */
+export declare function bottomSheetExitMs(): 0 | 320;
 
 export declare interface BottomSheetProps {
     open: boolean;
     onClose: () => void;
-    /** Fires after the close animation finishes (when `open` becomes false). */
+    /** Fires when the sheet has unmounted. */
     onExited?: () => void;
     title?: string;
     ariaLabel?: string;
-    /** When `title` is set, show the header close control. Default true. */
+    /** When a title is set, show the close control. Default true. */
     showClose?: boolean;
+    /** Layout only. */
     sheetClassName?: string;
+    /** Layout only. */
     headerClassName?: string;
+    /** Layout only. */
     bodyClassName?: string;
-    scrimClassName?: string;
     children: ReactNode;
 }
 

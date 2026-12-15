@@ -1,28 +1,38 @@
-// ABOUTME: Portal-rendered mobile bottom sheet with slide-in/out animation and scrim.
-// ABOUTME: Ported from the armada-app design mockup.
+// A sheet that slides up from the bottom, over a scrim.
+// Escape, the scrim, and the close control dismiss it. The page does not scroll behind it.
+
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
+import { IconButton } from '../IconButton'
 import styles from './BottomSheet.module.css'
 
-/** Matches `.sheetExit` slide duration. */
+/** Slide-out duration when motion is allowed. Matches the sheet exit token. */
 export const BOTTOM_SHEET_EXIT_MS = 320
+
+/** 0 when the user prefers reduced motion, so the sheet unmounts without waiting. */
+export function bottomSheetExitMs() {
+  if (typeof window === 'undefined') return BOTTOM_SHEET_EXIT_MS
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : BOTTOM_SHEET_EXIT_MS
+}
 
 export interface BottomSheetProps {
   open: boolean
   onClose: () => void
-  /** Fires after the close animation finishes (when `open` becomes false). */
+  /** Fires when the sheet has unmounted. */
   onExited?: () => void
   title?: string
   ariaLabel?: string
-  /** When `title` is set, show the header close control. Default true. */
+  /** When a title is set, show the close control. Default true. */
   showClose?: boolean
+  /** Layout only. */
   sheetClassName?: string
+  /** Layout only. */
   headerClassName?: string
+  /** Layout only. */
   bodyClassName?: string
-  scrimClassName?: string
   children: ReactNode
 }
 
@@ -36,15 +46,12 @@ export function BottomSheet({
   sheetClassName,
   headerClassName,
   bodyClassName,
-  scrimClassName,
   children,
 }: BottomSheetProps) {
   const titleId = useId()
   const [mounted, setMounted] = useState(open)
   const [exiting, setExiting] = useState(false)
-  const onCloseRef = useRef(onClose)
   const onExitedRef = useRef(onExited)
-  onCloseRef.current = onClose
   onExitedRef.current = onExited
 
   useBodyScrollLock(open || exiting)
@@ -59,26 +66,35 @@ export function BottomSheet({
 
     if (!mounted) return
 
+    const exitMs = bottomSheetExitMs()
+    if (exitMs === 0) {
+      setMounted(false)
+      setExiting(false)
+      onExitedRef.current?.()
+      return
+    }
+
     setExiting(true)
     const timer = window.setTimeout(() => {
       setMounted(false)
       setExiting(false)
       onExitedRef.current?.()
-    }, BOTTOM_SHEET_EXIT_MS)
+    }, exitMs)
     return () => window.clearTimeout(timer)
   }, [open, mounted])
 
   if (!mounted) return null
 
-  const scrimClassNameResolved = [styles.scrim, scrimClassName, exiting && styles.scrimExit]
-    .filter(Boolean)
-    .join(' ')
   const sheetClassNameResolved = [styles.sheet, sheetClassName, exiting && styles.sheetExit]
     .filter(Boolean)
     .join(' ')
 
   return createPortal(
-    <div className={scrimClassNameResolved} role="presentation" onClick={onClose}>
+    <div
+      className={[styles.scrim, exiting && styles.scrimExit].filter(Boolean).join(' ')}
+      role="presentation"
+      onClick={onClose}
+    >
       <div
         role="dialog"
         aria-modal="true"
@@ -97,9 +113,13 @@ export function BottomSheet({
               {title}
             </h2>
             {showClose ? (
-              <button type="button" className={styles.closeButton} aria-label="Close" onClick={onClose}>
-                <XMarkIcon width={20} height={20} strokeWidth={2} />
-              </button>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                icon={<XMarkIcon strokeWidth={1.5} aria-hidden />}
+                aria-label="Close"
+                onClick={onClose}
+              />
             ) : null}
           </div>
         ) : null}

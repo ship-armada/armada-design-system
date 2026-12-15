@@ -230,6 +230,7 @@
   --mobile-safe-area-top: var(--semantic-size-safe-area-top); /* Deprecated. Use semantic-size-safe-area-top. */
   --mobile-safe-area-bottom: var(--semantic-size-safe-area-bottom); /* Deprecated. Use semantic-size-safe-area-bottom. */
   --mobile-touch-target-min: var(--semantic-size-tap-target); /* Deprecated. Use semantic-size-tap-target. */
+  --semantic-size-sheet-max: 88dvh; /* Tallest a bottom sheet grows. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
@@ -254,6 +255,7 @@
   --semantic-motion-duration-modal-overlay: 240ms;
   --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
   --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
+  --semantic-motion-duration-sheet-scrim-out: 280ms; /* Bottom sheet scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
@@ -541,6 +543,7 @@
   --mobile-safe-area-top: var(--semantic-size-safe-area-top); /* Deprecated. Use semantic-size-safe-area-top. */
   --mobile-safe-area-bottom: var(--semantic-size-safe-area-bottom); /* Deprecated. Use semantic-size-safe-area-bottom. */
   --mobile-touch-target-min: var(--semantic-size-tap-target); /* Deprecated. Use semantic-size-tap-target. */
+  --semantic-size-sheet-max: 88dvh; /* Tallest a bottom sheet grows. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
@@ -565,6 +568,7 @@
   --semantic-motion-duration-modal-overlay: 240ms;
   --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
   --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
+  --semantic-motion-duration-sheet-scrim-out: 280ms; /* Bottom sheet scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
