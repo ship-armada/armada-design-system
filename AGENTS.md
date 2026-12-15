@@ -196,6 +196,14 @@ There is no padding prop. The content sets the padding, so a nested radius can s
 
 Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4). Set `--surface-nested-pad` to that padding.
 
+## Notice
+
+A Notice is a message on the page inside a flow: one message, at most one action. It sits after the content and before the footer, because it qualifies the action. Several notices stack error, then warning, then info. Tone shows only in the icon. Page-wide messages (like the activity recovery strip) are not Notices.
+
+`tone` is `info`, `warning`, or `error`, and it is required. `title` is optional. `body` is the message. `action` is optional, usually a Button `secondary` `sm`. Info and warning are `role="status"` and polite. Error is `role="alert"`. `className` is for layout only.
+
+It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in text-amber, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border.
+
 ## TokenBadge
 
 The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
