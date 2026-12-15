@@ -886,8 +886,8 @@
         ]
       },
       "--semantic-color-surface-featured": {
-        "value": "var(--semantic-color-surface-default)",
-        "comment": "Opaque featured surface. Banners and the bottom sheet.",
+        "value": "var(--semantic-color-frost-control)",
+        "comment": "Featured page surface. Frost in dark, so a banner stays glass.",
         "products": [
           "app",
           "website"
@@ -3332,7 +3332,7 @@
       },
       "--semantic-color-surface-featured": {
         "value": "var(--semantic-color-surface-default)",
-        "comment": "Opaque featured surface. Banners and the bottom sheet.",
+        "comment": "Featured page surface. Opaque in light.",
         "products": [
           "app",
           "website"

@@ -137,7 +137,7 @@ export const tokens = {
     "--semantic-color-frost-hero-from": "color-mix(in srgb, #ffffff 8%, transparent)",
     "--semantic-color-surface-hero-from": "color-mix(in srgb, #ffffff 8%, transparent)",
     "--semantic-color-surface-hero-to": "color-mix(in srgb, #ffffff 4%, transparent)",
-    "--semantic-color-surface-featured": "#151416",
+    "--semantic-color-surface-featured": "color-mix(in srgb, #ffffff 10%, transparent)",
     "--semantic-color-surface-subtle": "color-mix(in srgb, #ffffff 3%, transparent)",
     "--semantic-color-surface-thumb": "#0e0d0f",
     "--semantic-color-frost-hero-to": "color-mix(in srgb, #ffffff 4%, transparent)",
