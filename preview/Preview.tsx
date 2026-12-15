@@ -31,11 +31,14 @@ import {
   SidePanel,
   IconButton,
   NumericKeypad,
+  RollingBalanceValue,
   SegmentedControl,
   Spinner,
   Surface,
   surfaceNestedClass,
   Tag,
+  ThemeToggle,
+  TokenBadge,
   Text,
   TextArea,
   TextField,
@@ -1335,22 +1338,6 @@ function TagStage({ title, id, surface }: { title: string; id: string; surface: 
   )
 }
 
-function TokenUsdcMark() {
-  return (
-    <svg className="tokenUsdc" viewBox="0 0 24 24" aria-hidden>
-      <path fill="#0B53BF" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18" />
-      <path
-        fill="#fff"
-        d="M13.62 5.45v1.159a5.64 5.64 0 0 1 4.005 5.394 5.64 5.64 0 0 1-4.005 5.394v1.16a6.74 6.74 0 0 0 5.13-6.554 6.74 6.74 0 0 0-5.13-6.553m-7.245 6.553a5.64 5.64 0 0 1 4.005-5.394V5.45a6.74 6.74 0 0 0-5.13 6.553 6.74 6.74 0 0 0 5.13 6.553v-1.159a5.63 5.63 0 0 1-4.005-5.394"
-      />
-      <path
-        fill="#fff"
-        d="M14.419 13.258c0-2.301-3.606-1.356-3.606-2.627 0-.456.366-.748 1.063-.748.833 0 1.12.405 1.21.95h1.147c-.102-1.024-.69-1.67-1.67-1.863v-.904h-1.125v.872c-1.075.137-1.75.762-1.75 1.693 0 2.312 3.611 1.445 3.611 2.694 0 .472-.455.787-1.226.787-1.007 0-1.339-.444-1.462-1.057H9.49c.073 1.122.764 1.823 1.947 1.999v.886h1.125v-.875c1.153-.149 1.856-.82 1.856-1.807"
-      />
-    </svg>
-  )
-}
-
 function SurfaceCaption({ children }: { children: string }) {
   return (
     <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
@@ -1387,9 +1374,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
                 >
                   <span className="earnCluster" aria-hidden>
-                    <span className="tokenBadge">
-                      <TokenUsdcMark />
-                    </span>
+                    <TokenBadge size="sm" className="tokenBadge" />
                     <span className="earnBadge">
                       <ChartBarIcon />
                     </span>
@@ -1441,7 +1426,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
                 aria-hidden
               >
-                <TokenUsdcMark />
+                <TokenBadge size="md" />
               </Surface>
               <span className="usdcIdentity">
                 <Text as="span" variant="ui-body-sm">
@@ -1461,6 +1446,41 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
         )}
       </div>
     </div>
+  )
+}
+
+function MotionStage({
+  theme,
+  onToggle,
+}: {
+  theme: "dark" | "light"
+  onToggle: () => void
+}) {
+  const [shown, setShown] = useState("10,000")
+  const [previous, setPrevious] = useState("10,000")
+  const next = shown === "10,000" ? "1,240.00" : "10,000"
+  const roll = () => {
+    setPrevious(shown)
+    setShown(next)
+  }
+  return (
+    <>
+      {(["wash", "panel"] as const).map((surface) => (
+        <div key={surface} className={`stage ${surface}`}>
+          <h3>{surface === "wash" ? "Page (wash in light, solid in dark)" : "Panel"}</h3>
+          <div className="rollRow">
+            <ThemeToggle theme={theme} onToggle={onToggle} />
+            <RollingBalanceValue
+              className="rollValue"
+              value={shown}
+              mode="fromValue"
+              fromValue={previous}
+            />
+            <Button label={next} onClick={roll} />
+          </div>
+        </div>
+      ))}
+    </>
   )
 }
 
@@ -1590,6 +1610,12 @@ export function Preview() {
         </div>
         <SurfaceStage title="Page (wash in light, solid in dark)" id="surfaces-page" surface="wash" />
         <SurfaceStage title="Panel" id="surfaces-panel" surface="panel" />
+      </section>
+      <section aria-labelledby="motion">
+        <div className="bar">
+          <h2 id="motion">Theme and balance</h2>
+        </div>
+        <MotionStage theme={theme} onToggle={() => setTheme(next)} />
       </section>
     </>
   )
