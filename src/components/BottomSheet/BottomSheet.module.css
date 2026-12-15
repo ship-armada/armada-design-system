@@ -36,6 +36,7 @@
   cursor: default;
   animation: bottomSheetSlideIn var(--semantic-motion-duration-panel-in) var(--semantic-motion-ease-out);
   box-sizing: border-box;
+  outline: none;
 }
 
 .sheetExit {

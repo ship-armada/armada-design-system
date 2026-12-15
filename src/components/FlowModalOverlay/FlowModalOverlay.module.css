@@ -48,6 +48,7 @@
   height: auto;
   overflow: clip;
   box-sizing: border-box;
+  outline: none;
 }
 
 @keyframes flowModalOverlayEnter {
