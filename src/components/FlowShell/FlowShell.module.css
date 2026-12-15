@@ -1,12 +1,12 @@
-/* ABOUTME: FlowShell layout — constrains step content to a centered column (matches the mockup's ~434px step width). */
-/* ABOUTME: ModalShell's content is full-width; the mockup relies on each step owning a column, so we center one here. */
+/* Centres the step content in one column. */
+/* Fill drops the width cap so a keypad step can use the height. */
 
 .stepColumn {
   display: flex;
   flex-direction: column;
   gap: var(--primitives-spacing-8);
   width: 100%;
-  max-width: 27.25rem; /* ~436px — the mockup's step column width */
+  max-width: var(--semantic-size-content-column);
   margin-inline: auto;
 }
 

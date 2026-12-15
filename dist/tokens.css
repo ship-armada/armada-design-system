@@ -215,6 +215,7 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-size-content-column: 420px; /* The one content width: dashboard, flow steps, processing, and the success screen. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
@@ -509,6 +510,7 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
+  --semantic-size-content-column: 420px; /* The one content width: dashboard, flow steps, processing, and the success screen. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);

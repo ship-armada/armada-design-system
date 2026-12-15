@@ -1,4 +1,4 @@
-// ABOUTME: Barrel for FlowShell — the action-flow modal chrome.
-// ABOUTME: Re-exports the component and its props type.
+// ABOUTME: Barrel for the flow shell and its props.
+// ABOUTME: The screen passes the title and the step names.
 export { FlowShell } from './FlowShell'
 export type { FlowShellProps } from './FlowShell'

@@ -151,32 +151,33 @@ export declare interface FlowModalOverlayProps {
     children: ReactNode;
 }
 
-export declare function FlowShell({ open, onClose, flowLabel, steps, currentStep, status, hideSteps, exiting, stepKey, chrome, headerCenter, onBack, fill, children, }: FlowShellProps): JSX.Element | null;
+export declare function FlowShell({ open, onClose, title, steps, currentStep, status, hideSteps, exiting, stepKey, chrome, headerCenter, onBack, fill, children, }: FlowShellProps): JSX.Element | null;
 
 export declare interface FlowShellProps {
     open: boolean;
     onClose: () => void;
-    flowLabel?: string;
-    steps?: string[];
+    /** Names the flow. The dialog name, the step label, and the simple-chrome title. */
+    title: string;
+    steps: string[];
     /** 1-based active step. */
     currentStep: number;
     status?: 'default' | 'confirmed' | 'error';
-    /** Hide the step-progress bar (e.g. the standalone activity receipt, which isn't a live flow). */
+    /** Hide the step bar. */
     hideSteps?: boolean;
-    /** Play the close (slide-down) animation. The caller keeps `open` true until the exit completes. */
+    /** Play the close. The caller keeps the shell open until the exit finishes. */
     exiting?: boolean;
     /**
-     * Current step identifier. When it changes, ModalStepSwitch plays a short content exit then
-     * remounts the new step so its enter animations replay. Omit for static shells (e.g. the receipt).
+     * Current step id. A change plays the content exit, then mounts the next step.
+     * Omit when the shell does not change steps.
      */
     stepKey?: string;
-    /** `simple` = back + title (or `headerCenter`) + close. Phone amount flows. */
+    /** `simple` is back, the title or headerCenter, and close. */
     chrome?: ModalShellChrome;
-    /** Replaces the simple-chrome title (Shield/Unshield or Earn tabs). */
+    /** Replaces the simple-chrome title. */
     headerCenter?: ReactNode;
     /** Back control for simple chrome. */
     onBack?: () => void;
-    /** Let the step column fill the phone shell so the keypad can sit at the bottom. */
+    /** Let the step column fill the shell so a keypad can sit at the bottom. */
     fill?: boolean;
     children: ReactNode;
 }

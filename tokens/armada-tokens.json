@@ -1445,6 +1445,14 @@
           "website"
         ]
       },
+      "--semantic-size-content-column": {
+        "value": "420px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
+      },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
         "products": [
@@ -3565,6 +3573,14 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-size-content-column": {
+        "value": "420px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
       },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
