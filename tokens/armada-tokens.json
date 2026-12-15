@@ -1585,14 +1585,6 @@
           "website"
         ]
       },
-      "--semantic-component-amount-font-size-min": {
-        "value": "24px",
-        "comment": "Floor for a long amount. The value scrolls instead of shrinking past this.",
-        "products": [
-          "app",
-          "website"
-        ]
-      },
       "--semantic-component-amount-caret-width": {
         "value": "calc(var(--primitives-spacing-1) / 2)",
         "products": [
@@ -3585,14 +3577,6 @@
       "--semantic-component-amount-font-size": {
         "value": "var(--primitives-fontSize-4xl)",
         "comment": "Unitless, on the font-size scale. A long amount sets a smaller --amount-font-size so the value fits the field.",
-        "products": [
-          "app",
-          "website"
-        ]
-      },
-      "--semantic-component-amount-font-size-min": {
-        "value": "24px",
-        "comment": "Floor for a long amount. The value scrolls instead of shrinking past this.",
         "products": [
           "app",
           "website"
