@@ -178,7 +178,7 @@ Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. 
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
-`surfaceNestedClass` on the inner surface sets its radius to the parent radius minus `--surface-nested-pad`, and never below the item radius. The parent stores its radius as `--surface-radius`. Radii are unitless, so the calc multiplies by 1px. Set `--surface-nested-pad` to the padding between the two surfaces.
+`surfaceNestedClass` on the inner surface sets its radius to the parent radius minus `--surface-nested-pad`, and never below the item radius. Each level stores its radius on its own variable, so the inner surface still inherits the parent's. Radii are unitless, so the calc multiplies by 1px. Set `--surface-nested-pad` to the padding between the two surfaces.
 
 ## FlowModalOverlay
 

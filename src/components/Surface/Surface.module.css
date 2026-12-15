@@ -3,8 +3,8 @@
 }
 
 .hero {
-  --surface-radius: calc(var(--semantic-radius-surface-hero) * 1px);
-  border-radius: var(--surface-radius);
+  --surface-radius-hero: calc(var(--semantic-radius-surface-hero) * 1px);
+  border-radius: var(--surface-radius-hero);
   background: linear-gradient(
     to bottom,
     var(--semantic-color-surface-hero-from),
@@ -13,29 +13,34 @@
 }
 
 .featured {
-  --surface-radius: calc(var(--semantic-radius-surface-featured) * 1px);
-  border-radius: var(--surface-radius);
+  --surface-radius-featured: calc(var(--semantic-radius-surface-featured) * 1px);
+  border-radius: var(--surface-radius-featured);
   background: var(--semantic-color-surface-featured);
 }
 
 .subtle {
-  --surface-radius: calc(var(--semantic-radius-surface-subtle) * 1px);
-  border-radius: var(--surface-radius);
+  --surface-radius-subtle: calc(var(--semantic-radius-surface-subtle) * 1px);
+  border-radius: var(--surface-radius-subtle);
   background: var(--semantic-color-surface-subtle);
 }
 
 .item {
-  --surface-radius: calc(var(--semantic-radius-surface-item) * 1px);
-  border-radius: var(--surface-radius);
+  --surface-radius-item: calc(var(--semantic-radius-surface-item) * 1px);
+  border-radius: var(--surface-radius-item);
   background: var(--semantic-color-surface-subtle);
 }
 
 /* Inner radius = outer radius − the padding between them, never below item.
-   --surface-radius inherits from the parent Surface.
-   Set --surface-nested-pad to that padding token. */
+   Each level stores its radius on its own variable, so a nested surface
+   still inherits the parent's. Set --surface-nested-pad to that padding. */
 .nested {
   border-radius: max(
     calc(var(--semantic-radius-surface-item) * 1px),
-    calc(var(--surface-radius) - var(--surface-nested-pad, 0px))
+    calc(
+      var(
+        --surface-radius-hero,
+        var(--surface-radius-featured, var(--surface-radius-subtle, var(--surface-radius-item)))
+      ) - var(--surface-nested-pad, 0px)
+    )
   );
 }

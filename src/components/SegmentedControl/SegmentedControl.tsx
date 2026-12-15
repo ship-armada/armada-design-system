@@ -152,9 +152,11 @@ export function SegmentedControl<T extends string>({
     .filter(Boolean)
     .join(' ')
 
+  const switchesPanel = panelIdPrefix != null && panelIdPrefix !== ''
+
   const tabs = options.map((option, index) => {
     const selected = option.id === value
-    const panelId = panelIdPrefix ? `${panelIdPrefix}-${option.id}` : undefined
+    const panelId = switchesPanel ? `${panelIdPrefix}-${option.id}` : undefined
 
     return (
       <button
@@ -163,9 +165,10 @@ export function SegmentedControl<T extends string>({
           tabRefs.current[index] = node
         }}
         type="button"
-        role="tab"
+        role={switchesPanel ? 'tab' : 'radio'}
         id={panelId ? `${panelId}-tab` : undefined}
-        aria-selected={selected}
+        aria-selected={switchesPanel ? selected : undefined}
+        aria-checked={switchesPanel ? undefined : selected}
         aria-controls={panelId}
         tabIndex={selected ? 0 : -1}
         className={[
@@ -186,7 +189,7 @@ export function SegmentedControl<T extends string>({
     <div
       ref={listRef}
       className={trackClassName}
-      role="tablist"
+      role={switchesPanel ? 'tablist' : 'radiogroup'}
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       style={{ '--segment-count': count } as CSSProperties}
