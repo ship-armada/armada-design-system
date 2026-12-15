@@ -236,6 +236,8 @@ The width is content-column (420). On a phone the overlay padding is spacing-4, 
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
 
+Layer order, low to high: panel (SidePanel, BottomSheet), flow (FlowModalOverlay), dialog (Dialog), tooltip.
+
 ## TokenBadge
 
 The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
@@ -258,7 +260,7 @@ The app imported those timings from BalanceCard. They now live with the componen
 
 ## FlowModalOverlay
 
-The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-modal`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade.
+The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-flow`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade.
 
 ## Spinner
 

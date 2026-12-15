@@ -1989,6 +1989,30 @@
         ],
         "comment": "Step bar radius. 2px is not on the spacing scale."
       },
+      "--semantic-zIndex-panel": {
+        "value": "40",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet. Below the flow."
+      },
+      "--semantic-zIndex-flow": {
+        "value": "60",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Flow overlay. Above a panel, below a dialog."
+      },
+      "--semantic-zIndex-dialog": {
+        "value": "80",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog. Above a flow, below a tooltip."
+      },
       "--semantic-zIndex-tooltip": {
         "value": "100",
         "products": [
@@ -4449,6 +4473,30 @@
           "website"
         ],
         "comment": "Step bar radius. 2px is not on the spacing scale."
+      },
+      "--semantic-zIndex-panel": {
+        "value": "40",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet. Below the flow."
+      },
+      "--semantic-zIndex-flow": {
+        "value": "60",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Flow overlay. Above a panel, below a dialog."
+      },
+      "--semantic-zIndex-dialog": {
+        "value": "80",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog. Above a flow, below a tooltip."
       },
       "--semantic-zIndex-tooltip": {
         "value": "100",

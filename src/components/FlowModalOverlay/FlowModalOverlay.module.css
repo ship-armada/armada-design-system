@@ -3,7 +3,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--semantic-zIndex-modal);
+  z-index: var(--semantic-zIndex-flow);
   overflow-x: hidden;
   overflow-y: auto;
 }

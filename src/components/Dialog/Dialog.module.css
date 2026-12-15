@@ -4,7 +4,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--semantic-zIndex-modal);
+  z-index: var(--semantic-zIndex-dialog);
   display: flex;
   align-items: center;
   justify-content: center;

@@ -8,7 +8,6 @@
 - Dialog copies `components/ui/Modal` only. The three settings dialogs stay app logic, and the preview repeats their copy.
 - Dialog has no border. The side panel has none, and the spec does not ask for the app modal's border.
 - Dialog's overlay padding is spacing-4, the phone page padding, so a phone dialog is the column width minus that inset.
-- Dialog uses `zIndex-modal`. The side panel still uses a raw 200, so a dialog can paint under an open panel.
 - A dialog registers on the nested-dialog stack and traps focus only while it is the top one. When it is not dismissible, Escape is swallowed so the surface underneath does not close.
 - Surface accepts `href` and `type` so a row can be a link or a button.
 - Dark panel hover mixes neutral-300 at 40% into neutral-100, and press at 55%. Neutral-200 at 40% is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Neutral-300 is the next step.
@@ -174,6 +173,7 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - The three copies of the address rule (`lib/address`, `lib/format` `truncateAddress`, `dashboardFormat` `truncateArmadaAddress`) become the package utils. `...` becomes `…`.
 - WalletMenu's USDC row, RecentActivityList items, ChainSelect options, and VaultPositionBar become ListRow. Settings label and value rows stay as they are. A row on a wash hovers with frost; a row on a panel hovers with surface-raised-hover and surface-raised-pressed.
 - `components/ui/Modal` becomes Dialog. ClearHistoryDialog, ResetWalletDialog, and RecoverySecretExportDialog render inside it. The app modal sets `border-radius: var(--semantic-borderRadius-modal)` with no `* 1px`, and that token is unitless, so those dialogs paint square until they connect.
+- Layer order is panel, then flow, then dialog, then tooltip. The side panel's raw 200 is gone, and a dialog no longer shares `zIndex-modal` with the flow, so a dialog opened over a side panel sits on top.
 - Connecting… uses WalletMenu's pill with a Spinner in place of the provider icon. WalletButton is deleted.
 - Export recovery secret gets a container and a copy button for the revealed hex.
 
