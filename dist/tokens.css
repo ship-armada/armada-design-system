@@ -137,6 +137,10 @@
   --semantic-color-frost-hover: color-mix(in srgb, var(--semantic-color-frost-pigment) 16%, transparent);
   --semantic-color-frost-pressed: color-mix(in srgb, var(--semantic-color-frost-pigment) 24%, transparent);
   --semantic-color-frost-hero-from: var(--semantic-color-frost-raised);
+  --semantic-color-surface-hero-from: var(--semantic-color-frost-hero-from); /* Top of the hero surface. To bottom. */
+  --semantic-color-surface-hero-to: var(--semantic-color-frost-hero-to); /* Bottom of the hero surface. */
+  --semantic-color-surface-featured: var(--semantic-color-surface-default); /* Opaque featured surface. Banners and the bottom sheet. */
+  --semantic-color-surface-subtle: var(--semantic-color-frost); /* Frost surface. Activity cards and fields. */
   --semantic-color-frost-hero-to: color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent);
   --semantic-color-control-tint: var(--semantic-color-frost-control);
   --semantic-color-control-tint-hover: var(--semantic-color-frost-hover);
@@ -178,7 +182,11 @@
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
   --semantic-borderRadius-card: var(--primitives-borderRadius-lg);
   --semantic-borderRadius-item: 8;
-  --semantic-borderRadius-modal: var(--primitives-borderRadius-3xl);
+  --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
+  --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
   --semantic-borderRadius-input: var(--primitives-borderRadius-md);
   --semantic-borderRadius-badge: var(--primitives-borderRadius-sm);
@@ -244,7 +252,7 @@
   --semantic-zIndex-tooltip: 100;
   --semantic-zIndex-modal: 100;
   --semantic-backdrop-blur: 100px;
-  --semantic-component-field-radius: var(--primitives-borderRadius-xl);
+  --semantic-component-field-radius: var(--semantic-radius-surface-subtle);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
   --semantic-component-field-bg-panel: var(--semantic-color-surface-raised);
   --semantic-component-field-label-font-size: 12px;
@@ -432,6 +440,10 @@
   --semantic-color-frost-hover: color-mix(in srgb, var(--semantic-color-frost-pigment) 60%, transparent);
   --semantic-color-frost-pressed: color-mix(in srgb, var(--semantic-color-frost-pigment) 80%, transparent);
   --semantic-color-frost-hero-from: var(--semantic-color-frost-raised);
+  --semantic-color-surface-hero-from: var(--semantic-color-frost-hero-from); /* Top of the hero surface. To bottom. */
+  --semantic-color-surface-hero-to: var(--semantic-color-frost-hero-to); /* Bottom of the hero surface. */
+  --semantic-color-surface-featured: var(--semantic-color-surface-default); /* Opaque featured surface. Banners and the bottom sheet. */
+  --semantic-color-surface-subtle: var(--semantic-color-frost); /* Frost surface. Activity cards and fields. */
   --semantic-color-frost-hero-to: var(--semantic-color-frost);
   --semantic-color-control-tint: var(--primitives-color-lavender-50);
   --semantic-color-control-tint-hover: var(--primitives-color-lavender-100);
@@ -473,7 +485,11 @@
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
   --semantic-borderRadius-card: var(--primitives-borderRadius-lg);
   --semantic-borderRadius-item: 8;
-  --semantic-borderRadius-modal: var(--primitives-borderRadius-3xl);
+  --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
+  --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
   --semantic-borderRadius-input: var(--primitives-borderRadius-md);
   --semantic-borderRadius-badge: var(--primitives-borderRadius-sm);
@@ -539,7 +555,7 @@
   --semantic-zIndex-tooltip: 100;
   --semantic-zIndex-modal: 100;
   --semantic-backdrop-blur: 100px;
-  --semantic-component-field-radius: var(--primitives-borderRadius-xl);
+  --semantic-component-field-radius: var(--semantic-radius-surface-subtle);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
   --semantic-component-field-bg-panel: var(--semantic-color-surface-raised);
   --semantic-component-field-label-font-size: 12px;

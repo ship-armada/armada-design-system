@@ -869,6 +869,38 @@
           "website"
         ]
       },
+      "--semantic-color-surface-hero-from": {
+        "value": "var(--semantic-color-frost-hero-from)",
+        "comment": "Top of the hero surface. To bottom.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-hero-to": {
+        "value": "var(--semantic-color-frost-hero-to)",
+        "comment": "Bottom of the hero surface.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-featured": {
+        "value": "var(--semantic-color-surface-default)",
+        "comment": "Opaque featured surface. Banners and the bottom sheet.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-subtle": {
+        "value": "var(--semantic-color-frost)",
+        "comment": "Frost surface. Activity cards and fields.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-frost-hero-to": {
         "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent)",
         "products": [
@@ -1185,8 +1217,40 @@
           "website"
         ]
       },
-      "--semantic-borderRadius-modal": {
+      "--semantic-radius-surface-hero": {
+        "value": "40",
+        "comment": "spacing-10 (40px) as a radius. Balance panel and side panel.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-featured": {
         "value": "var(--primitives-borderRadius-3xl)",
+        "comment": "Banners and the bottom sheet. Opaque.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-subtle": {
+        "value": "var(--primitives-borderRadius-xl)",
+        "comment": "Activity cards and fields. Frost.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-item": {
+        "value": "var(--primitives-borderRadius-lg)",
+        "comment": "Icon tiles, image tiles, and chips.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-borderRadius-modal": {
+        "value": "var(--semantic-radius-surface-featured)",
         "products": [
           "app",
           "website"
@@ -1653,7 +1717,7 @@
         ]
       },
       "--semantic-component-field-radius": {
-        "value": "var(--primitives-borderRadius-xl)",
+        "value": "var(--semantic-radius-surface-subtle)",
         "products": [
           "app",
           "website"
@@ -2998,6 +3062,38 @@
           "website"
         ]
       },
+      "--semantic-color-surface-hero-from": {
+        "value": "var(--semantic-color-frost-hero-from)",
+        "comment": "Top of the hero surface. To bottom.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-hero-to": {
+        "value": "var(--semantic-color-frost-hero-to)",
+        "comment": "Bottom of the hero surface.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-featured": {
+        "value": "var(--semantic-color-surface-default)",
+        "comment": "Opaque featured surface. Banners and the bottom sheet.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-subtle": {
+        "value": "var(--semantic-color-frost)",
+        "comment": "Frost surface. Activity cards and fields.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-frost-hero-to": {
         "value": "var(--semantic-color-frost)",
         "products": [
@@ -3314,8 +3410,40 @@
           "website"
         ]
       },
-      "--semantic-borderRadius-modal": {
+      "--semantic-radius-surface-hero": {
+        "value": "40",
+        "comment": "spacing-10 (40px) as a radius. Balance panel and side panel.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-featured": {
         "value": "var(--primitives-borderRadius-3xl)",
+        "comment": "Banners and the bottom sheet. Opaque.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-subtle": {
+        "value": "var(--primitives-borderRadius-xl)",
+        "comment": "Activity cards and fields. Frost.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-radius-surface-item": {
+        "value": "var(--primitives-borderRadius-lg)",
+        "comment": "Icon tiles, image tiles, and chips.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-borderRadius-modal": {
+        "value": "var(--semantic-radius-surface-featured)",
         "products": [
           "app",
           "website"
@@ -3782,7 +3910,7 @@
         ]
       },
       "--semantic-component-field-radius": {
-        "value": "var(--primitives-borderRadius-xl)",
+        "value": "var(--semantic-radius-surface-subtle)",
         "products": [
           "app",
           "website"
