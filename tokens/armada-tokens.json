@@ -1741,6 +1741,70 @@
           "website"
         ]
       },
+      "--semantic-motion-ease-balance-roll": {
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "comment": "Digit roll and the padding fold.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-roll-start": {
+        "value": "220ms",
+        "comment": "Delay before the balance roll starts.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-roll": {
+        "value": "1000ms",
+        "comment": "How long one digit column rolls.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-stagger": {
+        "value": "70ms",
+        "comment": "Delay between one digit column and the next.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-fold": {
+        "value": "450ms",
+        "comment": "How long an alignment column takes to fold.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-settle": {
+        "value": "80ms",
+        "comment": "Pause after the last column lands before the roll ends.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-digit": {
+        "value": "120ms",
+        "comment": "Digit column fade.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-separator": {
+        "value": "200ms",
+        "comment": "Separator fade.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-motion-ease-modal-action": {
         "value": "cubic-bezier(0.34, 1.15, 0.64, 1)",
         "products": [
@@ -4109,6 +4173,70 @@
       },
       "--semantic-motion-ease-out": {
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-ease-balance-roll": {
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "comment": "Digit roll and the padding fold.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-roll-start": {
+        "value": "220ms",
+        "comment": "Delay before the balance roll starts.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-roll": {
+        "value": "1000ms",
+        "comment": "How long one digit column rolls.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-stagger": {
+        "value": "70ms",
+        "comment": "Delay between one digit column and the next.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-fold": {
+        "value": "450ms",
+        "comment": "How long an alignment column takes to fold.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-settle": {
+        "value": "80ms",
+        "comment": "Pause after the last column lands before the roll ends.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-digit": {
+        "value": "120ms",
+        "comment": "Digit column fade.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-balance-separator": {
+        "value": "200ms",
+        "comment": "Separator fade.",
         "products": [
           "app",
           "website"

@@ -255,6 +255,14 @@
   --semantic-motion-press-offset: 1px;
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-motion-ease-balance-roll: cubic-bezier(0.16, 1, 0.3, 1); /* Digit roll and the padding fold. */
+  --semantic-motion-duration-balance-roll-start: 220ms; /* Delay before the balance roll starts. */
+  --semantic-motion-duration-balance-roll: 1000ms; /* How long one digit column rolls. */
+  --semantic-motion-duration-balance-stagger: 70ms; /* Delay between one digit column and the next. */
+  --semantic-motion-duration-balance-fold: 450ms; /* How long an alignment column takes to fold. */
+  --semantic-motion-duration-balance-settle: 80ms; /* Pause after the last column lands before the roll ends. */
+  --semantic-motion-duration-balance-digit: 120ms; /* Digit column fade. */
+  --semantic-motion-duration-balance-separator: 200ms; /* Separator fade. */
   --semantic-motion-ease-modal-action: cubic-bezier(0.34, 1.15, 0.64, 1);
   --semantic-motion-duration-none: 0ms;
   --semantic-motion-duration-modal-header: 500ms;
@@ -582,6 +590,14 @@
   --semantic-motion-press-offset: 1px;
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-motion-ease-balance-roll: cubic-bezier(0.16, 1, 0.3, 1); /* Digit roll and the padding fold. */
+  --semantic-motion-duration-balance-roll-start: 220ms; /* Delay before the balance roll starts. */
+  --semantic-motion-duration-balance-roll: 1000ms; /* How long one digit column rolls. */
+  --semantic-motion-duration-balance-stagger: 70ms; /* Delay between one digit column and the next. */
+  --semantic-motion-duration-balance-fold: 450ms; /* How long an alignment column takes to fold. */
+  --semantic-motion-duration-balance-settle: 80ms; /* Pause after the last column lands before the roll ends. */
+  --semantic-motion-duration-balance-digit: 120ms; /* Digit column fade. */
+  --semantic-motion-duration-balance-separator: 200ms; /* Separator fade. */
   --semantic-motion-ease-modal-action: cubic-bezier(0.34, 1.15, 0.64, 1);
   --semantic-motion-duration-none: 0ms;
   --semantic-motion-duration-modal-header: 500ms;

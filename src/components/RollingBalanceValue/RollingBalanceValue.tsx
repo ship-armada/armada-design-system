@@ -5,14 +5,12 @@ import {
   balanceRevealRollDurationMs,
   balanceRevealRollStartMs,
   BALANCE_ROLL_DIGIT_STAGGER_MS,
+  BALANCE_ROLL_FOLD_MS,
+  BALANCE_ROLL_SETTLE_MS,
 } from './rollMotion'
 import styles from './RollingBalanceValue.module.css'
 
 const DIGIT_SPIN_CYCLES = 1
-/** How long an alignment-padding column takes to fold away (or open) during a fromValue roll. */
-const PADDING_FOLD_MS = 450
-/** Margin after the last column lands before `onRollEnd`, so its final frame has painted. */
-const ROLL_SETTLE_BUFFER_MS = 80
 
 export type BalanceRollMode = 'fromZero' | 'fromValue'
 
@@ -177,11 +175,11 @@ function paddingFold(
   if (token.inFrom && token.inTo) return null
   const present = animating ? token.inTo : token.inFrom
   const leaving = animating && !present
-  const delayMs = Math.max(0, rollDurationMs - PADDING_FOLD_MS + token.digitIndex * digitStaggerMs)
+  const delayMs = Math.max(0, rollDurationMs - BALANCE_ROLL_FOLD_MS + token.digitIndex * digitStaggerMs)
   return {
     className: [styles.paddingFold, !present && styles.collapsed].filter(Boolean).join(' '),
     style: {
-      transitionDuration: `${PADDING_FOLD_MS}ms`,
+      transitionDuration: `${BALANCE_ROLL_FOLD_MS}ms`,
       transitionDelay: leaving ? `${delayMs}ms` : undefined,
     },
   }
@@ -189,7 +187,7 @@ function paddingFold(
 
 /** Time from roll start until the last (staggered) column has landed, plus the settle buffer. */
 function settleMsForColumns(columns: number, rollDurationMs: number, digitStaggerMs: number): number {
-  return rollDurationMs + Math.max(0, columns - 1) * digitStaggerMs + ROLL_SETTLE_BUFFER_MS
+  return rollDurationMs + Math.max(0, columns - 1) * digitStaggerMs + BALANCE_ROLL_SETTLE_MS
 }
 
 /**
