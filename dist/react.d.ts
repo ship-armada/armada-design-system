@@ -123,6 +123,15 @@ export declare type ButtonSurface = 'wash' | 'panel';
 
 export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 
+export declare function Card({ variant, className, children, ...rest }: CardProps): JSX.Element;
+
+export declare interface CardProps extends HTMLAttributes<HTMLDivElement> {
+    variant?: CardVariant;
+    children: ReactNode;
+}
+
+export declare type CardVariant = 'default' | 'raised';
+
 export declare function ClearButton({ surface, label, hidden, onClear, onMouseDown, onClick, className, disabled, ...props }: ClearButtonProps): JSX.Element;
 
 export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> {
