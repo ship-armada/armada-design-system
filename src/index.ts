@@ -67,6 +67,8 @@ export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./componen
 export type { BottomSheetProps } from "./components/BottomSheet"
 export { Surface } from "./components/Surface"
 export type { SurfaceProps, SurfaceLevel } from "./components/Surface"
+export { Notice } from "./components/Notice"
+export type { NoticeProps, NoticeTone } from "./components/Notice"
 export { RollingBalanceValue, rollSettleMs } from "./components/RollingBalanceValue"
 export type { BalanceRollMode, RollingBalanceValueProps } from "./components/RollingBalanceValue"
 export { ThemeToggle } from "./components/ThemeToggle"

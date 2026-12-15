@@ -314,6 +314,18 @@ export declare interface ModalStepSwitchProps {
     skipExit?: boolean;
 }
 
+export declare function Notice({ tone, title, body, action, className }: NoticeProps): JSX.Element;
+
+export declare interface NoticeProps {
+    tone: NoticeTone;
+    title?: string;
+    body: ReactNode;
+    action?: ReactNode;
+    className?: string;
+}
+
+export declare type NoticeTone = 'info' | 'warning' | 'error';
+
 export declare function NumericKeypad({ onKey, className, fullWidth }: NumericKeypadProps): JSX.Element;
 
 export declare type NumericKeypadKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '.' | 'backspace';
