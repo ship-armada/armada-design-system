@@ -50,6 +50,8 @@ A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
 
+A footer pair is primary + secondary (same size). Ghost is only for the quietest actions (close, tertiary links), never next to a primary as its pair.
+
 ## IconButton
 
 A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `icon` is a required node. `label` is an optional string under the circle. When it is set, the circle and the label are one button, and `aria-label` is optional because the visible label names it. Without a label, `aria-label` is required. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.

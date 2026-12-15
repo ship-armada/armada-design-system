@@ -776,7 +776,7 @@ function ModalStage() {
               <div className={`modalActions ${modalActionRowEnter}`}>
                 <Button
                   label="Back"
-                  variant="ghost"
+                  variant="secondary"
                   onClick={() => setStep((current) => Math.max(1, current - 1))}
                 />
                 <Button
