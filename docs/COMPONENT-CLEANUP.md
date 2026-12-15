@@ -166,6 +166,7 @@ Renames. These app names already exist in the package. Do not add the app name. 
 Secondary button hover/pressed: the app goes from frost to opaque neutral-100/200; the package stays on frost-hover/frost-pressed. Intended.
 
 - VaultPositionBar uses the modal radius (20) inside the balance card. It becomes a nested subtle: 8 on desktop, 16 on phones.
+- VaultPositionBar is built on ListRow: frost hover on the wash, replacing its opaque neutral-100/200 hover in light.
 - Icon tiles in activity rows and the Earn row go from 8 to 4 (floor).
 - FirstSendNotice, MergeNotesNotice, TxTimingNote, WalletDeclinedNotice, RelayerStatusBanner, and GasBalanceNotice become Notice. Shield review moves its notices below the summary. GasBalanceNotice loses its amber border. HistoryRecoveryBanner stays out (decide with the toaster).
 - The three copies of the address rule (`lib/address`, `lib/format` `truncateAddress`, `dashboardFormat` `truncateArmadaAddress`) become the package utils. `...` becomes `…`.
