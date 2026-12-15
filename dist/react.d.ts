@@ -496,6 +496,13 @@ export declare interface TextProps extends HTMLAttributes<HTMLElement> {
 
 export declare type TextTone = 'primary' | 'secondary' | 'muted';
 
+export declare function ThemeToggle({ theme, onToggle }: ThemeToggleProps): JSX.Element;
+
+export declare interface ThemeToggleProps {
+    theme: 'light' | 'dark';
+    onToggle: () => void;
+}
+
 declare const TICKS: {
     readonly sm: 12;
     readonly md: 24;
