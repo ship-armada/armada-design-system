@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.27.20",
-    "@heroicons/react": "^2.2.0"
+    "@heroicons/react": "^2.2.0",
+    "@web3icons/react": "^4.1.28"
   }
 }

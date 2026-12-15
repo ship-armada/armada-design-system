@@ -501,6 +501,15 @@ declare const TICKS: {
     readonly md: 24;
 };
 
+/** Branded USDC token badge (circular icon in a square frame). */
+export declare function TokenBadge({ size, className }: TokenBadgeProps): JSX.Element;
+
+export declare interface TokenBadgeProps {
+    /** Outer badge square edge length in px. */
+    size?: number;
+    className?: string;
+}
+
 export declare function Tooltip(props: TooltipProps): JSX.Element;
 
 declare interface TooltipActionProps {
