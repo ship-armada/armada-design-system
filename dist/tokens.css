@@ -235,6 +235,7 @@
   --semantic-component-field-label-padding-top: 11px; /* labelled fields are lg (56px): 11 + 16 (label) + 20 (value) + 9 = 56. Top padding is 2px larger than bottom on purpose (optical balance). Matches Material 3's filled field proportions. */
   --semantic-component-field-label-padding-bottom: 9px;
   --semantic-component-amount-font-size: var(--primitives-fontSize-4xl); /* Unitless, on the font-size scale. A long amount sets a smaller --amount-font-size so the value fits the field. */
+  --semantic-component-amount-font-size-min: 24px; /* Floor for a long amount. The value scrolls instead of shrinking past this. */
   --semantic-component-amount-caret-width: calc(var(--primitives-spacing-1) / 2);
   --semantic-component-amount-caret-height: 0.74; /* Share of the amount's font size. The caret is shorter than the digits. */
   --semantic-motion-duration-caret: 1.06s;
@@ -512,6 +513,7 @@
   --semantic-component-field-label-padding-top: 11px; /* labelled fields are lg (56px): 11 + 16 (label) + 20 (value) + 9 = 56. Top padding is 2px larger than bottom on purpose (optical balance). Matches Material 3's filled field proportions. */
   --semantic-component-field-label-padding-bottom: 9px;
   --semantic-component-amount-font-size: var(--primitives-fontSize-4xl); /* Unitless, on the font-size scale. A long amount sets a smaller --amount-font-size so the value fits the field. */
+  --semantic-component-amount-font-size-min: 24px; /* Floor for a long amount. The value scrolls instead of shrinking past this. */
   --semantic-component-amount-caret-width: calc(var(--primitives-spacing-1) / 2);
   --semantic-component-amount-caret-height: 0.74; /* Share of the amount's font size. The caret is shorter than the digits. */
   --semantic-motion-duration-caret: 1.06s;

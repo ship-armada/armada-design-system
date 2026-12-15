@@ -1,4 +1,4 @@
-/* A large amount. The measure span stays at the full size so a long value can shrink to fit. */
+/* A large amount. The measure span stays at the full size so a long value can shrink to fit. At the floor it scrolls. */
 
 .root {
   position: relative;
@@ -28,12 +28,37 @@
   width: 100%;
 }
 
-.measure {
+.field.fieldScroll,
+.keypad .field.fieldScroll {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.field.fieldScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.field.fieldScroll .display,
+.keypad .field.fieldScroll .display {
+  max-width: none;
+  width: max-content;
+  text-align: left;
+  padding-inline-end: var(--semantic-component-amount-caret-width);
+}
+
+.field.fieldScroll .input {
+  right: auto;
+}
+
+.measureHost {
   position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  visibility: hidden;
+  width: 0;
+  height: 0;
+  overflow: hidden;
   white-space: nowrap;
+  visibility: hidden;
   pointer-events: none;
   font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
   font-weight: var(--primitives-fontWeight-regular);

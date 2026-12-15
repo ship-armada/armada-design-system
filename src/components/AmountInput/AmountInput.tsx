@@ -41,11 +41,18 @@ export interface AmountInputProps {
   className?: string
 }
 
-/** Font size, in the unitless token scale, that keeps `neededPx` inside `availablePx`. */
-function fittedAmountFontSize(neededPx: number, availablePx: number, maxPx: number): number | null {
+/** Font size, in the unitless token scale, that keeps `neededPx` inside `availablePx`. Never below `minPx`. */
+function fittedAmountFontSize(
+  neededPx: number,
+  availablePx: number,
+  maxPx: number,
+  minPx: number,
+): number | null {
   if (availablePx <= 1 || neededPx <= 0 || maxPx <= 0) return null
   if (neededPx <= availablePx) return null
-  return Math.max(1, Math.floor(((availablePx - 1) / neededPx) * maxPx))
+  const fitted = Math.floor(((availablePx - 1) / neededPx) * maxPx)
+  const floor = Number.isFinite(minPx) && minPx > 0 ? minPx : 1
+  return Math.max(floor, fitted)
 }
 
 /** Space between the caret bar and the digit stroke. The bar itself is half of spacing-1. */
@@ -74,6 +81,16 @@ function caretOffset(input: HTMLInputElement): number {
   const metrics = context.measureText(before)
   const inkRight = origin + metrics.actualBoundingBoxRight
   return inkRight + CARET_GAP_PX
+}
+
+/** Keep the caret inside the visible part of a scrolled amount. */
+function revealCaret(field: HTMLElement, left: number) {
+  const start = left - CARET_GAP_PX
+  const end = left + CARET_BAR_PX + CARET_GAP_PX
+  const viewStart = field.scrollLeft
+  const viewEnd = viewStart + field.clientWidth
+  if (end > viewEnd) field.scrollLeft = end - field.clientWidth
+  else if (start < viewStart) field.scrollLeft = Math.max(0, start)
 }
 
 function assignRef(ref: Ref<HTMLInputElement> | undefined, node: HTMLInputElement | null) {
@@ -105,10 +122,15 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
   const descriptionId = useId()
   const innerRef = useRef<HTMLInputElement>(null)
   const rootRef = useRef<HTMLDivElement>(null)
+  const fieldRef = useRef<HTMLSpanElement>(null)
+  const displayRef = useRef<HTMLSpanElement>(null)
   const measureRef = useRef<HTMLSpanElement>(null)
+  const overflowingRef = useRef(false)
   const [focused, setFocused] = useState(false)
   const [caretLeft, setCaretLeft] = useState(0)
   const [fittedFont, setFittedFont] = useState<number | null>(null)
+  const [overflowing, setOverflowing] = useState(false)
+  overflowingRef.current = overflowing
   const display = formatAmountInputDisplay(value)
   const active = hasActiveAmount(value)
   const invalid = Boolean(error)
@@ -144,6 +166,8 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
     if (!input) return
     const next = caretOffset(input)
     setCaretLeft((current) => (Math.abs(current - next) < 0.5 ? current : next))
+    const field = fieldRef.current
+    if (field && overflowingRef.current) revealCaret(field, next)
   }, [])
 
   useEffect(() => {
@@ -162,6 +186,25 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
   }, [focused, display, fittedFont, syncCaret])
 
   useLayoutEffect(() => {
+    const field = fieldRef.current
+    const input = innerRef.current
+    const displayEl = displayRef.current
+    if (!field || !input) return
+    if (!overflowing) {
+      input.style.width = ''
+      if (field.scrollLeft !== 0) field.scrollLeft = 0
+      return
+    }
+    const textWidth = displayEl?.scrollWidth ?? 0
+    input.style.width = textWidth > 0 ? `${textWidth}px` : ''
+    if (keypad) {
+      field.scrollLeft = Math.max(0, field.scrollWidth - field.clientWidth)
+      return
+    }
+    if (focused) revealCaret(field, caretOffset(input))
+  }, [overflowing, display, fittedFont, focused, keypad])
+
+  useLayoutEffect(() => {
     const root = rootRef.current
     const measure = measureRef.current
     if (!root || !measure) return
@@ -173,8 +216,14 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
       const max =
         Number(boxStyle.getPropertyValue('--semantic-component-amount-font-size')) ||
         Number(boxStyle.getPropertyValue('--primitives-fontSize-4xl'))
-      const next = fittedAmountFontSize(measure.scrollWidth, available, max)
+      const min = parseFloat(boxStyle.getPropertyValue('--semantic-component-amount-font-size-min'))
+      const needed = measure.scrollWidth
+      const next = fittedAmountFontSize(needed, available, max, min)
+      const size = next ?? max
+      const widthAtSize = max > 0 ? (needed * size) / max : needed
+      const nextOverflow = Number.isFinite(min) && min > 0 && size <= min && widthAtSize > available + 1
       setFittedFont((current) => (current === next ? current : next))
+      setOverflowing((current) => (current === nextOverflow ? current : nextOverflow))
     }
 
     fit()
@@ -191,18 +240,22 @@ export const AmountInput = forwardRef<HTMLInputElement, AmountInputProps>(functi
         .join(' ')}
       onAnimationEnd={onShakeAnimationEnd}
     >
+      <span ref={measureRef} className={styles.measureHost} aria-hidden>
+        {display || '0'}
+      </span>
       <span
-        className={[styles.field, active ? styles.fieldHasValue : ''].filter(Boolean).join(' ')}
+        ref={fieldRef}
+        className={[styles.field, active ? styles.fieldHasValue : '', overflowing ? styles.fieldScroll : '']
+          .filter(Boolean)
+          .join(' ')}
         style={
           fittedFont === null
             ? undefined
             : ({ '--amount-font-size': String(fittedFont) } as CSSProperties)
         }
       >
-        <span ref={measureRef} className={styles.measure} aria-hidden>
-          {display || '0'}
-        </span>
         <span
+          ref={displayRef}
           className={[styles.display, active ? styles.displayActive : '', invalid ? styles.displayError : '']
             .filter(Boolean)
             .join(' ')}
