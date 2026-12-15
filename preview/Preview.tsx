@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -31,6 +31,7 @@ import {
   Dialog,
   FlowFooter,
   FlowShell,
+  incompleteCtaShakeClass,
   hasActiveAmount,
   modalActionRowEnter,
   SidePanel,
@@ -1697,6 +1698,9 @@ function ListRowStage({ surface }: { surface: "wash" | "panel" }) {
 function DialogStage() {
   const [which, setWhich] = useState<"clear" | "reset" | "export" | null>(null)
   const [typed, setTyped] = useState("")
+  const resetFieldRef = useRef<HTMLInputElement>(null)
+  const { shaking, nudge, onShakeAnimationEnd } = useNudgeShake()
+  const resetReady = typed.trim().toLowerCase() === "reset"
   const close = () => setWhich(null)
 
   return (
@@ -1729,7 +1733,15 @@ function DialogStage() {
         title="Reset private wallet"
         footer={
           <FlowFooter
-            primary={{ label: "Reset wallet", onClick: close, disabled: typed.trim().toLowerCase() !== "reset" }}
+            primary={{
+              label: "Reset wallet",
+              onClick: close,
+              notReady: !resetReady,
+              onNotReadyClick: () => {
+                nudge()
+                resetFieldRef.current?.focus()
+              },
+            }}
             secondary={{ label: "Cancel", onClick: close }}
           />
         }
@@ -1739,18 +1751,19 @@ function DialogStage() {
           (or paste your recovery secret) afterwards. Anything not also preserved in an exported backup will be lost
           permanently.
         </Text>
-        <Text as="p" variant="ui-label-sm" tone="muted">
-          Type reset to confirm
-        </Text>
-        <TextField
-          surface="panel"
-          aria-label="Type reset to confirm"
-          value={typed}
-          onChange={(event) => setTyped(event.target.value)}
-          autoCapitalize="none"
-          autoCorrect="off"
-          spellCheck={false}
-        />
+        <div className={shaking ? incompleteCtaShakeClass : undefined} onAnimationEnd={onShakeAnimationEnd}>
+          <TextField
+            ref={resetFieldRef}
+            size="lg"
+            surface="panel"
+            label="Type reset to confirm"
+            value={typed}
+            onChange={(event) => setTyped(event.target.value)}
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+          />
+        </div>
       </Dialog>
       <Dialog
         open={which === "export"}
