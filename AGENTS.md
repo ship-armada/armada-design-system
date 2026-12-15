@@ -204,6 +204,14 @@ A Notice is a message on the page inside a flow: one message, at most one action
 
 It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in status-warning, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). Without a title the body is text-primary; with a title it is text-secondary. The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border.
 
+## Address
+
+Addresses and hashes are always shortened by the package rule: shielded 8 + 4, EVM 0x + 4 + 4, hashes 6 + 6, with a single … (one character wide in mono). Never slice an address by hand.
+
+`shortAddress` and `splitAddressForDisplay` shorten a shielded or EVM address. `formatHash` shortens a transaction hash. `groupAddress` splits any value into groups of 4. Validation stays in the app.
+
+`Address` is mono, shortened, with the full address in the title. `className` is for layout only. `AddressGroups` shows the whole value in mono groups of 4 that wrap, for an address or a secret. `CopyButton` copies any value and swaps to a check for a moment. `label` and `copiedLabel` override the accessible names. AddressReveal and CopyableAddress stay in the app. CopyableAddress becomes Address plus CopyButton there.
+
 ## TokenBadge
 
 The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.

@@ -155,6 +155,7 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - VaultPositionBar uses the modal radius (20) inside the balance card. It becomes a nested subtle: 8 on desktop, 16 on phones.
 - Icon tiles in activity rows and the Earn row go from 8 to 4 (floor).
 - FirstSendNotice, MergeNotesNotice, TxTimingNote, WalletDeclinedNotice, RelayerStatusBanner, and GasBalanceNotice become Notice. Shield review moves its notices below the summary. GasBalanceNotice loses its amber border. HistoryRecoveryBanner stays out (decide with the toaster).
+- The three copies of the address rule (`lib/address`, `lib/format` `truncateAddress`, `dashboardFormat` `truncateArmadaAddress`) become the package utils. `...` becomes `…`.
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
