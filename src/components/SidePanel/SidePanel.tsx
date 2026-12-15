@@ -6,6 +6,9 @@ import { createPortal } from 'react-dom'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { useNestedDialogCount } from '../../hooks/nestedDialog'
+import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
 import styles from './SidePanel.module.css'
 
@@ -46,9 +49,13 @@ export function SidePanel({
   const dialogRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(open)
   const [exiting, setExiting] = useState(false)
+  const nestedDialogCount = useNestedDialogCount()
+  const focusTrapActive = nestedDialogCount === 0
 
   useBodyScrollLock(open || exiting)
+  useRestoreFocus(mounted)
   useEscapeKey(onClose, mounted && !exiting)
+  useFocusTrap(dialogRef, mounted && focusTrapActive)
 
   useEffect(() => {
     if (open) {
@@ -75,9 +82,9 @@ export function SidePanel({
   }, [open, mounted])
 
   useEffect(() => {
-    if (!mounted || exiting || !open) return
-    dialogRef.current?.focus()
-  }, [mounted, exiting, open])
+    if (!mounted || exiting || !open || !focusTrapActive) return
+    dialogRef.current?.focus({ preventScroll: true })
+  }, [mounted, exiting, open, focusTrapActive])
 
   if (!mounted) return null
 
@@ -96,6 +103,7 @@ export function SidePanel({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : ariaLabel}
+        aria-hidden={nestedDialogCount > 0 ? true : undefined}
         className={panelClassNameResolved}
         tabIndex={-1}
         ref={dialogRef}

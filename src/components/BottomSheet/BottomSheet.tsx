@@ -6,6 +6,9 @@ import { createPortal } from 'react-dom'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
+import { useFocusTrap } from '../../hooks/useFocusTrap'
+import { useNestedDialogCount } from '../../hooks/nestedDialog'
+import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
 import styles from './BottomSheet.module.css'
 
@@ -49,13 +52,18 @@ export function BottomSheet({
   children,
 }: BottomSheetProps) {
   const titleId = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
   const [mounted, setMounted] = useState(open)
   const [exiting, setExiting] = useState(false)
   const onExitedRef = useRef(onExited)
   onExitedRef.current = onExited
+  const nestedDialogCount = useNestedDialogCount()
+  const focusTrapActive = nestedDialogCount === 0
 
   useBodyScrollLock(open || exiting)
+  useRestoreFocus(mounted)
   useEscapeKey(onClose, mounted && !exiting)
+  useFocusTrap(dialogRef, mounted && focusTrapActive)
 
   useEffect(() => {
     if (open) {
@@ -83,6 +91,11 @@ export function BottomSheet({
     return () => window.clearTimeout(timer)
   }, [open, mounted])
 
+  useEffect(() => {
+    if (!mounted || exiting || !open || !focusTrapActive) return
+    dialogRef.current?.focus({ preventScroll: true })
+  }, [mounted, exiting, open, focusTrapActive])
+
   if (!mounted) return null
 
   const sheetClassNameResolved = [styles.sheet, sheetClassName, exiting && styles.sheetExit]
@@ -100,7 +113,10 @@ export function BottomSheet({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         aria-label={title ? undefined : ariaLabel}
+        aria-hidden={nestedDialogCount > 0 ? true : undefined}
         className={sheetClassNameResolved}
+        tabIndex={-1}
+        ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.handleRow} aria-hidden>

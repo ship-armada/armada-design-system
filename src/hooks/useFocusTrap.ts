@@ -1,5 +1,5 @@
-// ABOUTME: Keeps Tab focus inside a container while the trap is active.
-// ABOUTME: Shift+Tab from the first control wraps to the last.
+// Keeps Tab focus inside a container while the trap is active.
+// Shift+Tab from the first control, or from the container itself, wraps to the last.
 import { useEffect, type RefObject } from 'react'
 
 const FOCUSABLE_SELECTOR =
@@ -31,16 +31,17 @@ export function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active
       const first = focusable[0]
       const last = focusable[focusable.length - 1]
       const activeElement = document.activeElement
+      const onContainer = activeElement === containerRef.current
 
       if (event.shiftKey) {
-        if (activeElement === first || !containerRef.current.contains(activeElement)) {
+        if (onContainer || activeElement === first || !containerRef.current.contains(activeElement)) {
           event.preventDefault()
           last?.focus()
         }
         return
       }
 
-      if (activeElement === last) {
+      if (onContainer || activeElement === last) {
         event.preventDefault()
         first?.focus()
       }
