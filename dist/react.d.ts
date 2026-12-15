@@ -1,13 +1,16 @@
 import { AnimationEvent as AnimationEvent_2 } from 'react';
 import { ButtonHTMLAttributes } from 'react';
+import { CSSProperties } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
 import { InputHTMLAttributes } from 'react';
 import { JSX } from 'react';
 import { ReactNode } from 'react';
+import { ReactPortal } from 'react';
 import { Ref } from 'react';
 import { RefAttributes } from 'react';
+import { RefObject } from 'react';
 import { TextareaHTMLAttributes } from 'react';
 
 export declare type AmountEntryMode = 'input' | 'keypad';
@@ -109,6 +112,20 @@ export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTML
 
 export declare type ClearButtonSurface = 'wash' | 'panel';
 
+export declare function FlowModalOverlay({ label, exiting, onClose, initialFocusRef, skipEnter, style, children, }: FlowModalOverlayProps): ReactPortal;
+
+export declare interface FlowModalOverlayProps {
+    /** Accessible name for the dialog (e.g. "Deposit", "Send"). */
+    label: string;
+    exiting?: boolean;
+    onClose: () => void;
+    initialFocusRef?: RefObject<HTMLElement | null>;
+    /** Skip overlay fade-in (e.g. Shield ↔ Unshield handoff). */
+    skipEnter?: boolean;
+    style?: CSSProperties;
+    children: ReactNode;
+}
+
 /**
  * Format a sanitized amount for display with en-US thousand grouping (1,000 / 1,000,000). The
  * decimal suffix is preserved verbatim (so mid-entry "1,000." keeps its trailing dot), and a bare
@@ -167,6 +184,53 @@ export declare const MOBILE_LAYOUT_MAX_WIDTH_PX = 479;
 
 export declare const MOBILE_LAYOUT_QUERY = "(max-width: 479px)";
 
+export declare const modalActionRowEnter: string | undefined;
+
+export declare function ModalShell({ steps, currentStep, status, flowLabel, hideStepCount, hideSteps, chrome, surface, headerTitle, headerCenter, onBack, exiting, onClose, closeButtonRef, children, }: ModalShellProps): JSX.Element;
+
+export declare type ModalShellChrome = 'default' | 'simple';
+
+export declare interface ModalShellProps {
+    steps: string[];
+    currentStep: number;
+    status?: 'default' | 'confirmed' | 'error';
+    flowLabel?: string;
+    hideStepCount?: boolean;
+    hideSteps?: boolean;
+    /** `simple` = back + centered title + ghost close (no logo/steps). Mobile keypad chrome. */
+    chrome?: ModalShellChrome;
+    /** `immersive` = full-bleed brand gradient (mobile keypad processing). */
+    surface?: ModalShellSurface;
+    /** Centered header title when `chrome="simple"`. */
+    headerTitle?: string;
+    /** Replaces the centered title in `chrome="simple"` (e.g. Shield/Unshield tabs). */
+    headerCenter?: ReactNode;
+    /** Back control for `chrome="simple"` (always shown when provided). */
+    onBack?: () => void;
+    exiting?: boolean;
+    onClose: () => void;
+    closeButtonRef?: Ref<HTMLButtonElement>;
+    children: ReactNode;
+}
+
+export declare type ModalShellSurface = 'default' | 'immersive';
+
+export declare const modalStepBodyEnter: string | undefined;
+
+/**
+ * Plays a short content exit, then mounts the next step so enter animations run.
+ * Header/steps stay put. First step still waits `--modal-step-enter-delay` (header).
+ */
+export declare function ModalStepSwitch({ stepKey, children, skipExit }: ModalStepSwitchProps): JSX.Element;
+
+export declare interface ModalStepSwitchProps {
+    /** Stable id for the current step; a change plays the exit, then remounts the children. */
+    stepKey: string;
+    children: ReactNode;
+    /** When the whole modal is closing, skip step exit — overlay/content exit owns motion. */
+    skipExit?: boolean;
+}
+
 export declare function NumericKeypad({ onKey, className, fullWidth }: NumericKeypadProps): JSX.Element;
 
 export declare type NumericKeypadKey = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '.' | 'backspace';
@@ -176,6 +240,9 @@ export declare interface NumericKeypadProps {
     className?: string;
     fullWidth?: boolean;
 }
+
+/** Register a nested dialog (one opened over a flow modal) so parent modals pause focus trap. */
+export declare function registerNestedDialog(): () => void;
 
 /**
  * Sanitise an amount-field edit: `raw` is the field's new text, `previousDisplay` the text it showed
@@ -200,6 +267,17 @@ export declare type SpinnerSize = keyof typeof TICKS;
 export declare type SpinnerTone = "lavender" | "current";
 
 export declare type SpinnerVariant = "sweep" | "static";
+
+export declare function Steps({ steps, currentStep, status, flowLabel, hideStepCount, }: StepsProps): JSX.Element;
+
+export declare interface StepsProps {
+    steps: string[];
+    currentStep: number;
+    status?: 'default' | 'error' | 'confirmed';
+    /** Fixed flow title (e.g. "Deposit") — when set, shown left instead of the active step name. */
+    flowLabel?: string;
+    hideStepCount?: boolean;
+}
 
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
@@ -295,8 +373,19 @@ export declare type TypographyVariant = 'display-hero-lg' | 'display-hero-md' | 
 
 export declare function useAmountEntryMode(search?: string): AmountEntryMode;
 
+/** Prevent background scroll while overlays, sheets, or panels are open. */
+export declare function useBodyScrollLock(locked: boolean): void;
+
+/** Escape closes the topmost registered handler (supports nested dialogs). */
+export declare function useEscapeKey(onClose: () => void, enabled?: boolean): void;
+
+/** Keep keyboard focus inside `containerRef` while `active`. */
+export declare function useFocusTrap(containerRef: RefObject<HTMLElement | null>, active?: boolean): void;
+
 /** True when viewport width is ≤479px (touch-first mobile layout). */
 export declare function useMobileLayout(): boolean;
+
+export declare function useNestedDialogCount(): number;
 
 /** One-shot CSS shake class; skipped when the user prefers reduced motion. */
 export declare function useNudgeShake(): {
@@ -304,5 +393,8 @@ export declare function useNudgeShake(): {
     nudge: () => void;
     onShakeAnimationEnd: (event: AnimationEvent_2<HTMLElement>) => void;
 };
+
+/** Return focus to the element that was active when `active` became true. */
+export declare function useRestoreFocus(active: boolean): void;
 
 export { }

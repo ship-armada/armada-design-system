@@ -40,6 +40,23 @@ export { useMobileLayout, MOBILE_LAYOUT_MAX_WIDTH_PX, MOBILE_LAYOUT_QUERY } from
 export { useNudgeShake } from "./hooks/useNudgeShake"
 export { AmountInput } from "./components/AmountInput/AmountInput"
 export type { AmountInputProps, AmountInputMode } from "./components/AmountInput/AmountInput"
+export {
+  ModalShell,
+  modalActionRowEnter,
+  modalStepBodyEnter,
+  ModalStepSwitch,
+} from "./components/ModalShell"
+export type { ModalShellProps, ModalShellChrome, ModalStepSwitchProps } from "./components/ModalShell"
+export type { ModalShellSurface } from "./components/ModalShell/ModalShell"
+export { FlowModalOverlay } from "./components/FlowModalOverlay"
+export type { FlowModalOverlayProps } from "./components/FlowModalOverlay"
+export { Steps } from "./components/Steps"
+export type { StepsProps } from "./components/Steps"
+export { useBodyScrollLock } from "./hooks/useBodyScrollLock"
+export { useEscapeKey } from "./hooks/useEscapeKey"
+export { useFocusTrap } from "./hooks/useFocusTrap"
+export { useRestoreFocus } from "./hooks/useRestoreFocus"
+export { useNestedDialogCount, registerNestedDialog } from "./hooks/nestedDialog"
 
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export const incompleteCtaShakeClass = incompleteCtaNudgeStyles.shake
