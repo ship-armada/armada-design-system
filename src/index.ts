@@ -67,6 +67,7 @@ export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./componen
 export type { BottomSheetProps } from "./components/BottomSheet"
 export { Surface, surfaceNestedClass } from "./components/Surface"
 export type { SurfaceProps, SurfaceLevel } from "./components/Surface"
+export { ThemeToggle } from "./components/ThemeToggle"
 export { TokenBadge } from "./components/TokenBadge"
 export type { TokenBadgeProps, TokenBadgeSize } from "./components/TokenBadge"
 export { Tag } from "./components/Tag"
