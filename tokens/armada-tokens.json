@@ -1517,6 +1517,46 @@
         ],
         "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
       },
+      "--semantic-size-safe-area-top": {
+        "value": "env(safe-area-inset-top, 0px)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Inset at the top of the screen. 0px where the browser has no safe area."
+      },
+      "--semantic-size-safe-area-bottom": {
+        "value": "env(safe-area-inset-bottom, 0px)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Inset at the bottom of the screen. 0px where the browser has no safe area."
+      },
+      "--mobile-safe-area-top": {
+        "value": "var(--semantic-size-safe-area-top)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-safe-area-top."
+      },
+      "--mobile-safe-area-bottom": {
+        "value": "var(--semantic-size-safe-area-bottom)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-safe-area-bottom."
+      },
+      "--mobile-touch-target-min": {
+        "value": "var(--semantic-size-tap-target)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-tap-target."
+      },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
         "products": [
@@ -3709,6 +3749,46 @@
           "website"
         ],
         "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
+      },
+      "--semantic-size-safe-area-top": {
+        "value": "env(safe-area-inset-top, 0px)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Inset at the top of the screen. 0px where the browser has no safe area."
+      },
+      "--semantic-size-safe-area-bottom": {
+        "value": "env(safe-area-inset-bottom, 0px)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Inset at the bottom of the screen. 0px where the browser has no safe area."
+      },
+      "--mobile-safe-area-top": {
+        "value": "var(--semantic-size-safe-area-top)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-safe-area-top."
+      },
+      "--mobile-safe-area-bottom": {
+        "value": "var(--semantic-size-safe-area-bottom)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-safe-area-bottom."
+      },
+      "--mobile-touch-target-min": {
+        "value": "var(--semantic-size-tap-target)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Deprecated. Use semantic-size-tap-target."
       },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
