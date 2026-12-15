@@ -87,6 +87,11 @@
   transform: none;
 }
 
+.btn:disabled .icon {
+  background: transparent;
+  color: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .btn:active:not(:disabled):not(.loading) {
