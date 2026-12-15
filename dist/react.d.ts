@@ -444,7 +444,7 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
 
-export declare function SegmentedControl<T extends string>({ options, value, onChange, size, layout, surface, panelIdPrefix, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
+export declare function SegmentedControl<T extends string>({ options, value, onChange, size, width, layout, surface, panelIdPrefix, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
 
 export declare type SegmentedControlLayout = 'equal' | 'scroll';
 
@@ -458,6 +458,8 @@ export declare interface SegmentedControlProps<T extends string = string> {
     value: T;
     onChange: (id: T) => void;
     size?: SegmentedControlSize;
+    /** `fit` hugs the labels. `fill` takes the container. */
+    width?: SegmentedControlWidth;
     /** `equal` fills the track in equal columns. `scroll` overflows and fades at the edges. */
     layout?: SegmentedControlLayout;
     /** Wash is frost. Panel is the raised fill on an opaque surface. */
@@ -474,6 +476,8 @@ export declare interface SegmentedControlProps<T extends string = string> {
 export declare type SegmentedControlSize = 'sm' | 'md';
 
 export declare type SegmentedControlSurface = 'wash' | 'panel';
+
+export declare type SegmentedControlWidth = 'fit' | 'fill';
 
 export declare function shortAddress(address: string): string;
 

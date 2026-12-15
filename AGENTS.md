@@ -166,7 +166,9 @@ The top corners are `surface-featured` (20). The fill is `surface-default`, the 
 
 ## SegmentedControl
 
-A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (default `wash`). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
+A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `width` is `fit` or `fill` (default `fit`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (default `wash`). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
+
+`fill` when the control switches the content right below it inside a container (dialog, panel); `fit` in headers and for filters.
 
 Arrow keys move the selection and wrap. Home and End jump to the ends. Only the selected option is in the tab order. Scroll layout fades the edges and shows the fade from which side can still scroll.
 

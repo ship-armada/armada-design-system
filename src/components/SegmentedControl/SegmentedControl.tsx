@@ -14,6 +14,7 @@ import styles from './SegmentedControl.module.css'
 export type SegmentedControlSize = 'sm' | 'md'
 export type SegmentedControlLayout = 'equal' | 'scroll'
 export type SegmentedControlSurface = 'wash' | 'panel'
+export type SegmentedControlWidth = 'fit' | 'fill'
 
 export interface SegmentedControlOption<T extends string = string> {
   id: T
@@ -25,6 +26,8 @@ export interface SegmentedControlProps<T extends string = string> {
   value: T
   onChange: (id: T) => void
   size?: SegmentedControlSize
+  /** `fit` hugs the labels. `fill` takes the container. */
+  width?: SegmentedControlWidth
   /** `equal` fills the track in equal columns. `scroll` overflows and fades at the edges. */
   layout?: SegmentedControlLayout
   /** Wash is frost. Panel is the raised fill on an opaque surface. */
@@ -43,6 +46,7 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   size = 'md',
+  width = 'fit',
   layout = 'equal',
   surface = 'wash',
   panelIdPrefix,
@@ -146,7 +150,7 @@ export function SegmentedControl<T extends string>({
   const trackClassName = [
     styles.track,
     surface === 'panel' ? styles.trackPanel : styles.trackWash,
-    isScroll ? styles.trackScroll : size === 'sm' ? styles.trackSm : styles.trackMd,
+    isScroll ? styles.trackScroll : width === 'fill' ? styles.trackFill : styles.trackFit,
     className,
   ]
     .filter(Boolean)
