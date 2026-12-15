@@ -335,7 +335,7 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
 
-export declare function SegmentedControl<T extends string>({ options, value, onChange, size, layout, surface, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
+export declare function SegmentedControl<T extends string>({ options, value, onChange, size, layout, surface, panelIdPrefix, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
 
 export declare type SegmentedControlLayout = 'equal' | 'scroll';
 
@@ -349,17 +349,22 @@ export declare interface SegmentedControlProps<T extends string = string> {
     value: T;
     onChange: (id: T) => void;
     size?: SegmentedControlSize;
-    /** `equal` fills the track in equal columns; `scroll` is a horizontally-scrollable track for overflow. */
+    /** `equal` fills the track in equal columns. `scroll` overflows and fades at the edges. */
     layout?: SegmentedControlLayout;
-    /** `frost` on the dashboard wash; `raised` gray on opaque panels. */
+    /** Wash is frost. Panel is the raised fill on an opaque surface. */
     surface?: SegmentedControlSurface;
+    /**
+     * When this control switches a panel, each tab points at `${panelIdPrefix}-${id}`.
+     * The screen renders that id on the panel.
+     */
+    panelIdPrefix?: string;
     'aria-label': string;
     className?: string;
 }
 
 export declare type SegmentedControlSize = 'sm' | 'md';
 
-export declare type SegmentedControlSurface = 'frost' | 'raised';
+export declare type SegmentedControlSurface = 'wash' | 'panel';
 
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
 export declare const SIDE_PANEL_EXIT_MS = 240;

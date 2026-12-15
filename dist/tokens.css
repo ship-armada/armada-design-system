@@ -187,6 +187,17 @@
   --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
   --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
   --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
+  --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
+  --semantic-color-segment-indicator: var(--primitives-color-white-full); /* Sliding segment. White in dark, neutral-50 in light. */
+  --semantic-color-segment-indicator-text: var(--semantic-color-brand-ink); /* Label on the sliding segment. Ink in dark, text-primary in light. */
+  --semantic-component-segment-inset: var(--primitives-spacing-1);
+  --semantic-component-segment-sm-height: calc(var(--primitives-spacing-6) + var(--primitives-spacing-1));
+  --semantic-component-segment-md-height: var(--primitives-spacing-10);
+  --semantic-component-segment-sm-padding-x: var(--primitives-spacing-4);
+  --semantic-component-segment-md-padding-x: var(--primitives-spacing-3);
+  --semantic-component-segment-scroll-fade: var(--primitives-spacing-6);
+  --semantic-motion-duration-segment: 220ms; /* SegmentedControl indicator slide. */
   --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
   --semantic-borderRadius-input: var(--primitives-borderRadius-md);
@@ -500,6 +511,17 @@
   --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
   --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
   --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
+  --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
+  --semantic-color-segment-indicator: var(--primitives-color-neutral-50); /* Sliding segment. White in dark, neutral-50 in light. */
+  --semantic-color-segment-indicator-text: var(--semantic-color-text-primary); /* Label on the sliding segment. Ink in dark, text-primary in light. */
+  --semantic-component-segment-inset: var(--primitives-spacing-1);
+  --semantic-component-segment-sm-height: calc(var(--primitives-spacing-6) + var(--primitives-spacing-1));
+  --semantic-component-segment-md-height: var(--primitives-spacing-10);
+  --semantic-component-segment-sm-padding-x: var(--primitives-spacing-4);
+  --semantic-component-segment-md-padding-x: var(--primitives-spacing-3);
+  --semantic-component-segment-scroll-fade: var(--primitives-spacing-6);
+  --semantic-motion-duration-segment: 220ms; /* SegmentedControl indicator slide. */
   --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
   --semantic-borderRadius-input: var(--primitives-borderRadius-md);

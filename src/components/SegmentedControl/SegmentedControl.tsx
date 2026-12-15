@@ -1,5 +1,5 @@
-// ABOUTME: SegmentedControl — pill track with a sliding indicator + roving-tabindex arrow-key nav.
-// ABOUTME: `equal` (fill) or `scroll` (overflowing, edge-faded) layout; `frost` or `raised` surface; `sm`/`md` sizes.
+// A pill track with a sliding indicator. Arrow keys move the selection.
+// Wash is frost. Panel is the raised fill. Equal columns fill the track; scroll overflows.
 
 import {
   useEffect,
@@ -13,7 +13,7 @@ import styles from './SegmentedControl.module.css'
 
 export type SegmentedControlSize = 'sm' | 'md'
 export type SegmentedControlLayout = 'equal' | 'scroll'
-export type SegmentedControlSurface = 'frost' | 'raised'
+export type SegmentedControlSurface = 'wash' | 'panel'
 
 export interface SegmentedControlOption<T extends string = string> {
   id: T
@@ -25,10 +25,15 @@ export interface SegmentedControlProps<T extends string = string> {
   value: T
   onChange: (id: T) => void
   size?: SegmentedControlSize
-  /** `equal` fills the track in equal columns; `scroll` is a horizontally-scrollable track for overflow. */
+  /** `equal` fills the track in equal columns. `scroll` overflows and fades at the edges. */
   layout?: SegmentedControlLayout
-  /** `frost` on the dashboard wash; `raised` gray on opaque panels. */
+  /** Wash is frost. Panel is the raised fill on an opaque surface. */
   surface?: SegmentedControlSurface
+  /**
+   * When this control switches a panel, each tab points at `${panelIdPrefix}-${id}`.
+   * The screen renders that id on the panel.
+   */
+  panelIdPrefix?: string
   'aria-label': string
   className?: string
 }
@@ -39,7 +44,8 @@ export function SegmentedControl<T extends string>({
   onChange,
   size = 'md',
   layout = 'equal',
-  surface = 'frost',
+  surface = 'wash',
+  panelIdPrefix,
   'aria-label': ariaLabel,
   className,
 }: SegmentedControlProps<T>) {
@@ -56,8 +62,6 @@ export function SegmentedControl<T extends string>({
   const count = Math.max(options.length, 1)
   const isScroll = layout === 'scroll'
 
-  // In scroll layout the indicator tracks the selected tab's measured offset/width
-  // (columns are content-sized, not equal), and the edge fade masks reflect scroll position.
   useLayoutEffect(() => {
     if (!isScroll) return
 
@@ -141,7 +145,7 @@ export function SegmentedControl<T extends string>({
 
   const trackClassName = [
     styles.track,
-    surface === 'raised' ? styles.trackRaised : styles.trackFrost,
+    surface === 'panel' ? styles.trackPanel : styles.trackWash,
     isScroll ? styles.trackScroll : size === 'sm' ? styles.trackSm : styles.trackMd,
     className,
   ]
@@ -150,6 +154,7 @@ export function SegmentedControl<T extends string>({
 
   const tabs = options.map((option, index) => {
     const selected = option.id === value
+    const panelId = panelIdPrefix ? `${panelIdPrefix}-${option.id}` : undefined
 
     return (
       <button
@@ -159,7 +164,9 @@ export function SegmentedControl<T extends string>({
         }}
         type="button"
         role="tab"
+        id={panelId ? `${panelId}-tab` : undefined}
         aria-selected={selected}
+        aria-controls={panelId}
         tabIndex={selected ? 0 : -1}
         className={[
           styles.tab,

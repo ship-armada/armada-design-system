@@ -1257,6 +1257,82 @@
           "website"
         ]
       },
+      "--semantic-color-segment-track-wash": {
+        "value": "var(--semantic-color-frost-control)",
+        "comment": "SegmentedControl track on a wash.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-segment-track-panel": {
+        "value": "var(--semantic-color-surface-raised)",
+        "comment": "SegmentedControl track on an opaque panel.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-segment-indicator": {
+        "value": "var(--primitives-color-white-full)",
+        "comment": "Sliding segment. White in dark, neutral-50 in light.",
+        "products": ["app", "website"]
+      },
+      "--semantic-color-segment-indicator-text": {
+        "value": "var(--semantic-color-brand-ink)",
+        "comment": "Label on the sliding segment. Ink in dark, text-primary in light.",
+        "products": ["app", "website"]
+      },
+      "--semantic-component-segment-inset": {
+        "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-sm-height": {
+        "value": "calc(var(--primitives-spacing-6) + var(--primitives-spacing-1))",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-md-height": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-sm-padding-x": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-md-padding-x": {
+        "value": "var(--primitives-spacing-3)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-scroll-fade": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-segment": {
+        "value": "220ms",
+        "comment": "SegmentedControl indicator slide.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-borderRadius-modal": {
         "value": "var(--semantic-radius-surface-featured)",
         "products": [
@@ -3525,6 +3601,82 @@
       "--semantic-radius-surface-item": {
         "value": "var(--primitives-borderRadius-lg)",
         "comment": "Icon tiles, image tiles, and chips.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-segment-track-wash": {
+        "value": "var(--semantic-color-frost-control)",
+        "comment": "SegmentedControl track on a wash.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-segment-track-panel": {
+        "value": "var(--semantic-color-surface-raised)",
+        "comment": "SegmentedControl track on an opaque panel.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-segment-indicator": {
+        "value": "var(--primitives-color-neutral-50)",
+        "comment": "Sliding segment. White in dark, neutral-50 in light.",
+        "products": ["app", "website"]
+      },
+      "--semantic-color-segment-indicator-text": {
+        "value": "var(--semantic-color-text-primary)",
+        "comment": "Label on the sliding segment. Ink in dark, text-primary in light.",
+        "products": ["app", "website"]
+      },
+      "--semantic-component-segment-inset": {
+        "value": "var(--primitives-spacing-1)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-sm-height": {
+        "value": "calc(var(--primitives-spacing-6) + var(--primitives-spacing-1))",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-md-height": {
+        "value": "var(--primitives-spacing-10)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-sm-padding-x": {
+        "value": "var(--primitives-spacing-4)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-md-padding-x": {
+        "value": "var(--primitives-spacing-3)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-segment-scroll-fade": {
+        "value": "var(--primitives-spacing-6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-motion-duration-segment": {
+        "value": "220ms",
+        "comment": "SegmentedControl indicator slide.",
         "products": [
           "app",
           "website"
