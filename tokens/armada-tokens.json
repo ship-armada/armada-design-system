@@ -1299,9 +1299,9 @@
           "website"
         ]
       },
-      "--semantic-radius-surface-item": {
+      "--semantic-radius-surface-floor": {
         "value": "var(--primitives-borderRadius-8)",
-        "comment": "Icon tiles, image tiles, and chips.",
+        "comment": "The smallest corner. An item never goes below this.",
         "products": [
           "app",
           "website"
@@ -3744,9 +3744,9 @@
           "website"
         ]
       },
-      "--semantic-radius-surface-item": {
+      "--semantic-radius-surface-floor": {
         "value": "var(--primitives-borderRadius-8)",
-        "comment": "Icon tiles, image tiles, and chips.",
+        "comment": "The smallest corner. An item never goes below this.",
         "products": [
           "app",
           "website"
@@ -5630,6 +5630,14 @@
       "name": "--primitives-borderRadius-3xl",
       "aliasOf": "--primitives-borderRadius-20",
       "use": "borderRadius-20",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--semantic-radius-surface-item",
+      "aliasOf": "--semantic-radius-surface-floor",
+      "use": "surface-floor",
       "products": ["app", "website"],
       "scopes": [":root"],
       "deprecated": true

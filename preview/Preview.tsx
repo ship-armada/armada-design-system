@@ -35,7 +35,6 @@ import {
   SegmentedControl,
   Spinner,
   Surface,
-  surfaceNestedClass,
   Tag,
   ThemeToggle,
   TokenBadge,
@@ -918,7 +917,7 @@ function DashboardColumn() {
               <Surface as="article" level="subtle" className="activityRow">
                 <Surface
                   level="item"
-                  className={`${surfaceNestedClass} activityGlyph`}
+                  className="activityGlyph"
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
                   aria-hidden
                 >
@@ -1384,7 +1383,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
               <Surface level="featured" className="surfaceFeatured">
                 <Surface
                   level="item"
-                  className={`${surfaceNestedClass} surfaceEarnTile`}
+                  className="surfaceEarnTile"
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
                 >
                   <span className="earnCluster" aria-hidden>
@@ -1409,7 +1408,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
               <Surface level="subtle" className="surfaceActivity">
                 <Surface
                   level="item"
-                  className={`${surfaceNestedClass} surfaceActivityIcon`}
+                  className="surfaceActivityIcon"
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
                   aria-hidden
                 >
@@ -1436,7 +1435,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
               <Surface
                 level="item"
                 surface="panel"
-                className={`${surfaceNestedClass} surfaceToken`}
+                className="surfaceToken"
                 style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
                 aria-hidden
               >

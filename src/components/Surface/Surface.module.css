@@ -25,8 +25,16 @@
 }
 
 .item {
-  --surface-radius-item: calc(var(--semantic-radius-surface-item) * 1px);
-  border-radius: var(--surface-radius-item);
+  --surface-radius-floor: calc(var(--semantic-radius-surface-floor) * 1px);
+  border-radius: max(
+    var(--surface-radius-floor),
+    calc(
+      var(
+          --surface-radius-hero,
+          var(--surface-radius-featured, var(--surface-radius-subtle, var(--surface-radius-floor)))
+        ) - var(--surface-nested-pad, 0px)
+    )
+  );
   background: var(--semantic-color-surface-thumb);
 }
 
@@ -36,19 +44,4 @@
 
 .itemPanel {
   background: var(--semantic-color-surface-default);
-}
-
-/* Inner radius = outer radius − the padding between them, never below item.
-   Each level stores its radius on its own variable, so a nested surface
-   still inherits the parent's. Set --surface-nested-pad to that padding. */
-.nested {
-  border-radius: max(
-    calc(var(--semantic-radius-surface-item) * 1px),
-    calc(
-      var(
-        --surface-radius-hero,
-        var(--surface-radius-featured, var(--surface-radius-subtle, var(--surface-radius-item)))
-      ) - var(--surface-nested-pad, 0px)
-    )
-  );
 }

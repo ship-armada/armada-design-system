@@ -932,7 +932,7 @@ h3 {
   min-height: var(--primitives-spacing-12);
   padding: var(--primitives-spacing-3);
   border: none;
-  border-radius: calc(var(--semantic-radius-surface-item) * 1px);
+  border-radius: calc(var(--semantic-radius-surface-floor) * 1px);
   background: transparent;
   color: var(--semantic-color-text-primary);
   text-align: left;

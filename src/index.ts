@@ -65,7 +65,7 @@ export { SidePanel, SIDE_PANEL_EXIT_MS, sidePanelExitMs } from "./components/Sid
 export type { SidePanelProps } from "./components/SidePanel"
 export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./components/BottomSheet"
 export type { BottomSheetProps } from "./components/BottomSheet"
-export { Surface, surfaceNestedClass } from "./components/Surface"
+export { Surface } from "./components/Surface"
 export type { SurfaceProps, SurfaceLevel } from "./components/Surface"
 export { RollingBalanceValue, rollSettleMs } from "./components/RollingBalanceValue"
 export type { BalanceRollMode, RollingBalanceValueProps } from "./components/RollingBalanceValue"

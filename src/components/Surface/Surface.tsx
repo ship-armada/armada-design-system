@@ -1,7 +1,7 @@
-// A surface at one of the four levels. Padding stays on the content, so a nested
-// radius can subtract it. className is for layout only.
+// A surface at one of the four levels. className is for layout only.
 // Hero and featured sit on the page. Inside an opaque panel, use subtle or item
-// with surface="panel".
+// with surface="panel". An item's radius is the parent's minus --surface-nested-pad,
+// never below the floor. Set that pad on the item.
 
 import type { ElementType, HTMLAttributes } from 'react'
 import styles from './Surface.module.css'
@@ -36,6 +36,3 @@ export function Surface({
     .join(' ')
   return <Component className={cls} {...props} />
 }
-
-/** Set --surface-nested-pad to the padding between this and the parent surface. */
-export const surfaceNestedClass = styles.nested

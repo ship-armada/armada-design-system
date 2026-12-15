@@ -194,7 +194,7 @@ Featured is a page surface: opaque in light, frost in dark. Panels (side panel, 
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
-`surfaceNestedClass` on the inner surface sets its radius to the parent radius minus `--surface-nested-pad`, and never below the item radius. Each level stores its radius on its own variable, so the inner surface still inherits the parent's. Radii are unitless, so the calc multiplies by 1px. Set `--surface-nested-pad` to the padding between the two surfaces.
+An item's radius is the parent's minus `--surface-nested-pad`, never below `surface-floor` (8). Set `--surface-nested-pad` on the item. Each level stores its radius on its own variable, so the item inherits the parent's. Radii are unitless, so the calc multiplies by 1px.
 
 ## TokenBadge
 

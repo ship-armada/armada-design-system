@@ -457,9 +457,6 @@ declare type SurfaceDom = {
 
 export declare type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item';
 
-/** Set --surface-nested-pad to the padding between this and the parent surface. */
-export declare const surfaceNestedClass: string | undefined;
-
 export declare type SurfaceProps = (SurfaceDom & {
     level: 'hero' | 'featured';
     surface?: 'wash';
