@@ -45,7 +45,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Shield hero uses the Sunrise order** (lavender → rose → amber), the same as every gradient | It flips from today's amber-first look | IconButton `hero` uses the shared Sunrise gradient |
 | [x] **Click-tracking ids are removed everywhere** (`testingClickId`, `data-testing-click`) | The design system does not carry test hooks | DepositTooltip and SendButton included when the app connects |
 | [x] **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton uses those tokens and defaults to md. Small extends its hit area to the 44px tap target |
-| **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | Replace SidePanel, BottomSheet, ModalShell closes |
+| [x] **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | ModalShell close is ghost sm. Immersive is secondary sm, so the circle stays visible on the Sunrise. SidePanel and BottomSheet stay in the app |
 | [x] **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | Button uses `button-label-*`. Letter spacing is normal |
 | [x] **lg padding-x = 32** (was 28). padding-x-icon stays 24 | Every flow screen overrode it to 32 | Button uses the shared padding tokens. Product overrides go later |
 | [x] **Padding follows the icon:** icon side uses the icon padding token | Already how the code works | Either side with an icon uses padding-x-icon. Loading uses it on the spinner side |
@@ -74,12 +74,13 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Focus on open is a default** | AmountInput focuses on the next tick in input mode. The screen turns it off with `focusOnOpen={false}` |
 | [x] **Amount shrinks continuously only when it doesn't fit, as far as needed so the whole number is always visible; no scrolling** | The value gets smaller until the whole number fits. It does not scroll |
 | [x] **Keypad digits use Geist Mono like every numeric value** | Digits and the decimal point use `fontFamily-mono`. Delete keeps its icon |
+| [x] **Steps labels come from props.** Capitals are a type style. `flowLabel` is `label` | The screen passes the final step name. No hard-coded confirmation word. `text-transform` on the eyebrow. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px) |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope
 
 - **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app), DepositAmountCard (stays in the app, rebuilt on AmountInput).
-- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
+- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, [x] FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
 - **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects. SendRecipientStep uses ClearButton instead of TextField's CSS when the app connects.
@@ -102,8 +103,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | Component | Bug |
 |---|---|
 | [x] Button | Pressed colour never shows with a mouse (hover wins). Loading styles never run. Disabled dimmed twice; aria-disabled still hovers. Fixed in the package: pressed rules follow hover, loading is keyed off `.loading`, disabled is grey with no opacity, and not-ready is allowed to hover |
-| Button + ModalShell | "Not ready" full colour only works because ModalShell's footer animation (`fill-mode: both`) overrides the 40% fade. Under reduced motion users see the faded button. The package button no longer fades, so this override is not required once the app uses it |
-| ModalShell | `actionRowEnter` holds its final frame and overrides button styles; check `transform` (press nudge) |
+| [x] Button + ModalShell | "Not ready" full colour only worked because the footer animation (`fill-mode: both`) overrode the old 40% fade. The package button does not fade. The footer now uses `animation-fill-mode: backwards`, so the button colour wins after the enter, including with reduced motion |
+| [x] ModalShell | `actionRowEnter` held its final frame and overrode button styles, including the press nudge. Fixed: `animation-fill-mode: backwards`, so the button's own transform wins after the enter |
 | [x] Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token. Fixed: `:focus-within` with `focus-ring-width` and `border-focus` |
 | SidePanel | No visible focus on the panel |
 | BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min` |

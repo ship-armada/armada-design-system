@@ -102,6 +102,26 @@ Every amount entry uses AmountInput. Numbers only. Focus on open on desktop; on 
 
 On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Keypad digits use Geist Mono like every numeric value. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
 
+## Steps
+
+The step name, the count, and a segmented bar. `steps` is the list of names. `currentStep` is 1-based. `status` is `default`, `error`, or `confirmed` (default `default`). `label` is optional and replaces the current step name. The screen passes the final step name. Capitals are `text-transform` on the eyebrow, not code. `hideStepCount` hides the count. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px).
+
+In the app, `flowLabel` is `label`.
+
+## ModalShell
+
+The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title (for example Shield and Unshield tabs). `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
+
+The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immersive"` it is `secondary` `sm`, so the circle stays visible on the gradient. The mark is one `ArmadaLogo` `variant="mark"` `tone="auto"`.
+
+`modalActionRowEnter` is the footer class. Its enter uses `animation-fill-mode: backwards`, so after it runs the button's own colour, opacity, and press nudge win. A not-ready footer button stays full colour, including with reduced motion. `modalStepBodyEnter` is the step body class. `ModalStepSwitch` plays the step exit, then mounts the next step.
+
+In the app, `flowLabel` and `headerTitle` are `title`.
+
+## FlowModalOverlay
+
+The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-modal`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade.
+
 ## Spinner
 
 A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. The component is `aria-hidden`.

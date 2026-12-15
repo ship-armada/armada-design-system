@@ -13,6 +13,9 @@ import {
   applyKeypadKey,
   ArmadaLogo,
   Button,
+  FlowModalOverlay,
+  ModalShell,
+  modalActionRowEnter,
   IconButton,
   NumericKeypad,
   Spinner,
@@ -737,6 +740,60 @@ function AmountStage() {
   )
 }
 
+const MODAL_STEPS = ["Amount", "Details", "Review"]
+
+function ModalStage() {
+  const [which, setWhich] = useState<"steps" | "simple" | "immersive" | null>(null)
+  const [step, setStep] = useState(1)
+
+  function open(next: "steps" | "simple" | "immersive") {
+    setStep(1)
+    setWhich(next)
+  }
+
+  return (
+    <div className="stage wash">
+      <div className="modalOpeners">
+        <Button label="Three steps" onClick={() => open("steps")} />
+        <Button label="Simple" variant="secondary" onClick={() => open("simple")} />
+        <Button label="Immersive" variant="secondary" onClick={() => open("immersive")} />
+      </div>
+      {which ? (
+        <FlowModalOverlay label="Shield" onClose={() => setWhich(null)}>
+          <ModalShell
+            title="Shield"
+            steps={MODAL_STEPS}
+            currentStep={step}
+            chrome={which === "simple" ? "simple" : "default"}
+            surface={which === "immersive" ? "immersive" : "default"}
+            onBack={which === "simple" ? () => setStep((current) => Math.max(1, current - 1)) : undefined}
+            onClose={() => setWhich(null)}
+          >
+            <div className="modalBody">
+              <Text variant="ui-body-lg">
+                Step {step}. Continue stays full colour until this step is ready.
+              </Text>
+              <div className={`modalActions ${modalActionRowEnter}`}>
+                <Button
+                  label="Back"
+                  variant="ghost"
+                  onClick={() => setStep((current) => Math.max(1, current - 1))}
+                />
+                <Button
+                  label="Continue"
+                  notReady={step === 1}
+                  onNotReadyClick={() => undefined}
+                  onClick={() => setStep((current) => Math.min(MODAL_STEPS.length, current + 1))}
+                />
+              </div>
+            </div>
+          </ModalShell>
+        </FlowModalOverlay>
+      ) : null}
+    </div>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -812,6 +869,12 @@ export function Preview() {
           <h2 id="amount">Amount</h2>
         </div>
         <AmountStage />
+      </section>
+      <section aria-labelledby="modal">
+        <div className="bar">
+          <h2 id="modal">Modal</h2>
+        </div>
+        <ModalStage />
       </section>
     </>
   )

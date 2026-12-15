@@ -130,6 +130,27 @@ h3 {
   text-align: start;
 }
 
+.modalOpeners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitives-spacing-3);
+}
+
+.modalBody {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--primitives-spacing-6);
+  width: 100%;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--primitives-spacing-3);
+  width: 100%;
+}
+
 .states {
   display: flex;
   flex-direction: column;
