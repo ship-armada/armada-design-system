@@ -167,6 +167,7 @@ export function SegmentedControl<T extends string>({
         type="button"
         role={switchesPanel ? 'tab' : 'radio'}
         id={panelId ? `${panelId}-tab` : undefined}
+        data-selected={selected ? 'true' : undefined}
         aria-selected={switchesPanel ? selected : undefined}
         aria-checked={switchesPanel ? undefined : selected}
         aria-controls={panelId}

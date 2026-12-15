@@ -1936,7 +1936,7 @@ function ra({ label: e, dot: t, className: n }) {
     e
   ] });
 }
-const pi = "_track_1tsp5_1", gi = "_trackWash_1tsp5_11", bi = "_trackPanel_1tsp5_15", yi = "_trackSm_1tsp5_19", vi = "_trackMd_1tsp5_24", wi = "_trackScroll_1tsp5_28", ki = "_scroller_1tsp5_34", xi = "_scrollerFadeEnd_1tsp5_45", Si = "_scrollerFadeStart_1tsp5_46", Ni = "_scrollerFadeBoth_1tsp5_47", Ei = "_scrollRow_1tsp5_98", Ci = "_indicator_1tsp5_105", Li = "_indicatorScroll_1tsp5_117", $i = "_tab_1tsp5_133", Mi = "_tabScroll_1tsp5_153", Bi = "_tabSm_1tsp5_158", ji = "_tabMd_1tsp5_168", M = {
+const pi = "_track_6g3ol_1", gi = "_trackWash_6g3ol_11", bi = "_trackPanel_6g3ol_15", yi = "_trackSm_6g3ol_19", vi = "_trackMd_6g3ol_24", wi = "_trackScroll_6g3ol_28", ki = "_scroller_6g3ol_34", xi = "_scrollerFadeEnd_6g3ol_45", Si = "_scrollerFadeStart_6g3ol_46", Ni = "_scrollerFadeBoth_6g3ol_47", Ei = "_scrollRow_6g3ol_98", Ci = "_indicator_6g3ol_105", Li = "_indicatorScroll_6g3ol_117", $i = "_tab_6g3ol_133", Mi = "_tabScroll_6g3ol_153", Bi = "_tabSm_6g3ol_158", ji = "_tabMd_6g3ol_168", M = {
   track: pi,
   trackWash: gi,
   trackPanel: bi,
@@ -2035,6 +2035,7 @@ function sa({
         type: "button",
         role: F ? "tab" : "radio",
         id: q ? `${q}-tab` : void 0,
+        "data-selected": R ? "true" : void 0,
         "aria-selected": F ? R : void 0,
         "aria-checked": F ? void 0 : R,
         "aria-controls": q,

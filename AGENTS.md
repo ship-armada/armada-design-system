@@ -162,6 +162,8 @@ Arrow keys move the selection and wrap. Home and End jump to the ends. Only the 
 
 `panelIdPrefix` is optional. Pass it when the control switches the content below it. The track becomes a tablist. Each option is a tab, `aria-selected`, with `aria-controls` pointing at `${panelIdPrefix}-${id}`. The screen renders that panel id. Without the prefix the control stays a radiogroup.
 
+Style state from data attributes, not ARIA attributes. ARIA changes with the role.
+
 Shield and Unshield use size sm on wash. The activity filter uses size sm, layout scroll, on panel: All, Shield, Unshield, Sent, Requests, Received, Earn.
 
 ## Tag
