@@ -158,7 +158,7 @@ The width is `content-column` (420), and `min(100%, …)` on a phone. From 480px
 
 A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `onExited` runs when the sheet has unmounted. `title` is optional. `showClose` (default true) shows the close when a title is set. Without a title, pass `ariaLabel`. `sheetClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
-The top corners are `surface-featured` (20). The fill is `surface-featured` (opaque). The tallest it grows is `sheet-max`. Safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom`, each with a 0px fallback. The close is IconButton `ghost` `sm`. The grab handle stays. Escape closes it, and the page does not scroll behind it. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the sheet on open and returns to the control that opened it on close.
+The top corners are `surface-featured` (20). The fill is `surface-default`, the same as the side panel. The tallest it grows is `sheet-max`. Safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom`, each with a 0px fallback. The close is IconButton `ghost` `sm`. The grab handle stays. Escape closes it, and the page does not scroll behind it. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the sheet on open and returns to the control that opened it on close.
 
 `bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (320).
 
