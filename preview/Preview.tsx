@@ -469,6 +469,7 @@ function FieldStage({
             Medium empty
           </label>
           <TextField id={`${id}-md-empty`} size="md" surface={surface} placeholder="Amount" />
+          {id === "field-page" ? <RadiusCaption selector="#field-page-md-empty" label="Field" /> : null}
         </div>
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-md-filled`}>
@@ -1359,6 +1360,28 @@ function SurfaceCaption({ children }: { children: string }) {
   )
 }
 
+function RadiusCaption({ selector, label }: { selector: string; label: string }) {
+  const [radius, setRadius] = useState("")
+  useEffect(() => {
+    const read = () => {
+      const node = document.querySelector(selector)
+      if (!(node instanceof HTMLElement)) return
+      const own = getComputedStyle(node).borderTopLeftRadius
+      const painted = own && own !== "0px" ? own : getComputedStyle(node.parentElement ?? node).borderTopLeftRadius
+      setRadius(painted)
+    }
+    read()
+    const observer = new MutationObserver(read)
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
+    return () => observer.disconnect()
+  }, [selector])
+  return (
+    <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+      {label} · {radius}
+    </Text>
+  )
+}
+
 function SurfaceStage({ title, id, surface }: { title: string; id: string; surface: "wash" | "panel" }) {
   return (
     <div className={`stage ${surface}`} aria-labelledby={id}>
@@ -1382,6 +1405,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
             <div className="surfaceExample">
               <Surface level="featured" className="surfaceFeatured">
                 <Surface
+                  id="radius-earn"
                   level="item"
                   className="surfaceEarnTile"
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
@@ -1403,10 +1427,12 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 </div>
               </Surface>
               <SurfaceCaption>featured · 20 · surface-featured</SurfaceCaption>
+              <RadiusCaption selector="#radius-earn" label="Earn tile" />
             </div>
             <div className="surfaceExample">
               <Surface level="subtle" className="surfaceActivity">
                 <Surface
+                  id="radius-activity"
                   level="item"
                   className="surfaceActivityIcon"
                   style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
@@ -1426,12 +1452,12 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                   +10,000
                 </Text>
               </Surface>
-              <SurfaceCaption>subtle · 12 · surface-subtle</SurfaceCaption>
+              <RadiusCaption selector="#radius-activity" label="Activity icon" />
             </div>
           </>
         ) : (
           <div className="surfaceExample">
-            <Surface level="subtle" surface="panel" className="surfaceWallet">
+            <Surface id="radius-wallet" level="subtle" surface="panel" className="surfaceWallet">
               <Surface
                 level="item"
                 surface="panel"
@@ -1453,8 +1479,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 1,240.00
               </Text>
             </Surface>
-            <SurfaceCaption>subtle · 12 · surface-raised</SurfaceCaption>
-            <SurfaceCaption>item · 8 · surface-default</SurfaceCaption>
+            <RadiusCaption selector="#radius-wallet" label="Wallet row" />
           </div>
         )}
       </div>
