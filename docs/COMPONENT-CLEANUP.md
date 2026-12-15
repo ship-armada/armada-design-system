@@ -72,6 +72,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **DepositAmountCard stays in the app**, rebuilt on AmountInput | Wallet, chain, fees, the percent menu, and the rolling balance stay product logic |
 | [x] **Request's amount uses AmountInput** | It gets the keypad on phones, like Shield, Send, and Earn |
 | [x] **Focus on open is a default** | AmountInput focuses on the next tick in input mode. The screen turns it off with `focusOnOpen={false}` |
+| [x] **Amount shrinks continuously only when it doesn't fit, from 44 down to a 24px floor, then scrolls** | `amount-font-size` down to `amount-font-size-min`. Deleting digits grows it back |
+| [x] **Keypad digits use Geist Mono like every numeric value** | Digits and the decimal point use `fontFamily-mono`. Delete keeps its icon |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope

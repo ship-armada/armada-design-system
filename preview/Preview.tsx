@@ -634,16 +634,48 @@ function FieldStage({
   )
 }
 
+const amountSteps = [
+  { label: "1,000", value: "1000" },
+  { label: "10,000", value: "10000" },
+  { label: "100,000", value: "100000" },
+  { label: "1,000,000", value: "1000000" },
+  { label: "100,000,000", value: "100000000" },
+  { label: "123,456,789,012.45", value: "123456789012.45" },
+]
+
+function AmountSteps() {
+  const [values, setValues] = useState(amountSteps.map((step) => step.value))
+
+  return (
+    <div className="amountSteps">
+      {amountSteps.map((step, index) => (
+        <div className="amountStep" key={step.value}>
+          <span className="stateName">{step.label}</span>
+          <AmountInput
+            aria-label={`Amount ${step.label}`}
+            value={values[index] ?? ""}
+            onChange={(next) =>
+              setValues((current) => current.map((item, itemIndex) => (itemIndex === index ? next : item)))
+            }
+            mode="input"
+            focusOnOpen={false}
+          />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function AmountStage() {
   const [empty, setEmpty] = useState("")
   const [filled, setFilled] = useState("128.5")
-  const [long, setLong] = useState("123456789012.45")
   const [bad, setBad] = useState("0.5")
   const [confirm, setConfirm] = useState("")
   const [keypad, setKeypad] = useState("")
   const { shaking, nudge, onShakeAnimationEnd } = useNudgeShake()
 
   return (
+    <>
     <div className="amounts">
       <div className="fieldExample">
         <span className="stateName">Empty, input</span>
@@ -659,16 +691,9 @@ function AmountStage() {
           focusOnOpen={false}
         />
       </div>
-      <div className="fieldExample amountNarrow">
-        <span className="stateName">Long number, input</span>
-        <AmountInput
-          aria-label="Long amount"
-          value={long}
-          onChange={setLong}
-          mode="input"
-          focusOnOpen={false}
-        />
-      </div>
+    </div>
+    <AmountSteps />
+    <div className="amounts">
       <div className="fieldExample">
         <span className="stateName">Error, input</span>
         <AmountInput
@@ -708,6 +733,7 @@ function AmountStage() {
         <NumericKeypad onKey={(key) => setKeypad((current) => applyKeypadKey(current, key))} />
       </div>
     </div>
+    </>
   )
 }
 

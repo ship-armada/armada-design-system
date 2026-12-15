@@ -92,13 +92,13 @@ A multiline field. `surface` is `wash` or `panel` (default `wash`). Wash and pan
 
 ## AmountInput
 
-A large amount. `value` is the ungrouped string. `onChange` receives a sanitised value: digits and one decimal point, and a typed comma counts as the decimal point. `aria-label` is required. `error` marks the field invalid and points `aria-describedby` at that text. The screen renders the message. `mode` is `auto`, `input`, or `keypad` (default `auto`). `auto` follows `useAmountEntryMode`: keypad on the mobile layout, keyboard otherwise, and `?keypad=1` or `?keypad=0` overrides it. `focusOnOpen` (default true) focuses on the next tick after mount, with `preventScroll`, only in input mode. In keypad mode the field is read-only, `inputMode` is `none`, `tabIndex` is -1, and nothing is focused. `inputRef` is forwarded. `shaking` and `onShakeAnimationEnd` pair with `useNudgeShake`.
+A large amount. `value` is the ungrouped string. `onChange` receives a sanitised value: digits and one decimal point, and a typed comma counts as the decimal point. `aria-label` is required. `error` marks the field invalid and points `aria-describedby` at that text. The screen renders the message. `mode` is `auto`, `input`, or `keypad` (default `auto`). `auto` follows `useAmountEntryMode`: keypad on the mobile layout, keyboard otherwise, and `?keypad=1` or `?keypad=0` overrides it. `focusOnOpen` (default true) focuses on the next tick after mount, with `preventScroll`, only in input mode. In keypad mode the field is read-only, `inputMode` is `none`, `tabIndex` is -1, and nothing is focused. `inputRef` is forwarded. `shaking` and `onShakeAnimationEnd` pair with `useNudgeShake`. The amount shrinks continuously only when it doesn't fit, from 44 down to a 24px floor, then scrolls.
 
 Every amount entry uses AmountInput. Numbers only. Focus on open on desktop; on phones the keypad is shown instead and nothing is focused.
 
 ## NumericKeypad
 
-On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
+On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Keypad digits use Geist Mono like every numeric value. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
 
 ## Spinner
 

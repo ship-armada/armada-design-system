@@ -227,8 +227,16 @@ h3 {
   padding: 0 var(--primitives-spacing-6) var(--primitives-spacing-8);
 }
 
-.amountNarrow {
-  max-width: calc(var(--primitives-spacing-24) * 2);
+.amountSteps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primitives-spacing-6);
+  padding: 0 var(--primitives-spacing-6);
+}
+
+.amountStep {
+  width: calc(var(--primitives-spacing-24) * 2);
+  min-width: 0;
 }
 
 .fieldNote {
