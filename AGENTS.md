@@ -50,7 +50,7 @@ A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
 
-A footer pair is primary + secondary (same size). Ghost is only for the quietest actions (close, tertiary links), never next to a primary as its pair.
+A footer pair is primary + secondary, same size. Side by side everywhere, primary on the right; equal width on phones. Stack only when a label is too long for half the width: primary on top, secondary below. Ghost is never the pair of a primary.
 
 ## IconButton
 
@@ -119,6 +119,12 @@ The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immer
 `modalActionRowEnter` is the footer class. Its enter uses `animation-fill-mode: backwards`, so after it runs the button's own colour, opacity, and press nudge win. A not-ready footer button stays full colour, including with reduced motion. `modalStepBodyEnter` is the step body class. `ModalStepSwitch` plays the step exit, then mounts the next step.
 
 In the app, `flowLabel` and `headerTitle` are `title`.
+
+## FlowFooter
+
+A pair of actions at the end of a flow. `primary` is required. `secondary` is optional. Each action takes `label`, `onClick`, `loading`, `disabled`, `notReady`, `onNotReadyClick`, `variant`, `trailingIcon` (none unless the screen passes one), and `type`. `layout` is `row` (default) or `stack`. Secondary defaults to `secondary`. Ghost only when the action sets `variant`. `className` is for layout only.
+
+A footer pair is primary + secondary, same size. Side by side everywhere, primary on the right; equal width on phones. Stack only when a label is too long for half the width: primary on top, secondary below. Ghost is never the pair of a primary.
 
 ## FlowModalOverlay
 
