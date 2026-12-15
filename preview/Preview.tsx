@@ -77,27 +77,27 @@ function States({
     <div className="states">
       <div className="state">
         <span className="stateName">Rest</span>
-        <Button {...shared} label="Save" />
+        <Button {...shared} label="Shield" />
       </div>
       <div className="state">
         <span className="stateName">Leading icon</span>
-        <Button {...shared} label="Save" leadingIcon={<PlusIcon />} />
+        <Button {...shared} label="Shield" leadingIcon={<PlusIcon />} />
       </div>
       <div className="state">
         <span className="stateName">Trailing icon</span>
-        <Button {...shared} label="Open" trailingIcon={<ArrowRightIcon />} />
+        <Button {...shared} label="Continue" trailingIcon={<ArrowRightIcon />} />
       </div>
       <div className="state">
         <span className="stateName">Loading</span>
-        <Button {...shared} label="Save" loading />
+        <Button {...shared} label="Review" loading />
       </div>
       <div className="state">
         <span className="stateName">Not ready</span>
-        <Button {...shared} label="Add amount" notReady onNotReadyClick={() => undefined} />
+        <Button {...shared} label="Input amount" notReady onNotReadyClick={() => undefined} />
       </div>
       <div className="state">
         <span className="stateName">Disabled</span>
-        <Button {...shared} label="Save" disabled />
+        <Button {...shared} label="Back" disabled />
       </div>
     </div>
   )
@@ -155,7 +155,7 @@ function IconStates({
   surface: IconButtonSurface
   size: IconButtonSize
 }) {
-  const shared = { variant, surface, size, icon: <PlusIcon />, "aria-label": "Add" }
+  const shared = { variant, surface, size, icon: <PlusIcon />, "aria-label": "Shield" }
   const hit = size === "sm" ? "tapSm" : ""
   return (
     <div className="states">
@@ -242,7 +242,7 @@ function LabeledRow({ tone }: { tone: "wash" | "panel" }) {
         </>
       ) : (
         <>
-          <IconButton variant="secondary" size="md" surface="panel" icon={<ClipboardDocumentIcon />} label="Copy" />
+          <IconButton variant="secondary" size="md" surface="panel" icon={<ClipboardDocumentIcon />} label="Copy address" />
           <IconButton
             variant="secondary"
             size="md"
@@ -376,14 +376,21 @@ function TooltipStage({
         <div className="tooltipRow">
           <div className="state">
             <span className="stateName">Centered</span>
-            <Tooltip variant="centered" content="Copied to clipboard">
-              <Button label="Copy" variant="secondary" surface={surface} />
+            <Tooltip
+              variant="centered"
+              content={"This is your shielded address.\nClick to copy."}
+            >
+              <Button label="Copy address" variant="secondary" surface={surface} />
             </Tooltip>
           </div>
           <div className="state">
             <span className="stateName">Centered open</span>
-            <Tooltip variant="centered" content="Copied to clipboard" open>
-              <Button label="Copy" variant="secondary" surface={surface} />
+            <Tooltip
+              variant="centered"
+              content={"Your funds are safe on chain — we just couldn’t finish loading your shielded balance here. This is usually a temporary network problem."}
+              open
+            >
+              <Button label="Copy address" variant="secondary" surface={surface} />
             </Tooltip>
           </div>
         </div>
@@ -392,23 +399,23 @@ function TooltipStage({
             <span className="stateName">Rich</span>
             <Tooltip
               variant="rich"
-              title="Network fee"
-              description="Paid to the relayer."
-              bullets={["Included in the quote", "Same on both chains"]}
+              title="Fee breakdown"
+              description="Protocol fee + relayer fee come out of your USDC. Network gas is paid by the relayer (you don't pay native gas)."
+              bullets={["Protocol fee: -", "Relayer fee: -"]}
             >
-              <Button label="Fee" variant="secondary" surface={surface} />
+              <Button label="Fee breakdown" variant="secondary" surface={surface} />
             </Tooltip>
           </div>
           <div className="state">
             <span className="stateName">Rich open</span>
             <Tooltip
               variant="rich"
-              title="Network fee"
-              description="Paid to the relayer."
-              bullets={["Included in the quote", "Same on both chains"]}
+              title="Fee breakdown"
+              description="Protocol fee is taken from your deposit in USDC. Network gas is paid separately from your wallet."
+              bullets={["Protocol fee: -", "Network gas: Paid in native token (e.g. ETH)"]}
               open
             >
-              <Button label="Fee" variant="secondary" surface={surface} />
+              <Button label="Fee breakdown" variant="secondary" surface={surface} />
             </Tooltip>
           </div>
         </div>
@@ -441,8 +448,8 @@ function FieldStage({
   tone: "wash" | "panel"
 }) {
   const surface = tone
-  const [clearableMd, setClearableMd] = useState("armada.eth")
-  const [clearableLg, setClearableLg] = useState("0xabc")
+  const [clearableMd, setClearableMd] = useState("0zk1qyqszq…qszqgpqy")
+  const [clearableLg, setClearableLg] = useState("0x7a3f…91c2")
   const recipientAddress = "0zk1qyqszq…qszqgpqy"
   const [labelledClear, setLabelledClear] = useState(recipientAddress)
   const [note, setNote] = useState("Pay the invoice")
@@ -493,7 +500,7 @@ function FieldStage({
           <label className="stateName" htmlFor={`${id}-md-disabled`}>
             Medium disabled
           </label>
-          <TextField id={`${id}-md-disabled`} size="md" surface={surface} defaultValue="Unavailable" disabled />
+          <TextField id={`${id}-md-disabled`} size="md" surface={surface} defaultValue="0zk1qyqszq…qszqgpqy" disabled />
         </div>
         <div className="fieldExample">
           <label className="stateName" htmlFor={`${id}-md-disabled-leading`}>
@@ -503,7 +510,7 @@ function FieldStage({
             id={`${id}-md-disabled-leading`}
             size="md"
             surface={surface}
-            defaultValue="Unavailable"
+            defaultValue="0zk1qyqszq…qszqgpqy"
             leading={<MagnifyingGlassIcon />}
             disabled
           />
@@ -550,7 +557,7 @@ function FieldStage({
           <label className="stateName" htmlFor={`${id}-lg-disabled`}>
             Large disabled
           </label>
-          <TextField id={`${id}-lg-disabled`} size="lg" surface={surface} defaultValue="Unavailable" disabled />
+          <TextField id={`${id}-lg-disabled`} size="lg" surface={surface} defaultValue="0x7a3f…91c2" disabled />
         </div>
         <div className="fieldExample">
           <span className="stateName">Large disabled with label</span>
@@ -718,10 +725,10 @@ function AmountStage() {
           onChange={setBad}
           mode="input"
           focusOnOpen={false}
-          error="Not enough to send"
+          error="That's more than you can shield"
         />
         <p className="fieldNote" aria-hidden="true">
-          Not enough to send
+          That&apos;s more than you can shield
         </p>
       </div>
       <div className="fieldExample">
@@ -781,8 +788,8 @@ function FlowFooterStage() {
         <div className="footerColumn">
           <FlowFooter
             layout="stack"
-            secondary={{ label: "Back to the previous step", onClick: () => undefined }}
-            primary={{ label: "Continue to review the transfer", onClick: () => undefined }}
+            secondary={{ label: "Back", onClick: () => undefined }}
+            primary={{ label: "Review", onClick: () => undefined }}
           />
         </div>
       </div>
