@@ -132,6 +132,10 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 [x] Spinner: loading buttons use `Spinner` at `size="sm"` and `tone="current"`. Medium is the 24-tick activity ring. Reduced motion shows the ticks still.
 
+### When the app connects
+
+ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
+
 ### Not done, and why
 
 - The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, `TextArea.module.css`, `NumericKeypad.module.css`, and `AmountInput.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type and the amount use the same `* 1px`.
