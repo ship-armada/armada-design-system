@@ -1,0 +1,63 @@
+/* A small centred decision. Opaque panel, featured radius, overlay scrim.
+   The container takes focus and draws no ring. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--semantic-zIndex-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--primitives-spacing-4);
+  background: var(--semantic-color-overlay);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--semantic-size-content-column));
+  max-height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  background: var(--semantic-color-surface-default);
+  border-radius: calc(var(--semantic-radius-surface-featured) * 1px);
+  outline: none;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--primitives-spacing-3);
+  flex-shrink: 0;
+  padding: var(--primitives-spacing-5) var(--primitives-spacing-5) var(--primitives-spacing-3);
+}
+
+.title {
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-size: calc(var(--primitives-fontSize-lg) * 1px);
+  font-weight: var(--primitives-fontWeight-semibold);
+  line-height: var(--primitives-lineHeight-tight);
+  color: var(--semantic-color-text-primary);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+  min-width: 0;
+  padding: 0 var(--primitives-spacing-5) var(--primitives-spacing-5);
+}
+
+.footer {
+  flex-shrink: 0;
+  padding: 0 var(--primitives-spacing-5) var(--primitives-spacing-5);
+}
+
+.body:has(+ .footer) {
+  padding-bottom: var(--primitives-spacing-4);
+}

@@ -169,6 +169,17 @@ export declare interface CopyButtonProps {
     className?: string;
 }
 
+export declare function Dialog({ open, onClose, title, dismissible, children, footer, }: DialogProps): ReactPortal | null;
+
+export declare interface DialogProps {
+    open: boolean;
+    onClose: () => void;
+    title: string;
+    dismissible?: boolean;
+    children: ReactNode;
+    footer?: ReactNode;
+}
+
 export declare interface FlowAction {
     label: string;
     onClick?: () => void;
@@ -675,6 +686,9 @@ export declare function useNudgeShake(): {
     nudge: () => void;
     onShakeAnimationEnd: (event: AnimationEvent_2<HTMLElement>) => void;
 };
+
+/** Registers while active. True when this dialog is the topmost one. */
+export declare function useRegisterNestedDialog(active: boolean): boolean;
 
 /** Return focus to the element that was active when `active` became true. */
 export declare function useRestoreFocus(active: boolean): void;
