@@ -1,3 +1,5 @@
+// A dark pill in both themes. Optional status dot. The label is uppercase.
+
 import styles from './Tag.module.css'
 
 export type TagDot = 'active' | 'warning' | 'error' | 'neutral' | 'lavender'
