@@ -144,11 +144,12 @@ h3 {
   width: 100%;
 }
 
-.modalActions {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--primitives-spacing-3);
-  width: 100%;
+.footerLabel {
+  margin-bottom: var(--primitives-spacing-4);
+}
+
+.footerNarrow {
+  max-width: calc(var(--primitives-spacing-24) * 5);
 }
 
 .states {

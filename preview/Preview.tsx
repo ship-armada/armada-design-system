@@ -13,6 +13,7 @@ import {
   applyKeypadKey,
   ArmadaLogo,
   Button,
+  FlowFooter,
   FlowModalOverlay,
   ModalShell,
   modalActionRowEnter,
@@ -742,6 +743,35 @@ function AmountStage() {
 
 const MODAL_STEPS = ["Amount", "Details", "Review"]
 
+function FlowFooterStage() {
+  return (
+    <>
+      <div className="stage wash">
+        <h3 className="footerLabel">Row</h3>
+        <FlowFooter
+          secondary={{ label: "Back", onClick: () => undefined }}
+          primary={{ label: "Continue", onClick: () => undefined }}
+        />
+      </div>
+      <div className="stage wash footerNarrow">
+        <h3 className="footerLabel">Row, narrow</h3>
+        <FlowFooter
+          secondary={{ label: "Back", onClick: () => undefined }}
+          primary={{ label: "Continue", onClick: () => undefined }}
+        />
+      </div>
+      <div className="stage wash footerNarrow">
+        <h3 className="footerLabel">Stack</h3>
+        <FlowFooter
+          layout="stack"
+          secondary={{ label: "Back to the previous step", onClick: () => undefined }}
+          primary={{ label: "Continue to review the transfer", onClick: () => undefined }}
+        />
+      </div>
+    </>
+  )
+}
+
 function ModalStage() {
   const [which, setWhich] = useState<"steps" | "simple" | "immersive" | null>(null)
   const [step, setStep] = useState(1)
@@ -773,19 +803,19 @@ function ModalStage() {
               <Text variant="ui-body-lg">
                 Step {step}. Continue stays full colour until this step is ready.
               </Text>
-              <div className={`modalActions ${modalActionRowEnter}`}>
-                <Button
-                  label="Back"
-                  variant="secondary"
-                  onClick={() => setStep((current) => Math.max(1, current - 1))}
-                />
-                <Button
-                  label="Continue"
-                  notReady={step === 1}
-                  onNotReadyClick={() => undefined}
-                  onClick={() => setStep((current) => Math.min(MODAL_STEPS.length, current + 1))}
-                />
-              </div>
+              <FlowFooter
+                className={modalActionRowEnter}
+                secondary={{
+                  label: "Back",
+                  onClick: () => setStep((current) => Math.max(1, current - 1)),
+                }}
+                primary={{
+                  label: "Continue",
+                  notReady: step === 1,
+                  onNotReadyClick: () => undefined,
+                  onClick: () => setStep((current) => Math.min(MODAL_STEPS.length, current + 1)),
+                }}
+              />
             </div>
           </ModalShell>
         </FlowModalOverlay>
@@ -875,6 +905,12 @@ export function Preview() {
           <h2 id="modal">Modal</h2>
         </div>
         <ModalStage />
+      </section>
+      <section aria-labelledby="flow-footer">
+        <div className="bar">
+          <h2 id="flow-footer">FlowFooter</h2>
+        </div>
+        <FlowFooterStage />
       </section>
     </>
   )
