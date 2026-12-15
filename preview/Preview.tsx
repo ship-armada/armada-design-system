@@ -952,10 +952,14 @@ function DashboardStage() {
   return (
     <div className="stage wash">
       <div className="dashboardFrames">
-        <DashboardColumn />
-        <div className="phoneFrame">
+        <figure className="dashboardFrame">
+          <figcaption className="frameCaption">Desktop · 420 column</figcaption>
           <DashboardColumn />
-        </div>
+        </figure>
+        <figure className="phoneFrame">
+          <figcaption className="frameCaption">Phone · 375</figcaption>
+          <DashboardColumn />
+        </figure>
       </div>
     </div>
   )

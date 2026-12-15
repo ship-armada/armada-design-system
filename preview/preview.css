@@ -337,6 +337,20 @@ h3 {
   gap: var(--primitives-spacing-6);
 }
 
+.dashboardFrame,
+.phoneFrame {
+  margin: 0;
+}
+
+.frameCaption {
+  margin: 0 0 var(--primitives-spacing-3);
+  color: var(--semantic-color-text-secondary);
+  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-size: calc(var(--primitives-fontSize-sm) * 1px);
+  font-weight: var(--primitives-fontWeight-medium);
+  line-height: var(--primitives-lineHeight-tight);
+}
+
 .phoneFrame {
   width: 375px;
   max-width: 100%;
@@ -344,6 +358,9 @@ h3 {
 
 .phoneFrame .dashboardColumn {
   --balance-card-padding: var(--primitives-spacing-6);
+  box-sizing: border-box;
+  padding-inline: var(--primitives-spacing-4);
+  padding-bottom: var(--primitives-spacing-5);
 }
 
 .phoneFrame .balanceActions {
