@@ -176,6 +176,7 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - Layer order is panel, then flow, then dialog, then tooltip. The side panel's raw 200 is gone, and a dialog no longer shares `zIndex-modal` with the flow, so a dialog opened over a side panel sits on top.
 - Connecting… uses WalletMenu's pill with a Spinner in place of the provider icon. WalletButton is deleted.
 - Export recovery secret gets a container and a copy button for the revealed hex.
+- Pale lavender chips on opaque panels become grey (surface-raised). Affects the wallet panel's action circles.
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
