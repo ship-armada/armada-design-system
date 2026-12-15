@@ -448,7 +448,7 @@ export declare interface StepsProps {
     hideStepCount?: boolean;
 }
 
-export declare function Surface({ level, surface, as: Component, className, ...props }: SurfaceProps): JSX.Element;
+export declare function Surface({ level, surface, as: Component, className, children, ...props }: SurfaceProps): JSX.Element;
 
 declare type SurfaceDom = {
     as?: ElementType;
