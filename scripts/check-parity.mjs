@@ -271,6 +271,10 @@ const INTENDED = [
     ]),
     reason: "Secondary stays on frost.",
   },
+  {
+    names: new Set(["--semantic-color-surface-raised-hover", "--semantic-color-surface-raised-pressed"]),
+    reason: "Dark steps up to neutral-300.",
+  },
 ]
 
 function intendedReason(name, productKey) {

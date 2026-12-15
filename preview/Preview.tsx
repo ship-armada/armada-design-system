@@ -1640,13 +1640,13 @@ function ListRowTile({ surface }: { surface: "wash" | "panel" }) {
   )
 }
 
-function ListRowValue() {
+function ListRowValue({ chevron = false }: { chevron?: boolean }) {
   return (
     <span className="listRowTrailing">
       <Text as="span" variant="ui-body-sm">
         1,250.00
       </Text>
-      <ChevronRightIcon />
+      {chevron ? <ChevronRightIcon /> : null}
     </span>
   )
 }
@@ -1665,7 +1665,7 @@ function ListRowStage({ surface }: { surface: "wash" | "panel" }) {
           leading={<TokenBadge />}
           title="USDC"
           subtitle="Shielded balance"
-          trailing={<ListRowValue />}
+          trailing={<ListRowValue chevron />}
           onClick={() => undefined}
         />
         <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">

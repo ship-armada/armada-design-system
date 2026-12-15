@@ -11,6 +11,7 @@
 - Dialog uses `zIndex-modal`. The side panel still uses a raw 200, so a dialog can paint under an open panel.
 - A dialog registers on the nested-dialog stack and traps focus only while it is the top one. When it is not dismissible, Escape is swallowed so the surface underneath does not close.
 - Surface accepts `href` and `type` so a row can be a link or a button.
+- Dark panel hover mixes neutral-300 at 40% into neutral-100, and press at 55%. Neutral-200 at 40% is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Neutral-300 is the next step.
 
 The decisions and findings that guide moving tokens and components into `@armada/design-system` (step 3 of the consolidation plan). The per-component audit is in `docs/COMPONENT-AUDIT.md`. This file is the summary: decisions, scope, bugs and token work.
 
