@@ -498,9 +498,9 @@
   --semantic-color-surface-subtle: var(--semantic-color-frost); /* Frost surface. Activity cards and fields. */
   --semantic-color-surface-thumb: color-mix(in srgb, var(--semantic-color-frost-pigment) 70%, transparent); /* Icon tiles and image tiles. Page background in dark, pale frost in light. */
   --semantic-color-frost-hero-to: var(--semantic-color-frost);
-  --semantic-color-control-tint: var(--primitives-color-lavender-50);
-  --semantic-color-control-tint-hover: var(--primitives-color-lavender-100);
-  --semantic-color-control-tint-pressed: var(--primitives-color-lavender-200);
+  --semantic-color-control-tint: var(--semantic-color-surface-raised); /* Secondary on a panel. Same fill as a field. Was pale lavender. */
+  --semantic-color-control-tint-hover: var(--semantic-color-surface-raised-hover);
+  --semantic-color-control-tint-pressed: var(--semantic-color-surface-raised-pressed);
   --semantic-color-gradient-sunrise-start: var(--semantic-color-brand-lavender);
   --semantic-color-gradient-sunrise-mid: var(--semantic-color-brand-gradient-rose);
   --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);

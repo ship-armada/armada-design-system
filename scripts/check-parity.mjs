@@ -275,6 +275,14 @@ const INTENDED = [
     names: new Set(["--semantic-color-surface-raised-hover", "--semantic-color-surface-raised-pressed"]),
     reason: "Dark steps up to neutral-300.",
   },
+  {
+    names: new Set([
+      "--semantic-color-control-tint",
+      "--semantic-color-control-tint-hover",
+      "--semantic-color-control-tint-pressed",
+    ]),
+    reason: "secondary on panels shares the field fill; was pale lavender",
+  },
 ]
 
 function intendedReason(name, productKey) {

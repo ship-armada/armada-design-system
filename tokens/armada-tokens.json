@@ -3444,21 +3444,22 @@
         ]
       },
       "--semantic-color-control-tint": {
-        "value": "var(--primitives-color-lavender-50)",
+        "value": "var(--semantic-color-surface-raised)",
+        "comment": "Secondary on a panel. Same fill as a field. Was pale lavender.",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-color-control-tint-hover": {
-        "value": "var(--primitives-color-lavender-100)",
+        "value": "var(--semantic-color-surface-raised-hover)",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-color-control-tint-pressed": {
-        "value": "var(--primitives-color-lavender-200)",
+        "value": "var(--semantic-color-surface-raised-pressed)",
         "products": [
           "app",
           "website"
