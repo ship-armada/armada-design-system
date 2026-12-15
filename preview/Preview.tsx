@@ -6,6 +6,7 @@ import {
   ChartBarIcon,
   CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   ClipboardDocumentIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -866,6 +867,45 @@ function DashboardColumn() {
             <IconButton variant="secondary" size="lg" icon={<ChartBarIcon />} label="Earn" onClick={() => undefined} />
           </div>
         </div>
+        <Surface
+          as="button"
+          type="button"
+          level="subtle"
+          className="earnRow"
+          style={{ "--surface-nested-pad": "var(--balance-card-padding)" }}
+          aria-label="Manage shielded vault"
+          onClick={() => undefined}
+        >
+          <span className="earnRowLead">
+            <Surface
+              level="item"
+              className="earnRowIcon"
+              style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+              aria-hidden
+            >
+              <ChartBarIcon />
+            </Surface>
+            <span className="earnRowInfo">
+              <span className="earnRowAmount">
+                <Text as="span" variant="mono-sm">
+                  2,400.00
+                </Text>
+                <Text as="span" variant="mono-sm">
+                  USDC
+                </Text>
+              </span>
+              <Text as="span" variant="ui-label-sm" tone="muted">
+                Earning 4.20% APY
+              </Text>
+            </span>
+          </span>
+          <span className="earnRowTrail">
+            <Text as="span" variant="mono-sm" className="earnRowEarned">
+              +18.20
+            </Text>
+            <ChevronRightIcon className="earnRowChevron" aria-hidden />
+          </span>
+        </Surface>
       </Surface>
 
       <Surface as="aside" level="featured" className="earnBanner" aria-label="Estimated yearly yield ~4.2%">
