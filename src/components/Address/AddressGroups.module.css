@@ -1,0 +1,17 @@
+.root {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--primitives-spacing-2);
+  row-gap: var(--primitives-spacing-1);
+  margin: 0;
+  font-family: var(--semantic-typography-mono-sm-font-family);
+  font-size: var(--semantic-typography-mono-sm-font-size);
+  font-weight: var(--semantic-typography-mono-sm-font-weight);
+  line-height: var(--semantic-typography-mono-sm-line-height);
+  letter-spacing: var(--semantic-typography-mono-sm-letter-spacing);
+  color: var(--semantic-color-text-primary);
+}
+
+.group {
+  white-space: nowrap;
+}

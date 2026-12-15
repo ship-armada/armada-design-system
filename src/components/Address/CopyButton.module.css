@@ -1,0 +1,32 @@
+.copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--primitives-borderRadius-4) * 1px);
+  background: transparent;
+  color: var(--semantic-color-text-muted);
+  cursor: pointer;
+}
+
+.copy:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: var(--semantic-color-text-primary);
+  }
+}
+
+.icon {
+  width: var(--semantic-component-button-sm-icon-size);
+  height: var(--semantic-component-button-sm-icon-size);
+}
+
+.copied {
+  color: var(--semantic-color-status-success);
+}

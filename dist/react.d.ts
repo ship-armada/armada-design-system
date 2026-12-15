@@ -12,10 +12,24 @@ import { RefAttributes } from 'react';
 import { RefObject } from 'react';
 import { TextareaHTMLAttributes } from 'react';
 
+export declare function Address({ address, className }: AddressProps): JSX.Element;
+
 export declare interface AddressDisplayParts {
     prefix: string;
     head: string;
     tail: string;
+}
+
+export declare function AddressGroups({ value, className }: AddressGroupsProps): JSX.Element;
+
+export declare interface AddressGroupsProps {
+    value: string;
+    className?: string;
+}
+
+export declare interface AddressProps {
+    address: string;
+    className?: string;
 }
 
 export declare type AmountEntryMode = 'input' | 'keypad';
@@ -144,6 +158,15 @@ export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTML
 }
 
 export declare type ClearButtonSurface = 'wash' | 'panel';
+
+export declare function CopyButton({ value, label, copiedLabel, className }: CopyButtonProps): JSX.Element;
+
+export declare interface CopyButtonProps {
+    value: string;
+    label?: string;
+    copiedLabel?: string;
+    className?: string;
+}
 
 export declare interface FlowAction {
     label: string;
