@@ -201,7 +201,7 @@
   --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */
   --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
   --semantic-radius-surface-subtle: var(--primitives-borderRadius-10); /* Activity cards and fields. Frost. */
-  --semantic-radius-surface-floor: var(--primitives-borderRadius-8); /* The smallest corner. An item never goes below this. */
+  --semantic-radius-surface-floor: var(--primitives-borderRadius-4); /* The smallest corner. A nested surface never goes below this. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
   --semantic-color-segment-indicator: var(--primitives-color-white-full); /* Sliding segment. White in dark, neutral-50 in light. */
@@ -537,7 +537,7 @@
   --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */
   --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
   --semantic-radius-surface-subtle: var(--primitives-borderRadius-10); /* Activity cards and fields. Frost. */
-  --semantic-radius-surface-floor: var(--primitives-borderRadius-8); /* The smallest corner. An item never goes below this. */
+  --semantic-radius-surface-floor: var(--primitives-borderRadius-4); /* The smallest corner. A nested surface never goes below this. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
   --semantic-color-segment-indicator: var(--primitives-color-neutral-50); /* Sliding segment. White in dark, neutral-50 in light. */

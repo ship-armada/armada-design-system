@@ -1300,8 +1300,8 @@
         ]
       },
       "--semantic-radius-surface-floor": {
-        "value": "var(--primitives-borderRadius-8)",
-        "comment": "The smallest corner. An item never goes below this.",
+        "value": "var(--primitives-borderRadius-4)",
+        "comment": "The smallest corner. A nested surface never goes below this.",
         "products": [
           "app",
           "website"
@@ -3745,8 +3745,8 @@
         ]
       },
       "--semantic-radius-surface-floor": {
-        "value": "var(--primitives-borderRadius-8)",
-        "comment": "The smallest corner. An item never goes below this.",
+        "value": "var(--primitives-borderRadius-4)",
+        "comment": "The smallest corner. A nested surface never goes below this.",
         "products": [
           "app",
           "website"
