@@ -1,10 +1,22 @@
 .surface {
   box-sizing: border-box;
+  --surface-floor: calc(var(--semantic-radius-surface-floor) * 1px);
+  /* Read the radius the parent offered. A surface on its own falls back to its level.
+     Write the painted radius on a different variable, then hand that to descendants. */
+  --surface-radius: max(
+    var(--surface-floor),
+    calc(var(--surface-offer, var(--surface-level)) - var(--surface-nested-pad, 0px))
+  );
+  border-radius: var(--surface-radius);
+}
+
+.pass {
+  display: contents;
+  --surface-offer: var(--surface-radius);
 }
 
 .hero {
-  --surface-radius-hero: calc(var(--semantic-radius-surface-hero) * 1px);
-  border-radius: var(--surface-radius-hero);
+  --surface-level: calc(var(--semantic-radius-surface-hero) * 1px);
   background: linear-gradient(
     to bottom,
     var(--semantic-color-surface-hero-from),
@@ -13,28 +25,17 @@
 }
 
 .featured {
-  --surface-radius-featured: calc(var(--semantic-radius-surface-featured) * 1px);
-  border-radius: var(--surface-radius-featured);
+  --surface-level: calc(var(--semantic-radius-surface-featured) * 1px);
   background: var(--semantic-color-surface-featured);
 }
 
 .subtle {
-  --surface-radius-subtle: calc(var(--semantic-radius-surface-subtle) * 1px);
-  border-radius: var(--surface-radius-subtle);
+  --surface-level: calc(var(--semantic-radius-surface-subtle) * 1px);
   background: var(--semantic-color-surface-subtle);
 }
 
 .item {
-  --surface-radius-floor: calc(var(--semantic-radius-surface-floor) * 1px);
-  border-radius: max(
-    var(--surface-radius-floor),
-    calc(
-      var(
-          --surface-radius-hero,
-          var(--surface-radius-featured, var(--surface-radius-subtle, var(--surface-radius-floor)))
-        ) - var(--surface-nested-pad, 0px)
-    )
-  );
+  --surface-level: var(--surface-floor);
   background: var(--semantic-color-surface-thumb);
 }
 
