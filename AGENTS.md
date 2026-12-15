@@ -174,7 +174,9 @@ The wallet network name is this component with no dot. The website uses it for U
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
-Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12) and the fill is `surface-subtle`. Item radius is `surface-item` (8). There is no item fill token, so item uses `surface-subtle`.
+`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12): `surface-subtle` on a wash, `surface-raised` on a panel. Item radius is `surface-item` (8). There is no item fill token, so item uses `surface-subtle` on a wash and `surface-default` on a panel.
+
+Hero and featured sit on the page. Inside an opaque panel (side panel, sheet, dialog), use subtle or item with surface='panel'.
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 

@@ -413,18 +413,25 @@ export declare interface StepsProps {
     hideStepCount?: boolean;
 }
 
-export declare function Surface({ level, as: Component, className, ...props }: SurfaceProps): JSX.Element;
+export declare function Surface({ level, surface, as: Component, className, ...props }: SurfaceProps): JSX.Element;
+
+declare type SurfaceDom = {
+    as?: ElementType;
+    className?: string;
+} & Omit<HTMLAttributes<HTMLElement>, 'className'>;
 
 export declare type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item';
 
 /** Set --surface-nested-pad to the padding between this and the parent surface. */
 export declare const surfaceNestedClass: string | undefined;
 
-export declare interface SurfaceProps extends HTMLAttributes<HTMLElement> {
-    level: SurfaceLevel;
-    as?: ElementType;
-    className?: string;
-}
+export declare type SurfaceProps = (SurfaceDom & {
+    level: 'hero' | 'featured';
+    surface?: 'wash';
+}) | (SurfaceDom & {
+    level: 'subtle' | 'item';
+    surface?: 'wash' | 'panel';
+});
 
 export declare function Tag({ label, dot, className }: TagProps): JSX.Element;
 

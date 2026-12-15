@@ -30,6 +30,14 @@
   background: var(--semantic-color-surface-subtle);
 }
 
+.subtlePanel {
+  background: var(--semantic-color-surface-raised);
+}
+
+.itemPanel {
+  background: var(--semantic-color-surface-default);
+}
+
 /* Inner radius = outer radius − the padding between them, never below item.
    Each level stores its radius on its own variable, so a nested surface
    still inherits the parent's. Set --surface-nested-pad to that padding. */

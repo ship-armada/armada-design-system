@@ -85,7 +85,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Steps labels come from props.** Capitals are a type style. `flowLabel` is `label` | The screen passes the final step name. No hard-coded confirmation word. `text-transform` on the eyebrow. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px) |
 | [x] **SegmentedControl** | One track, wash or panel. `frost` is `wash`, `raised` is `panel`. Sizes sm and md, layouts equal and scroll, sliding indicator, arrow keys. `panelIdPrefix` makes it a tablist and points `aria-controls` at the panel id the screen renders. The app's Tabs is deleted |
 | [x] **Tag** | One dark pill in both themes, from the tag tokens. Optional dot: active, warning, error, neutral, lavender. The wallet network name is this component with no dot |
-| [x] **Surface** | Card renamed. `level` is hero, featured, subtle, or item. Radius and fill come from that level. No padding and no border: the content owns the padding so the nested radius can subtract it. Item has no fill token, so it uses surface-subtle |
+| [x] **Surface** | Card renamed. `level` is hero, featured, subtle, or item. `surface` is wash or panel. Hero and featured sit on the page. On a panel, subtle is surface-raised and item is surface-default. No padding and no border: the content owns the padding so the nested radius can subtract it |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope
