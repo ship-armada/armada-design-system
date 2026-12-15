@@ -1,29 +1,30 @@
-/* ABOUTME: FlowFooter layout — split flex row with secondary on the left and primary on the right. */
-/* ABOUTME: Bordered top, generous padding; collapses to vertical stack on narrow viewports. */
+/* A footer pair. Secondary on the left, primary on the right. */
+/* A narrow footer shares the row. Stack is full width, primary on top. */
 
 .root {
+  container-type: inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--primitives-spacing-3);
   padding: var(--primitives-spacing-5) var(--primitives-spacing-6);
-  border-top: 1px solid var(--semantic-color-border-default);
+  border-top: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-default);
 }
 
-.left {
-  display: flex;
-  align-items: center;
-}
-
+.left,
 .right {
   display: flex;
   align-items: center;
+  min-width: 0;
+}
+
+.right {
   margin-left: auto;
 }
 
 .rootStack {
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-start;
   gap: var(--primitives-spacing-3);
   padding: 0;
@@ -31,26 +32,35 @@
 }
 
 .rootStack :global(button) {
-  width: auto;
+  width: 100%;
+}
+
+@container (max-width: 480px) {
+  .root:not(.rootStack) .left,
+  .root:not(.rootStack) .right {
+    flex: 1 1 0;
+  }
+
+  .root:not(.rootStack) .right {
+    margin-left: 0;
+  }
+
+  .root:not(.rootStack) :global(button) {
+    width: 100%;
+  }
 }
 
 @media (max-width: 480px) {
-  .root {
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--primitives-spacing-2);
+  .root:not(.rootStack) .left,
+  .root:not(.rootStack) .right {
+    flex: 1 1 0;
   }
-  .left, .right {
+
+  .root:not(.rootStack) .right {
+    margin-left: 0;
+  }
+
+  .root:not(.rootStack) :global(button) {
     width: 100%;
-  }
-  .right {
-    order: 1;
-  }
-  .left {
-    order: 2;
-  }
-  .left :global(button), .right :global(button) {
-    width: 100%;
-    justify-content: center;
   }
 }

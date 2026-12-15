@@ -115,14 +115,16 @@ export declare interface FlowAction {
     label: string;
     onClick?: () => void;
     disabled?: boolean;
-    /** Spinner + default colors; blocks repeat submit without muted disabled styling. */
+    /** Spinner, full colour, and the click is blocked. */
     loading?: boolean;
-    /** Optional override for the underlying @armada/ui Button variant. */
+    /** Full colour. The click calls onNotReadyClick instead of onClick. */
+    notReady?: boolean;
+    onNotReadyClick?: () => void;
+    /** Override. Secondary defaults to secondary. Ghost only when a screen sets it. */
     variant?: ButtonVariant;
-    /** Force the trailing arrow icon on/off. Primary defaults true; secondary defaults false. */
-    showIcon?: boolean;
-    /** Button kind for the underlying @armada/ui Button. Primary defaults `primary`; secondary defaults `secondary`. */
-    type?: 'button' | 'submit';
+    /** Optional icon after the label. None unless the screen passes one. */
+    trailingIcon?: ReactNode;
+    type?: 'button' | 'submit' | 'reset';
 }
 
 export declare function FlowFooter({ primary, secondary, className, layout }: FlowFooterProps): JSX.Element;
@@ -130,8 +132,9 @@ export declare function FlowFooter({ primary, secondary, className, layout }: Fl
 export declare interface FlowFooterProps {
     primary: FlowAction;
     secondary?: FlowAction;
+    /** Layout only. */
     className?: string;
-    /** Row: secondary left, primary right (default). Stack: primary on top, secondary below (ghost by default). */
+    /** Row: secondary left, primary right. Stack: primary on top, secondary below. */
     layout?: 'row' | 'stack';
 }
 

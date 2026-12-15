@@ -1,6 +1,6 @@
-// ABOUTME: Dialog / step footer — primary CTA on the right, optional secondary (Back/Cancel) on the left.
-// ABOUTME: Wraps the @/design Button; consumers describe actions via label/onClick/disabled, footer composes the layout.
-
+// ABOUTME: A footer pair. Secondary sits on the left, primary on the right.
+// ABOUTME: Stack is for a long label: primary on top, secondary below, both full width.
+import type { ReactNode } from 'react'
 import { Button, type ButtonVariant } from '../Button'
 import styles from './FlowFooter.module.css'
 
@@ -8,22 +8,42 @@ export interface FlowAction {
   label: string
   onClick?: () => void
   disabled?: boolean
-  /** Spinner + default colors; blocks repeat submit without muted disabled styling. */
+  /** Spinner, full colour, and the click is blocked. */
   loading?: boolean
-  /** Optional override for the underlying @armada/ui Button variant. */
+  /** Full colour. The click calls onNotReadyClick instead of onClick. */
+  notReady?: boolean
+  onNotReadyClick?: () => void
+  /** Override. Secondary defaults to secondary. Ghost only when a screen sets it. */
   variant?: ButtonVariant
-  /** Force the trailing arrow icon on/off. Primary defaults true; secondary defaults false. */
-  showIcon?: boolean
-  /** Button kind for the underlying @armada/ui Button. Primary defaults `primary`; secondary defaults `secondary`. */
-  type?: 'button' | 'submit'
+  /** Optional icon after the label. None unless the screen passes one. */
+  trailingIcon?: ReactNode
+  type?: 'button' | 'submit' | 'reset'
 }
 
 export interface FlowFooterProps {
   primary: FlowAction
   secondary?: FlowAction
+  /** Layout only. */
   className?: string
-  /** Row: secondary left, primary right (default). Stack: primary on top, secondary below (ghost by default). */
+  /** Row: secondary left, primary right. Stack: primary on top, secondary below. */
   layout?: 'row' | 'stack'
+}
+
+function FooterButton({ action, fallback }: { action: FlowAction; fallback: ButtonVariant }) {
+  return (
+    <Button
+      variant={action.variant ?? fallback}
+      size="md"
+      label={action.label}
+      trailingIcon={action.trailingIcon}
+      disabled={action.disabled}
+      loading={action.loading}
+      notReady={action.notReady}
+      onNotReadyClick={action.onNotReadyClick}
+      onClick={action.onClick}
+      type={action.type ?? 'button'}
+    />
+  )
 }
 
 export function FlowFooter({ primary, secondary, className, layout = 'row' }: FlowFooterProps) {
@@ -32,27 +52,8 @@ export function FlowFooter({ primary, secondary, className, layout = 'row' }: Fl
   if (layout === 'stack') {
     return (
       <footer className={cls}>
-        <Button
-          variant={primary.variant ?? 'primary'}
-          size="md"
-          label={primary.label}
-          showIcon={primary.showIcon ?? true}
-          disabled={primary.disabled}
-          loading={primary.loading}
-          onClick={primary.onClick}
-          type={primary.type ?? 'button'}
-        />
-        {secondary ? (
-          <Button
-            variant={secondary.variant ?? 'ghost'}
-            size="md"
-            label={secondary.label}
-            showIcon={secondary.showIcon ?? false}
-            disabled={secondary.disabled}
-            onClick={secondary.onClick}
-            type={secondary.type ?? 'button'}
-          />
-        ) : null}
+        <FooterButton action={primary} fallback="primary" />
+        {secondary ? <FooterButton action={secondary} fallback="secondary" /> : null}
       </footer>
     )
   }
@@ -60,29 +61,10 @@ export function FlowFooter({ primary, secondary, className, layout = 'row' }: Fl
   return (
     <footer className={cls}>
       <div className={styles.left}>
-        {secondary ? (
-          <Button
-            variant={secondary.variant ?? 'secondary'}
-            size="md"
-            label={secondary.label}
-            showIcon={secondary.showIcon ?? false}
-            disabled={secondary.disabled}
-            onClick={secondary.onClick}
-            type={secondary.type ?? 'button'}
-          />
-        ) : null}
+        {secondary ? <FooterButton action={secondary} fallback="secondary" /> : null}
       </div>
       <div className={styles.right}>
-        <Button
-          variant={primary.variant ?? 'primary'}
-          size="md"
-          label={primary.label}
-          showIcon={primary.showIcon ?? true}
-          disabled={primary.disabled}
-          loading={primary.loading}
-          onClick={primary.onClick}
-          type={primary.type ?? 'button'}
-        />
+        <FooterButton action={primary} fallback="primary" />
       </div>
     </footer>
   )
