@@ -228,6 +228,8 @@ A small centred decision on top of the page or another surface. Confirm somethin
 
 `open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
 
+Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body.
+
 The width is content-column (420). On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is surface-default, the same as the side panel. The radius is featured (20). The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring.
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
