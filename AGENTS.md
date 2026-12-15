@@ -212,6 +212,30 @@ Addresses and hashes are always shortened by the package rule: shielded 8 + 4, E
 
 `Address` is mono, shortened, with the full address in the title. `className` is for layout only. `AddressGroups` shows the whole value in mono groups of 4 that wrap, for an address or a secret. `CopyButton` copies any value and swaps to a check for a moment. `label` and `copiedLabel` override the accessible names. AddressReveal and CopyableAddress stay in the app. CopyableAddress becomes Address plus CopyButton there.
 
+## ListRow
+
+A row on a subtle surface. `surface` is `wash` or `panel` (default `wash`). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value or a chevron. `onClick` and `href` make it a control: a button, or a link when `href` is set. Without either, it is a plain row and has no hover. `className` is for layout only. Settings label and value rows are not this.
+
+Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` to the padding between them.
+
+Hover and press exist only on a control. On a wash they are frost-hover and frost-pressed. On a panel they are surface-raised-hover and surface-raised-pressed. Press also uses the shared press offset. Focus uses the shared ring on :focus-visible.
+
+## Dialog
+
+A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
+
+`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+
+The width is content-column (420). On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is surface-default, the same as the side panel. The radius is featured (20). The overlay is the overlay token. The close is IconButton ghost sm. The container takes focus and draws no ring.
+
+It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
+
+## WalletButton
+
+The wallet pill. Visual only: the app owns the wallet and passes the label. `label` is a string. If it is an address, the app passes it through the package address rule. `icon` is an optional avatar. `ariaLabel` defaults to Wallet. `className` is for layout only.
+
+The border is the Sunrise, 90 degrees, because it is a pill. The fill is the navbar surface. Hover uses the nav item hover fill and keeps the Sunrise border. `disabled` is the shared grey, with no fade and no Sunrise. `loading` keeps the colour, shows a spinner, sets aria-busy, and blocks the click. Use loading for a transient state such as wallet hydration, not disabled.
+
 ## TokenBadge
 
 The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
