@@ -13,6 +13,8 @@
 .pass {
   display: contents;
   --surface-offer: var(--surface-radius);
+  /* The pad is not inherited. A nested surface uses only the pad it sets. */
+  --surface-nested-pad: 0px;
 }
 
 .hero {
