@@ -158,6 +158,79 @@ h3 {
   max-width: calc(var(--primitives-spacing-24) * 3);
 }
 
+.surfaceStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-4);
+  max-width: var(--semantic-size-content-column);
+}
+
+.surfaceLabel {
+  margin: 0 0 var(--primitives-spacing-2);
+}
+
+.surfaceHero {
+  padding: var(--primitives-spacing-6);
+  border-radius: calc(var(--semantic-radius-surface-hero) * 1px);
+  background: linear-gradient(
+    to bottom,
+    var(--semantic-color-surface-hero-from),
+    var(--semantic-color-surface-hero-to)
+  );
+}
+
+.surfaceFeatured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+  padding: var(--primitives-spacing-3);
+  border-radius: calc(var(--semantic-radius-surface-featured) * 1px);
+  background: var(--semantic-color-surface-featured);
+}
+
+.surfaceImage {
+  aspect-ratio: 16 / 9;
+  border-radius: max(
+    calc(var(--semantic-radius-surface-item) * 1px),
+    calc(var(--semantic-radius-surface-featured) * 1px - var(--primitives-spacing-3))
+  );
+  background: var(--semantic-color-frost-raised);
+}
+
+.surfaceSubtle {
+  padding: var(--primitives-spacing-4);
+  border-radius: calc(var(--semantic-radius-surface-subtle) * 1px);
+  background: var(--semantic-color-surface-subtle);
+}
+
+.surfaceItems {
+  display: flex;
+  gap: var(--primitives-spacing-3);
+}
+
+.surfaceItem {
+  width: var(--primitives-spacing-12);
+  height: var(--primitives-spacing-12);
+  border-radius: calc(var(--semantic-radius-surface-item) * 1px);
+  background: var(--semantic-color-surface-subtle);
+}
+
+.walletPreview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-4);
+}
+
+.sheetList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .states {
   display: flex;
   flex-direction: column;

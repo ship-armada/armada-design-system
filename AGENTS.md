@@ -137,6 +137,22 @@ A pair of actions at the end of a flow. `primary` is required. `secondary` is op
 
 A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary.
 
+## SidePanel
+
+A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
+
+The width is `content-column` (420), and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is `surface-default`. The close is IconButton `ghost` `sm`. When the panel receives focus it shows the shared focus ring.
+
+`sidePanelExitMs()` is 0 when the user prefers reduced motion, so the panel unmounts without waiting. Otherwise it is `SIDE_PANEL_EXIT_MS` (240).
+
+## BottomSheet
+
+A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `onExited` runs when the sheet has unmounted. `title` is optional. `showClose` (default true) shows the close when a title is set. Without a title, pass `ariaLabel`. `sheetClassName`, `headerClassName`, and `bodyClassName` are layout only.
+
+The top corners are `surface-featured` (20). The fill is `surface-featured` (opaque). The tallest it grows is `sheet-max`. Safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom`, each with a 0px fallback. The close is IconButton `ghost` `sm`. The grab handle stays. Escape closes it, and the page does not scroll behind it.
+
+`bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (320).
+
 ## FlowModalOverlay
 
 The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-modal`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade.

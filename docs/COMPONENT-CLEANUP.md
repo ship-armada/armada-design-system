@@ -30,6 +30,8 @@ The decisions and findings that guide moving tokens and components into `@armada
 | **One Sunrise gradient, same in both themes:** `#CA8AEA`, `#F39DB0`, `#F8D197`. 80% strength at rest, full on hover. Angle follows shape: 135° on round buttons, horizontal on pills | Same brand everywhere, as few rules as possible | 3 stop tokens + one rest-strength token (80%). Mix toward transparent, not element opacity, so the label stays solid. The angle lives in the component. No disabled gradient tokens |
 | **Frost is a token family** (frost, frost-raised, frost-control, frost-hover, frost-pressed, frost-pigment, frost-hero-from / -to), per theme | Translucent surfaces are a real material used by buttons, cards, sheets, inputs and selects | Move from the products' `theme-overrides.css` into the package. Consolidate near-duplicates |
 | **Surface model: `wash` and `panel`** for buttons and inputs | One setting says what the control sits on | Secondary buttons: wash = frost, panel = `control-tint`. Inputs: wash = frost-raised, panel = raised |
+| [x] **Surfaces come in four levels.** Pick a level, not a radius | Hero, featured, subtle, and item replace one-off radii | Hero is 40 (hero gradient: the balance panel, side panel). Featured is 20 (opaque: banners, bottom sheet). Subtle is 12 (frost: activity cards, fields). Item is 8 (icon tiles, image tiles, chips). `field-radius` points at surface-subtle. `borderRadius-modal` stays and equals surface-featured |
+| [x] **Nested surfaces are concentric** | Inner corners follow the outer ones | Inner radius = outer radius − the padding between them, never below the item radius (8). Write it as calc(var(--semantic-radius-surface-…) - var(--padding-token)) |
 | **No black brand colour.** The logo uses Deep (`brand-deep`, darkest lavender) where it used black | Deep is the brand's dark, black isn't | Delete `button-ink-*` tokens; check `brand-ink` usages before deleting it (`SiteHeader tone="ink"` may read it) |
 | **No button border tokens** | No borders on buttons (see Buttons) | Delete button border colour tokens. Border tokens stay for cards, inputs, dividers |
 
@@ -47,7 +49,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Shield hero uses the Sunrise order** (lavender → rose → amber), the same as every gradient | It flips from today's amber-first look | IconButton `hero` uses the shared Sunrise gradient |
 | [x] **Click-tracking ids are removed everywhere** (`testingClickId`, `data-testing-click`) | The design system does not carry test hooks | DepositTooltip and SendButton included when the app connects |
 | [x] **Round button sizes:** sm 40 / icon 20, md 48 / icon 20, lg 64 / icon 24. No 44, no 56. Tap area 44 | Five sizes today, none line up | IconButton uses those tokens and defaults to md. Small extends its hit area to the 44px tap target |
-| [x] **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | ModalShell close is ghost sm. Immersive is secondary sm, so the circle stays visible on the Sunrise. SidePanel and BottomSheet stay in the app |
+| [x] **Close buttons:** ghost, sm, 44px tap area, everywhere. Secondary only on busy images | One close pattern instead of three | ModalShell, SidePanel, and BottomSheet close are ghost sm. Immersive is secondary sm, so the circle stays visible on the Sunrise |
 | [x] **Labels 12 / 14 / 15** (sm / md / lg) as button label tokens. **No letter spacing** | Matches Figma; tracking was invisible and off-scale | Button uses `button-label-*`. Letter spacing is normal |
 | [x] **lg padding-x = 32** (was 28). padding-x-icon stays 24 | Every flow screen overrode it to 32 | Button uses the shared padding tokens. Product overrides go later |
 | [x] **Padding follows the icon:** icon side uses the icon padding token | Already how the code works | Either side with an icon uses padding-x-icon. Loading uses it on the spinner side |
@@ -77,13 +79,15 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] **Amount shrinks continuously only when it doesn't fit, as far as needed so the whole number is always visible; no scrolling** | The value gets smaller until the whole number fits. It does not scroll |
 | [x] **Keypad digits use Geist Mono like every numeric value** | Digits and the decimal point use `fontFamily-mono`. Delete keeps its icon |
 | [x] **Flows use FlowShell: a centred 420px content column, the same width as the dashboard** | `content-column` is 420px. The steps bar uses the content-column width, so it lines up with the step content. When the app connects: the 436px flow column and the 434px Request screen switch to the content-column token; settings dialogs switch from right-aligned to full-width pairs; screens with their own button rows use FlowFooter |
+| [x] **The side panel is 420, the content column** | Same width as the dashboard and the flows. It was 380 | Width is `min(100%, content-column)`. From 480px it floats at surface-hero (40). The fill stays `surface-default` |
+| [x] **Activity cards move from 10 to 12 when the app connects** | Cards are the subtle surface | Use surface-subtle (12), not a one-off 10 |
 | [x] **Steps labels come from props.** Capitals are a type style. `flowLabel` is `label` | The screen passes the final step name. No hard-coded confirmation word. `text-transform` on the eyebrow. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px) |
 | **ConfirmedScreenLayout stays in the app.** "View on explorer" = plain Secondary | Delete the website's copy (playground only) |
 
 ## Scope
 
 - **Don't move:** NavBar, NavItem (deleted on the baseline), ConfirmedScreenLayout (stays in the app), DepositAmountCard (stays in the app, rebuilt on AmountInput).
-- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, SidePanel and BottomSheet `onCloseRef`, BottomSheet `afterBottomSheetHandoff`, [x] FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
+- **Delete instead of moving** (re-check each on the baseline): Button's "participate" branch and unreachable loading selectors, website Button `ink`, `components/ui/Tooltip`, unused renamed tokens, [x] IconButton `.tintedFill`, `.frostedFill`, and `testingClickId`, [x] ArmadaLogo `.fullDeep svg`, [x] SidePanel and BottomSheet `onCloseRef`, [x] BottomSheet `afterBottomSheetHandoff` (it was not in the baseline component), [x] FlowModalOverlay unused `style` prop, website `ConfirmedScreenLayout`.
 - **SendButton** (`components/dashboard/SendButton`) folds into Button `hero` + icon.
 - **Shared Button supports both APIs:** website `href` (renders a link) and app `loading` plus `leadingIcon` / `trailingIcon`. `dimWhenDisabled` is not in the package: grey disabled replaces it.
 - **Screens must not import component CSS.** SendRecipientStep imports IconButton's and TextField's CSS modules; AmountFieldWarning imports Tooltip's. Replace with real components or props. `.frostedFill` and `.tintedFill` are gone from the package, so SendRecipientStep must use IconButton when the app connects. SendRecipientStep uses ClearButton instead of TextField's CSS when the app connects.
@@ -109,14 +113,14 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] Button + ModalShell | "Not ready" full colour only worked because the footer animation (`fill-mode: both`) overrode the old 40% fade. The package button does not fade. The footer now uses `animation-fill-mode: backwards`, so the button colour wins after the enter, including with reduced motion |
 | [x] ModalShell | `actionRowEnter` held its final frame and overrode button styles, including the press nudge. Fixed: `animation-fill-mode: backwards`, so the button's own transform wins after the enter |
 | [x] Tooltip | Focus ring never shows (`:focus-visible` on a non-focusable wrapper; use `:focus-within`); uses lavender instead of the focus token. Fixed: `:focus-within` with `focus-ring-width` and `border-focus` |
-| SidePanel | No visible focus on the panel |
-| BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min` |
+| [x] SidePanel | No visible focus on the panel. Fixed: the panel draws the shared focus ring when it receives focus |
+| [x] BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min`. Fixed: safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom` with a 0px fallback. The close is IconButton, which uses the tap target |
 | [x] ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex. Fixed: one Sunrise gradient per logo, stops from tokens, and `auto` from the logo-auto tokens |
 | WalletButton | Hover on disabled; hover not mouse-only |
 | [x] IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200`. Fixed in the package: pressed frost and control-tint, loading spinner, grey disabled with no opacity, and the lavender secondary is gone |
 | [x] BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId`. Absorbed into IconButton with label |
 | SettingsModal | Dropdown arrow SVG hardcodes `#c491e5` |
-| SidePanel, BottomSheet | Under reduced motion, unmount timers still wait 240 / 320ms |
+| [x] SidePanel, BottomSheet | Under reduced motion, unmount timers still wait 240 / 320ms. Fixed: `sidePanelExitMs()` and `bottomSheetExitMs()` return 0, and the components unmount without the timer |
 
 ## Button detail (older copy, line numbers approximate)
 
@@ -131,7 +135,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 ### Not done, and why
 
 - The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, `TextArea.module.css`, `NumericKeypad.module.css`, and `AmountInput.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type and the amount use the same `* 1px`.
-- Close buttons and SendButton are still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
+- ModalShell, SidePanel, and BottomSheet close with IconButton ghost sm. SendButton is still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused, delete when the products connect.

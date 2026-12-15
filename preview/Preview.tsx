@@ -13,9 +13,11 @@ import {
   applyKeypadKey,
   ArmadaLogo,
   Button,
+  BottomSheet,
   FlowFooter,
   FlowShell,
   modalActionRowEnter,
+  SidePanel,
   IconButton,
   NumericKeypad,
   Spinner,
@@ -777,6 +779,74 @@ function FlowFooterStage() {
   )
 }
 
+const ACTIVITY = ["Received 20.00 USDC", "Sent 5.00 USDC", "Shielded 100.00 USDC"]
+
+function SurfacesStage() {
+  return (
+    <div className="stage wash">
+      <div className="surfaceStack">
+        <article className="surfaceHero">
+          <h3 className="surfaceLabel">Hero</h3>
+          <Text variant="ui-body-lg">1,240.00 USDC</Text>
+        </article>
+        <article className="surfaceFeatured">
+          <h3 className="surfaceLabel">Featured</h3>
+          <div className="surfaceImage" aria-hidden />
+        </article>
+        <div className="surfaceStack">
+          <h3 className="surfaceLabel">Subtle</h3>
+          {ACTIVITY.map((row) => (
+            <article key={row} className="surfaceSubtle">
+              <Text variant="ui-body-lg">{row}</Text>
+            </article>
+          ))}
+        </div>
+        <div>
+          <h3 className="surfaceLabel">Item</h3>
+          <div className="surfaceItems">
+            {["A", "B", "C", "D"].map((name) => (
+              <div key={name} className="surfaceItem" role="img" aria-label={`Tile ${name}`} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function PanelsStage() {
+  const [panel, setPanel] = useState(false)
+  const [sheet, setSheet] = useState(false)
+
+  return (
+    <div className="stage wash">
+      <div className="modalOpeners">
+        <Button label="Open side panel" onClick={() => setPanel(true)} />
+        <Button label="Open bottom sheet" variant="secondary" onClick={() => setSheet(true)} />
+      </div>
+      <SidePanel open={panel} onClose={() => setPanel(false)} title="Wallet">
+        <div className="walletPreview">
+          <Text variant="ui-body-lg">0x1234…abcd</Text>
+          <Text variant="ui-body-lg" tone="secondary">
+            Ethereum
+          </Text>
+          <Text variant="ui-body-lg">1,240.00 USDC</Text>
+          <Button label="Shield" variant="hero" onClick={() => undefined} />
+        </div>
+      </SidePanel>
+      <BottomSheet open={sheet} onClose={() => setSheet(false)} title="Activity">
+        <ul className="sheetList">
+          {ACTIVITY.map((row) => (
+            <li key={row}>
+              <Text variant="ui-body-lg">{row}</Text>
+            </li>
+          ))}
+        </ul>
+      </BottomSheet>
+    </div>
+  )
+}
+
 function ModalStage() {
   const [which, setWhich] = useState<"steps" | "simple" | null>(null)
   const [step, setStep] = useState(1)
@@ -900,6 +970,18 @@ export function Preview() {
           <h2 id="amount">Amount</h2>
         </div>
         <AmountStage />
+      </section>
+      <section aria-labelledby="surfaces">
+        <div className="bar">
+          <h2 id="surfaces">Surface levels</h2>
+        </div>
+        <SurfacesStage />
+      </section>
+      <section aria-labelledby="panels">
+        <div className="bar">
+          <h2 id="panels">Side panel and bottom sheet</h2>
+        </div>
+        <PanelsStage />
       </section>
       <section aria-labelledby="modal">
         <div className="bar">
