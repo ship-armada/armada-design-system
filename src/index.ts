@@ -57,6 +57,8 @@ export { useEscapeKey } from "./hooks/useEscapeKey"
 export { useFocusTrap } from "./hooks/useFocusTrap"
 export { useRestoreFocus } from "./hooks/useRestoreFocus"
 export { useNestedDialogCount, registerNestedDialog } from "./hooks/nestedDialog"
+export { FlowFooter } from "./components/FlowFooter/FlowFooter"
+export type { FlowFooterProps, FlowAction } from "./components/FlowFooter/FlowFooter"
 
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export const incompleteCtaShakeClass = incompleteCtaNudgeStyles.shake
