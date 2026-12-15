@@ -230,12 +230,6 @@ The width is content-column (420). On a phone the overlay padding is spacing-4, 
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
 
-## WalletButton
-
-The wallet pill. Visual only: the app owns the wallet and passes the label. `label` is a string. If it is an address, the app passes it through the package address rule. `icon` is an optional avatar. `ariaLabel` defaults to Wallet. `className` is for layout only.
-
-The border is the Sunrise, 90 degrees, because it is a pill. The fill is the navbar surface. Hover uses the nav item hover fill and keeps the Sunrise border. `disabled` is the shared grey, with no fade and no Sunrise. `loading` keeps the colour, shows a spinner, sets aria-busy, and blocks the click. Use loading for a transient state such as wallet hydration, not disabled.
-
 ## TokenBadge
 
 The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.

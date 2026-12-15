@@ -201,22 +201,6 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
-.walletHover {
-  background:
-    linear-gradient(
-        var(--semantic-component-navitem-default-bg-hover),
-        var(--semantic-component-navitem-default-bg-hover)
-      )
-      padding-box,
-    linear-gradient(
-      90deg,
-      var(--semantic-color-gradient-sunrise-start),
-      var(--semantic-color-gradient-sunrise-mid),
-      var(--semantic-color-gradient-sunrise-end)
-    )
-    border-box;
-}
-
 .tagRow {
   display: flex;
   flex-wrap: wrap;

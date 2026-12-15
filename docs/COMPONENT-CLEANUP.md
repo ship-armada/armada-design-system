@@ -10,8 +10,6 @@
 - Dialog's overlay padding is spacing-4, the phone page padding, so a phone dialog is the column width minus that inset.
 - Dialog uses `zIndex-modal`. The side panel still uses a raw 200, so a dialog can paint under an open panel.
 - A dialog registers on the nested-dialog stack and traps focus only while it is the top one. When it is not dismissible, Escape is swallowed so the surface underneath does not close.
-- The wallet avatar is a lavender mix, without the radial highlight, so the only gradient is the Sunrise border.
-- The wallet label uses `letterSpacing-wide`, the app's 0.02em. The button label token is normal tracking.
 - Surface accepts `href` and `type` so a row can be a link or a button.
 
 The decisions and findings that guide moving tokens and components into `@armada/design-system` (step 3 of the consolidation plan). The per-component audit is in `docs/COMPONENT-AUDIT.md`. This file is the summary: decisions, scope, bugs and token work.
@@ -137,7 +135,7 @@ The decisions and findings that guide moving tokens and components into `@armada
 | [x] SidePanel | No visible focus on the panel. Fixed: the panel draws the shared focus ring when it receives focus |
 | [x] BottomSheet | No fallbacks for `--mobile-safe-area-*` and `--mobile-touch-target-min`. Fixed: safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom` with a 0px fallback. The close is IconButton, which uses the tap target |
 | [x] ArmadaLogo | Gradient IDs clash with two logos on a page; stops hardcoded as hex. Fixed: one Sunrise gradient per logo, stops from tokens, and `auto` from the logo-auto tokens |
-| WalletButton | Hover on disabled; hover not mouse-only |
+| [x] WalletButton | Deleted. The live app only shows it while connecting |
 | [x] IconButton | Frosted has no pressed fill; no loading; solid disabled dimmed twice; old `secondary` uses raw `purple-200`. Fixed in the package: pressed frost and control-tint, loading spinner, grey disabled with no opacity, and the lavender secondary is gone |
 | [x] BalanceActionButton | Inline gradient; 0.4 opacity disabled; raw 0.1s / 0.15s; `testingClickId`. Absorbed into IconButton with label |
 | SettingsModal | Dropdown arrow SVG hardcodes `#c491e5` |
@@ -172,7 +170,7 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - The three copies of the address rule (`lib/address`, `lib/format` `truncateAddress`, `dashboardFormat` `truncateArmadaAddress`) become the package utils. `...` becomes `…`.
 - WalletMenu's USDC row, RecentActivityList items, ChainSelect options, and VaultPositionBar become ListRow. Settings label and value rows stay as they are. A row on a wash hovers with frost; a row on a panel hovers with surface-raised-hover and surface-raised-pressed.
 - `components/ui/Modal` becomes Dialog. ClearHistoryDialog, ResetWalletDialog, and RecoverySecretExportDialog render inside it. The app modal sets `border-radius: var(--semantic-borderRadius-modal)` with no `* 1px`, and that token is unitless, so those dialogs paint square until they connect.
-- `design/components/WalletButton` becomes this WalletButton. Wallet hydration uses `loading` instead of `disabled`. An address label is passed through `shortAddress`.
+- Connecting… uses WalletMenu's pill with a Spinner in place of the provider icon. WalletButton is deleted.
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
@@ -180,7 +178,7 @@ The app's Tabs is deleted. RecoverySecretExportDialog switches to SegmentedContr
 
 ### Not done, and why
 
-- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, `TextArea.module.css`, `NumericKeypad.module.css`, `AmountInput.module.css`, `Dialog.module.css`, and `WalletButton.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type and the amount use the same `* 1px`.
+- The pill radius is `calc(var(--semantic-borderRadius-button) * 1px)`. `--primitives-borderRadius-full` is the unitless number 999, and a unitless radius does not paint. That `1px` is how a unitless token paints, in `Button.module.css`, `IconButton.module.css`, `Tooltip.module.css`, `TextField.module.css`, `ClearButton.module.css`, `TextArea.module.css`, `NumericKeypad.module.css`, `AmountInput.module.css`, and `Dialog.module.css`. Same consumption as the app. Font sizes are unitless too, so the field type and the amount use the same `* 1px`.
 - ModalShell, SidePanel, and BottomSheet close with IconButton ghost sm. SendButton is still in the app. IconButton is in the package, and BalanceActionButton is absorbed into it. SendRecipientStep still imports IconButton's CSS module and must use the component when the app connects.
 - The website Button `ink` variant and its playground entry are still in the website. This package's Button does not have them.
 - Old per-variant button tokens are still emitted. They stay until the products switch.

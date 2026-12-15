@@ -52,7 +52,6 @@ import {
   TextField,
   Tooltip,
   useNudgeShake,
-  WalletButton,
 } from "../dist/react.js"
 import type {
   ArmadaLogoTone,
@@ -1769,22 +1768,6 @@ function DialogStage() {
   )
 }
 
-function WalletButtonStage() {
-  return (
-    <div className="stage wash">
-      <div className="walletRow">
-        <WalletButton label="Connect wallet" />
-        <WalletButton className="walletHover" label={shortAddress(EVM_ADDRESS)} icon={<WalletIcon />} />
-        <WalletButton label="Wallet" loading />
-        <WalletButton label="Connect wallet" disabled />
-      </div>
-      <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
-        Default, hover, loading, disabled
-      </Text>
-    </div>
-  )
-}
-
 function NoticeStage() {
   return (
     <div className="stage wash">
@@ -2006,12 +1989,6 @@ export function Preview() {
           <h2 id="dialogs">Dialog</h2>
         </div>
         <DialogStage />
-      </section>
-      <section aria-labelledby="wallet-button">
-        <div className="bar">
-          <h2 id="wallet-button">WalletButton</h2>
-        </div>
-        <WalletButtonStage />
       </section>
       <section aria-labelledby="motion">
         <div className="bar">
