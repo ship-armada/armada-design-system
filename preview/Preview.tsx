@@ -26,6 +26,7 @@ import {
   BottomSheet,
   FlowFooter,
   FlowShell,
+  hasActiveAmount,
   modalActionRowEnter,
   SidePanel,
   IconButton,
@@ -1164,47 +1165,81 @@ function NetworkStage() {
   )
 }
 
-function ModalStage() {
-  const [which, setWhich] = useState<"steps" | "simple" | null>(null)
-  const [step, setStep] = useState(1)
+function ShieldAmountStep({
+  mode,
+  value,
+  onChange,
+  onCancel,
+}: {
+  mode: "input" | "keypad"
+  value: string
+  onChange: (next: string) => void
+  onCancel?: () => void
+}) {
+  const ready = hasActiveAmount(value)
+  return (
+    <div className="shieldStep">
+      <AmountInput
+        aria-label="Shield amount"
+        value={value}
+        onChange={onChange}
+        mode={mode}
+        focusOnOpen={mode === "input"}
+      />
+      <div className="shieldBalance">
+        <Text as="span" variant="ui-label-md">
+          Balance 1,240.00 USDC
+        </Text>
+        <Button variant="ghost" size="sm" label="Max" onClick={() => onChange("1240")} />
+      </div>
+      {mode === "keypad" ? (
+        <div className="shieldKeypad">
+          <NumericKeypad fullWidth onKey={(key) => onChange(applyKeypadKey(value, key))} />
+        </div>
+      ) : null}
+      <FlowFooter
+        className={modalActionRowEnter}
+        secondary={mode === "keypad" || !onCancel ? undefined : { label: "Cancel", onClick: onCancel }}
+        primary={{
+          label: ready ? "Review" : "Input amount",
+          notReady: !ready,
+          onNotReadyClick: () => undefined,
+          onClick: () => undefined,
+        }}
+      />
+    </div>
+  )
+}
 
-  function open(next: "steps" | "simple") {
-    setStep(1)
-    setWhich(next)
-  }
+function ModalStage() {
+  const [open, setOpen] = useState(false)
+  const [amount, setAmount] = useState("")
+  const [keypadAmount, setKeypadAmount] = useState("")
 
   return (
     <div className="stage wash">
-      <div className="modalOpeners">
-        <Button label="Three steps" onClick={() => open("steps")} />
-        <Button label="Simple" variant="secondary" onClick={() => open("simple")} />
+      <div className="dashboardFrames">
+        <div className="dashboardColumn">
+          <Button label="Shield" onClick={() => setOpen(true)} />
+        </div>
+        <div className="phoneFrame">
+          <ShieldAmountStep mode="keypad" value={keypadAmount} onChange={setKeypadAmount} />
+        </div>
       </div>
-      {which ? (
+      {open ? (
         <FlowShell
           open
           title="Shield"
           steps={FLOW_STEPS}
-          currentStep={step}
-          stepKey={String(step)}
-          chrome={which === "simple" ? "simple" : "default"}
-          onBack={which === "simple" ? () => setStep((current) => Math.max(1, current - 1)) : undefined}
-          onClose={() => setWhich(null)}
+          currentStep={1}
+          stepKey="amount"
+          onClose={() => setOpen(false)}
         >
-          <Text variant="ui-body-lg">
-            Step {step}. Continue stays full colour until this step is ready.
-          </Text>
-          <FlowFooter
-            className={modalActionRowEnter}
-            secondary={{
-              label: "Back",
-              onClick: () => setStep((current) => Math.max(1, current - 1)),
-            }}
-            primary={{
-              label: "Continue",
-              notReady: step === 1,
-              onNotReadyClick: () => undefined,
-              onClick: () => setStep((current) => Math.min(FLOW_STEPS.length, current + 1)),
-            }}
+          <ShieldAmountStep
+            mode="input"
+            value={amount}
+            onChange={setAmount}
+            onCancel={() => setOpen(false)}
           />
         </FlowShell>
       ) : null}
@@ -1308,7 +1343,7 @@ export function Preview() {
       </section>
       <section aria-labelledby="modal">
         <div className="bar">
-          <h2 id="modal">Flow</h2>
+          <h2 id="modal">Shield</h2>
         </div>
         <ModalStage />
       </section>
