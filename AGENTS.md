@@ -174,13 +174,33 @@ The wallet network name is this component with no dot. The website uses it for U
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
-`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12): `surface-subtle` on a wash, `surface-raised` on a panel. Item radius is `surface-item` (8). There is no item fill token, so item uses `surface-subtle` on a wash and `surface-default` on a panel.
+`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12): `surface-subtle` on a wash, `surface-raised` on a panel. Item radius is `surface-item` (8). On a wash the fill is `surface-thumb`. On a panel it is `surface-default`.
 
 Hero and featured sit on the page. Inside an opaque panel (side panel, sheet, dialog), use subtle or item with surface='panel'.
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
 `surfaceNestedClass` on the inner surface sets its radius to the parent radius minus `--surface-nested-pad`, and never below the item radius. Each level stores its radius on its own variable, so the inner surface still inherits the parent's. Radii are unitless, so the calc multiplies by 1px. Set `--surface-nested-pad` to the padding between the two surfaces.
+
+## TokenBadge
+
+The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
+
+The app took a pixel `size` and set it with an inline style. That is gone.
+
+## ThemeToggle
+
+A round control that switches theme. `theme` is `light` or `dark`. `onToggle` runs the switch. The product keeps its own theme logic and storage. In dark the label is Switch to light theme and the icon is the sun. In light the label is Switch to dark theme and the icon is the moon. It is IconButton `secondary` `sm`. The glyph is spacing-4.
+
+The app read `useTheme` inside the component. That hook stays in the app.
+
+## RollingBalanceValue
+
+An odometer for one amount. `value` is the formatted string. `className` is for layout only. `enableRoll` (default true) turns the roll on. `mode` is `fromZero` or `fromValue` (default `fromZero`). `fromValue` is the string it rolls from. `rollTrigger` restarts a fromZero roll when it changes after the first. `rollStartMs`, `rollDurationMs`, and `digitStaggerMs` override the motion tokens. `onRollEnd` runs when the last column has landed, or immediately when nothing rolls. `rollSettleMs(value, options)` is that wait, for a caller timing several odometers.
+
+Reduced motion shows the value still, with no roll. The roll ease, the start delay (220ms), the column duration (1000ms), the stagger (70ms), the fold (450ms), the settle pause (80ms), and the fades (120ms, 200ms) are the balance-roll motion tokens.
+
+The app imported those timings from BalanceCard. They now live with the component.
 
 ## FlowModalOverlay
 
