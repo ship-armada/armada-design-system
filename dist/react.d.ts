@@ -1,5 +1,6 @@
 import { AnimationEvent as AnimationEvent_2 } from 'react';
 import { ButtonHTMLAttributes } from 'react';
+import { Context } from 'react';
 import { CSSProperties } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
@@ -114,7 +115,7 @@ export declare interface BottomSheetProps {
     children: ReactNode;
 }
 
-export declare function Button({ variant, size, surface, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
+export declare function Button({ variant, size, surface: surfaceProp, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
 
 export declare interface ButtonProps {
     variant?: ButtonVariant;
@@ -310,7 +311,7 @@ declare type IconButtonWithLabel = IconButtonShared & {
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export declare const incompleteCtaShakeClass: string | undefined;
 
-export declare function ListRow({ leading, title, subtitle, trailing, surface, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
+export declare function ListRow({ leading, title, subtitle, trailing, surface: surfaceProp, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
 
 export declare interface ListRowProps {
     leading?: ReactNode;
@@ -444,7 +445,7 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
 
-export declare function SegmentedControl<T extends string>({ options, value, onChange, size, width, layout, surface, panelIdPrefix, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
+export declare function SegmentedControl<T extends string>({ options, value, onChange, size, width, layout, surface: surfaceProp, panelIdPrefix, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
 
 export declare type SegmentedControlLayout = 'equal' | 'scroll';
 
@@ -530,7 +531,11 @@ export declare interface StepsProps {
     hideStepCount?: boolean;
 }
 
-export declare function Surface({ level, surface, as: Component, className, children, ...props }: SurfaceProps): JSX.Element;
+export declare function Surface({ level, surface: surfaceProp, as: Component, className, children, ...props }: SurfaceProps): JSX.Element;
+
+export declare const SurfaceContext: Context<SurfaceContextValue>;
+
+export declare type SurfaceContextValue = 'wash' | 'panel';
 
 declare type SurfaceDom = {
     as?: ElementType;
@@ -551,6 +556,11 @@ export declare type SurfaceProps = (SurfaceDom & {
     surface?: 'wash' | 'panel';
 });
 
+export declare function SurfaceProvider({ value, children, }: {
+    value: SurfaceContextValue;
+    children: ReactNode;
+}): JSX.Element;
+
 export declare function Tag({ label, dot, className }: TagProps): JSX.Element;
 
 export declare type TagDot = 'active' | 'warning' | 'error' | 'neutral' | 'lavender';
@@ -564,7 +574,7 @@ export declare interface TagProps {
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
 
-export declare function TextArea({ surface, showCount, className, id, maxLength, value, 'aria-describedby': describedBy, ...textareaProps }: TextAreaProps): JSX.Element;
+export declare function TextArea({ surface: surfaceProp, showCount, className, id, maxLength, value, 'aria-describedby': describedBy, ...textareaProps }: TextAreaProps): JSX.Element;
 
 export declare interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
     /** Wash is frost-raised. Panel is the raised surface. */
@@ -700,5 +710,7 @@ export declare function useRegisterNestedDialog(active: boolean): boolean;
 
 /** Return focus to the element that was active when `active` became true. */
 export declare function useRestoreFocus(active: boolean): void;
+
+export declare function useSurfaceContext(): SurfaceContextValue;
 
 export { }

@@ -10,6 +10,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useNestedDialogCount } from '../../hooks/nestedDialog'
 import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
+import { SurfaceProvider } from '../Surface/SurfaceContext'
 import styles from './BottomSheet.module.css'
 
 /** Slide-out duration when motion is allowed. Matches the sheet exit token. */
@@ -103,6 +104,7 @@ export function BottomSheet({
     .join(' ')
 
   return createPortal(
+    <SurfaceProvider value="panel">
     <div
       className={[styles.scrim, exiting && styles.scrimExit].filter(Boolean).join(' ')}
       role="presentation"
@@ -142,7 +144,8 @@ export function BottomSheet({
 
         <div className={[styles.body, bodyClassName].filter(Boolean).join(' ')}>{children}</div>
       </div>
-    </div>,
+    </div>
+    </SurfaceProvider>,
     document.body,
   )
 }

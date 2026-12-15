@@ -9,6 +9,7 @@ import {
   type CSSProperties,
   type KeyboardEvent,
 } from 'react'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './SegmentedControl.module.css'
 
 export type SegmentedControlSize = 'sm' | 'md'
@@ -48,11 +49,13 @@ export function SegmentedControl<T extends string>({
   size = 'md',
   width = 'fit',
   layout = 'equal',
-  surface = 'wash',
+  surface: surfaceProp,
   panelIdPrefix,
   'aria-label': ariaLabel,
   className,
 }: SegmentedControlProps<T>) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const listRef = useRef<HTMLDivElement>(null)
   const scrollerRef = useRef<HTMLDivElement>(null)
   const rowRef = useRef<HTMLDivElement>(null)

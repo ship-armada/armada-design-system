@@ -3,6 +3,7 @@
 
 import { forwardRef, type MouseEvent, type ReactNode } from 'react'
 import { Spinner } from '../Spinner'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './IconButton.module.css'
 
 export type IconButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
@@ -45,7 +46,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   {
     variant = 'primary',
     size = 'md',
-    surface = 'wash',
+    surface: surfaceProp,
     icon,
     label,
     'aria-label': ariaLabel,
@@ -59,6 +60,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
   },
   ref,
 ) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const nudge = notReady && !disabled
 
   const classNames = [

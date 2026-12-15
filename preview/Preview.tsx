@@ -1073,7 +1073,6 @@ function WalletPanelStage() {
             <div className="walletActions">
               <IconButton
                 variant="secondary"
-                surface="panel"
                 size="md"
                 icon={hidden ? <EyeSlashIcon /> : <EyeIcon />}
                 label={hidden ? "Show" : "Hide"}
@@ -1081,7 +1080,6 @@ function WalletPanelStage() {
               />
               <IconButton
                 variant="secondary"
-                surface="panel"
                 size="md"
                 icon={copied ? <CheckIcon /> : <ClipboardDocumentIcon />}
                 label={copied ? "Copied" : "Copy"}
@@ -1092,7 +1090,6 @@ function WalletPanelStage() {
               />
               <IconButton
                 variant="secondary"
-                surface="panel"
                 size="md"
                 icon={<ArrowTopRightOnSquareIcon />}
                 label="Explorer"
@@ -1100,7 +1097,6 @@ function WalletPanelStage() {
               />
               <IconButton
                 variant="secondary"
-                surface="panel"
                 size="md"
                 icon={<PowerIcon />}
                 label="Disconnect"
@@ -1786,7 +1782,6 @@ function DialogStage() {
           <TextField
             ref={resetFieldRef}
             size="lg"
-            surface="panel"
             label="Type reset to confirm"
             value={typed}
             onChange={(event) => setTyped(event.target.value)}
@@ -1849,7 +1844,6 @@ function DialogStage() {
       >
         <SegmentedControl
           aria-label="Export mode"
-          surface="panel"
           size="sm"
           width="fill"
           value={exportMode}
@@ -1891,7 +1885,6 @@ function DialogStage() {
                 <TextField
                   ref={verifyPassphraseRef}
                   size="lg"
-                  surface="panel"
                   type="password"
                   label="Passphrase"
                   autoComplete="off"
@@ -1924,7 +1917,6 @@ function DialogStage() {
                 <TextField
                   ref={passphraseRef}
                   size="lg"
-                  surface="panel"
                   type="password"
                   label="Passphrase"
                   autoComplete="new-password"
@@ -1946,7 +1938,6 @@ function DialogStage() {
             <div className="secretStack">
               <Surface
                 level="subtle"
-                surface="panel"
                 className="secretSurface"
                 style={{ "--surface-nested-pad": "var(--primitives-spacing-5)" }}
               >

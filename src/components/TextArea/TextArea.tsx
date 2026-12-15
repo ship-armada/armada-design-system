@@ -2,6 +2,7 @@
 // When the count is shown, it describes the field so the limit is announced.
 
 import { useId, type TextareaHTMLAttributes } from 'react'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './TextArea.module.css'
 
 export type TextAreaSurface = 'wash' | 'panel'
@@ -14,7 +15,7 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
 }
 
 export function TextArea({
-  surface = 'wash',
+  surface: surfaceProp,
   showCount = false,
   className,
   id,
@@ -23,6 +24,8 @@ export function TextArea({
   'aria-describedby': describedBy,
   ...textareaProps
 }: TextAreaProps) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const generatedId = useId()
   const inputId = id ?? generatedId
   const countId = useId()

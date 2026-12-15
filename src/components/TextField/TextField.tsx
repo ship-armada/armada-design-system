@@ -3,6 +3,7 @@
 // label is optional and only on large. It floats when the field is focused or has a value.
 
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import { ClearButton } from './ClearButton'
 import styles from './TextField.module.css'
 
@@ -43,7 +44,7 @@ const SURFACE_CLASS: Record<TextFieldSurface, string> = {
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
   {
     size = 'md',
-    surface = 'wash',
+    surface: surfaceProp,
     valueFont = 'ui',
     leading,
     trailing,
@@ -63,6 +64,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   },
   ref,
 ) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const generatedId = useId()
   const inputId = id ?? (label ? generatedId : undefined)
   const hasValue = String(value ?? '').length > 0

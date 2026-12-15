@@ -5,6 +5,7 @@
 // --surface-nested-pad to the padding between them. The level decides the fill.
 
 import type { ElementType, HTMLAttributes } from 'react'
+import { useSurfaceContext } from './SurfaceContext'
 import styles from './Surface.module.css'
 
 export type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item'
@@ -24,12 +25,14 @@ export type SurfaceProps =
 
 export function Surface({
   level,
-  surface = 'wash',
+  surface: surfaceProp,
   as: Component = 'div',
   className,
   children,
   ...props
 }: SurfaceProps) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? (level === 'subtle' || level === 'item' ? inherited : 'wash')
   const onPanel = surface === 'panel'
   const cls = [
     styles.surface,

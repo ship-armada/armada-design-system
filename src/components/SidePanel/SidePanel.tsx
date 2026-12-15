@@ -10,6 +10,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useNestedDialogCount } from '../../hooks/nestedDialog'
 import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
+import { SurfaceProvider } from '../Surface/SurfaceContext'
 import styles from './SidePanel.module.css'
 
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
@@ -93,6 +94,7 @@ export function SidePanel({
     .join(' ')
 
   return createPortal(
+    <SurfaceProvider value="panel">
     <div
       className={[styles.scrim, exiting && styles.scrimExit].filter(Boolean).join(' ')}
       role="presentation"
@@ -126,7 +128,8 @@ export function SidePanel({
 
         <div className={[styles.body, bodyClassName].filter(Boolean).join(' ')}>{children}</div>
       </div>
-    </div>,
+    </div>
+    </SurfaceProvider>,
     document.body,
   )
 }

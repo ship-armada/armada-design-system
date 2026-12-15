@@ -3,6 +3,7 @@
 
 import type { MouseEvent, ReactNode } from 'react'
 import { Spinner } from '../Spinner'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './Button.module.css'
 
 export type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
@@ -37,7 +38,7 @@ export interface ButtonProps {
 export function Button({
   variant = 'primary',
   size = 'md',
-  surface = 'wash',
+  surface: surfaceProp,
   label,
   leadingIcon,
   trailingIcon,
@@ -52,6 +53,8 @@ export function Button({
   type = 'button',
   className,
 }: ButtonProps) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const showTrailing = trailingIcon != null || loading
   const nudge = notReady && !disabled
 

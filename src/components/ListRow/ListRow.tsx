@@ -3,6 +3,7 @@
 
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { Surface } from '../Surface'
+import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './ListRow.module.css'
 
 export interface ListRowProps {
@@ -24,7 +25,7 @@ export function ListRow({
   title,
   subtitle,
   trailing,
-  surface = 'wash',
+  surface: surfaceProp,
   onClick,
   href,
   id,
@@ -32,6 +33,8 @@ export function ListRow({
   'aria-label': ariaLabel,
   className,
 }: ListRowProps) {
+  const inherited = useSurfaceContext()
+  const surface = surfaceProp ?? inherited
   const clickable = href != null || onClick != null
   const cls = [styles.row, clickable && styles.interactive, styles[surface], className].filter(Boolean).join(' ')
 

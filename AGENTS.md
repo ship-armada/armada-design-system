@@ -22,6 +22,8 @@ Name components by role: hero, primary, secondary, ghost. Name tokens by materia
 
 Frost is the translucent surface on buttons, cards, sheets, inputs, and selects. `frost-pigment` is the colour being mixed in. `frost`, `frost-raised`, `frost-control`, `frost-hover`, and `frost-pressed` are that pigment at a stronger mix, with one set of amounts for light and another for dark. `frost-hero-from` and `frost-hero-to` are the two ends of a frost wash. `control-tint`, `control-tint-hover`, and `control-tint-pressed` are the secondary fill when the control sits on an opaque panel. On a wash, that fill is frost.
 
+Panels (Dialog, SidePanel, BottomSheet) set the surface for everything inside them. Don't pass surface='panel' by hand; only override when a control really sits on a different background.
+
 ## Sunrise gradient
 
 Sunrise is the brand gradient, the same in both themes: lavender, then rose, then amber (`gradient-sunrise-start`, `gradient-sunrise-mid`, `gradient-sunrise-end`). `gradient-rest-strength` is 80%. At rest, mix each stop toward transparent by that amount so the label stays solid. Hover uses the stops at full strength. The component sets the angle: 135 degrees on a round button, 90 degrees on a pill. Do not use this gradient for a disabled control.
@@ -56,7 +58,7 @@ The focus ring is for keyboard users. Interactive controls use :focus-visible, n
 
 ## Button
 
-A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
+A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint. `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow.
 
@@ -64,7 +66,7 @@ A footer pair is always two equal-width buttons filling its container, secondary
 
 ## IconButton
 
-A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `icon` is a required node. `label` is an optional string under the circle. When it is set, the circle and the label are one button, and `aria-label` is optional because the visible label names it. Without a label, `aria-label` is required. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.
+A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint. `icon` is a required node. `label` is an optional string under the circle. When it is set, the circle and the label are one button, and `aria-label` is optional because the visible label names it. Without a label, `aria-label` is required. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.
 
 Old names: `gradient` is `hero`, `solid` is `primary`, `frosted` is `secondary`, `tinted` is `secondary` with `surface="panel"`. The old lavender `secondary` is gone. Small is 40px with a 44px tap area; medium and large are already at least 44px.
 
@@ -92,7 +94,7 @@ To position a tooltip trigger, put the position on the Tooltip's className, not 
 
 ## TextField
 
-A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). In the app, `frostRaised` and `frost` are `wash`, and `raised` is `panel`. Both sizes use `field-radius`. Value and placeholder are `fontSize-md` (15px) on both sizes. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton. `label` is optional and only allowed with `size="lg"`. It is a real label linked to the input. Empty and unfocused, it sits centred at the value size. Focused or filled, it floats to the top at the label size and the value sits below. The move is a transform (translate and scale), over `motion-duration-base` with `motion-ease-out`. Reduced motion switches with no transition. Use a label on form fields where the user needs to keep seeing what the field is for. Search and compact fields stay unlabelled, with a placeholder.
+A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). In the app, `frostRaised` and `frost` are `wash`, and `raised` is `panel`. Both sizes use `field-radius`. Value and placeholder are `fontSize-md` (15px) on both sizes. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton. `label` is optional and only allowed with `size="lg"`. It is a real label linked to the input. Empty and unfocused, it sits centred at the value size. Focused or filled, it floats to the top at the label size and the value sits below. The move is a transform (translate and scale), over `motion-duration-base` with `motion-ease-out`. Reduced motion switches with no transition. Use a label on form fields where the user needs to keep seeing what the field is for. Search and compact fields stay unlabelled, with a placeholder.
 
 Label says what the field is. Placeholder shows the expected format or an example of a valid answer (e.g. 0zk… or 0x… address). Never repeat the label in the placeholder, and never use the placeholder as the only instruction.
 
@@ -106,7 +108,7 @@ Clears a field without moving focus out of it. `surface` is `wash` or `panel` (d
 
 ## TextArea
 
-A multiline field. `surface` is `wash` or `panel` (default `wash`). Wash and panel use the same fills as TextField. In the app, `frostRaised` is `wash`. The unused `hover` surface is gone. Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
+A multiline field. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash and panel use the same fills as TextField. In the app, `frostRaised` is `wash`. The unused `hover` surface is gone. Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
 
 ## AmountInput
 
@@ -166,7 +168,7 @@ The top corners are `surface-featured` (20). The fill is `surface-default`, the 
 
 ## SegmentedControl
 
-A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `width` is `fit` or `fill` (default `fit`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (default `wash`). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
+A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `width` is `fit` or `fill` (default `fit`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
 
 `fill` when the control switches the content right below it inside a container (dialog, panel); `fit` in headers and for filters.
 
@@ -188,9 +190,9 @@ The wallet network name is this component with no dot. The website uses it for U
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
-`surface` is `wash` or `panel` (default `wash`), the same meaning as Button and fields. The hero fill is the frost hero wash, to bottom. The featured fill is `surface-featured`. Subtle is `surface-subtle` on a wash and `surface-raised` on a panel. An item is `surface-thumb` on a wash and `surface-default` on a panel.
+`surface` is `wash` or `panel` (the surface context, wash unless a panel sets it), the same meaning as Button and fields. Hero and featured stay on wash. The hero fill is the frost hero wash, to bottom. The featured fill is `surface-featured`. Subtle is `surface-subtle` on a wash and `surface-raised` on a panel. An item is `surface-thumb` on a wash and `surface-default` on a panel.
 
-Hero and featured sit on the page. Inside an opaque panel (side panel, sheet, dialog), use subtle or item with surface='panel'.
+Hero and featured sit on the page. Subtle and item follow the surface context, so inside a panel they use the panel fills.
 
 Featured is a page surface: opaque in light, frost in dark. Panels (side panel, sheet, dialog) share a radius with a level, never its fill.
 
@@ -216,7 +218,7 @@ Addresses and hashes are always shortened by the package rule: shielded 8 + 4, E
 
 ## ListRow
 
-A row on a subtle surface. `surface` is `wash` or `panel` (default `wash`). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value or a chevron. `onClick` and `href` make it a control: a button, or a link when `href` is set. Without either, it is a plain row and has no hover. `className` is for layout only. Settings label and value rows are not this.
+A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value or a chevron. `onClick` and `href` make it a control: a button, or a link when `href` is set. Without either, it is a plain row and has no hover. `className` is for layout only. Settings label and value rows are not this.
 
 Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` on the row's style to the padding between them. `aria-label` names the control when the title is not the name.
 

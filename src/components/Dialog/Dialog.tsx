@@ -12,6 +12,7 @@ import { useFocusTrap } from '../../hooks/useFocusTrap'
 import { useRegisterNestedDialog } from '../../hooks/nestedDialog'
 import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
+import { SurfaceProvider } from '../Surface/SurfaceContext'
 import styles from './Dialog.module.css'
 
 export interface DialogProps {
@@ -48,6 +49,7 @@ export function Dialog({
   if (!open) return null
 
   return createPortal(
+    <SurfaceProvider value="panel">
     <div
       className={styles.overlay}
       role="presentation"
@@ -79,7 +81,8 @@ export function Dialog({
         <div className={styles.body}>{children}</div>
         {footer != null ? <div className={styles.footer}>{footer}</div> : null}
       </div>
-    </div>,
+    </div>
+    </SurfaceProvider>,
     document.body,
   )
 }
