@@ -56,10 +56,10 @@ function ln({
   disabled: l = !1,
   notReady: c = !1,
   onNotReadyClick: d,
-  href: m,
-  target: h,
+  href: f,
+  target: m,
   rel: _,
-  onClick: f,
+  onClick: h,
   type: u = "button",
   className: p
 }) {
@@ -83,18 +83,18 @@ function ln({
       C.preventDefault(), d?.();
       return;
     }
-    f?.();
+    h?.();
   }, b = /* @__PURE__ */ x(ue, { children: [
     r != null ? /* @__PURE__ */ s("span", { className: O.icon, "aria-hidden": "true", children: r }) : null,
     /* @__PURE__ */ s("span", { children: o }),
     y ? /* @__PURE__ */ s("span", { className: O.icon, "aria-hidden": "true", children: a ? /* @__PURE__ */ s(lt, { size: "sm", tone: "current" }) : i }) : null
   ] });
-  return m !== void 0 ? /* @__PURE__ */ s(
+  return f !== void 0 ? /* @__PURE__ */ s(
     "a",
     {
       className: N,
-      href: l ? void 0 : m,
-      target: h,
+      href: l ? void 0 : f,
+      target: m,
       rel: _,
       "aria-disabled": l || g ? !0 : void 0,
       "aria-busy": a ? !0 : void 0,
@@ -141,10 +141,10 @@ const cn = "_button_2bqdl_4", dn = "_circle_2bqdl_22", un = "_sm_2bqdl_36", _n =
   loading: l = !1,
   disabled: c = !1,
   notReady: d = !1,
-  onNotReadyClick: m,
-  onClick: h,
+  onNotReadyClick: f,
+  onClick: m,
   type: _ = "button",
-  className: f
+  className: h
 }, u) {
   const p = d && !c, y = [
     q.button,
@@ -154,7 +154,7 @@ const cn = "_button_2bqdl_4", dn = "_circle_2bqdl_22", un = "_sm_2bqdl_36", _n =
     l && q.loading,
     c && q.disabled,
     p && !l && q.notReady,
-    f ?? ""
+    h ?? ""
   ].filter(Boolean).join(" ");
   return /* @__PURE__ */ x(
     "button",
@@ -168,10 +168,10 @@ const cn = "_button_2bqdl_4", dn = "_circle_2bqdl_22", un = "_sm_2bqdl_36", _n =
           return;
         }
         if (d) {
-          N.preventDefault(), m?.();
+          N.preventDefault(), f?.();
           return;
         }
-        h?.();
+        m?.();
       },
       disabled: c,
       "aria-label": a,
@@ -280,7 +280,7 @@ const Wn = "_wrapper_g3fmr_4", qn = "_tooltip_g3fmr_10", Pn = "_enter_g3fmr_30",
   tail: to
 }, Ie = 8;
 function Za(e) {
-  const t = X(), n = S(null), o = e.variant === "action", r = e.variant === "centered" && e.announce, i = e.open !== void 0, a = On(), [l, c] = j(!1), d = i ? !!e.open : l, m = () => c(!0), h = () => c(!1), { refs: _, floatingStyles: f, isPositioned: u, placement: p } = Bt({
+  const t = X(), n = S(null), o = e.variant === "action", r = e.variant === "centered" && e.announce, i = e.open !== void 0, a = On(), [l, c] = j(!1), d = i ? !!e.open : l, f = () => c(!0), m = () => c(!1), { refs: _, floatingStyles: h, isPositioned: u, placement: p } = Bt({
     open: d,
     placement: "top",
     strategy: "absolute",
@@ -302,13 +302,13 @@ function Za(e) {
     "div",
     {
       className: [D.wrapper, e.className].filter(Boolean).join(" "),
-      onMouseEnter: !i && a ? m : void 0,
-      onMouseLeave: !i && a ? h : void 0,
+      onMouseEnter: !i && a ? f : void 0,
+      onMouseLeave: !i && a ? m : void 0,
       onClick: !i && !a ? () => c((w) => !w) : void 0,
-      onFocus: !i && a && !o ? m : void 0,
-      onBlur: !i && a && !o ? h : void 0,
-      onFocusCapture: !i && a && o ? m : void 0,
-      onBlurCapture: !i && a && o ? h : void 0,
+      onFocus: !i && a && !o ? f : void 0,
+      onBlur: !i && a && !o ? m : void 0,
+      onFocusCapture: !i && a && o ? f : void 0,
+      onBlurCapture: !i && a && o ? m : void 0,
       onKeyDown: o ? void 0 : N,
       ref: (w) => {
         n.current = w;
@@ -322,7 +322,7 @@ function Za(e) {
           {
             id: t,
             ref: _.setFloating,
-            style: { ...f, visibility: u ? "visible" : "hidden" },
+            style: { ...h, visibility: u ? "visible" : "hidden" },
             className: [
               D.tooltip,
               D.tail,
@@ -668,27 +668,27 @@ const Lo = "_field_x0w5g_3", jo = "_input_x0w5g_28", Bo = "_slot_x0w5g_35", Io =
   clearAriaLabel: l = "Clear",
   onClear: c,
   className: d,
-  id: m,
-  type: h = "text",
+  id: f,
+  type: m = "text",
   value: _,
-  defaultValue: f,
+  defaultValue: h,
   label: u,
   onInput: p,
   disabled: y,
   "aria-label": g,
   ...N
 }, w) {
-  const b = X(), C = m ?? (u ? b : void 0), P = String(_ ?? "").length > 0, [F, Q] = j(
-    () => String(f ?? "").length > 0
+  const b = X(), C = f ?? (u ? b : void 0), P = String(_ ?? "").length > 0, [F, Q] = j(
+    () => String(h ?? "").length > 0
   ), k = _ !== void 0 ? P : F, $ = /* @__PURE__ */ s(
     "input",
     {
       ...N,
       ref: w,
       id: C,
-      type: h,
+      type: m,
       value: _,
-      defaultValue: f,
+      defaultValue: h,
       disabled: y,
       "aria-label": u ? void 0 : g,
       onInput: (M) => {
@@ -737,7 +737,7 @@ function Xa({
   "aria-describedby": a,
   ...l
 }) {
-  const c = X(), d = o ?? c, m = X(), h = String(i ?? "").length, _ = t && r != null, f = [a, _ ? m : void 0].filter(Boolean).join(" ") || void 0;
+  const c = X(), d = o ?? c, f = X(), m = String(i ?? "").length, _ = t && r != null, h = [a, _ ? f : void 0].filter(Boolean).join(" ") || void 0;
   return /* @__PURE__ */ x("div", { className: [ie.root, n].filter(Boolean).join(" "), children: [
     /* @__PURE__ */ s(
       "textarea",
@@ -746,12 +746,12 @@ function Xa({
         id: d,
         value: i,
         maxLength: r,
-        "aria-describedby": f,
+        "aria-describedby": h,
         className: [ie.input, e === "panel" ? ie.surfacePanel : ie.surfaceWash].join(" ")
       }
     ),
-    _ ? /* @__PURE__ */ x("p", { id: m, className: ie.count, children: [
-      h,
+    _ ? /* @__PURE__ */ x("p", { id: f, className: ie.count, children: [
+      m,
       "/",
       r
     ] }) : null
@@ -935,7 +935,7 @@ function Rr(e) {
   l.font = `${o.fontStyle} ${o.fontWeight} ${o.fontSize} ${o.fontFamily}`;
   const c = -i;
   if (!n) {
-    const h = e.value.slice(t) || "0", _ = l.measureText(h);
+    const m = e.value.slice(t) || "0", _ = l.measureText(m);
     return c - _.actualBoundingBoxLeft - Ke - Mr;
   }
   const d = l.measureText(n);
@@ -958,13 +958,13 @@ const Ja = fe(function({
   inputRef: l,
   shaking: c = !1,
   onShakeAnimationEnd: d,
-  className: m
-}, h) {
+  className: f
+}, m) {
   const _ = gr(), u = (i === "auto" ? _ : i) === "keypad", p = X(), y = S(null), g = S(null), N = S(null), [w, b] = j(!1), [C, P] = j(0), [F, Q] = j(null), k = rr(t), $ = lr(t), M = !!r, W = Ne(
     (L) => {
-      y.current = L, Ye(h, L), Ye(l, L);
+      y.current = L, Ye(m, L), Ye(l, L);
     },
-    [h, l]
+    [m, l]
   ), z = S(!1);
   B(() => {
     if (z.current) return;
@@ -1007,7 +1007,7 @@ const Ja = fe(function({
     "div",
     {
       ref: g,
-      className: [A.root, u ? A.keypad : "", c ? at.shake : "", m].filter(Boolean).join(" "),
+      className: [A.root, u ? A.keypad : "", c ? at.shake : "", f].filter(Boolean).join(" "),
       onAnimationEnd: d,
       children: [
         /* @__PURE__ */ x(
@@ -1090,13 +1090,13 @@ function zr({
       r ? null : /* @__PURE__ */ s("span", { className: Z.stepCount, children: a })
     ] }),
     /* @__PURE__ */ s("div", { className: Z.progressBar, children: e.map((l, c) => {
-      const d = c < t, m = [
+      const d = c < t, f = [
         Z.segment,
         n === "confirmed" && Z.confirmed,
         n === "error" && d && Z.error,
         n === "default" && d && Z.active
       ].filter(Boolean).join(" ");
-      return /* @__PURE__ */ s("div", { className: m }, c);
+      return /* @__PURE__ */ s("div", { className: f }, c);
     }) })
   ] });
 }
@@ -1148,17 +1148,17 @@ function ws({
   surface: l = "default",
   headerCenter: c,
   onBack: d,
-  exiting: m = !1,
-  onClose: h,
+  exiting: f = !1,
+  onClose: m,
   closeButtonRef: _,
-  children: f
+  children: h
 }) {
   const u = S(null), p = _ ?? u, y = a === "simple", g = l === "immersive", N = [
     E.header,
     (i || y) && E.headerNoSteps,
     y && E.headerSimple,
     g && E.headerImmersive,
-    m && E.headerExit
+    f && E.headerExit
   ].filter(Boolean).join(" "), w = [
     E.shell,
     y && E.shellSimple,
@@ -1167,7 +1167,7 @@ function ws({
     E.content,
     y && E.contentSimple,
     g && E.contentImmersive,
-    m && E.contentExit
+    f && E.contentExit
   ].filter(Boolean).join(" "), C = /* @__PURE__ */ s(
     me,
     {
@@ -1177,10 +1177,10 @@ function ws({
       className: g ? E.close : void 0,
       icon: /* @__PURE__ */ s(he, { strokeWidth: 1.5, "aria-hidden": !0 }),
       "aria-label": "Close",
-      onClick: h
+      onClick: m
     }
   );
-  return /* @__PURE__ */ x("div", { className: w, style: m ? Xr : void 0, children: [
+  return /* @__PURE__ */ x("div", { className: w, style: f ? Xr : void 0, children: [
     /* @__PURE__ */ s("header", { className: N, children: y ? /* @__PURE__ */ x(ue, { children: [
       d ? /* @__PURE__ */ s("button", { type: "button", className: E.back, onClick: d, "aria-label": "Back", children: /* @__PURE__ */ s(ro, { className: E.backIcon, strokeWidth: 1.5, "aria-hidden": !0 }) }) : /* @__PURE__ */ s("span", { className: E.headerSideSlot, "aria-hidden": !0 }),
       c ? /* @__PURE__ */ s("div", { className: E.headerCenter, children: c }) : /* @__PURE__ */ s("h1", { className: g ? Zr.srOnly : E.headerTitle, children: o }),
@@ -1199,7 +1199,7 @@ function ws({
       ) }),
       C
     ] }) }),
-    /* @__PURE__ */ s("div", { className: b, children: f })
+    /* @__PURE__ */ s("div", { className: b, children: h })
   ] });
 }
 function ks() {
@@ -1208,20 +1208,20 @@ function ks() {
 function xs({ stepKey: e, children: t, skipExit: n = !1 }) {
   const o = S(t);
   o.current = t;
-  const r = S(e), i = S(e), a = S("idle"), l = S(null), [c, d] = j(e), [m, h] = j(t), [_, f] = j("idle"), [u, p] = j(!1);
+  const r = S(e), i = S(e), a = S("idle"), l = S(null), [c, d] = j(e), [f, m] = j(t), [_, h] = j("idle"), [u, p] = j(!1);
   function y(N) {
-    r.current = N, i.current = N, a.current = "idle", d(N), h(o.current), f("idle");
+    r.current = N, i.current = N, a.current = "idle", d(N), m(o.current), h("idle");
   }
   _e(() => {
     if (n || ks()) {
       l.current != null && (window.clearTimeout(l.current), l.current = null), e !== r.current && p(!0), y(e);
       return;
     }
-    e !== r.current && (i.current = e, a.current !== "exit" && (a.current = "exit", f("exit"), l.current = window.setTimeout(() => {
+    e !== r.current && (i.current = e, a.current !== "exit" && (a.current = "exit", h("exit"), l.current = window.setTimeout(() => {
       l.current = null, p(!0), y(i.current);
     }, Ur)));
   }, [e, n]), _e(() => {
-    _ === "idle" && e === c && h(t);
+    _ === "idle" && e === c && m(t);
   }, [t, _, e, c]), B(
     () => () => {
       l.current != null && window.clearTimeout(l.current);
@@ -1240,7 +1240,7 @@ function xs({ stepKey: e, children: t, skipExit: n = !1 }) {
       style: {
         "--modal-step-exit-ms": "var(--semantic-motion-duration-modal-step-exit)"
       },
-      children: m
+      children: f
     }
   );
 }
@@ -1458,10 +1458,10 @@ function rl({
   exiting: l = !1,
   stepKey: c,
   chrome: d = "default",
-  headerCenter: m,
-  onBack: h,
+  headerCenter: f,
+  onBack: m,
   fill: _ = !1,
-  children: f
+  children: h
 }) {
   if (!e && !l) return null;
   const u = [Qe.stepColumn, _ && Qe.stepColumnFill].filter(Boolean).join(" ");
@@ -1475,10 +1475,10 @@ function rl({
       hideSteps: a,
       exiting: l,
       chrome: d,
-      headerCenter: m,
-      onBack: h,
+      headerCenter: f,
+      onBack: m,
       onClose: t,
-      children: c !== void 0 ? /* @__PURE__ */ s(xs, { stepKey: c, skipExit: l, children: /* @__PURE__ */ s("div", { className: u, children: f }) }) : /* @__PURE__ */ s("div", { className: u, children: f })
+      children: c !== void 0 ? /* @__PURE__ */ s(xs, { stepKey: c, skipExit: l, children: /* @__PURE__ */ s("div", { className: u, children: h }) }) : /* @__PURE__ */ s("div", { className: u, children: h })
     }
   ) });
 }
@@ -1504,26 +1504,26 @@ function sl({
   bodyClassName: a,
   children: l
 }) {
-  const c = X(), d = S(null), [m, h] = j(e), [_, f] = j(!1), u = Fe(), p = u === 0;
-  if ($e(e || _), Be(m), Le(t, m && !_), je(d, m && p), B(() => {
+  const c = X(), d = S(null), [f, m] = j(e), [_, h] = j(!1), u = Fe(), p = u === 0;
+  if ($e(e || _), Be(f), Le(t, f && !_), je(d, f && p), B(() => {
     if (e) {
-      h(!0), f(!1);
+      m(!0), h(!1);
       return;
     }
-    if (!m) return;
+    if (!f) return;
     const g = Ys();
     if (g === 0) {
-      h(!1), f(!1);
+      m(!1), h(!1);
       return;
     }
-    f(!0);
+    h(!0);
     const N = window.setTimeout(() => {
-      h(!1), f(!1);
+      m(!1), h(!1);
     }, g);
     return () => window.clearTimeout(N);
-  }, [e, m]), B(() => {
-    !m || _ || !e || !p || d.current?.focus({ preventScroll: !0 });
-  }, [m, _, e, p]), !m) return null;
+  }, [e, f]), B(() => {
+    !f || _ || !e || !p || d.current?.focus({ preventScroll: !0 });
+  }, [f, _, e, p]), !f) return null;
   const y = [K.panel, r, _ && K.panelExit].filter(Boolean).join(" ");
   return Ce(
     /* @__PURE__ */ s(
@@ -1593,27 +1593,27 @@ function il({
   bodyClassName: c,
   children: d
 }) {
-  const m = X(), h = S(null), [_, f] = j(e), [u, p] = j(!1), y = S(n);
+  const f = X(), m = S(null), [_, h] = j(e), [u, p] = j(!1), y = S(n);
   y.current = n;
   const g = Fe(), N = g === 0;
-  if ($e(e || u), Be(_), Le(t, _ && !u), je(h, _ && N), B(() => {
+  if ($e(e || u), Be(_), Le(t, _ && !u), je(m, _ && N), B(() => {
     if (e) {
-      f(!0), p(!1);
+      h(!0), p(!1);
       return;
     }
     if (!_) return;
     const b = ii();
     if (b === 0) {
-      f(!1), p(!1), y.current?.();
+      h(!1), p(!1), y.current?.();
       return;
     }
     p(!0);
     const C = window.setTimeout(() => {
-      f(!1), p(!1), y.current?.();
+      h(!1), p(!1), y.current?.();
     }, b);
     return () => window.clearTimeout(C);
   }, [e, _]), B(() => {
-    !_ || u || !e || !N || h.current?.focus({ preventScroll: !0 });
+    !_ || u || !e || !N || m.current?.focus({ preventScroll: !0 });
   }, [_, u, e, N]), !_) return null;
   const w = [U.sheet, a, u && U.sheetExit].filter(Boolean).join(" ");
   return Ce(
@@ -1628,17 +1628,17 @@ function il({
           {
             role: "dialog",
             "aria-modal": "true",
-            "aria-labelledby": o ? m : void 0,
+            "aria-labelledby": o ? f : void 0,
             "aria-label": o ? void 0 : r,
             "aria-hidden": g > 0 ? !0 : void 0,
             className: w,
             tabIndex: -1,
-            ref: h,
+            ref: m,
             onClick: (b) => b.stopPropagation(),
             children: [
               /* @__PURE__ */ s("div", { className: U.handleRow, "aria-hidden": !0, children: /* @__PURE__ */ s("span", { className: U.handle }) }),
               o ? /* @__PURE__ */ x("div", { className: [U.header, l].filter(Boolean).join(" "), children: [
-                /* @__PURE__ */ s("h2", { id: m, className: U.title, children: o }),
+                /* @__PURE__ */ s("h2", { id: f, className: U.title, children: o }),
                 i ? /* @__PURE__ */ s(
                   me,
                   {
@@ -1704,18 +1704,24 @@ function al({
   surface: r = "wash",
   onClick: i,
   href: a,
-  className: l
+  id: l,
+  style: c,
+  "aria-label": d,
+  className: f
 }) {
-  const c = a != null || i != null, d = [Y.row, c && Y.interactive, Y[r], l].filter(Boolean).join(" ");
+  const m = a != null || i != null, _ = [Y.row, m && Y.interactive, Y[r], f].filter(Boolean).join(" ");
   return /* @__PURE__ */ x(
     gt,
     {
-      as: a != null ? "a" : c ? "button" : "div",
+      as: a != null ? "a" : m ? "button" : "div",
       level: "subtle",
       surface: r,
-      className: d,
+      id: l,
+      style: c,
+      className: _,
       href: a,
-      type: a == null && c ? "button" : void 0,
+      "aria-label": d,
+      type: a == null && m ? "button" : void 0,
       onClick: i,
       children: [
         e,
@@ -1931,30 +1937,30 @@ function wt(e, t, n) {
   for (; r.intDigits.length < i; ) r.intDigits.unshift(0);
   for (; o.fracDigits.length < a; ) o.fracDigits.push(0);
   for (; r.fracDigits.length < a; ) r.fracDigits.push(0);
-  const m = a > 0 ? `${st(r.intDigits)}.${"0".repeat(a)}` : st(r.intDigits), h = [...o.intDigits, ...o.fracDigits], _ = [...r.intDigits, ...r.fracDigits];
-  let f = 0;
-  return ot(m).map((u) => {
+  const f = a > 0 ? `${st(r.intDigits)}.${"0".repeat(a)}` : st(r.intDigits), m = [...o.intDigits, ...o.fracDigits], _ = [...r.intDigits, ...r.fracDigits];
+  let h = 0;
+  return ot(f).map((u) => {
     if (u.type === "separator") {
       const y = u.char === ".";
       return {
         type: "separator",
         char: u.char,
         key: u.key,
-        digitIndex: f,
-        inFrom: y ? l.frac > 0 : d(f - 1, l),
-        inTo: y ? c.frac > 0 : d(f - 1, c)
+        digitIndex: h,
+        inFrom: y ? l.frac > 0 : d(h - 1, l),
+        inTo: y ? c.frac > 0 : d(h - 1, c)
       };
     }
     const p = {
       type: "digit",
       key: u.key,
-      digitIndex: f,
-      fromDigit: h[f] ?? 0,
-      toDigit: _[f] ?? 0,
-      inFrom: d(f, l),
-      inTo: d(f, c)
+      digitIndex: h,
+      fromDigit: m[h] ?? 0,
+      toDigit: _[h] ?? 0,
+      inFrom: d(h, l),
+      inTo: d(h, c)
     };
-    return f += 1, p;
+    return h += 1, p;
   });
 }
 function sa(e, t, n, o) {
@@ -1998,7 +2004,7 @@ function la({
   digitStaggerMs: a,
   fold: l
 }) {
-  const c = e, d = ia(e, t), m = o ? d : c, h = o && d !== c;
+  const c = e, d = ia(e, t), f = o ? d : c, m = o && d !== c;
   return /* @__PURE__ */ s(
     "span",
     {
@@ -2008,13 +2014,13 @@ function la({
       children: /* @__PURE__ */ s(
         "span",
         {
-          className: h ? `${H.digitTrack} ${H.digitTrackRoll}` : H.digitTrack,
+          className: m ? `${H.digitTrack} ${H.digitTrackRoll}` : H.digitTrack,
           style: {
-            "--digit-offset": m,
-            transitionDuration: h ? `${i}ms` : void 0,
-            transitionDelay: h ? `${n * a}ms` : void 0
+            "--digit-offset": f,
+            transitionDuration: m ? `${i}ms` : void 0,
+            transitionDelay: m ? `${n * a}ms` : void 0
           },
-          children: Array.from({ length: (vt + 2) * 10 }, (_, f) => /* @__PURE__ */ s("span", { className: H.digitCell, children: f % 10 }, f))
+          children: Array.from({ length: (vt + 2) * 10 }, (_, h) => /* @__PURE__ */ s("span", { className: H.digitCell, children: h % 10 }, h))
         }
       )
     }
@@ -2032,17 +2038,17 @@ function ml({
   digitStaggerMs: c = bt,
   onRollEnd: d
 }) {
-  const m = aa(), h = n && !m, [_, f] = j(!h || o === "fromValue"), [u, p] = j(!1), y = it(
+  const f = aa(), m = n && !f, [_, h] = j(!m || o === "fromValue"), [u, p] = j(!1), y = it(
     () => wt(e, o, r),
     [e, o, r]
   );
   B(() => {
-    if (!h) {
-      f(!0), p(!1);
+    if (!m) {
+      h(!0), p(!1);
       return;
     }
     if (o === "fromValue") {
-      f(!0), p(!1);
+      h(!0), p(!1);
       let P = 0;
       const F = window.requestAnimationFrame(() => {
         P = window.requestAnimationFrame(() => p(!0));
@@ -2051,19 +2057,19 @@ function ml({
         window.cancelAnimationFrame(F), window.cancelAnimationFrame(P);
       };
     }
-    f(!1), p(!1);
+    h(!1), p(!1);
     const b = i === 0 ? a : 0, C = window.setTimeout(() => {
-      f(!0), p(!0);
+      h(!0), p(!0);
     }, b);
     return () => window.clearTimeout(C);
-  }, [h, o, a, i, e, r]);
+  }, [m, o, a, i, e, r]);
   const g = S(d);
   B(() => {
     g.current = d;
   });
   const N = y.filter((b) => b.type === "digit").length;
   B(() => {
-    if (!h) {
+    if (!m) {
       g.current?.();
       return;
     }
@@ -2073,9 +2079,9 @@ function ml({
       kt(N, l, c)
     );
     return () => window.clearTimeout(b);
-  }, [h, u, l, c, N]);
+  }, [m, u, l, c, N]);
   const w = [H.root, t].filter(Boolean).join(" ");
-  return h ? /* @__PURE__ */ s("span", { className: w, "aria-label": e, children: y.map((b) => {
+  return m ? /* @__PURE__ */ s("span", { className: w, "aria-label": e, children: y.map((b) => {
     const C = sa(b, u, l, c);
     return b.type === "digit" ? /* @__PURE__ */ s(
       la,
@@ -2310,7 +2316,7 @@ function bl({
   "aria-label": l,
   className: c
 }) {
-  const d = S(null), m = S(null), h = S(null), _ = S([]), [f, u] = j({ left: 0, width: 0 }), [p, y] = j({ start: !1, end: !1 }), g = Math.max(
+  const d = S(null), f = S(null), m = S(null), _ = S([]), [h, u] = j({ left: 0, width: 0 }), [p, y] = j({ start: !1, end: !1 }), g = Math.max(
     0,
     e.findIndex((k) => k.id === t)
   ), N = Math.max(e.length, 1), w = r === "scroll";
@@ -2321,7 +2327,7 @@ function bl({
       R && u({ left: R.offsetLeft, width: R.offsetWidth });
     }
     function $() {
-      const R = m.current;
+      const R = f.current;
       if (!R) return;
       const L = R.scrollWidth - R.clientWidth;
       y({
@@ -2330,7 +2336,7 @@ function bl({
       });
     }
     k(), $();
-    const M = h.current, W = m.current;
+    const M = m.current, W = f.current;
     if (!M || !W || typeof ResizeObserver > "u") return;
     const z = new ResizeObserver(() => {
       k(), $();
@@ -2407,21 +2413,21 @@ function bl({
       children: w ? /* @__PURE__ */ s(
         "div",
         {
-          ref: m,
+          ref: f,
           className: [
             I.scroller,
             p.start && p.end && I.scrollerFadeBoth,
             p.start && !p.end && I.scrollerFadeStart,
             !p.start && p.end && I.scrollerFadeEnd
           ].filter(Boolean).join(" "),
-          children: /* @__PURE__ */ x("div", { ref: h, className: I.scrollRow, children: [
+          children: /* @__PURE__ */ x("div", { ref: m, className: I.scrollRow, children: [
             /* @__PURE__ */ s(
               "span",
               {
                 className: [I.indicator, I.indicatorScroll].join(" "),
                 style: {
-                  transform: `translateX(${f.left}px)`,
-                  width: f.width
+                  transform: `translateX(${h.left}px)`,
+                  width: h.width
                 },
                 "aria-hidden": !0
               }

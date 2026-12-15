@@ -216,7 +216,7 @@ Addresses and hashes are always shortened by the package rule: shielded 8 + 4, E
 
 A row on a subtle surface. `surface` is `wash` or `panel` (default `wash`). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value or a chevron. `onClick` and `href` make it a control: a button, or a link when `href` is set. Without either, it is a plain row and has no hover. `className` is for layout only. Settings label and value rows are not this.
 
-Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` to the padding between them.
+Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` on the row's style to the padding between them. `aria-label` names the control when the title is not the name.
 
 Hover and press exist only on a control. On a wash they are frost-hover and frost-pressed. On a panel they are surface-raised-hover and surface-raised-pressed. Press also uses the shared press offset. Focus uses the shared ring on :focus-visible.
 

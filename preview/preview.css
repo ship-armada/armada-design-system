@@ -480,41 +480,6 @@ h3 {
   padding: var(--balance-card-padding);
 }
 
-.earnRow {
-  appearance: none;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: var(--primitives-spacing-16);
-  margin: 0;
-  padding: var(--primitives-spacing-3);
-  border: none;
-  gap: var(--primitives-spacing-2);
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.earnRow:focus-visible {
-  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-border-focus);
-  outline-offset: var(--semantic-focus-ring-offset);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .earnRow:hover {
-    background: var(--semantic-color-frost-hover);
-  }
-}
-
-.earnRowLead {
-  display: flex;
-  align-items: center;
-  gap: var(--primitives-spacing-2);
-  min-width: 0;
-}
-
 .earnRowIcon {
   display: flex;
   flex-shrink: 0;
@@ -528,13 +493,6 @@ h3 {
 .earnRowIcon svg {
   width: var(--primitives-spacing-5);
   height: var(--primitives-spacing-5);
-}
-
-.earnRowInfo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--primitives-spacing-1);
-  min-width: 0;
 }
 
 .earnRowAmount {

@@ -1,5 +1,6 @@
 import { AnimationEvent as AnimationEvent_2 } from 'react';
 import { ButtonHTMLAttributes } from 'react';
+import { CSSProperties } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
@@ -309,7 +310,7 @@ declare type IconButtonWithLabel = IconButtonShared & {
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export declare const incompleteCtaShakeClass: string | undefined;
 
-export declare function ListRow({ leading, title, subtitle, trailing, surface, onClick, href, className, }: ListRowProps): JSX.Element;
+export declare function ListRow({ leading, title, subtitle, trailing, surface, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
 
 export declare interface ListRowProps {
     leading?: ReactNode;
@@ -319,6 +320,9 @@ export declare interface ListRowProps {
     surface?: 'wash' | 'panel';
     onClick?: (event: MouseEvent_2<HTMLElement>) => void;
     href?: string;
+    id?: string;
+    style?: CSSProperties;
+    'aria-label'?: string;
     className?: string;
 }
 
