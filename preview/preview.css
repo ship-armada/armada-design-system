@@ -201,6 +201,26 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
+.secretStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+}
+
+.secretSurface {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--primitives-spacing-4);
+  padding-right: calc(var(--primitives-spacing-4) + var(--primitives-spacing-6));
+}
+
+.secretCopy {
+  position: absolute;
+  top: var(--primitives-spacing-3);
+  right: var(--primitives-spacing-3);
+}
+
 .tagRow {
   display: flex;
   flex-wrap: wrap;

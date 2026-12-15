@@ -171,6 +171,7 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - WalletMenu's USDC row, RecentActivityList items, ChainSelect options, and VaultPositionBar become ListRow. Settings label and value rows stay as they are. A row on a wash hovers with frost; a row on a panel hovers with surface-raised-hover and surface-raised-pressed.
 - `components/ui/Modal` becomes Dialog. ClearHistoryDialog, ResetWalletDialog, and RecoverySecretExportDialog render inside it. The app modal sets `border-radius: var(--semantic-borderRadius-modal)` with no `* 1px`, and that token is unitless, so those dialogs paint square until they connect.
 - Connecting… uses WalletMenu's pill with a Spinner in place of the provider icon. WalletButton is deleted.
+- Export recovery secret gets a container and a copy button for the revealed hex.
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 

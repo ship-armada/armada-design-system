@@ -1700,6 +1700,8 @@ function DialogStage() {
   const [typed, setTyped] = useState("")
   const resetFieldRef = useRef<HTMLInputElement>(null)
   const { shaking, nudge, onShakeAnimationEnd } = useNudgeShake()
+  const [exportMode, setExportMode] = useState<"file" | "hex">("file")
+  const [revealed, setRevealed] = useState(false)
   const resetReady = typed.trim().toLowerCase() === "reset"
   const close = () => setWhich(null)
 
@@ -1769,13 +1771,55 @@ function DialogStage() {
         open={which === "export"}
         onClose={close}
         title="Export recovery secret"
-        footer={<FlowFooter primary={{ label: "Done", onClick: close }} />}
+        footer={
+          revealed && exportMode === "hex" ? (
+            <FlowFooter primary={{ label: "Done", onClick: close }} />
+          ) : undefined
+        }
       >
-        <Text as="p" variant="ui-body-sm" tone="secondary">
-          The raw recovery secret is 64 hexadecimal characters. Anyone with this value can spend your private balance
-          — never paste it into a website you don&apos;t fully trust.
-        </Text>
-        <AddressGroups value={RECOVERY_SECRET} />
+        <SegmentedControl
+          aria-label="Export mode"
+          surface="panel"
+          size="sm"
+          value={exportMode}
+          onChange={setExportMode}
+          panelIdPrefix="export-mode"
+          options={[
+            { id: "file", label: "File" },
+            { id: "hex", label: "Hex" },
+          ]}
+        />
+        <div id="export-mode-file" role="tabpanel" hidden={exportMode !== "file"}>
+          <Text as="p" variant="ui-body-sm" tone="secondary">
+            Choose a passphrase. We&apos;ll encrypt your recovery secret into a downloadable file you can store
+            offline. You need both the file and this passphrase to restore.
+          </Text>
+        </div>
+        <div id="export-mode-hex" role="tabpanel" hidden={exportMode !== "hex"}>
+          {revealed ? (
+            <div className="secretStack">
+              <Surface
+                level="subtle"
+                surface="panel"
+                className="secretSurface"
+                style={{ "--surface-nested-pad": "var(--primitives-spacing-5)" }}
+              >
+                <CopyButton
+                  className="secretCopy"
+                  value={RECOVERY_SECRET}
+                  label="Copy recovery secret"
+                  copiedLabel="Recovery secret copied"
+                />
+                <AddressGroups value={RECOVERY_SECRET} />
+              </Surface>
+              <Text as="p" variant="ui-body-sm" tone="secondary">
+                Anyone with this can spend your balance.
+              </Text>
+            </div>
+          ) : (
+            <Button variant="primary" label="Reveal" onClick={() => setRevealed(true)} />
+          )}
+        </div>
       </Dialog>
     </div>
   )
