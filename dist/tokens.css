@@ -141,6 +141,7 @@
   --semantic-color-surface-hero-to: var(--semantic-color-frost-hero-to); /* Bottom of the hero surface. */
   --semantic-color-surface-featured: var(--semantic-color-surface-default); /* Opaque featured surface. Banners and the bottom sheet. */
   --semantic-color-surface-subtle: var(--semantic-color-frost); /* Frost surface. Activity cards and fields. */
+  --semantic-color-surface-thumb: var(--semantic-color-surface-bg); /* Icon tiles and image tiles. Page background in dark, pale frost in light. */
   --semantic-color-frost-hero-to: color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent);
   --semantic-color-control-tint: var(--semantic-color-frost-control);
   --semantic-color-control-tint-hover: var(--semantic-color-frost-hover);
@@ -465,6 +466,7 @@
   --semantic-color-surface-hero-to: var(--semantic-color-frost-hero-to); /* Bottom of the hero surface. */
   --semantic-color-surface-featured: var(--semantic-color-surface-default); /* Opaque featured surface. Banners and the bottom sheet. */
   --semantic-color-surface-subtle: var(--semantic-color-frost); /* Frost surface. Activity cards and fields. */
+  --semantic-color-surface-thumb: color-mix(in srgb, var(--semantic-color-frost-pigment) 70%, transparent); /* Icon tiles and image tiles. Page background in dark, pale frost in light. */
   --semantic-color-frost-hero-to: var(--semantic-color-frost);
   --semantic-color-control-tint: var(--primitives-color-lavender-50);
   --semantic-color-control-tint-hover: var(--primitives-color-lavender-100);

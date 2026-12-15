@@ -27,7 +27,7 @@
 .item {
   --surface-radius-item: calc(var(--semantic-radius-surface-item) * 1px);
   border-radius: var(--surface-radius-item);
-  background: var(--semantic-color-surface-subtle);
+  background: var(--semantic-color-surface-thumb);
 }
 
 .subtlePanel {

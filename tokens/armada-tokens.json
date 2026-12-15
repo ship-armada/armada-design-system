@@ -901,6 +901,14 @@
           "website"
         ]
       },
+      "--semantic-color-surface-thumb": {
+        "value": "var(--semantic-color-surface-bg)",
+        "comment": "Icon tiles and image tiles. Page background in dark, pale frost in light.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-frost-hero-to": {
         "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 4%, transparent)",
         "products": [
@@ -3245,6 +3253,14 @@
       "--semantic-color-surface-subtle": {
         "value": "var(--semantic-color-frost)",
         "comment": "Frost surface. Activity cards and fields.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-thumb": {
+        "value": "color-mix(in srgb, var(--semantic-color-frost-pigment) 70%, transparent)",
+        "comment": "Icon tiles and image tiles. Page background in dark, pale frost in light.",
         "products": [
           "app",
           "website"
