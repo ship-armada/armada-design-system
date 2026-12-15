@@ -860,10 +860,10 @@ function DashboardColumn() {
             </Text>
           </div>
           <div className="balanceActions">
-            <IconButton variant="hero" icon={<PlusIcon />} label="Shield" onClick={() => undefined} />
-            <IconButton variant="secondary" icon={<ArrowRightIcon />} label="Send" onClick={() => undefined} />
-            <IconButton variant="secondary" icon={<ArrowDownIcon />} label="Request" onClick={() => undefined} />
-            <IconButton variant="secondary" icon={<ChartBarIcon />} label="Earn" onClick={() => undefined} />
+            <IconButton variant="hero" size="lg" icon={<PlusIcon />} label="Shield" onClick={() => undefined} />
+            <IconButton variant="secondary" size="lg" icon={<ArrowRightIcon />} label="Send" onClick={() => undefined} />
+            <IconButton variant="secondary" size="lg" icon={<ArrowDownIcon />} label="Request" onClick={() => undefined} />
+            <IconButton variant="secondary" size="lg" icon={<ChartBarIcon />} label="Earn" onClick={() => undefined} />
           </div>
         </div>
       </Surface>

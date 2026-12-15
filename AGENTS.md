@@ -68,6 +68,8 @@ Old names: `gradient` is `hero`, `solid` is `primary`, `frosted` is `secondary`,
 
 The app's BalanceActionButton is this component with a label. `variant="primary"` is `hero`, `subtle` is `secondary`, `surface="frost"` is `wash`, `tint` is `panel`. `layout="compact"` is removed (unused). `testingClickId` is removed. WalletMenu's `.labeledAction` size override is replaced by `size="md"`.
 
+The balance card actions use lg.
+
 ## Text
 
 A line of text. `variant` is a `TypographyVariant` and is required. `as` is the element (default `p`). `tone` is `primary`, `secondary`, or `muted` (default `primary`): `text-primary`, `text-secondary`, and `text-muted`. `className` is for layout only. Any other attribute is passed to the element.
