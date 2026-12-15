@@ -2786,6 +2786,22 @@
           "website"
         ]
       },
+      "--semantic-component-token-badge-md": {
+        "value": "var(--primitives-spacing-10)",
+        "comment": "USDC badge. The progress card and the default size.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-token-badge-sm": {
+        "value": "calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5)",
+        "comment": "USDC badge inside the earn and deposit tile.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-tag-height": {
         "value": "24px",
         "products": [
@@ -5135,6 +5151,22 @@
       },
       "--semantic-component-tag-gap": {
         "value": "8px",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-token-badge-md": {
+        "value": "var(--primitives-spacing-10)",
+        "comment": "USDC badge. The progress card and the default size.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-component-token-badge-sm": {
+        "value": "calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5)",
+        "comment": "USDC badge inside the earn and deposit tile.",
         "products": [
           "app",
           "website"
