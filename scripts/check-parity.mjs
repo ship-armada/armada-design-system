@@ -11,6 +11,10 @@
  * both sides show the same text. A fallback with nested parentheses is part of
  * that resolution. Spaces inside a value are ignored, so a broken color-mix
  * matches the same colour written on one line.
+ *
+ * Names only in this package are extras. They are printed and never fail the
+ * run. Differences we chose are printed in an "intended" group and do not fail
+ * it. The run exits 0 when only those remain, and 1 when anything else differs.
  */
 import { spawnSync } from "node:child_process"
 import { readFileSync, readdirSync } from "node:fs"
@@ -236,10 +240,63 @@ export function readRenames(root) {
   return renames
 }
 
-function compare(live, dist, renames = new Map()) {
+/**
+ * Differences we chose. Products still publish the lavender stop as purple-500.
+ * A surface-radius gap against the app is the halving scale and the nesting rule.
+ */
+const INTENDED = [
+  {
+    names: new Set([
+      "--primitives-color-lavender-500",
+      "--primitives-color-purple-500",
+      "--primitives-color-amber-300",
+    ]),
+    reason: "Sunrise stops.",
+  },
+  {
+    names: new Set([
+      "--semantic-color-border-focus",
+      "--semantic-color-text-lavender",
+      "--semantic-color-text-amber",
+      "--semantic-component-button-gradient-default-to",
+      "--semantic-color-overlay-flow",
+    ]),
+    reason: "Built on those stops.",
+  },
+  { names: new Set(["--semantic-color-text-secondary"]), reason: "60%." },
+  {
+    names: new Set([
+      "--semantic-component-button-secondary-bg-hover",
+      "--semantic-component-button-secondary-bg-active",
+    ]),
+    reason: "Secondary stays on frost.",
+  },
+  {
+    names: new Set(["--semantic-color-surface-raised-hover", "--semantic-color-surface-raised-pressed"]),
+    reason: "Decided with ListRow.",
+  },
+]
+
+function intendedReason(name, productKey) {
+  if (productKey === "app" && name.includes("radius-surface")) return "Halving scale and nesting rule."
+  for (const row of INTENDED) {
+    if (row.names.has(name)) return row.reason
+  }
+  return null
+}
+
+function compare(live, dist, renames = new Map(), productKey = "") {
   const missing = []
   const different = []
+  const intended = []
   const unresolved = []
+
+  function keep(kind, row) {
+    const reason = intendedReason(row.name, productKey)
+    if (reason) intended.push({ ...row, kind, reason })
+    else if (kind === "missing") missing.push(row.name)
+    else different.push(row)
+  }
 
   for (const [name, liveValue] of live) {
     const targets = renames.get(name)
@@ -248,7 +305,7 @@ function compare(live, dist, renames = new Map()) {
     const distName = targets?.length === 1 ? targets[0] : name
     const liveBad = stillHasVar(liveValue)
     if (!dist.has(distName)) {
-      missing.push(name)
+      keep("missing", { name })
       if (liveBad) unresolved.push({ name, side: "live", live: liveValue })
       continue
     }
@@ -259,7 +316,7 @@ function compare(live, dist, renames = new Map()) {
       if (liveValue !== distValue) different.push({ name, live: liveValue, dist: distValue })
       continue
     }
-    if (liveValue !== distValue) different.push({ name, live: liveValue, dist: distValue })
+    if (liveValue !== distValue) keep("diff", { name, live: liveValue, dist: distValue })
   }
 
   for (const [name, distValue] of dist) {
@@ -267,7 +324,8 @@ function compare(live, dist, renames = new Map()) {
   }
 
   const extra = [...dist.keys()].filter((name) => !live.has(name)).sort()
-  return { missing, different, unresolved, extra, liveCount: live.size, distCount: dist.size }
+  intended.sort((a, b) => a.name.localeCompare(b.name) || a.kind.localeCompare(b.kind))
+  return { missing, different, intended, unresolved, extra, liveCount: live.size, distCount: dist.size }
 }
 
 const LEGACY_SKIP_FILES = new Set(["tokens.css", "typography.css", "theme-overrides.css"])
@@ -337,7 +395,7 @@ function main() {
   const renames = readRenames(root)
   let failed = false
 
-  for (const product of Object.values(products)) {
+  for (const [productKey, product] of Object.entries(products)) {
     const cssList = product.files.map((path) => readFileSync(path, "utf8"))
     const liveContexts = mergeContexts(cssList)
     const mediaKeys = [...new Set([...liveContexts.keys(), ...distContexts.keys()])]
@@ -352,15 +410,23 @@ function main() {
           resolvedMap(liveContexts.get(media) ?? [], theme, media === "" ? null : (liveContexts.get("") ?? [])),
           resolvedMap(distContexts.get(media) ?? [], theme, media === "" ? null : (distContexts.get("") ?? [])),
           renames,
+          productKey,
         )
         if (result.missing.length || result.different.length || result.unresolved.length) failed = true
         console.log(
-          `${product.label} ${theme} [${label}]: missing=${result.missing.length} different=${result.different.length} unresolved=${result.unresolved.length} extra=${result.extra.length} live=${result.liveCount} dist=${result.distCount}`,
+          `${product.label} ${theme} [${label}]: missing=${result.missing.length} different=${result.different.length} intended=${result.intended.length} unresolved=${result.unresolved.length} extra=${result.extra.length} live=${result.liveCount} dist=${result.distCount}`,
         )
         for (const name of result.missing) console.log(`  missing ${name}`)
         for (const row of result.different) console.log(`  diff ${row.name}\n    live ${row.live}\n    dist ${row.dist}`)
         for (const row of result.unresolved) {
           console.log(`  unresolved ${row.name}\n    live ${row.live ?? ""}\n    dist ${row.dist ?? ""}`)
+        }
+        if (result.intended.length) {
+          console.log("  intended")
+          for (const row of result.intended) {
+            if (row.kind === "missing") console.log(`    missing ${row.name}: ${row.reason}`)
+            else console.log(`    ${row.name}: ${row.reason}\n      live ${row.live}\n      dist ${row.dist}`)
+          }
         }
         for (const name of result.extra) console.log(`  extra ${name}`)
       }
