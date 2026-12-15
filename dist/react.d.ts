@@ -123,15 +123,6 @@ export declare type ButtonSurface = 'wash' | 'panel';
 
 export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
 
-export declare function Card({ variant, className, children, ...rest }: CardProps): JSX.Element;
-
-export declare interface CardProps extends HTMLAttributes<HTMLDivElement> {
-    variant?: CardVariant;
-    children: ReactNode;
-}
-
-export declare type CardVariant = 'default' | 'raised';
-
 export declare function ClearButton({ surface, label, hidden, onClear, onMouseDown, onClick, className, disabled, ...props }: ClearButtonProps): JSX.Element;
 
 export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'type'> {
@@ -420,6 +411,19 @@ export declare interface StepsProps {
     /** Shown in place of the current step name. The screen passes the final name when the flow is confirmed. */
     label?: string;
     hideStepCount?: boolean;
+}
+
+export declare function Surface({ level, as: Component, className, ...props }: SurfaceProps): JSX.Element;
+
+export declare type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item';
+
+/** Set --surface-nested-pad to the padding between this and the parent surface. */
+export declare const surfaceNestedClass: string | undefined;
+
+export declare interface SurfaceProps extends HTMLAttributes<HTMLElement> {
+    level: SurfaceLevel;
+    as?: ElementType;
+    className?: string;
 }
 
 export declare function Tag({ label, dot, className }: TagProps): JSX.Element;
