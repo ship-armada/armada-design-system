@@ -67,6 +67,8 @@ export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./componen
 export type { BottomSheetProps } from "./components/BottomSheet"
 export { Surface, surfaceNestedClass } from "./components/Surface"
 export type { SurfaceProps, SurfaceLevel } from "./components/Surface"
+export { RollingBalanceValue, rollSettleMs } from "./components/RollingBalanceValue"
+export type { BalanceRollMode, RollingBalanceValueProps } from "./components/RollingBalanceValue"
 export { ThemeToggle } from "./components/ThemeToggle"
 export type { ThemeToggleProps } from "./components/ThemeToggle"
 export { TokenBadge } from "./components/TokenBadge"

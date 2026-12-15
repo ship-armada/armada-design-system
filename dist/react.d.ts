@@ -64,6 +64,8 @@ export declare type ArmadaLogoTone = 'gem' | 'deep' | 'current' | 'auto';
 
 export declare type ArmadaLogoVariant = 'full' | 'mark';
 
+export declare type BalanceRollMode = 'fromZero' | 'fromValue';
+
 /** Slide-out duration when motion is allowed. Matches the sheet exit token. */
 export declare const BOTTOM_SHEET_EXIT_MS = 320;
 
@@ -324,6 +326,39 @@ export declare interface NumericKeypadProps {
 
 /** Register a nested dialog (one opened over a flow modal) so parent modals pause focus trap. */
 export declare function registerNestedDialog(): () => void;
+
+export declare function RollingBalanceValue({ value, className, enableRoll, mode, fromValue, rollTrigger, rollStartMs, rollDurationMs, digitStaggerMs, onRollEnd, }: RollingBalanceValueProps): JSX.Element;
+
+export declare interface RollingBalanceValueProps {
+    value: string;
+    className?: string;
+    enableRoll?: boolean;
+    mode?: BalanceRollMode;
+    fromValue?: string;
+    rollTrigger?: number;
+    rollStartMs?: number;
+    rollDurationMs?: number;
+    digitStaggerMs?: number;
+    /**
+     * Called once the roll has settled — after the last (staggered) column has landed — or straight
+     * away when nothing rolls (reduced motion / `enableRoll` off). Lets a caller that swaps the
+     * odometer for a static value do so without re-deriving this component's timing.
+     */
+    onRollEnd?: () => void;
+}
+
+/**
+ * How long a roll to `value` takes to settle once it starts (excluding any `rollStartMs` delay). It
+ * counts every column the odometer rolls — a fromValue roll's alignment padding included — so it can
+ * run longer than `value`'s own digits suggest. For callers that end a roll on their own timer
+ * (e.g. one timer covering several odometers); a single odometer can use `onRollEnd` instead.
+ */
+export declare function rollSettleMs(value: string, { mode, fromValue, rollDurationMs, digitStaggerMs, }?: {
+    mode?: BalanceRollMode;
+    fromValue?: string;
+    rollDurationMs?: number;
+    digitStaggerMs?: number;
+}): number;
 
 /**
  * Sanitise an amount-field edit: `raw` is the field's new text, `previousDisplay` the text it showed
