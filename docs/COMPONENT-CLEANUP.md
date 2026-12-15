@@ -12,6 +12,7 @@
 - A dialog registers on the nested-dialog stack and traps focus only while it is the top one. When it is not dismissible, Escape is swallowed so the surface underneath does not close.
 - Surface accepts `href` and `type` so a row can be a link or a button.
 - Dark panel hover mixes neutral-300 at 40% into neutral-100, and press at 55%. Neutral-200 at 40% is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Neutral-300 is the next step.
+- The export preview does not encrypt. Download backup saves a placeholder JSON and advances, and Verify backup marks it verified when a file is chosen and the passphrase is not empty, because the preview has no wallet to check. Verify stays full colour until both are present, and a click before that focuses the missing file or shakes the passphrase.
 
 The decisions and findings that guide moving tokens and components into `@armada/design-system` (step 3 of the consolidation plan). The per-component audit is in `docs/COMPONENT-AUDIT.md`. This file is the summary: decisions, scope, bugs and token work.
 

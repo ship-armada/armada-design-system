@@ -1696,9 +1696,43 @@ function DialogStage() {
   const resetFieldRef = useRef<HTMLInputElement>(null)
   const { shaking, nudge, onShakeAnimationEnd } = useNudgeShake()
   const [exportMode, setExportMode] = useState<"file" | "hex">("file")
+  const [passphrase, setPassphrase] = useState("")
+  const [downloaded, setDownloaded] = useState(false)
+  const [backupFile, setBackupFile] = useState<File | null>(null)
+  const [verifyPassphrase, setVerifyPassphrase] = useState("")
+  const [verified, setVerified] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const passphraseRef = useRef<HTMLInputElement>(null)
+  const verifyPassphraseRef = useRef<HTMLInputElement>(null)
+  const backupFileRef = useRef<HTMLInputElement>(null)
+  const exportShake = useNudgeShake()
+  const verifyShake = useNudgeShake()
   const resetReady = typed.trim().toLowerCase() === "reset"
-  const close = () => setWhich(null)
+  const passphraseReady = passphrase.length >= 8
+  const verifyReady = backupFile !== null && verifyPassphrase.length > 0
+  const close = () => {
+    setWhich(null)
+    setExportMode("file")
+    setPassphrase("")
+    setDownloaded(false)
+    setBackupFile(null)
+    setVerifyPassphrase("")
+    setVerified(false)
+    setRevealed(false)
+    if (backupFileRef.current) backupFileRef.current.value = ""
+  }
+  const downloadBackup = () => {
+    const blob = new Blob([JSON.stringify({ kind: "armada-backup-preview" }, null, 2)], {
+      type: "application/json",
+    })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    link.href = url
+    link.download = "armada-backup.json"
+    link.click()
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+    setDownloaded(true)
+  }
 
   return (
     <div className="stage wash">
@@ -1767,30 +1801,147 @@ function DialogStage() {
         onClose={close}
         title="Export recovery secret"
         footer={
-          revealed && exportMode === "hex" ? (
-            <FlowFooter primary={{ label: "Done", onClick: close }} />
-          ) : undefined
+          exportMode === "hex" ? (
+            revealed ? (
+              <FlowFooter primary={{ label: "Done", onClick: close }} />
+            ) : (
+              <FlowFooter
+                primary={{ label: "Reveal secret", onClick: () => setRevealed(true) }}
+                secondary={{ label: "Cancel", onClick: close }}
+              />
+            )
+          ) : downloaded ? (
+            verified ? (
+              <FlowFooter primary={{ label: "Done", onClick: close }} />
+            ) : (
+              <FlowFooter
+                primary={{
+                  label: "Verify backup",
+                  notReady: !verifyReady,
+                  onNotReadyClick: () => {
+                    if (!backupFile) {
+                      backupFileRef.current?.focus()
+                      return
+                    }
+                    verifyShake.nudge()
+                    verifyPassphraseRef.current?.focus()
+                  },
+                  onClick: () => setVerified(true),
+                }}
+                secondary={{ label: "Skip", onClick: close }}
+              />
+            )
+          ) : (
+            <FlowFooter
+              primary={{
+                label: "Download backup",
+                notReady: !passphraseReady,
+                onNotReadyClick: () => {
+                  exportShake.nudge()
+                  passphraseRef.current?.focus()
+                },
+                onClick: downloadBackup,
+              }}
+              secondary={{ label: "Cancel", onClick: close }}
+            />
+          )
         }
       >
         <SegmentedControl
           aria-label="Export mode"
           surface="panel"
           size="sm"
+          width="fill"
           value={exportMode}
-          onChange={setExportMode}
+          onChange={(id) => setExportMode(id === "hex" ? "hex" : "file")}
           panelIdPrefix="export-mode"
           options={[
-            { id: "file", label: "File" },
-            { id: "hex", label: "Hex" },
+            { id: "file", label: "Backup file" },
+            { id: "hex", label: "Show hex" },
           ]}
         />
-        <div id="export-mode-file" role="tabpanel" hidden={exportMode !== "file"}>
-          <Text as="p" variant="ui-body-sm" tone="secondary">
-            Choose a passphrase. We&apos;ll encrypt your recovery secret into a downloadable file you can store
-            offline. You need both the file and this passphrase to restore.
-          </Text>
+        <div id="export-mode-file" role="tabpanel" hidden={exportMode !== "file"} className="exportPanel">
+          {downloaded ? (
+            <>
+              <Text as="p" variant="ui-body-sm">
+                Backup downloaded. Keep this file safe.
+              </Text>
+              <Text as="p" variant="ui-body-sm" tone="secondary">
+                Confirm it restores: re-upload the file you just saved and enter the same passphrase. We decrypt it
+                locally and check it matches your wallet.
+              </Text>
+              <label className="fileField">
+                <Text as="span" variant="ui-label-sm" tone="secondary">
+                  Backup file
+                </Text>
+                <input
+                  ref={backupFileRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={(event) => {
+                    setBackupFile(event.target.files?.[0] ?? null)
+                    setVerified(false)
+                  }}
+                />
+              </label>
+              <div
+                className={verifyShake.shaking ? incompleteCtaShakeClass : undefined}
+                onAnimationEnd={verifyShake.onShakeAnimationEnd}
+              >
+                <TextField
+                  ref={verifyPassphraseRef}
+                  size="lg"
+                  surface="panel"
+                  type="password"
+                  label="Passphrase"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={verifyPassphrase}
+                  onChange={(event) => {
+                    setVerifyPassphrase(event.target.value)
+                    setVerified(false)
+                  }}
+                />
+              </div>
+              {verified ? (
+                <Text as="p" variant="ui-body-sm">
+                  Verified — this backup restores correctly.
+                </Text>
+              ) : null}
+            </>
+          ) : (
+            <>
+              <Text as="p" variant="ui-body-sm" tone="secondary">
+                Choose a passphrase. We&apos;ll encrypt your recovery secret into a downloadable file you can store
+                offline. You need both the file and this passphrase to restore.
+              </Text>
+              <div
+                className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
+                onAnimationEnd={exportShake.onShakeAnimationEnd}
+              >
+                <TextField
+                  ref={passphraseRef}
+                  size="lg"
+                  surface="panel"
+                  type="password"
+                  label="Passphrase"
+                  autoComplete="new-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={passphrase}
+                  onChange={(event) => setPassphrase(event.target.value)}
+                />
+              </div>
+              <Text as="p" variant="ui-label-sm" tone="muted">
+                Use at least 8 characters; a memorable 12–16+ character passphrase is much stronger.
+              </Text>
+            </>
+          )}
         </div>
-        <div id="export-mode-hex" role="tabpanel" hidden={exportMode !== "hex"}>
+        <div id="export-mode-hex" role="tabpanel" hidden={exportMode !== "hex"} className="exportPanel">
           {revealed ? (
             <div className="secretStack">
               <Surface
@@ -1812,7 +1963,10 @@ function DialogStage() {
               </Text>
             </div>
           ) : (
-            <Button variant="primary" label="Reveal" onClick={() => setRevealed(true)} />
+            <Text as="p" variant="ui-body-sm" tone="secondary">
+              The raw recovery secret is 64 hexadecimal characters. Anyone with this value can spend your private
+              balance — never paste it into a website you don&apos;t fully trust.
+            </Text>
           )}
         </div>
       </Dialog>

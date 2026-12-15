@@ -201,6 +201,36 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
+.exportPanel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-3);
+}
+
+.fileField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-2);
+}
+
+.fileField input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--semantic-component-button-lg-height);
+  padding: var(--primitives-spacing-3) var(--primitives-spacing-4);
+  border: 0;
+  border-radius: calc(var(--semantic-component-field-radius) * 1px);
+  background: var(--semantic-component-field-bg-panel);
+  color: var(--semantic-color-text-primary);
+  font-family: var(--primitives-fontFamily-ui), sans-serif;
+  font-size: calc(var(--primitives-fontSize-md) * 1px);
+}
+
+.fileField input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
+}
+
 .secretStack {
   display: flex;
   flex-direction: column;
