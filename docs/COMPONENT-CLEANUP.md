@@ -141,3 +141,9 @@ The decisions and findings that guide moving tokens and components into `@armada
 Button text style (family, weight, no tracking, label sizes), pill radius, field radius per size, motion durations and press offset, focus ring width and offset (buttons and inputs), icon and spinner sizes, round button sizes (40 / 48 / 64, icons 20 / 20 / 24) and tap area (44), grey disabled colours (fill + text), Frost family, gradient stops and rest strength (80%), rose primitive, text tones, blur, shadow mix, z-index.
 
 Check for existing tokens before creating new ones: many components hardcode values that already have tokens. Off-scale tracking values are leftovers, except the eyebrow's 0.12em (intentional).
+
+## Later
+
+Decimals are fixed at 6 because the asset is USDC. Before adding another asset, such as ETH with 18 decimals, make that cap a parameter in the amount helper and a `decimals` prop on AmountInput, defaulting to 6.
+
+For ETH, what someone types is capped at 8 decimals. An amount filled in by Max, a percent, or paste is shown at up to 8 decimals, always rounded down, with no ellipsis. Max sends the exact full balance, with no leftover dust, minus the gas reserve. The review screen shows the full exact amount.

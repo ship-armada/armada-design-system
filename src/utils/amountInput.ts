@@ -9,6 +9,11 @@ export function sanitizeAmountInput(raw: string): string {
   let fractionDigits = 0
   for (const char of normalized) {
     if (char >= '0' && char <= '9') {
+      // NOTE: decimals are fixed at 6 (USDC). Before adding another asset (e.g. ETH, 18 decimals):
+      // make the cap a parameter here and a `decimals` prop on AmountInput (default 6).
+      // ETH plan: typed input capped at 8 decimals; filled-in amounts (Max, %, paste) shown at up to
+      // 8 decimals, always rounded down, no ellipsis; Max sends the exact full balance (no leftover
+      // dust) minus the gas reserve; the review screen shows the full exact amount.
       // Cap the fractional portion at USDC's 6 decimals — drop a 7th digit rather than let it
       // fall through to parseUsdcInput's `too-many-decimals` error (which reads the amount as 0).
       if (seenDecimal) {
