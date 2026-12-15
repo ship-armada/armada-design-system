@@ -148,6 +148,7 @@ Renames. These app names already exist in the package. Do not add the app name. 
 - `surface-segment` → `segment-indicator`
 - `text-on-segment` → `segment-indicator-text`
 - `surface-main` → `frost-raised`
+- `--semantic-motion-theme` → `--semantic-motion-duration-theme`
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
