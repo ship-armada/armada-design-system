@@ -4,13 +4,19 @@ import {
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
   ChartBarIcon,
+  CheckIcon,
+  ChevronDownIcon,
   ClipboardDocumentIcon,
   EyeIcon,
+  EyeSlashIcon,
   InformationCircleIcon,
   MagnifyingGlassIcon,
   PaperAirplaneIcon,
   PlusIcon,
+  PowerIcon,
   ShieldCheckIcon,
+  WalletIcon,
+  XMarkIcon,
 } from "@heroicons/react/24/outline"
 import {
   AmountInput,
@@ -932,26 +938,160 @@ function DashboardStage() {
   )
 }
 
+const WALLET_CHAINS = [
+  { name: "Ethereum Sepolia", amount: "1,000.00" },
+  { name: "Arbitrum Sepolia", amount: "240.00" },
+] as const
+
+function WalletPanelStage() {
+  const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const [expanded, setExpanded] = useState(false)
+  const total = hidden ? "••••••" : "1,240.00"
+
+  return (
+    <>
+      <button
+        type="button"
+        className="walletPill"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+      >
+        <span className="walletPillIcon" aria-hidden>
+          <WalletIcon />
+        </span>
+        <Text as="span" variant="mono-sm">
+          0x7a3f…91c2
+        </Text>
+      </button>
+      <SidePanel open={open} onClose={() => setOpen(false)} ariaLabel="Wallet">
+        <div className="walletPanel">
+          <IconButton
+            className="walletClose"
+            variant="ghost"
+            size="sm"
+            icon={<XMarkIcon />}
+            aria-label="Close"
+            onClick={() => setOpen(false)}
+          />
+          <div className="walletBody">
+            <div className="walletIdentity">
+              <span className="walletHeroIcon" aria-hidden>
+                <WalletIcon />
+              </span>
+              <Text as="p" variant="mono-lg" className="walletAddress">
+                0x7a3f…91c2
+              </Text>
+              <span className="networkTag">Ethereum Sepolia</span>
+            </div>
+            <div className="walletActions">
+              <IconButton
+                variant="secondary"
+                surface="panel"
+                size="md"
+                icon={hidden ? <EyeSlashIcon /> : <EyeIcon />}
+                label={hidden ? "Show" : "Hide"}
+                onClick={() => setHidden((value) => !value)}
+              />
+              <IconButton
+                variant="secondary"
+                surface="panel"
+                size="md"
+                icon={copied ? <CheckIcon /> : <ClipboardDocumentIcon />}
+                label={copied ? "Copied" : "Copy"}
+                onClick={() => {
+                  void navigator.clipboard?.writeText("0x7a3f…91c2")
+                  setCopied(true)
+                }}
+              />
+              <IconButton
+                variant="secondary"
+                surface="panel"
+                size="md"
+                icon={<ArrowTopRightOnSquareIcon />}
+                label="Explorer"
+                onClick={() => undefined}
+              />
+              <IconButton
+                variant="secondary"
+                surface="panel"
+                size="md"
+                icon={<PowerIcon />}
+                label="Disconnect"
+                onClick={() => setOpen(false)}
+              />
+            </div>
+            <div className="usdcBlock">
+              <Text as="p" variant="ui-label-md" tone="muted" className="usdcLabel">
+                Your USDC wallet balance
+              </Text>
+              <button
+                type="button"
+                className="usdcRow usdcTotalRow"
+                aria-expanded={expanded}
+                aria-controls="wallet-chain-breakdown"
+                onClick={() => setExpanded((value) => !value)}
+              >
+                <span className="usdcGlyph" aria-hidden>
+                  USDC
+                </span>
+                <span className="usdcIdentity">
+                  <Text as="span" variant="ui-body-sm">
+                    USDC
+                  </Text>
+                  <Text as="span" variant="ui-label-sm" tone="muted">
+                    2 networks
+                  </Text>
+                </span>
+                <Text as="span" variant="ui-body-sm" className="usdcAmount">
+                  {total}
+                </Text>
+                <ChevronDownIcon className={expanded ? "usdcChevron usdcChevronOpen" : "usdcChevron"} aria-hidden />
+              </button>
+              {expanded ? (
+                <div id="wallet-chain-breakdown" className="usdcBreakdown">
+                  {WALLET_CHAINS.map((chain) => (
+                    <div key={chain.name} className="chainRow">
+                      <span className="chainMark" aria-hidden>
+                        {chain.name.slice(0, 1)}
+                      </span>
+                      <Text as="span" variant="ui-body-sm" tone="muted" className="chainName">
+                        {chain.name}
+                      </Text>
+                      <Text as="span" variant="ui-body-sm" tone="muted" className="usdcAmount">
+                        {hidden ? "••••••" : chain.amount}
+                      </Text>
+                      <span className="chainSpacer" aria-hidden />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+            <Button
+              className="walletShield"
+              variant="hero"
+              label="Shield your USDC"
+              leadingIcon={<PlusIcon />}
+              onClick={() => undefined}
+            />
+          </div>
+        </div>
+      </SidePanel>
+    </>
+  )
+}
+
 function PanelsStage() {
-  const [panel, setPanel] = useState(false)
   const [sheet, setSheet] = useState(false)
 
   return (
     <div className="stage wash">
       <div className="modalOpeners">
-        <Button label="Open side panel" onClick={() => setPanel(true)} />
+        <WalletPanelStage />
         <Button label="Open bottom sheet" variant="secondary" onClick={() => setSheet(true)} />
       </div>
-      <SidePanel open={panel} onClose={() => setPanel(false)} title="Wallet">
-        <div className="walletPreview">
-          <Text variant="ui-body-lg">0x1234…abcd</Text>
-          <Text variant="ui-body-lg" tone="secondary">
-            Ethereum
-          </Text>
-          <Text variant="ui-body-lg">1,240.00 USDC</Text>
-          <Button label="Shield" variant="hero" onClick={() => undefined} />
-        </div>
-      </SidePanel>
       <BottomSheet open={sheet} onClose={() => setSheet(false)} title="Activity">
         <ul className="sheetList">
           {ACTIVITY.map((row) => (
