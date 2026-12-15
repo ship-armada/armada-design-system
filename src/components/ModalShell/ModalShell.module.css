@@ -246,7 +246,7 @@
 
 .stepsWrap {
   flex: 1;
-  max-width: calc(var(--primitives-spacing-20) * 4 + var(--primitives-spacing-10));
+  max-width: var(--semantic-size-content-column);
   margin-inline: auto;
 }
 
