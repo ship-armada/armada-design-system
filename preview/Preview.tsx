@@ -829,7 +829,7 @@ const ACTIVITY_ROWS = [
   },
 ] as const
 
-function DashboardColumn() {
+function DashboardColumn({ idPrefix }: { idPrefix: string }) {
   return (
     <div className="dashboardColumn">
       <Surface as="section" level="hero" className="balanceCard" aria-label="USDC shielded balance">
@@ -871,6 +871,7 @@ function DashboardColumn() {
           as="button"
           type="button"
           level="subtle"
+          id={`${idPrefix}-earn-row`}
           className="earnRow"
           style={{ "--surface-nested-pad": "var(--balance-card-padding)" }}
           aria-label="Manage shielded vault"
@@ -879,6 +880,7 @@ function DashboardColumn() {
           <span className="earnRowLead">
             <Surface
               level="item"
+              id={`${idPrefix}-earn-icon`}
               className="earnRowIcon"
               style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
               aria-hidden
@@ -994,11 +996,15 @@ function DashboardStage() {
       <div className="dashboardFrames">
         <figure className="dashboardFrame">
           <figcaption className="frameCaption">Desktop · 420 column</figcaption>
-          <DashboardColumn />
+          <DashboardColumn idPrefix="desktop" />
+          <RadiusCaption selector="#desktop-earn-row" label="Earn row" />
+          <RadiusCaption selector="#desktop-earn-icon" label="Earn row icon" />
         </figure>
         <figure className="phoneFrame">
           <figcaption className="frameCaption">Phone · 375</figcaption>
-          <DashboardColumn />
+          <DashboardColumn idPrefix="phone" />
+          <RadiusCaption selector="#phone-earn-row" label="Earn row" />
+          <RadiusCaption selector="#phone-earn-icon" label="Earn row icon" />
         </figure>
       </div>
     </div>
@@ -1493,6 +1499,26 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 </Text>
               </Surface>
               <RadiusCaption selector="#radius-activity" label="Activity icon" />
+            </div>
+            <div className="surfaceExample">
+              <Surface level="hero" className="nestHero">
+                <Surface
+                  level="subtle"
+                  className="nestSubtle"
+                  style={{ "--surface-nested-pad": "var(--primitives-spacing-8)" }}
+                >
+                  <Surface
+                    id="radius-nest-item"
+                    level="item"
+                    className="nestItem"
+                    style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                    aria-hidden
+                  >
+                    <ChartBarIcon />
+                  </Surface>
+                </Surface>
+              </Surface>
+              <RadiusCaption selector="#radius-nest-item" label="Item inside a subtle inside a hero" />
             </div>
           </>
         ) : (

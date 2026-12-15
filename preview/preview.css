@@ -267,6 +267,32 @@ h3 {
   height: var(--primitives-spacing-5);
 }
 
+.nestHero {
+  width: 100%;
+  padding: var(--primitives-spacing-8);
+  box-sizing: border-box;
+}
+
+.nestSubtle {
+  display: flex;
+  width: 100%;
+  padding: var(--primitives-spacing-3);
+  box-sizing: border-box;
+}
+
+.nestItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--primitives-spacing-10);
+  height: var(--primitives-spacing-10);
+}
+
+.nestItem svg {
+  width: var(--primitives-spacing-5);
+  height: var(--primitives-spacing-5);
+}
+
 .surfaceWallet {
   display: flex;
   align-items: center;
