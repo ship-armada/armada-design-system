@@ -353,12 +353,6 @@ h3 {
 .balanceCard {
   position: relative;
   padding: var(--balance-card-padding);
-  border-radius: calc(var(--semantic-radius-surface-hero) * 1px);
-  background: linear-gradient(
-    to bottom,
-    var(--semantic-color-surface-hero-from),
-    var(--semantic-color-surface-hero-to)
-  );
 }
 
 .balanceEye {
@@ -429,36 +423,32 @@ h3 {
   flex-direction: row;
   align-items: center;
   gap: var(--primitives-spacing-4);
+  width: 100%;
   padding: var(--primitives-spacing-2);
-  padding-right: calc(var(--semantic-size-tap-target, var(--primitives-spacing-11)) + var(--primitives-spacing-1));
-  border-radius: calc(var(--semantic-radius-surface-featured) * 1px);
-  background: var(--semantic-color-surface-featured);
+  padding-right: calc(var(--semantic-size-tap-target) + var(--primitives-spacing-1));
 }
 
 .earnInfo {
   position: absolute;
   top: var(--primitives-spacing-1);
   right: var(--primitives-spacing-1);
+  z-index: 1;
 }
 
-.earnTile {
+.earnIconTile {
+  --deposit-tooltip-icon: calc(var(--primitives-spacing-20) + var(--primitives-spacing-1));
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: calc(var(--primitives-spacing-20) + var(--primitives-spacing-1));
-  height: calc(var(--primitives-spacing-20) + var(--primitives-spacing-1));
-  border-radius: max(
-    calc(var(--semantic-radius-surface-item) * 1px),
-    calc(var(--semantic-radius-surface-featured) * 1px - var(--primitives-spacing-2))
-  );
-  background: var(--semantic-color-surface-raised);
-  color: var(--semantic-color-text-primary);
+  width: var(--deposit-tooltip-icon);
+  height: var(--deposit-tooltip-icon);
+  border-radius: calc(var(--primitives-borderRadius-xl) * 1px);
+  background: var(--primitives-color-lavender-100);
 }
 
-.earnTile svg {
-  width: var(--primitives-spacing-6);
-  height: var(--primitives-spacing-6);
+[data-theme="dark"] .earnIconTile {
+  background: var(--semantic-color-surface-bg);
 }
 
 .earnCopy {
@@ -500,29 +490,27 @@ h3 {
   list-style: none;
 }
 
-.activityCard {
+.activityRow {
   display: flex;
   align-items: center;
-  gap: var(--primitives-spacing-3);
+  gap: var(--primitives-spacing-4);
+  width: 100%;
+  height: var(--primitives-spacing-16);
   min-height: var(--primitives-spacing-16);
   padding: var(--primitives-spacing-3);
-  border-radius: calc(var(--semantic-radius-surface-subtle) * 1px);
-  background: var(--semantic-color-surface-subtle);
 }
 
-.activityIcon {
+.activityGlyph {
   display: flex;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
   width: var(--primitives-spacing-10);
   height: var(--primitives-spacing-10);
-  border-radius: calc(var(--semantic-radius-surface-item) * 1px);
-  background: var(--semantic-color-frost-control);
   color: var(--semantic-color-text-primary);
 }
 
-.activityIcon svg {
+.activityGlyph svg {
   width: var(--primitives-spacing-5);
   height: var(--primitives-spacing-5);
 }
@@ -535,13 +523,24 @@ h3 {
   min-width: 0;
 }
 
-.activityCopy p {
+.activityLabel,
+.activityTime,
+.activityAmount {
   margin: 0;
+  line-height: var(--primitives-lineHeight-tight);
+}
+
+.activityLabel {
+  font-weight: var(--primitives-fontWeight-medium);
+}
+
+.activityTime {
+  font-weight: var(--primitives-fontWeight-regular);
 }
 
 .activityAmount {
-  margin: 0;
   flex-shrink: 0;
+  font-weight: var(--primitives-fontWeight-medium);
   text-align: right;
 }
 

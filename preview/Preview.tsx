@@ -831,7 +831,7 @@ const ACTIVITY_ROWS = [
 function DashboardColumn() {
   return (
     <div className="dashboardColumn">
-      <section className="balanceCard" aria-label="USDC shielded balance">
+      <Surface as="section" level="hero" className="balanceCard" aria-label="USDC shielded balance">
         <IconButton
           className="balanceEye"
           variant="ghost"
@@ -866,10 +866,11 @@ function DashboardColumn() {
             <IconButton variant="secondary" icon={<ChartBarIcon />} label="Earn" onClick={() => undefined} />
           </div>
         </div>
-      </section>
+      </Surface>
 
-      <aside className="earnBanner" aria-label="Estimated yearly yield ~4.2%">
+      <Surface as="aside" level="featured" className="earnBanner" aria-label="Estimated yearly yield ~4.2%">
         <Tooltip
+          className="earnInfo"
           variant="rich"
           title="How the shielded vault works"
           description="The vault lends your USDC on Aave and earns its interest. The rate changes with demand for borrowing."
@@ -880,15 +881,19 @@ function DashboardColumn() {
           ]}
         >
           <IconButton
-            className="earnInfo"
             variant="ghost"
             size="sm"
             icon={<InformationCircleIcon />}
             aria-label="How the shielded vault works"
           />
         </Tooltip>
-        <div className="earnTile" aria-hidden>
-          <ChartBarIcon />
+        <div className="earnIconTile" aria-hidden>
+          <span className="earnCluster">
+            <TokenBadge size="sm" className="tokenBadge" />
+            <span className="earnBadge">
+              <ChartBarIcon />
+            </span>
+          </span>
         </div>
         <div className="earnCopy">
           <Text as="p" variant="ui-body-lg" className="earnTitle">
@@ -898,7 +903,7 @@ function DashboardColumn() {
             Add USDC to Armada&apos;s shielded vault and start earning now.
           </Text>
         </div>
-      </aside>
+      </Surface>
 
       <section className="activityBlock" aria-label="Recent activity">
         <div className="activityHeader">
@@ -910,15 +915,20 @@ function DashboardColumn() {
         <ul className="activityList">
           {ACTIVITY_ROWS.map((row) => (
             <li key={row.title}>
-              <article className="activityCard">
-                <span className="activityIcon" aria-hidden>
+              <Surface as="article" level="subtle" className="activityRow">
+                <Surface
+                  level="item"
+                  className={`${surfaceNestedClass} activityGlyph`}
+                  style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                  aria-hidden
+                >
                   {row.icon}
-                </span>
+                </Surface>
                 <div className="activityCopy">
-                  <Text as="p" variant="ui-body-sm">
+                  <Text as="p" variant="ui-body-sm" className="activityLabel">
                     {row.title}
                   </Text>
-                  <Text as="p" variant="ui-label-sm" tone="muted">
+                  <Text as="p" variant="ui-label-sm" tone="muted" className="activityTime">
                     {row.time}
                   </Text>
                 </div>
@@ -929,7 +939,7 @@ function DashboardColumn() {
                 >
                   {row.amount}
                 </Text>
-              </article>
+              </Surface>
             </li>
           ))}
         </ul>
