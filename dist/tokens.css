@@ -151,6 +151,7 @@
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-gradient-wash-strength: 0; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
   --semantic-color-immersive-bg: var(--semantic-color-surface-bg); /* Full-screen Sunrise in light. Solid surface-bg in dark. */
+  --semantic-color-overlay: rgb(0 0 0 / 0.72); /* Scrim behind a side panel or a bottom sheet. */
   --semantic-color-overlay-flow: rgb(0 0 0 / 0.72); /* Backdrop behind a flow modal. Amber wash in light, dark scrim in dark. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
@@ -251,6 +252,8 @@
   --semantic-motion-duration-modal-exit: 260ms;
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-motion-duration-modal-overlay: 240ms;
+  --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
+  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
@@ -459,6 +462,7 @@
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-gradient-wash-strength: 0.4; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
   --semantic-color-immersive-bg: linear-gradient(to bottom, var(--semantic-color-gradient-sunrise-start), var(--semantic-color-gradient-sunrise-mid), var(--semantic-color-gradient-sunrise-end)); /* Full-screen Sunrise in light. Solid surface-bg in dark. */
+  --semantic-color-overlay: rgb(0 0 0 / 0.36); /* Scrim behind a side panel or a bottom sheet. */
   --semantic-color-overlay-flow: color-mix(in srgb, var(--primitives-color-amber-300) 30%, transparent); /* Backdrop behind a flow modal. Amber wash in light, dark scrim in dark. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
@@ -559,6 +563,8 @@
   --semantic-motion-duration-modal-exit: 260ms;
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-motion-duration-modal-overlay: 240ms;
+  --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
+  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */

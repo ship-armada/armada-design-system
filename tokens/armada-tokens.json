@@ -974,6 +974,14 @@
         ],
         "comment": "Full-screen Sunrise in light. Solid surface-bg in dark."
       },
+      "--semantic-color-overlay": {
+        "value": "rgb(0 0 0 / 0.72)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Scrim behind a side panel or a bottom sheet."
+      },
       "--semantic-color-overlay-flow": {
         "value": "rgb(0 0 0 / 0.72)",
         "products": [
@@ -1710,6 +1718,22 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-motion-duration-panel-in": {
+        "value": "320ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet slide in."
+      },
+      "--semantic-motion-duration-panel-scrim-out": {
+        "value": "200ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
@@ -3207,6 +3231,14 @@
         ],
         "comment": "Full-screen Sunrise in light. Solid surface-bg in dark."
       },
+      "--semantic-color-overlay": {
+        "value": "rgb(0 0 0 / 0.36)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Scrim behind a side panel or a bottom sheet."
+      },
       "--semantic-color-overlay-flow": {
         "value": "color-mix(in srgb, var(--primitives-color-amber-300) 30%, transparent)",
         "products": [
@@ -3943,6 +3975,22 @@
           "app",
           "website"
         ]
+      },
+      "--semantic-motion-duration-panel-in": {
+        "value": "320ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet slide in."
+      },
+      "--semantic-motion-duration-panel-scrim-out": {
+        "value": "200ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",

@@ -1,5 +1,4 @@
-/* ABOUTME: SidePanel styling — right-edge slide-in panel + dimming scrim, ported from the armada-app mockup. */
-/* ABOUTME: Mobile safe-area / touch-target vars carry fallbacks since this app doesn't define them. */
+/* A right-edge panel. On a wide screen it floats, with the hero radius. */
 
 .scrim {
   position: fixed;
@@ -8,16 +7,16 @@
   display: flex;
   justify-content: flex-end;
   background: var(--semantic-color-overlay);
-  animation: sidePanelScrimIn 220ms ease;
+  animation: sidePanelScrimIn var(--semantic-motion-duration-modal-step-exit) var(--semantic-motion-ease-out);
 }
 
 .scrimExit {
-  animation: sidePanelScrimOut 200ms ease forwards;
+  animation: sidePanelScrimOut var(--semantic-motion-duration-panel-scrim-out) var(--semantic-motion-ease-out) forwards;
 }
 
 .panel {
   --side-panel-inset: var(--primitives-spacing-5);
-  width: min(100%, calc(var(--primitives-spacing-20) * 5 - var(--primitives-spacing-5)));
+  width: min(100%, var(--semantic-size-content-column));
   height: 100%;
   max-height: 100dvh;
   display: flex;
@@ -27,16 +26,17 @@
     calc(var(--primitives-spacing-6) * -1) 0
     calc(var(--primitives-spacing-12) + var(--primitives-spacing-1) * 0.5)
     0 color-mix(in srgb, var(--semantic-color-brand-ink) 12%, transparent);
-  animation: sidePanelSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: sidePanelSlideIn var(--semantic-motion-duration-panel-in) var(--semantic-motion-ease-out);
   box-sizing: border-box;
 }
 
 .panel:focus {
-  outline: none;
+  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-border-focus);
+  outline-offset: var(--semantic-focus-ring-offset);
 }
 
 .panelExit {
-  animation: sidePanelSlideOut 240ms ease forwards;
+  animation: sidePanelSlideOut var(--semantic-motion-duration-modal-overlay) var(--semantic-motion-ease-out) forwards;
 }
 
 .header {
@@ -46,38 +46,23 @@
   gap: var(--primitives-spacing-3);
   flex-shrink: 0;
   padding:
-    calc(var(--side-panel-inset) + var(--mobile-safe-area-top, 0px))
+    calc(var(--side-panel-inset) + var(--semantic-size-safe-area-top, 0px))
     calc(var(--side-panel-inset) + var(--side-panel-chrome-inline, 0px))
     var(--primitives-spacing-4);
 }
 
 .title {
   margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-family: var(--primitives-fontFamily-ui), sans-serif;
   font-size: calc(var(--primitives-fontSize-lg) * 1px);
   font-weight: var(--primitives-fontWeight-semibold);
   line-height: var(--primitives-lineHeight-tight);
   color: var(--semantic-color-text-primary);
-}
-
-.closeButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--mobile-touch-target-min, var(--primitives-spacing-11));
-  height: var(--mobile-touch-target-min, var(--primitives-spacing-11));
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: calc(var(--primitives-borderRadius-full) * 1px);
-  background: transparent;
-  color: var(--semantic-color-text-muted);
-  cursor: pointer;
-}
-
-.closeButton:focus-visible {
-  outline: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-focus);
-  outline-offset: calc(var(--primitives-spacing-1) * 1px);
 }
 
 .body {
@@ -86,7 +71,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   padding-inline: var(--side-panel-inset);
-  padding-bottom: calc(var(--side-panel-inset) + var(--mobile-safe-area-bottom, 0px));
+  padding-bottom: calc(var(--side-panel-inset) + var(--semantic-size-safe-area-bottom, 0px));
 }
 
 @keyframes sidePanelScrimIn {
@@ -117,7 +102,7 @@
   .panel {
     height: 100%;
     max-height: 100%;
-    border-radius: var(--primitives-spacing-10);
+    border-radius: calc(var(--semantic-radius-surface-hero) * 1px);
     overflow: hidden;
   }
 }

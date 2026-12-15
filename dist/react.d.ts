@@ -330,19 +330,25 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
 
+/** Slide-out duration when motion is allowed. Matches the panel exit token. */
 export declare const SIDE_PANEL_EXIT_MS = 240;
 
-export declare function SidePanel({ open, onClose, title, ariaLabel, panelClassName, headerClassName, bodyClassName, scrimClassName, children, }: SidePanelProps): ReactPortal | null;
+export declare function SidePanel({ open, onClose, title, ariaLabel, panelClassName, headerClassName, bodyClassName, children, }: SidePanelProps): ReactPortal | null;
+
+/** 0 when the user prefers reduced motion, so the panel unmounts without waiting. */
+export declare function sidePanelExitMs(): 0 | 240;
 
 export declare interface SidePanelProps {
     open: boolean;
     onClose: () => void;
     title?: string;
     ariaLabel?: string;
+    /** Layout only. */
     panelClassName?: string;
+    /** Layout only. */
     headerClassName?: string;
+    /** Layout only. */
     bodyClassName?: string;
-    scrimClassName?: string;
     children: ReactNode;
 }
 
