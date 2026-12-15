@@ -789,8 +789,6 @@ function FlowFooterStage() {
   )
 }
 
-const ACTIVITY = ["Received 20.00 USDC", "Sent 5.00 USDC", "Shielded 100.00 USDC"]
-
 const ACTIVITY_ROWS = [
   {
     title: "Shield from Ethereum Sepolia",
@@ -1084,21 +1082,82 @@ function WalletPanelStage() {
 }
 
 function PanelsStage() {
-  const [sheet, setSheet] = useState(false)
-
   return (
     <div className="stage wash">
       <div className="modalOpeners">
         <WalletPanelStage />
-        <Button label="Open bottom sheet" variant="secondary" onClick={() => setSheet(true)} />
       </div>
-      <BottomSheet open={sheet} onClose={() => setSheet(false)} title="Activity">
-        <ul className="sheetList">
-          {ACTIVITY.map((row) => (
-            <li key={row}>
-              <Text variant="ui-body-lg">{row}</Text>
-            </li>
-          ))}
+    </div>
+  )
+}
+
+const NETWORKS = ["Ethereum Sepolia", "Arbitrum Sepolia", "Base Sepolia"] as const
+
+function NetworkStage() {
+  const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState<(typeof NETWORKS)[number]>("Ethereum Sepolia")
+
+  return (
+    <div className="stage wash">
+      <div className="phoneFrame">
+        <button
+          type="button"
+          className="networkTrigger"
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          aria-label="Network"
+          onClick={() => setOpen(true)}
+        >
+          <span className="networkMark" aria-hidden>
+            {selected.slice(0, 1)}
+          </span>
+          <span className="networkCopy">
+            <Text as="span" variant="ui-label-sm" tone="secondary">
+              Network
+            </Text>
+            <Text as="span" variant="ui-body-sm">
+              {selected}
+            </Text>
+          </span>
+          <ChevronDownIcon className="networkChevron" aria-hidden />
+        </button>
+      </div>
+      <BottomSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Network"
+        ariaLabel="Network"
+        sheetClassName="phoneSheet"
+      >
+        <ul className="networkList" role="listbox" aria-label="Network">
+          {NETWORKS.map((name) => {
+            const isSelected = name === selected
+            return (
+              <li key={name} role="presentation">
+                <button
+                  type="button"
+                  role="option"
+                  className="networkOption"
+                  aria-selected={isSelected}
+                  onClick={() => {
+                    setSelected(name)
+                    setOpen(false)
+                  }}
+                >
+                  <span className="networkMark" aria-hidden>
+                    {name.slice(0, 1)}
+                  </span>
+                  <Text as="span" variant="ui-body-sm" className="networkOptionLabel">
+                    {name}
+                  </Text>
+                  {isSelected ? <CheckIcon className="networkCheck" aria-hidden /> : null}
+                </button>
+              </li>
+            )
+          })}
+          <li role="presentation" className="networkNotice">
+            More chains supported soon
+          </li>
         </ul>
       </BottomSheet>
     </div>
@@ -1237,9 +1296,15 @@ export function Preview() {
       </section>
       <section aria-labelledby="panels">
         <div className="bar">
-          <h2 id="panels">Side panel and bottom sheet</h2>
+          <h2 id="panels">Wallet</h2>
         </div>
         <PanelsStage />
+      </section>
+      <section aria-labelledby="network">
+        <div className="bar">
+          <h2 id="network">Network</h2>
+        </div>
+        <NetworkStage />
       </section>
       <section aria-labelledby="modal">
         <div className="bar">
