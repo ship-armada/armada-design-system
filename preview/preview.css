@@ -150,14 +150,138 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
-.surfacePad {
+.surfaceExample {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--primitives-spacing-2);
+  width: 100%;
+}
+
+.surfaceCaption {
+  margin: 0;
+}
+
+.tokenUsdc {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.surfaceHero {
+  --balance-card-padding: var(--primitives-spacing-8);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--primitives-spacing-2);
+  width: 100%;
+  padding: var(--balance-card-padding);
+  box-sizing: border-box;
+}
+
+.surfaceFeatured {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--primitives-spacing-4);
   width: 100%;
   padding: var(--primitives-spacing-2);
   box-sizing: border-box;
+}
+
+.surfaceEarnTile {
+  --deposit-tooltip-icon: calc(var(--primitives-spacing-20) + var(--primitives-spacing-1));
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--deposit-tooltip-icon);
+  height: var(--deposit-tooltip-icon);
+}
+
+.earnCluster {
+  position: relative;
+  width: calc(var(--primitives-spacing-12) + var(--primitives-spacing-1) * 1.5);
+  height: calc(var(--primitives-spacing-12) + var(--primitives-spacing-1));
+}
+
+.tokenBadge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
+  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
+  overflow: hidden;
+  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+}
+
+.earnBadge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
+  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
+  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  background: var(--semantic-component-tag-label);
+  color: var(--semantic-color-brand-ink);
+}
+
+.earnBadge svg {
+  width: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);
+  height: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);
+}
+
+.surfaceActivity {
+  display: flex;
+  align-items: center;
+  gap: var(--primitives-spacing-3);
+  width: 100%;
+  min-height: var(--primitives-spacing-16);
+  padding: var(--primitives-spacing-3);
+  box-sizing: border-box;
+}
+
+.surfaceActivityIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--primitives-spacing-10);
+  height: var(--primitives-spacing-10);
+  color: var(--semantic-color-text-primary);
+}
+
+.surfaceActivityIcon svg {
+  width: var(--primitives-spacing-5);
+  height: var(--primitives-spacing-5);
+}
+
+.surfaceWallet {
+  display: flex;
+  align-items: center;
+  gap: var(--primitives-spacing-3);
+  width: 100%;
+  padding: var(--primitives-spacing-3);
+  box-sizing: border-box;
+}
+
+.surfaceToken {
+  --overlay-size: var(--primitives-spacing-6);
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--primitives-spacing-10);
+  height: var(--primitives-spacing-10);
+  margin-right: calc(var(--overlay-size) / 2);
+}
+
+@media (max-width: 479px) {
+  .surfaceHero {
+    --balance-card-padding: var(--primitives-spacing-6);
+  }
 }
 
 .modalOpeners {

@@ -1335,40 +1335,130 @@ function TagStage({ title, id, surface }: { title: string; id: string; surface: 
   )
 }
 
+function TokenUsdcMark() {
+  return (
+    <svg className="tokenUsdc" viewBox="0 0 24 24" aria-hidden>
+      <path fill="#0B53BF" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18" />
+      <path
+        fill="#fff"
+        d="M13.62 5.45v1.159a5.64 5.64 0 0 1 4.005 5.394 5.64 5.64 0 0 1-4.005 5.394v1.16a6.74 6.74 0 0 0 5.13-6.554 6.74 6.74 0 0 0-5.13-6.553m-7.245 6.553a5.64 5.64 0 0 1 4.005-5.394V5.45a6.74 6.74 0 0 0-5.13 6.553 6.74 6.74 0 0 0 5.13 6.553v-1.159a5.63 5.63 0 0 1-4.005-5.394"
+      />
+      <path
+        fill="#fff"
+        d="M14.419 13.258c0-2.301-3.606-1.356-3.606-2.627 0-.456.366-.748 1.063-.748.833 0 1.12.405 1.21.95h1.147c-.102-1.024-.69-1.67-1.67-1.863v-.904h-1.125v.872c-1.075.137-1.75.762-1.75 1.693 0 2.312 3.611 1.445 3.611 2.694 0 .472-.455.787-1.226.787-1.007 0-1.339-.444-1.462-1.057H9.49c.073 1.122.764 1.823 1.947 1.999v.886h1.125v-.875c1.153-.149 1.856-.82 1.856-1.807"
+      />
+    </svg>
+  )
+}
+
+function SurfaceCaption({ children }: { children: string }) {
+  return (
+    <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+      {children}
+    </Text>
+  )
+}
+
 function SurfaceStage({ title, id, surface }: { title: string; id: string; surface: "wash" | "panel" }) {
   return (
     <div className={`stage ${surface}`} aria-labelledby={id}>
       <h3 id={id}>{title}</h3>
       <div className="surfaceStack">
-        <Surface level="hero" className="surfacePad">
-          <Text as="p" variant="ui-label-md">
-            Balance
-          </Text>
-        </Surface>
-        <Surface level="featured" className="surfacePad">
-          <Text as="p" variant="ui-body-md">
-            Earning 4.2% APY
-          </Text>
-          <Surface
-            level="item"
-            className={surfaceNestedClass}
-            style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
-          >
-            <Text as="span" variant="ui-label-sm">
-              USDC
-            </Text>
-          </Surface>
-        </Surface>
-        <Surface level="subtle" className="surfacePad">
-          <Text as="p" variant="ui-body-md">
-            Shielded 1,000.00 USDC
-          </Text>
-        </Surface>
-        <Surface level="item" className="surfacePad">
-          <Text as="span" variant="ui-label-sm">
-            USDC
-          </Text>
-        </Surface>
+        {surface === "wash" ? (
+          <>
+            <div className="surfaceExample">
+              <Surface level="hero" className="surfaceHero">
+                <div className="balanceStack">
+                  <Text variant="ui-label-md" tone="secondary" className="balanceLabel">
+                    USDC shielded balance
+                  </Text>
+                  <Text as="p" variant="display-xl" className="balanceFigure">
+                    10,000
+                  </Text>
+                </div>
+              </Surface>
+              <SurfaceCaption>hero · 40 · frost hero wash</SurfaceCaption>
+            </div>
+            <div className="surfaceExample">
+              <Surface level="featured" className="surfaceFeatured">
+                <Surface
+                  level="item"
+                  className={`${surfaceNestedClass} surfaceEarnTile`}
+                  style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
+                >
+                  <span className="earnCluster" aria-hidden>
+                    <span className="tokenBadge">
+                      <TokenUsdcMark />
+                    </span>
+                    <span className="earnBadge">
+                      <ChartBarIcon />
+                    </span>
+                  </span>
+                </Surface>
+                <div className="earnCopy">
+                  <Text as="p" variant="ui-body-lg" className="earnTitle">
+                    Earn ~4.20% APY
+                  </Text>
+                  <Text as="p" variant="ui-body-sm" tone="secondary">
+                    Add USDC to Armada&apos;s shielded vault and start earning now.
+                  </Text>
+                </div>
+              </Surface>
+              <SurfaceCaption>featured · 20 · surface-featured</SurfaceCaption>
+            </div>
+            <div className="surfaceExample">
+              <Surface level="subtle" className="surfaceActivity">
+                <Surface
+                  level="item"
+                  className={`${surfaceNestedClass} surfaceActivityIcon`}
+                  style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                  aria-hidden
+                >
+                  <PlusIcon />
+                </Surface>
+                <div className="activityCopy">
+                  <Text as="p" variant="ui-body-sm">
+                    Shield from Ethereum Sepolia
+                  </Text>
+                  <Text as="p" variant="ui-label-sm" tone="muted">
+                    3 days ago
+                  </Text>
+                </div>
+                <Text as="p" variant="mono-sm" className="activityAmount activityAmountPositive">
+                  +10,000
+                </Text>
+              </Surface>
+              <SurfaceCaption>subtle · 12 · surface-subtle</SurfaceCaption>
+            </div>
+          </>
+        ) : (
+          <div className="surfaceExample">
+            <Surface level="subtle" surface="panel" className="surfaceWallet">
+              <Surface
+                level="item"
+                surface="panel"
+                className={`${surfaceNestedClass} surfaceToken`}
+                style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                aria-hidden
+              >
+                <TokenUsdcMark />
+              </Surface>
+              <span className="usdcIdentity">
+                <Text as="span" variant="ui-body-sm">
+                  USDC
+                </Text>
+                <Text as="span" variant="ui-label-sm" tone="muted">
+                  2 networks
+                </Text>
+              </span>
+              <Text as="span" variant="ui-body-sm" className="usdcAmount">
+                1,240.00
+              </Text>
+            </Surface>
+            <SurfaceCaption>subtle · 12 · surface-raised</SurfaceCaption>
+            <SurfaceCaption>item · 8 · surface-default</SurfaceCaption>
+          </div>
+        )}
       </div>
     </div>
   )
