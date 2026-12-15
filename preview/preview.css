@@ -130,6 +130,36 @@ h3 {
   text-align: start;
 }
 
+.segmentStack,
+.surfaceStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-4);
+  max-width: var(--semantic-size-content-column);
+}
+
+.segmentFilter {
+  width: 100%;
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primitives-spacing-3);
+}
+
+.surfacePad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primitives-spacing-2);
+  width: 100%;
+  padding: var(--primitives-spacing-2);
+  box-sizing: border-box;
+}
+
 .modalOpeners {
   display: flex;
   flex-wrap: wrap;

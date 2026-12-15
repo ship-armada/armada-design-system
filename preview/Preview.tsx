@@ -31,7 +31,11 @@ import {
   SidePanel,
   IconButton,
   NumericKeypad,
+  SegmentedControl,
   Spinner,
+  Surface,
+  surfaceNestedClass,
+  Tag,
   Text,
   TextArea,
   TextField,
@@ -1254,6 +1258,122 @@ function ModalStage() {
   )
 }
 
+const ACTIVITY_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "shield", label: "Shield" },
+  { id: "unshield", label: "Unshield" },
+  { id: "sent", label: "Sent" },
+  { id: "requests", label: "Requests" },
+  { id: "received", label: "Received" },
+  { id: "earn", label: "Earn" },
+]
+
+function SegmentStage({
+  title,
+  id,
+  surface,
+}: {
+  title: string
+  id: string
+  surface: "wash" | "panel"
+}) {
+  const [direction, setDirection] = useState("shield")
+  const [filter, setFilter] = useState("all")
+  const prefix = `shield-direction-${surface}`
+  return (
+    <div className={`stage ${surface}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="segmentStack">
+        <SegmentedControl
+          size="sm"
+          surface={surface}
+          aria-label="Shield or unshield"
+          panelIdPrefix={prefix}
+          options={[
+            { id: "shield", label: "Shield" },
+            { id: "unshield", label: "Unshield" },
+          ]}
+          value={direction}
+          onChange={setDirection}
+        />
+        <div
+          id={`${prefix}-${direction}`}
+          role="tabpanel"
+          aria-labelledby={`${prefix}-${direction}-tab`}
+        >
+          <Text as="p" variant="ui-body-md">
+            {direction === "shield" ? "Shield your USDC" : "Unshield your USDC"}
+          </Text>
+        </div>
+        <div className="segmentFilter">
+          <SegmentedControl
+            size="sm"
+            layout="scroll"
+            surface={surface}
+            aria-label="Filter by transaction type"
+            options={ACTIVITY_FILTERS}
+            value={filter}
+            onChange={setFilter}
+          />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function TagStage({ title, id, surface }: { title: string; id: string; surface: "wash" | "panel" }) {
+  return (
+    <div className={`stage ${surface}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="tagRow">
+        <Tag label="Ethereum Sepolia" />
+        <Tag label="Use cases" dot="lavender" />
+        <Tag label="What Armada is not" dot="lavender" />
+        <Tag label="Shielded MPC" />
+      </div>
+    </div>
+  )
+}
+
+function SurfaceStage({ title, id, surface }: { title: string; id: string; surface: "wash" | "panel" }) {
+  return (
+    <div className={`stage ${surface}`} aria-labelledby={id}>
+      <h3 id={id}>{title}</h3>
+      <div className="surfaceStack">
+        <Surface level="hero" className="surfacePad">
+          <Text as="p" variant="ui-label-md">
+            Balance
+          </Text>
+        </Surface>
+        <Surface level="featured" className="surfacePad">
+          <Text as="p" variant="ui-body-md">
+            Earning 4.2% APY
+          </Text>
+          <Surface
+            level="item"
+            className={surfaceNestedClass}
+            style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
+          >
+            <Text as="span" variant="ui-label-sm">
+              USDC
+            </Text>
+          </Surface>
+        </Surface>
+        <Surface level="subtle" className="surfacePad">
+          <Text as="p" variant="ui-body-md">
+            Shielded 1,000.00 USDC
+          </Text>
+        </Surface>
+        <Surface level="item" className="surfacePad">
+          <Text as="span" variant="ui-label-sm">
+            USDC
+          </Text>
+        </Surface>
+      </div>
+    </div>
+  )
+}
+
 export function Preview() {
   const [theme, setTheme] = useState<"dark" | "light">("dark")
   const [showTap, setShowTap] = useState(false)
@@ -1359,6 +1479,27 @@ export function Preview() {
           <h2 id="flow-footer">FlowFooter</h2>
         </div>
         <FlowFooterStage />
+      </section>
+      <section aria-labelledby="segments">
+        <div className="bar">
+          <h2 id="segments">SegmentedControl</h2>
+        </div>
+        <SegmentStage title="Page (wash in light, solid in dark)" id="segments-page" surface="wash" />
+        <SegmentStage title="Panel" id="segments-panel" surface="panel" />
+      </section>
+      <section aria-labelledby="tags">
+        <div className="bar">
+          <h2 id="tags">Tag</h2>
+        </div>
+        <TagStage title="Page (wash in light, solid in dark)" id="tags-page" surface="wash" />
+        <TagStage title="Panel" id="tags-panel" surface="panel" />
+      </section>
+      <section aria-labelledby="surfaces">
+        <div className="bar">
+          <h2 id="surfaces">Surface</h2>
+        </div>
+        <SurfaceStage title="Page (wash in light, solid in dark)" id="surfaces-page" surface="wash" />
+        <SurfaceStage title="Panel" id="surfaces-panel" surface="panel" />
       </section>
     </>
   )

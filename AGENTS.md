@@ -154,6 +154,32 @@ The top corners are `surface-featured` (20). The fill is `surface-featured` (opa
 
 `bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (320).
 
+## SegmentedControl
+
+A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (default `wash`). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
+
+Arrow keys move the selection and wrap. Home and End jump to the ends. Only the selected option is in the tab order. Scroll layout fades the edges and shows the fade from which side can still scroll.
+
+`panelIdPrefix` is optional. Pass it when the control switches the content below it. The track becomes a tablist. Each option is a tab, `aria-selected`, with `aria-controls` pointing at `${panelIdPrefix}-${id}`. The screen renders that panel id. Without the prefix the control stays a radiogroup.
+
+Shield and Unshield use size sm on wash. The activity filter uses size sm, layout scroll, on panel: All, Shield, Unshield, Sent, Requests, Received, Earn.
+
+## Tag
+
+A dark pill in both themes. `label` is required. `dot` is `active`, `warning`, `error`, `neutral`, or `lavender`. `className` is for layout only. One size, from the tag tokens. The label is uppercase. The fill is `tag-bg` and the type is `tag-label` in both themes, so the pill stays dark on a light page.
+
+The wallet network name is this component with no dot. The website uses it for Use cases, What Armada is not (dot lavender), and Shielded MPC.
+
+## Surface
+
+A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
+
+Hero radius is `surface-hero` (40). The fill is the frost hero wash, to bottom. Featured radius is `surface-featured` (20) and the fill is `surface-featured`. Subtle radius is `surface-subtle` (12) and the fill is `surface-subtle`. Item radius is `surface-item` (8). There is no item fill token, so item uses `surface-subtle`.
+
+There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
+
+`surfaceNestedClass` on the inner surface sets its radius to the parent radius minus `--surface-nested-pad`, and never below the item radius. The parent stores its radius as `--surface-radius`. Radii are unitless, so the calc multiplies by 1px. Set `--surface-nested-pad` to the padding between the two surfaces.
+
 ## FlowModalOverlay
 
 The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-modal`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade.
