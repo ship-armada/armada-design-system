@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react"
 import {
+  ArrowDownIcon,
   ArrowRightIcon,
   ArrowTopRightOnSquareIcon,
+  ChartBarIcon,
   ClipboardDocumentIcon,
+  EyeIcon,
+  InformationCircleIcon,
   MagnifyingGlassIcon,
   PaperAirplaneIcon,
   PlusIcon,
@@ -781,33 +785,147 @@ function FlowFooterStage() {
 
 const ACTIVITY = ["Received 20.00 USDC", "Sent 5.00 USDC", "Shielded 100.00 USDC"]
 
-function SurfacesStage() {
+const ACTIVITY_ROWS = [
+  {
+    title: "Shield from Ethereum Sepolia",
+    time: "3 days ago",
+    amount: "+10,000",
+    positive: true,
+    icon: <PlusIcon />,
+  },
+  {
+    title: "Sent to 0zk7b…e02a",
+    time: "5 days ago",
+    amount: "−45.00",
+    positive: false,
+    icon: <ArrowRightIcon />,
+  },
+  {
+    title: "Received from 0x91c…4d10",
+    time: "1 week ago",
+    amount: "+12.50",
+    positive: true,
+    icon: <ArrowDownIcon />,
+  },
+] as const
+
+function DashboardColumn() {
+  return (
+    <div className="dashboardColumn">
+      <section className="balanceCard" aria-label="USDC shielded balance">
+        <IconButton
+          className="balanceEye"
+          variant="ghost"
+          size="sm"
+          icon={<EyeIcon />}
+          aria-label="Hide balance"
+          onClick={() => undefined}
+        />
+        <div className="balanceBody">
+          <Tooltip
+            variant="centered"
+            content={"This is your shielded address.\nClick to copy."}
+          >
+            <button type="button" className="addressChip" aria-label="Copy Armada address 0zk4a3f…91c2">
+              <Text as="span" variant="mono-sm">
+                0zk4a3f…91c2
+              </Text>
+            </button>
+          </Tooltip>
+          <div className="balanceStack">
+            <Text variant="ui-label-md" tone="secondary" className="balanceLabel">
+              USDC shielded balance
+            </Text>
+            <Text as="p" variant="display-xl" className="balanceFigure">
+              10,000
+            </Text>
+          </div>
+          <div className="balanceActions">
+            <IconButton variant="hero" icon={<PlusIcon />} label="Shield" onClick={() => undefined} />
+            <IconButton variant="secondary" icon={<ArrowRightIcon />} label="Send" onClick={() => undefined} />
+            <IconButton variant="secondary" icon={<ArrowDownIcon />} label="Request" onClick={() => undefined} />
+            <IconButton variant="secondary" icon={<ChartBarIcon />} label="Earn" onClick={() => undefined} />
+          </div>
+        </div>
+      </section>
+
+      <aside className="earnBanner" aria-label="Estimated yearly yield ~4.2%">
+        <Tooltip
+          variant="rich"
+          title="How the shielded vault works"
+          description="The vault lends your USDC on Aave and earns its interest. The rate changes with demand for borrowing."
+          bullets={[
+            "The vault keeps a share of what you earn; the rate shown is already after it.",
+            "Move USDC back to your private balance whenever you like, for the usual relayer fee.",
+            "Your vault position is held in your shielded balance, not linked to your public address.",
+          ]}
+        >
+          <IconButton
+            className="earnInfo"
+            variant="ghost"
+            size="sm"
+            icon={<InformationCircleIcon />}
+            aria-label="How the shielded vault works"
+          />
+        </Tooltip>
+        <div className="earnTile" aria-hidden>
+          <ChartBarIcon />
+        </div>
+        <div className="earnCopy">
+          <Text as="p" variant="ui-body-lg" className="earnTitle">
+            Earn ~4.2% APY
+          </Text>
+          <Text as="p" variant="ui-body-sm" tone="secondary">
+            Add USDC to Armada&apos;s shielded vault and start earning now.
+          </Text>
+        </div>
+      </aside>
+
+      <section className="activityBlock" aria-label="Recent activity">
+        <div className="activityHeader">
+          <Text as="h2" variant="ui-label-sm" tone="secondary">
+            Recent activity
+          </Text>
+          <Button variant="ghost" size="sm" label="View all" onClick={() => undefined} />
+        </div>
+        <ul className="activityList">
+          {ACTIVITY_ROWS.map((row) => (
+            <li key={row.title}>
+              <article className="activityCard">
+                <span className="activityIcon" aria-hidden>
+                  {row.icon}
+                </span>
+                <div className="activityCopy">
+                  <Text as="p" variant="ui-body-sm">
+                    {row.title}
+                  </Text>
+                  <Text as="p" variant="ui-label-sm" tone="muted">
+                    {row.time}
+                  </Text>
+                </div>
+                <Text
+                  as="p"
+                  variant="mono-sm"
+                  className={row.positive ? "activityAmount activityAmountPositive" : "activityAmount"}
+                >
+                  {row.amount}
+                </Text>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+function DashboardStage() {
   return (
     <div className="stage wash">
-      <div className="surfaceStack">
-        <article className="surfaceHero">
-          <h3 className="surfaceLabel">Hero</h3>
-          <Text variant="ui-body-lg">1,240.00 USDC</Text>
-        </article>
-        <article className="surfaceFeatured">
-          <h3 className="surfaceLabel">Featured</h3>
-          <div className="surfaceImage" aria-hidden />
-        </article>
-        <div className="surfaceStack">
-          <h3 className="surfaceLabel">Subtle</h3>
-          {ACTIVITY.map((row) => (
-            <article key={row} className="surfaceSubtle">
-              <Text variant="ui-body-lg">{row}</Text>
-            </article>
-          ))}
-        </div>
-        <div>
-          <h3 className="surfaceLabel">Item</h3>
-          <div className="surfaceItems">
-            {["A", "B", "C", "D"].map((name) => (
-              <div key={name} className="surfaceItem" role="img" aria-label={`Tile ${name}`} />
-            ))}
-          </div>
+      <div className="dashboardFrames">
+        <DashboardColumn />
+        <div className="phoneFrame">
+          <DashboardColumn />
         </div>
       </div>
     </div>
@@ -971,11 +1089,11 @@ export function Preview() {
         </div>
         <AmountStage />
       </section>
-      <section aria-labelledby="surfaces">
+      <section aria-labelledby="dashboard">
         <div className="bar">
-          <h2 id="surfaces">Surface levels</h2>
+          <h2 id="dashboard">Dashboard</h2>
         </div>
-        <SurfacesStage />
+        <DashboardStage />
       </section>
       <section aria-labelledby="panels">
         <div className="bar">
