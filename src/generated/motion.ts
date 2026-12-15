@@ -14,6 +14,7 @@ export const MOTION_DURATION_MS = {
   'balance-settle': 80,
   'balance-digit': 120,
   'balance-separator': 200,
+  'theme': 320,
   'none': 0,
   'modal-header': 500,
   'modal-body': 360,
