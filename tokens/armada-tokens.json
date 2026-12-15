@@ -942,6 +942,14 @@
         ],
         "comment": "Full-screen Sunrise in light. Solid surface-bg in dark."
       },
+      "--semantic-color-overlay-flow": {
+        "value": "rgb(0 0 0 / 0.72)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Backdrop behind a flow modal. Amber wash in light, dark scrim in dark."
+      },
       "--semantic-color-surface-bg": {
         "products": [
           "app",
@@ -1584,6 +1592,13 @@
           "website"
         ]
       },
+      "--semantic-motion-duration-modal-overlay": {
+        "value": "240ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
         "products": [
@@ -1610,6 +1625,20 @@
       },
       "--semantic-zIndex-tooltip": {
         "value": "100",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-zIndex-modal": {
+        "value": "100",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-backdrop-blur": {
+        "value": "100px",
         "products": [
           "app",
           "website"
@@ -3034,6 +3063,14 @@
         ],
         "comment": "Full-screen Sunrise in light. Solid surface-bg in dark."
       },
+      "--semantic-color-overlay-flow": {
+        "value": "color-mix(in srgb, var(--primitives-color-amber-300) 30%, transparent)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Backdrop behind a flow modal. Amber wash in light, dark scrim in dark."
+      },
       "--semantic-color-surface-bg": {
         "products": [
           "app",
@@ -3676,6 +3713,13 @@
           "website"
         ]
       },
+      "--semantic-motion-duration-modal-overlay": {
+        "value": "240ms",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
         "products": [
@@ -3702,6 +3746,20 @@
       },
       "--semantic-zIndex-tooltip": {
         "value": "100",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-zIndex-modal": {
+        "value": "100",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-backdrop-blur": {
+        "value": "100px",
         "products": [
           "app",
           "website"

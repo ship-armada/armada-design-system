@@ -1,5 +1,5 @@
-// ABOUTME: Global nested-dialog counter store so parent modals pause their focus trap while a child dialog is open.
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Counts nested dialogs so a parent modal pauses its focus trap while a child is open.
+// ABOUTME: The count is shared across the page. Register on open and release on close.
 import { useSyncExternalStore } from 'react'
 
 let nestedDialogCount = 0

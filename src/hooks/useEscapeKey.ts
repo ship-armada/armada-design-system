@@ -1,5 +1,5 @@
-// ABOUTME: Hook that closes the topmost registered handler on Escape (supports nested dialogs).
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Closes the topmost registered handler on Escape.
+// ABOUTME: Nested dialogs share one listener, so the latest one wins.
 import { useEffect, useRef } from 'react'
 
 const escapeHandlers: Array<() => void> = []

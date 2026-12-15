@@ -1,5 +1,5 @@
-// ABOUTME: React hook that returns focus to the previously-active element when a modal/dialog closes.
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Returns focus to the element that was active when the dialog opened.
+// ABOUTME: Skips the restore when that element is no longer in the document.
 import { useEffect, useRef } from 'react'
 
 /** Return focus to the element that was active when `active` became true. */

@@ -1,5 +1,5 @@
-// ABOUTME: React hook that traps keyboard Tab focus within a container element while active.
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Keeps Tab focus inside a container while the trap is active.
+// ABOUTME: Shift+Tab from the first control wraps to the last.
 import { useEffect, type RefObject } from 'react'
 
 const FOCUSABLE_SELECTOR =

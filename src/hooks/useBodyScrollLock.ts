@@ -14,9 +14,8 @@ interface SavedPage {
   htmlOverflow: string
 }
 
-// Overlays stack (a receipt over the activity panel, the vault dialog over the Earn modal) and can close in any order, so
-// the lock is shared: only the first acquire pins and only the last release restores. Per-lock save/restore read the
-// already-pinned page (scrollY 0, jumping the page behind to the top) and, released out of order, left it pinned.
+// Overlays stack and can close in any order, so the lock is shared: only the first acquire pins the page,
+// and only the last release restores it. Saving on every lock would read the already-pinned page.
 let lockCount = 0
 let saved: SavedPage | null = null
 

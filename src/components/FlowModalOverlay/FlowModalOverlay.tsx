@@ -1,6 +1,6 @@
-// ABOUTME: Portaled, blurred backdrop dialog wrapper for flow modals — scroll lock, focus trap, escape, restore focus.
-// ABOUTME: Ported from the armada-app design mockup.
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react'
+// ABOUTME: Portaled dialog for a flow: blurred backdrop, scroll lock, focus trap, Escape, and restored focus.
+// ABOUTME: A nested dialog pauses the trap. Closing skips Escape and the trap.
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { useEscapeKey } from '../../hooks/useEscapeKey'
@@ -10,14 +10,13 @@ import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import styles from './FlowModalOverlay.module.css'
 
 export interface FlowModalOverlayProps {
-  /** Accessible name for the dialog (e.g. "Deposit", "Send"). */
+  /** Accessible name for the dialog. */
   label: string
   exiting?: boolean
   onClose: () => void
   initialFocusRef?: RefObject<HTMLElement | null>
-  /** Skip overlay fade-in (e.g. Shield ↔ Unshield handoff). */
+  /** Skip the backdrop fade-in when one flow hands off to another. */
   skipEnter?: boolean
-  style?: CSSProperties
   children: ReactNode
 }
 
@@ -27,7 +26,6 @@ export function FlowModalOverlay({
   onClose,
   initialFocusRef,
   skipEnter = false,
-  style,
   children,
 }: FlowModalOverlayProps) {
   const dialogRef = useRef<HTMLDivElement>(null)
@@ -54,7 +52,7 @@ export function FlowModalOverlay({
     .join(' ')
 
   return createPortal(
-    <div className={overlayClassName} style={style}>
+    <div className={overlayClassName}>
       <div
         ref={dialogRef}
         role="dialog"

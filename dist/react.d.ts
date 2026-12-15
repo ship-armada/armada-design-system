@@ -1,6 +1,5 @@
 import { AnimationEvent as AnimationEvent_2 } from 'react';
 import { ButtonHTMLAttributes } from 'react';
-import { CSSProperties } from 'react';
 import { ElementType } from 'react';
 import { ForwardRefExoticComponent } from 'react';
 import { HTMLAttributes } from 'react';
@@ -112,17 +111,16 @@ export declare interface ClearButtonProps extends Omit<ButtonHTMLAttributes<HTML
 
 export declare type ClearButtonSurface = 'wash' | 'panel';
 
-export declare function FlowModalOverlay({ label, exiting, onClose, initialFocusRef, skipEnter, style, children, }: FlowModalOverlayProps): ReactPortal;
+export declare function FlowModalOverlay({ label, exiting, onClose, initialFocusRef, skipEnter, children, }: FlowModalOverlayProps): ReactPortal;
 
 export declare interface FlowModalOverlayProps {
-    /** Accessible name for the dialog (e.g. "Deposit", "Send"). */
+    /** Accessible name for the dialog. */
     label: string;
     exiting?: boolean;
     onClose: () => void;
     initialFocusRef?: RefObject<HTMLElement | null>;
-    /** Skip overlay fade-in (e.g. Shield ↔ Unshield handoff). */
+    /** Skip the backdrop fade-in when one flow hands off to another. */
     skipEnter?: boolean;
-    style?: CSSProperties;
     children: ReactNode;
 }
 

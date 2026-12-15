@@ -1,9 +1,9 @@
-/* ABOUTME: Styles for FlowModalOverlay — fixed blurred backdrop, dialog surface, and enter/exit fade keyframes.
-   ABOUTME: Ported from the armada-app design mockup. */
+/* Fixed blurred backdrop and the dialog surface, with an enter and exit fade. */
+/* The dialog fills the viewport. The backdrop does not catch clicks. */
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--semantic-zIndex-modal);
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -15,10 +15,11 @@
   z-index: 0;
   pointer-events: none;
   background: var(--semantic-color-overlay-flow);
-  backdrop-filter: blur(100px);
-  -webkit-backdrop-filter: blur(100px);
+  backdrop-filter: blur(var(--semantic-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--semantic-backdrop-blur));
   opacity: 1;
-  animation: flowModalOverlayEnter 240ms ease-out both;
+  animation: flowModalOverlayEnter var(--semantic-motion-duration-modal-overlay)
+    var(--semantic-motion-ease-out) both;
 }
 
 .overlaySkipEnter::before {
@@ -27,8 +28,16 @@
 }
 
 .overlayExiting::before {
-  animation: flowModalOverlayFadeOut var(--modal-overlay-exit-ms, 180ms) ease-out
-    var(--modal-overlay-exit-delay, 440ms) forwards;
+  animation: flowModalOverlayFadeOut
+    var(--modal-overlay-exit-ms, var(--semantic-motion-duration-modal-exit-delay))
+    var(--modal-exit-easing, var(--semantic-motion-ease-out))
+    var(
+      --modal-overlay-exit-delay,
+      calc(
+        var(--semantic-motion-duration-modal-exit-delay) + var(--semantic-motion-duration-modal-exit)
+      )
+    )
+    forwards;
 }
 
 .dialog {
