@@ -141,6 +141,14 @@ The decisions and findings that guide moving tokens and components into `@armada
 
 ### When the app connects
 
+Renames. These app names already exist in the package. Do not add the app name. Use the package name.
+
+- `surface-banner` → `surface-featured`
+- `surface-tooltip` → `tooltip-bg`, `tooltip-text`, `tooltip-text-secondary`, `tooltip-border`
+- `surface-segment` → `segment-indicator`
+- `text-on-segment` → `segment-indicator-text`
+- `surface-main` → `frost-raised`
+
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
 The app's Tabs is deleted. RecoverySecretExportDialog switches to SegmentedControl when the app connects. Pass `panelIdPrefix` so each tab's `aria-controls` points at the panel id the screen renders.

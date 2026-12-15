@@ -206,19 +206,47 @@ function resolvedMap(rules, theme) {
   return resolved
 }
 
-function compare(live, dist) {
+function cssColorName(name) {
+  const bare = name.trim()
+  return bare.startsWith("--") ? bare : `--semantic-color-${bare}`
+}
+
+/** App names listed under "When the app connects" as `old` → `new`. */
+export function readRenames(root) {
+  const text = readFileSync(join(root, "docs/COMPONENT-CLEANUP.md"), "utf8")
+  const start = text.indexOf("### When the app connects")
+  if (start < 0) return new Map()
+  const rest = text.slice(start)
+  const next = rest.indexOf("\n### ", 1)
+  const section = next < 0 ? rest : rest.slice(0, next)
+  const renames = new Map()
+  for (const line of section.split("\n")) {
+    const match = line.match(/^- `([^`]+)` → (.+)$/)
+    if (!match) continue
+    const targets = [...match[2].matchAll(/`([^`]+)`/g)].map((hit) => cssColorName(hit[1]))
+    if (targets.length === 0) continue
+    renames.set(cssColorName(match[1]), targets)
+  }
+  return renames
+}
+
+function compare(live, dist, renames = new Map()) {
   const missing = []
   const different = []
   const unresolved = []
 
   for (const [name, liveValue] of live) {
+    const targets = renames.get(name)
+    // One app colour that became a family is renamed, not missing.
+    if (targets && targets.length > 1) continue
+    const distName = targets?.length === 1 ? targets[0] : name
     const liveBad = stillHasVar(liveValue)
-    if (!dist.has(name)) {
+    if (!dist.has(distName)) {
       missing.push(name)
       if (liveBad) unresolved.push({ name, side: "live", live: liveValue })
       continue
     }
-    const distValue = dist.get(name)
+    const distValue = dist.get(distName)
     const distBad = stillHasVar(distValue)
     if (liveBad || distBad) {
       unresolved.push({ name, live: liveValue, dist: distValue })
@@ -300,6 +328,7 @@ function main() {
     readFileSync(path, "utf8"),
   )
   const distContexts = mergeContexts(distFiles)
+  const renames = readRenames(root)
   let failed = false
 
   for (const product of Object.values(products)) {
@@ -316,6 +345,7 @@ function main() {
         const result = compare(
           resolvedMap(liveContexts.get(media) ?? [], theme),
           resolvedMap(distContexts.get(media) ?? [], theme),
+          renames,
         )
         if (result.missing.length || result.different.length || result.unresolved.length) failed = true
         console.log(
