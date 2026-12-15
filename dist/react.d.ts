@@ -151,6 +151,36 @@ export declare interface FlowModalOverlayProps {
     children: ReactNode;
 }
 
+export declare function FlowShell({ open, onClose, flowLabel, steps, currentStep, status, hideSteps, exiting, stepKey, chrome, headerCenter, onBack, fill, children, }: FlowShellProps): JSX.Element | null;
+
+export declare interface FlowShellProps {
+    open: boolean;
+    onClose: () => void;
+    flowLabel?: string;
+    steps?: string[];
+    /** 1-based active step. */
+    currentStep: number;
+    status?: 'default' | 'confirmed' | 'error';
+    /** Hide the step-progress bar (e.g. the standalone activity receipt, which isn't a live flow). */
+    hideSteps?: boolean;
+    /** Play the close (slide-down) animation. The caller keeps `open` true until the exit completes. */
+    exiting?: boolean;
+    /**
+     * Current step identifier. When it changes, ModalStepSwitch plays a short content exit then
+     * remounts the new step so its enter animations replay. Omit for static shells (e.g. the receipt).
+     */
+    stepKey?: string;
+    /** `simple` = back + title (or `headerCenter`) + close. Phone amount flows. */
+    chrome?: ModalShellChrome;
+    /** Replaces the simple-chrome title (Shield/Unshield or Earn tabs). */
+    headerCenter?: ReactNode;
+    /** Back control for simple chrome. */
+    onBack?: () => void;
+    /** Let the step column fill the phone shell so the keypad can sit at the bottom. */
+    fill?: boolean;
+    children: ReactNode;
+}
+
 /**
  * Format a sanitized amount for display with en-US thousand grouping (1,000 / 1,000,000). The
  * decimal suffix is preserved verbatim (so mid-entry "1,000." keeps its trailing dot), and a bare
