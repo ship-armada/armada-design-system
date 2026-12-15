@@ -28,7 +28,7 @@ Sunrise is the brand gradient, the same in both themes: lavender, then rose, the
 
 Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -end, three stops). If you find a gradient with only lavender and amber, or any other copy of the brand gradient, replace it with the Sunrise tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces.
 
-Three levels, halving: hero 40, featured 20, subtle 10. Item is always inside another surface: its radius is the parent's minus the padding between them, never below the floor (8). When the padding is larger than the parent's radius, the item sits at the floor.
+Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4).
 
 A featured surface is a banner: one message and at most one action (title, one or two lines, an image tile or info icon). If it needs more, it is a screen, a sheet or a panel, not a featured surface.
 
@@ -194,7 +194,7 @@ Featured is a page surface: opaque in light, frost in dark. Panels (side panel, 
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
-Three levels, halving: hero 40, featured 20, subtle 10. Item is always inside another surface: its radius is the parent's minus the padding between them, never below the floor (8). When the padding is larger than the parent's radius, the item sits at the floor. Set `--surface-nested-pad` to that padding.
+Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4). Set `--surface-nested-pad` to that padding.
 
 ## TokenBadge
 
