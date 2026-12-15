@@ -48,6 +48,10 @@ One size scale for every button variant. The older per-variant size tokens stay 
 
 Buttons have no borders. Disabled is grey, with no opacity fade. A not-ready button keeps its full colour.
 
+## Focus
+
+The focus ring is for keyboard users. Interactive controls use :focus-visible, never :focus. Text fields are the one exception: they show focus on click too. A container that takes focus only to move it inside (a panel, sheet or dialog with tabIndex={-1}) never shows a ring; its controls do.
+
 ## Button
 
 A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (default `wash`); only secondary changes, wash is frost and panel is the control tint. `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
@@ -142,7 +146,7 @@ A footer pair is always two equal-width buttons filling its container, secondary
 
 A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
-The width is `content-column` (420), and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is `surface-default`. The close is IconButton `ghost` `sm`. When the panel receives focus it shows the shared focus ring. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the panel on open and returns to the control that opened it on close.
+The width is `content-column` (420), and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is `surface-default`. The close is IconButton `ghost` `sm`. The panel takes focus on open and shows no ring. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the panel on open and returns to the control that opened it on close.
 
 `sidePanelExitMs()` is 0 when the user prefers reduced motion, so the panel unmounts without waiting. Otherwise it is `SIDE_PANEL_EXIT_MS` (240).
 
