@@ -1,5 +1,5 @@
-// ABOUTME: Flow-modal chrome — header (logo/steps or simple back+title), close control, and animated content slot.
-// ABOUTME: Ported from the armada-app design mockup.
+// ABOUTME: Modal chrome — header (logo and steps, or back and title), close control, and content slot.
+// ABOUTME: The title is required. A centered slot can stand in for the visible title.
 import { useRef, type ReactNode, type Ref } from 'react'
 import { ArrowLeftIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { ArmadaLogo } from '../ArmadaLogo'
@@ -19,18 +19,17 @@ export interface ModalShellProps {
   steps: string[]
   currentStep: number
   status?: 'default' | 'confirmed' | 'error'
-  flowLabel?: string
+  /** Names the flow. Shown as the step label, and as the simple-chrome title when there is no center slot. */
+  title: string
   hideStepCount?: boolean
   hideSteps?: boolean
-  /** `simple` = back + centered title + ghost close (no logo/steps). Mobile keypad chrome. */
+  /** `simple` is back, centered title, and close. No logo or steps. */
   chrome?: ModalShellChrome
-  /** `immersive` = full-bleed brand gradient (mobile keypad processing). */
+  /** `immersive` is the full-screen Sunrise in light, and solid surface-bg in dark. */
   surface?: ModalShellSurface
-  /** Centered header title when `chrome="simple"`. */
-  headerTitle?: string
-  /** Replaces the centered title in `chrome="simple"` (e.g. Shield/Unshield tabs). */
+  /** Replaces the visible title in `chrome="simple"` (for example Shield and Unshield tabs). */
   headerCenter?: ReactNode
-  /** Back control for `chrome="simple"` (always shown when provided). */
+  /** Back control for `chrome="simple"`. Shown when provided. */
   onBack?: () => void
   exiting?: boolean
   onClose: () => void
@@ -42,12 +41,11 @@ export function ModalShell({
   steps,
   currentStep,
   status = 'default',
-  flowLabel = 'Deposit',
+  title,
   hideStepCount = false,
   hideSteps = false,
   chrome = 'default',
   surface = 'default',
-  headerTitle,
   headerCenter,
   onBack,
   exiting = false,
@@ -84,9 +82,18 @@ export function ModalShell({
   ]
     .filter(Boolean)
     .join(' ')
-  const closeClassName = [isSimple && styles.closeGhost, isImmersive && styles.closeImmersive]
-    .filter(Boolean)
-    .join(' ')
+
+  const close = (
+    <IconButton
+      ref={resolvedCloseRef}
+      variant={isImmersive ? 'secondary' : 'ghost'}
+      size="sm"
+      className={isImmersive ? styles.close : undefined}
+      icon={<XMarkIcon strokeWidth={1.5} aria-hidden />}
+      aria-label="Close"
+      onClick={onClose}
+    />
+  )
 
   return (
     <div className={shellClassName} style={exiting ? MODAL_EXIT_TIMING_VARS : undefined}>
@@ -103,27 +110,14 @@ export function ModalShell({
             {headerCenter ? (
               <div className={styles.headerCenter}>{headerCenter}</div>
             ) : (
-              <h1 className={isImmersive ? a11y.srOnly : styles.headerTitle}>
-                {headerTitle !== undefined ? headerTitle : flowLabel}
-              </h1>
+              <h1 className={isImmersive ? a11y.srOnly : styles.headerTitle}>{title}</h1>
             )}
-            <IconButton
-              ref={resolvedCloseRef}
-              variant="frosted"
-              size="md"
-              className={closeClassName}
-              icon={<XMarkIcon strokeWidth={1.5} aria-hidden />}
-              aria-label="Close"
-              onClick={onClose}
-            />
+            {close}
           </>
         ) : (
           <>
             <div className={styles.logoSlot}>
-              {/* Two marks toggled by theme: gem gradient reads on the dark surface, deep ink reads
-                  on the light gradient header. Mirrors the app header's per-theme logo swap. */}
-              <ArmadaLogo variant="mark" markTone="brand" className={`${styles.logo} ${styles.logoDark}`} />
-              <ArmadaLogo variant="mark" markTone="deep" className={`${styles.logo} ${styles.logoLight}`} />
+              <ArmadaLogo variant="mark" tone="auto" className={styles.logo} />
             </div>
             {hideSteps ? null : (
               <div className={styles.stepsWrap}>
@@ -131,19 +125,12 @@ export function ModalShell({
                   steps={steps}
                   currentStep={currentStep}
                   status={status}
-                  flowLabel={status === 'confirmed' ? undefined : flowLabel}
+                  flowLabel={status === 'confirmed' ? undefined : title}
                   hideStepCount={hideStepCount}
                 />
               </div>
             )}
-            <IconButton
-              ref={resolvedCloseRef}
-              variant="frosted"
-              size="md"
-              icon={<XMarkIcon strokeWidth={1.5} aria-hidden />}
-              aria-label="Close"
-              onClick={onClose}
-            />
+            {close}
           </>
         )}
       </header>

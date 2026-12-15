@@ -146,6 +146,7 @@
   --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-gradient-wash-strength: 0; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
+  --semantic-color-immersive-bg: var(--semantic-color-surface-bg); /* Full-screen Sunrise in light. Solid surface-bg in dark. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
@@ -225,6 +226,16 @@
   --semantic-motion-press-offset: 1px;
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-motion-ease-modal-action: cubic-bezier(0.34, 1.15, 0.64, 1);
+  --semantic-motion-duration-none: 0ms;
+  --semantic-motion-duration-modal-header: 500ms;
+  --semantic-motion-duration-modal-body: 360ms;
+  --semantic-motion-duration-modal-action: 520ms;
+  --semantic-motion-duration-modal-stagger: 70ms;
+  --semantic-motion-duration-modal-step-exit: 220ms;
+  --semantic-motion-duration-modal-exit: 260ms;
+  --semantic-motion-duration-modal-exit-delay: 180ms;
+  --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-zIndex-tooltip: 100;
   --semantic-component-field-radius: var(--primitives-borderRadius-xl);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);
@@ -423,6 +434,7 @@
   --semantic-color-gradient-sunrise-end: var(--semantic-color-brand-amber);
   --semantic-gradient-rest-strength: 80%; /* angle is set by the component (135deg round, 90deg pill); rest = stops mixed with transparent at rest-strength; hover = 100%; never used for disabled. */
   --semantic-gradient-wash-strength: 0.4; /* the page wash is the Sunrise stops, vertical (to bottom), over surface-bg, at this strength; dark has no wash. */
+  --semantic-color-immersive-bg: linear-gradient(to bottom, var(--semantic-color-gradient-sunrise-start), var(--semantic-color-gradient-sunrise-mid), var(--semantic-color-gradient-sunrise-end)); /* Full-screen Sunrise in light. Solid surface-bg in dark. */
   --semantic-color-surface-bg: var(--primitives-color-neutral-0);
   --semantic-color-surface-default: var(--primitives-color-neutral-50);
   --semantic-color-surface-raised: var(--primitives-color-neutral-100);
@@ -502,6 +514,16 @@
   --semantic-motion-press-offset: 1px;
   --semantic-motion-duration-enter: 160ms;
   --semantic-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --semantic-motion-ease-modal-action: cubic-bezier(0.34, 1.15, 0.64, 1);
+  --semantic-motion-duration-none: 0ms;
+  --semantic-motion-duration-modal-header: 500ms;
+  --semantic-motion-duration-modal-body: 360ms;
+  --semantic-motion-duration-modal-action: 520ms;
+  --semantic-motion-duration-modal-stagger: 70ms;
+  --semantic-motion-duration-modal-step-exit: 220ms;
+  --semantic-motion-duration-modal-exit: 260ms;
+  --semantic-motion-duration-modal-exit-delay: 180ms;
+  --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-zIndex-tooltip: 100;
   --semantic-component-field-radius: var(--primitives-borderRadius-xl);
   --semantic-component-field-bg-wash: var(--semantic-color-frost-raised);

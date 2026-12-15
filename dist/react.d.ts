@@ -186,7 +186,7 @@ export declare const MOBILE_LAYOUT_QUERY = "(max-width: 479px)";
 
 export declare const modalActionRowEnter: string | undefined;
 
-export declare function ModalShell({ steps, currentStep, status, flowLabel, hideStepCount, hideSteps, chrome, surface, headerTitle, headerCenter, onBack, exiting, onClose, closeButtonRef, children, }: ModalShellProps): JSX.Element;
+export declare function ModalShell({ steps, currentStep, status, title, hideStepCount, hideSteps, chrome, surface, headerCenter, onBack, exiting, onClose, closeButtonRef, children, }: ModalShellProps): JSX.Element;
 
 export declare type ModalShellChrome = 'default' | 'simple';
 
@@ -194,18 +194,17 @@ export declare interface ModalShellProps {
     steps: string[];
     currentStep: number;
     status?: 'default' | 'confirmed' | 'error';
-    flowLabel?: string;
+    /** Names the flow. Shown as the step label, and as the simple-chrome title when there is no center slot. */
+    title: string;
     hideStepCount?: boolean;
     hideSteps?: boolean;
-    /** `simple` = back + centered title + ghost close (no logo/steps). Mobile keypad chrome. */
+    /** `simple` is back, centered title, and close. No logo or steps. */
     chrome?: ModalShellChrome;
-    /** `immersive` = full-bleed brand gradient (mobile keypad processing). */
+    /** `immersive` is the full-screen Sunrise in light, and solid surface-bg in dark. */
     surface?: ModalShellSurface;
-    /** Centered header title when `chrome="simple"`. */
-    headerTitle?: string;
-    /** Replaces the centered title in `chrome="simple"` (e.g. Shield/Unshield tabs). */
+    /** Replaces the visible title in `chrome="simple"` (for example Shield and Unshield tabs). */
     headerCenter?: ReactNode;
-    /** Back control for `chrome="simple"` (always shown when provided). */
+    /** Back control for `chrome="simple"`. Shown when provided. */
     onBack?: () => void;
     exiting?: boolean;
     onClose: () => void;

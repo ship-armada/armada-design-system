@@ -1,7 +1,9 @@
-/* ABOUTME: Styles for ModalShell — header/content layout, enter/exit keyframes, simple + immersive chrome variants.
-   ABOUTME: Ported from the armada-app design mockup. */
+/* Header, content, and the enter and exit motion for the modal chrome. */
+/* Simple chrome is back and title. Immersive is a full-screen surface. */
 .shell {
-  --modal-header-height: calc(var(--primitives-spacing-11) + var(--primitives-spacing-1) * 0.5);
+  --modal-header-height: calc(
+    var(--primitives-spacing-11) + var(--primitives-spacing-1) * 0.5
+  );
   position: relative;
   z-index: 1;
   width: 100%;
@@ -16,7 +18,7 @@
 }
 
 .shellSimple {
-  padding-top: calc(var(--primitives-spacing-4) + var(--mobile-safe-area-top, 0px));
+  padding-top: calc(var(--primitives-spacing-4) + env(safe-area-inset-top, 0));
   padding-bottom: 0;
   height: 100dvh;
   min-height: 100dvh;
@@ -24,18 +26,9 @@
   overflow: hidden;
 }
 
-/* EXCEPTION — brand gradient fills the processing beat on mobile keypad deposit. */
 .shellImmersive {
-  background: linear-gradient(
-    165deg,
-    var(--semantic-color-brand-lavender) 0%,
-    var(--semantic-color-brand-amber) 100%
-  );
-  padding-bottom: calc(var(--primitives-spacing-5) + var(--mobile-safe-area-bottom, 0px));
-}
-
-:global([data-theme='dark']) .shellImmersive {
-  background: var(--semantic-color-surface-bg);
+  background: var(--semantic-color-immersive-bg);
+  padding-bottom: calc(var(--primitives-spacing-5) + env(safe-area-inset-bottom, 0));
 }
 
 .headerImmersive {
@@ -52,14 +45,7 @@
   display: none;
 }
 
-.headerImmersive .headerTitle,
-.headerImmersive .back,
-.headerImmersive .closeImmersive {
-  color: var(--semantic-component-tag-label);
-}
-
-.headerImmersive .closeGhost,
-.headerImmersive .closeImmersive {
+.headerImmersive .close {
   position: absolute;
   top: 0;
   right: 0;
@@ -74,8 +60,8 @@
 .contentExit {
   opacity: 1;
   transform: translateY(0);
-  animation: modalContentExit var(--modal-content-exit-ms, 260ms)
-    var(--modal-exit-easing, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  animation: modalContentExit var(--modal-content-exit-ms, var(--semantic-motion-duration-modal-exit))
+    var(--modal-exit-easing, var(--semantic-motion-ease-out)) forwards;
 }
 
 .contentExit .stepBodyEnter,
@@ -88,9 +74,9 @@
 .headerExit {
   opacity: 1;
   transform: translateY(0);
-  animation: modalHeaderExit var(--modal-header-exit-ms, 260ms)
-    var(--modal-exit-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--modal-header-exit-delay, 180ms)
-    forwards !important;
+  animation: modalHeaderExit var(--modal-header-exit-ms, var(--semantic-motion-duration-modal-exit))
+    var(--modal-exit-easing, var(--semantic-motion-ease-out))
+    var(--modal-header-exit-delay, var(--semantic-motion-duration-modal-exit-delay)) forwards !important;
 }
 
 @keyframes modalHeaderExit {
@@ -123,18 +109,19 @@
   align-items: flex-start;
   justify-content: space-between;
   height: var(--modal-header-height);
-  animation: modalHeaderEnter 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: modalHeaderEnter var(--semantic-motion-duration-modal-header)
+    var(--semantic-motion-ease-out) both;
 }
 
 .headerSimple {
   display: grid;
   grid-template-columns:
-    var(--mobile-touch-target-min, var(--primitives-spacing-11))
+    var(--semantic-size-tap-target)
     minmax(0, 1fr)
-    var(--mobile-touch-target-min, var(--primitives-spacing-11));
+    var(--semantic-size-tap-target);
   align-items: center;
   justify-content: unset;
-  height: var(--mobile-touch-target-min, var(--primitives-spacing-11));
+  height: var(--semantic-size-tap-target);
 }
 
 .headerSimple.headerImmersive {
@@ -144,8 +131,8 @@
 }
 
 .headerSideSlot {
-  width: var(--mobile-touch-target-min, var(--primitives-spacing-11));
-  height: var(--mobile-touch-target-min, var(--primitives-spacing-11));
+  width: var(--semantic-size-tap-target);
+  height: var(--semantic-size-tap-target);
 }
 
 .headerTitle {
@@ -169,8 +156,8 @@
 }
 
 .back {
-  width: var(--mobile-touch-target-min, var(--primitives-spacing-11));
-  height: var(--mobile-touch-target-min, var(--primitives-spacing-11));
+  width: var(--semantic-size-tap-target);
+  height: var(--semantic-size-tap-target);
   margin-inline-start: calc(var(--primitives-spacing-2) * -1);
   border: none;
   border-radius: calc(var(--primitives-borderRadius-full) * 1px);
@@ -182,7 +169,7 @@
   flex-shrink: 0;
   padding: 0;
   color: var(--semantic-color-text-primary);
-  transition: background 0.15s ease;
+  transition: background-color var(--semantic-motion-duration-base) var(--semantic-motion-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -192,8 +179,8 @@
 }
 
 .back:focus-visible {
-  outline: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-focus);
-  outline-offset: calc(var(--primitives-spacing-1) * 1px);
+  outline: none;
+  box-shadow: 0 0 0 var(--semantic-focus-ring-width) var(--semantic-color-border-focus);
 }
 
 .backIcon {
@@ -248,7 +235,7 @@
 
 .logoSlot {
   flex-shrink: 0;
-  padding-top: 3px;
+  padding-top: var(--semantic-component-modal-logo-offset);
 }
 
 .logo {
@@ -257,33 +244,10 @@
   display: block;
 }
 
-/* Per-theme logo swap: gem mark (dark, default) vs deep-ink mark (light). */
-.logoLight {
-  display: none;
-}
-
-:global([data-theme='light']) .logoSlot .logoLight {
-  display: block;
-}
-
-:global([data-theme='light']) .logoSlot .logoDark {
-  display: none;
-}
-
 .stepsWrap {
   flex: 1;
   max-width: calc(var(--primitives-spacing-20) * 4 + var(--primitives-spacing-10));
   margin-inline: auto;
-}
-
-button.closeGhost {
-  margin-inline-end: calc(var(--primitives-spacing-2) * -1);
-  background: transparent;
-}
-
-button.closeGhost:hover:not(:disabled),
-button.closeGhost:active:not(:disabled) {
-  background: transparent;
 }
 
 .content {
@@ -297,7 +261,6 @@ button.closeGhost:active:not(:disabled) {
 
 @media (min-width: 480px) {
   .content:not(.contentSimple) {
-    /* Match dashboard cardStack padding-top (--semantic-spacing-page-block). */
     margin-top: calc(
       var(--semantic-spacing-page-block) - var(--primitives-spacing-5) - var(--modal-header-height)
     );
@@ -321,18 +284,18 @@ button.closeGhost:active:not(:disabled) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  --modal-step-enter-delay: 360ms;
+  --modal-step-enter-delay: var(--semantic-motion-duration-modal-body);
 }
 
 .stepShellFollowup {
-  --modal-step-enter-delay: 0ms;
+  --modal-step-enter-delay: var(--semantic-motion-duration-none);
 }
 
 .stepShellExit {
   opacity: 1;
   transform: translateY(0);
-  animation: modalContentExit var(--modal-step-exit-ms, 220ms)
-    var(--modal-exit-easing, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
+  animation: modalContentExit var(--modal-step-exit-ms, var(--semantic-motion-duration-modal-step-exit))
+    var(--modal-exit-easing, var(--semantic-motion-ease-out)) forwards;
 }
 
 .stepShellExit * {
@@ -354,34 +317,46 @@ button.closeGhost:active:not(:disabled) {
   align-items: stretch;
   gap: var(--primitives-spacing-8);
   opacity: 0;
-  animation: modalContentEnter 360ms cubic-bezier(0.22, 1, 0.36, 1)
-    var(--modal-step-enter-delay, 360ms) both;
+  animation: modalContentEnter var(--semantic-motion-duration-modal-body) var(--semantic-motion-ease-out)
+    var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) both;
 }
 
 .actionRowEnter > * {
-  opacity: 0;
-  animation: modalActionButtonEnter 520ms cubic-bezier(0.34, 1.15, 0.64, 1) both;
+  animation: modalActionButtonEnter var(--semantic-motion-duration-modal-action)
+    var(--semantic-motion-ease-modal-action) backwards;
 }
 
 .actionRowEnter > *:nth-child(1) {
-  animation-delay: calc(var(--modal-step-enter-delay, 360ms) + 360ms);
+  animation-delay: calc(
+    var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
+      var(--semantic-motion-duration-modal-body)
+  );
 }
 
 .actionRowEnter > *:nth-child(2) {
-  animation-delay: calc(var(--modal-step-enter-delay, 360ms) + 430ms);
+  animation-delay: calc(
+    var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
+      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger)
+  );
 }
 
 .actionRowEnter > *:nth-child(3) {
-  animation-delay: calc(var(--modal-step-enter-delay, 360ms) + 500ms);
+  animation-delay: calc(
+    var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
+      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 2
+  );
 }
 
 .actionRowEnter > *:nth-child(4) {
-  animation-delay: calc(var(--modal-step-enter-delay, 360ms) + 570ms);
+  animation-delay: calc(
+    var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
+      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 3
+  );
 }
 
 @media (max-width: 479px) {
   .shell:not(.shellSimple) {
-    padding-bottom: calc(var(--primitives-spacing-5) + var(--mobile-safe-area-bottom, 0px));
+    padding-bottom: calc(var(--primitives-spacing-5) + env(safe-area-inset-bottom, 0));
   }
 }
 

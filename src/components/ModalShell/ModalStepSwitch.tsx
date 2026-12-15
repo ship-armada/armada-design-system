@@ -1,5 +1,5 @@
-// ABOUTME: Plays a short content exit then mounts the next modal step so enter animations replay.
-// ABOUTME: Ported from the armada-app design mockup; keeps header/steps in place across step changes.
+// ABOUTME: Plays a short content exit, then mounts the next modal step so the enter motion runs again.
+// ABOUTME: The header and the steps stay put across the step change.
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { MODAL_STEP_EXIT_MS } from './modalExitMotion'
 import styles from './ModalShell.module.css'
@@ -92,7 +92,11 @@ export function ModalStepSwitch({ stepKey, children, skipExit = false }: ModalSt
   return (
     <div
       className={className}
-      style={{ '--modal-step-exit-ms': `${MODAL_STEP_EXIT_MS}ms` } as CSSProperties}
+      style={
+        {
+          '--modal-step-exit-ms': 'var(--semantic-motion-duration-modal-step-exit)',
+        } as CSSProperties
+      }
     >
       {displayed}
     </div>
