@@ -335,6 +335,32 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
 
+export declare function SegmentedControl<T extends string>({ options, value, onChange, size, layout, surface, 'aria-label': ariaLabel, className, }: SegmentedControlProps<T>): JSX.Element;
+
+export declare type SegmentedControlLayout = 'equal' | 'scroll';
+
+export declare interface SegmentedControlOption<T extends string = string> {
+    id: T;
+    label: string;
+}
+
+export declare interface SegmentedControlProps<T extends string = string> {
+    options: ReadonlyArray<SegmentedControlOption<T>>;
+    value: T;
+    onChange: (id: T) => void;
+    size?: SegmentedControlSize;
+    /** `equal` fills the track in equal columns; `scroll` is a horizontally-scrollable track for overflow. */
+    layout?: SegmentedControlLayout;
+    /** `frost` on the dashboard wash; `raised` gray on opaque panels. */
+    surface?: SegmentedControlSurface;
+    'aria-label': string;
+    className?: string;
+}
+
+export declare type SegmentedControlSize = 'sm' | 'md';
+
+export declare type SegmentedControlSurface = 'frost' | 'raised';
+
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
 export declare const SIDE_PANEL_EXIT_MS = 240;
 
