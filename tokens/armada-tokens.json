@@ -1276,8 +1276,8 @@
         ]
       },
       "--semantic-radius-surface-hero": {
-        "value": "40",
-        "comment": "spacing-10 (40px) as a radius. Balance panel and side panel.",
+        "value": "var(--primitives-borderRadius-40)",
+        "comment": "Balance panel and side panel.",
         "products": [
           "app",
           "website"
@@ -1292,7 +1292,7 @@
         ]
       },
       "--semantic-radius-surface-subtle": {
-        "value": "var(--primitives-borderRadius-12)",
+        "value": "var(--primitives-borderRadius-10)",
         "comment": "Activity cards and fields. Frost.",
         "products": [
           "app",
@@ -3721,8 +3721,8 @@
         ]
       },
       "--semantic-radius-surface-hero": {
-        "value": "40",
-        "comment": "spacing-10 (40px) as a radius. Balance panel and side panel.",
+        "value": "var(--primitives-borderRadius-40)",
+        "comment": "Balance panel and side panel.",
         "products": [
           "app",
           "website"
@@ -3737,7 +3737,7 @@
         ]
       },
       "--semantic-radius-surface-subtle": {
-        "value": "var(--primitives-borderRadius-12)",
+        "value": "var(--primitives-borderRadius-10)",
         "comment": "Activity cards and fields. Frost.",
         "products": [
           "app",

@@ -197,9 +197,9 @@
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
   --semantic-borderRadius-card: var(--primitives-borderRadius-8);
   --semantic-borderRadius-item: var(--primitives-borderRadius-8);
-  --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
+  --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */
   --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
-  --semantic-radius-surface-subtle: var(--primitives-borderRadius-12); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-10); /* Activity cards and fields. Frost. */
   --semantic-radius-surface-item: var(--primitives-borderRadius-8); /* Icon tiles, image tiles, and chips. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
@@ -533,9 +533,9 @@
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
   --semantic-borderRadius-card: var(--primitives-borderRadius-8);
   --semantic-borderRadius-item: var(--primitives-borderRadius-8);
-  --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
+  --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */
   --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
-  --semantic-radius-surface-subtle: var(--primitives-borderRadius-12); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-10); /* Activity cards and fields. Frost. */
   --semantic-radius-surface-item: var(--primitives-borderRadius-8); /* Icon tiles, image tiles, and chips. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
