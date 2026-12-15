@@ -25,7 +25,7 @@ export interface FlowFooterProps {
   secondary?: FlowAction
   /** Layout only. */
   className?: string
-  /** Row: secondary left, primary right. Stack: primary on top, secondary below. */
+  /** Row: two equal buttons, secondary left, primary right. Stack: primary on top, secondary below. */
   layout?: 'row' | 'stack'
 }
 
@@ -60,10 +60,12 @@ export function FlowFooter({ primary, secondary, className, layout = 'row' }: Fl
 
   return (
     <footer className={cls}>
-      <div className={styles.left}>
-        {secondary ? <FooterButton action={secondary} fallback="secondary" /> : null}
-      </div>
-      <div className={styles.right}>
+      {secondary ? (
+        <div className={styles.slot}>
+          <FooterButton action={secondary} fallback="secondary" />
+        </div>
+      ) : null}
+      <div className={styles.slot}>
         <FooterButton action={primary} fallback="primary" />
       </div>
     </footer>

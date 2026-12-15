@@ -1,66 +1,26 @@
-/* A footer pair. Secondary on the left, primary on the right. */
-/* A narrow footer shares the row. Stack is full width, primary on top. */
+/* A footer pair. Two equal buttons fill the row, secondary on the left. */
+/* Stack is full width, primary on top, for a label that does not fit half the row. */
 
 .root {
-  container-type: inline-size;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: stretch;
   gap: var(--primitives-spacing-3);
-  padding: var(--primitives-spacing-5) var(--primitives-spacing-6);
-  border-top: calc(var(--primitives-borderWidth-default) * 1px) solid var(--semantic-color-border-default);
+  width: 100%;
 }
 
-.left,
-.right {
+.slot {
   display: flex;
-  align-items: center;
+  flex: 1 1 0;
   min-width: 0;
 }
 
-.right {
-  margin-left: auto;
+.slot :global(button),
+.rootStack :global(button) {
+  width: 100%;
 }
 
 .rootStack {
   flex-direction: column;
   align-items: stretch;
-  justify-content: flex-start;
   gap: var(--primitives-spacing-3);
-  padding: 0;
-  border-top: none;
-}
-
-.rootStack :global(button) {
-  width: 100%;
-}
-
-@container (max-width: 480px) {
-  .root:not(.rootStack) .left,
-  .root:not(.rootStack) .right {
-    flex: 1 1 0;
-  }
-
-  .root:not(.rootStack) .right {
-    margin-left: 0;
-  }
-
-  .root:not(.rootStack) :global(button) {
-    width: 100%;
-  }
-}
-
-@media (max-width: 480px) {
-  .root:not(.rootStack) .left,
-  .root:not(.rootStack) .right {
-    flex: 1 1 0;
-  }
-
-  .root:not(.rootStack) .right {
-    margin-left: 0;
-  }
-
-  .root:not(.rootStack) :global(button) {
-    width: 100%;
-  }
 }

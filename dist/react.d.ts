@@ -134,7 +134,7 @@ export declare interface FlowFooterProps {
     secondary?: FlowAction;
     /** Layout only. */
     className?: string;
-    /** Row: secondary left, primary right. Stack: primary on top, secondary below. */
+    /** Row: two equal buttons, secondary left, primary right. Stack: primary on top, secondary below. */
     layout?: 'row' | 'stack';
 }
 
