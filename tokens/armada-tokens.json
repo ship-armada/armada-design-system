@@ -2241,24 +2241,24 @@
         ]
       },
       "--semantic-component-button-secondary-bg": {
-        "value": "rgba(0,0,0,0)",
+        "value": "var(--semantic-color-frost-raised)",
+        "comment": "Secondary fill on a wash.",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-component-button-secondary-bg-hover": {
+        "value": "var(--semantic-color-frost-hover)",
+        "comment": "Secondary fill on a wash, hovered.",
         "products": [
           "app",
           "website"
-        ],
-        "values": {
-          "app": "var(--primitives-color-neutral-100)",
-          "website": "var(--primitives-color-neutral-100)"
-        }
+        ]
       },
       "--semantic-component-button-secondary-bg-active": {
-        "value": "var(--primitives-color-neutral-200)",
+        "value": "var(--semantic-color-frost-pressed)",
+        "comment": "Secondary fill on a wash, pressed.",
         "products": [
           "app",
           "website"
@@ -4678,24 +4678,24 @@
         ]
       },
       "--semantic-component-button-secondary-bg": {
-        "value": "rgba(0,0,0,0)",
+        "value": "var(--semantic-color-frost-raised)",
+        "comment": "Secondary fill on a wash.",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-component-button-secondary-bg-hover": {
+        "value": "var(--semantic-color-frost-hover)",
+        "comment": "Secondary fill on a wash, hovered.",
         "products": [
           "app",
           "website"
-        ],
-        "values": {
-          "app": "var(--primitives-color-neutral-100)",
-          "website": "var(--primitives-color-neutral-100)"
-        }
+        ]
       },
       "--semantic-component-button-secondary-bg-active": {
-        "value": "var(--primitives-color-neutral-200)",
+        "value": "var(--semantic-color-frost-pressed)",
+        "comment": "Secondary fill on a wash, pressed.",
         "products": [
           "app",
           "website"

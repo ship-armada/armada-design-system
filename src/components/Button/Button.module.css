@@ -93,7 +93,7 @@
 }
 
 .secondary {
-  background: var(--semantic-color-frost-raised);
+  background: var(--semantic-component-button-secondary-bg);
   color: var(--semantic-color-text-primary);
 }
 
@@ -143,7 +143,7 @@
   }
 
   .secondary:hover:not(:disabled):not(.disabled) {
-    background: var(--semantic-color-frost-hover);
+    background: var(--semantic-component-button-secondary-bg-hover);
   }
 
   .secondary.panel:hover:not(:disabled):not(.disabled) {
@@ -160,7 +160,7 @@
 }
 
 .secondary:active:not(:disabled):not(.disabled) {
-  background: var(--semantic-color-frost-pressed);
+  background: var(--semantic-component-button-secondary-bg-active);
 }
 
 .secondary.panel:active:not(:disabled):not(.disabled) {

@@ -323,9 +323,9 @@
   --semantic-component-button-primary-lg-font-size: 15px;
   --semantic-component-button-primary-lg-icon-gap: 6px;
   --semantic-component-button-primary-lg-radius: var(--primitives-borderRadius-full);
-  --semantic-component-button-secondary-bg: rgba(0,0,0,0);
-  --semantic-component-button-secondary-bg-hover: var(--primitives-color-neutral-100);
-  --semantic-component-button-secondary-bg-active: var(--primitives-color-neutral-200);
+  --semantic-component-button-secondary-bg: var(--semantic-color-frost-raised); /* Secondary fill on a wash. */
+  --semantic-component-button-secondary-bg-hover: var(--semantic-color-frost-hover); /* Secondary fill on a wash, hovered. */
+  --semantic-component-button-secondary-bg-active: var(--semantic-color-frost-pressed); /* Secondary fill on a wash, pressed. */
   --semantic-component-button-secondary-text: var(--primitives-color-white-full);
   --semantic-component-button-secondary-text-disabled: var(--primitives-color-neutral-400);
   --semantic-component-button-secondary-border: rgba(255,255,255,0.14);
@@ -658,9 +658,9 @@
   --semantic-component-button-primary-lg-font-size: 15px;
   --semantic-component-button-primary-lg-icon-gap: 6px;
   --semantic-component-button-primary-lg-radius: var(--primitives-borderRadius-full);
-  --semantic-component-button-secondary-bg: rgba(0,0,0,0);
-  --semantic-component-button-secondary-bg-hover: var(--primitives-color-neutral-100);
-  --semantic-component-button-secondary-bg-active: var(--primitives-color-neutral-200);
+  --semantic-component-button-secondary-bg: var(--semantic-color-frost-raised); /* Secondary fill on a wash. */
+  --semantic-component-button-secondary-bg-hover: var(--semantic-color-frost-hover); /* Secondary fill on a wash, hovered. */
+  --semantic-component-button-secondary-bg-active: var(--semantic-color-frost-pressed); /* Secondary fill on a wash, pressed. */
   --semantic-component-button-secondary-text: var(--primitives-color-white-full);
   --semantic-component-button-secondary-text-disabled: var(--primitives-color-neutral-400);
   --semantic-component-button-secondary-border: rgba(46,35,35,0.14);
