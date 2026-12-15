@@ -11,6 +11,8 @@ Never use a legacy token name in new code. Use `lavender-*`, never `purple-*`. N
 
 Primitive names are current, not legacy. `neutral-50`, `--primitives-color-white-*`, `--primitives-color-neutral-*`, `--primitives-color-gray-*`, and `--primitives-color-status-*` are the real tokens.
 
+Radius primitives are named by value. Never use the t-shirt names.
+
 Legacy names are deprecated aliases for products that have not migrated. They are removed in plan step 7. Never add a new alias unless a rename needs one.
 
 Never hardcode hex, px, or ms in a component when a token exists. Check `dist/tokens.css` first.

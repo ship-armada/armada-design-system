@@ -40,7 +40,7 @@ function aliasEntries(selector) {
   const entries = []
   for (const alias of doc.legacyAliases) {
     if (!alias.scopes.includes(selector)) continue
-    const comment = alias.deprecated ? `deprecated: use ${alias.aliasOf}` : undefined
+    const comment = alias.deprecated ? `deprecated: use ${alias.use ?? alias.aliasOf}` : undefined
     entries.push([alias.name, `var(${alias.aliasOf})`, comment])
   }
   return entries

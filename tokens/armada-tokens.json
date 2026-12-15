@@ -470,43 +470,85 @@
           "website"
         ]
       },
-      "--primitives-borderRadius-sm": {
+      "--primitives-borderRadius-2": {
+        "value": "2",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-4": {
         "value": "4",
         "products": [
           "app",
           "website"
         ]
       },
-      "--primitives-borderRadius-md": {
+      "--primitives-borderRadius-6": {
         "value": "6",
         "products": [
           "app",
           "website"
         ]
       },
-      "--primitives-borderRadius-lg": {
+      "--primitives-borderRadius-8": {
         "value": "8",
         "products": [
           "app",
           "website"
         ]
       },
-      "--primitives-borderRadius-xl": {
+      "--primitives-borderRadius-10": {
+        "value": "10",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-12": {
         "value": "12",
         "products": [
           "app",
           "website"
         ]
       },
-      "--primitives-borderRadius-2xl": {
+      "--primitives-borderRadius-14": {
+        "value": "14",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-16": {
         "value": "16",
         "products": [
           "app",
           "website"
         ]
       },
-      "--primitives-borderRadius-3xl": {
+      "--primitives-borderRadius-20": {
         "value": "20",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-24": {
+        "value": "24",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-32": {
+        "value": "32",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-borderRadius-40": {
+        "value": "40",
         "products": [
           "app",
           "website"
@@ -1220,14 +1262,14 @@
         ]
       },
       "--semantic-borderRadius-card": {
-        "value": "var(--primitives-borderRadius-lg)",
+        "value": "var(--primitives-borderRadius-8)",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-borderRadius-item": {
-        "value": "8",
+        "value": "var(--primitives-borderRadius-8)",
         "products": [
           "app",
           "website"
@@ -1242,7 +1284,7 @@
         ]
       },
       "--semantic-radius-surface-featured": {
-        "value": "var(--primitives-borderRadius-3xl)",
+        "value": "var(--primitives-borderRadius-20)",
         "comment": "Banners and the bottom sheet. Opaque.",
         "products": [
           "app",
@@ -1250,7 +1292,7 @@
         ]
       },
       "--semantic-radius-surface-subtle": {
-        "value": "var(--primitives-borderRadius-xl)",
+        "value": "var(--primitives-borderRadius-12)",
         "comment": "Activity cards and fields. Frost.",
         "products": [
           "app",
@@ -1258,7 +1300,7 @@
         ]
       },
       "--semantic-radius-surface-item": {
-        "value": "var(--primitives-borderRadius-lg)",
+        "value": "var(--primitives-borderRadius-8)",
         "comment": "Icon tiles, image tiles, and chips.",
         "products": [
           "app",
@@ -1356,14 +1398,14 @@
         ]
       },
       "--semantic-borderRadius-input": {
-        "value": "var(--primitives-borderRadius-md)",
+        "value": "var(--primitives-borderRadius-6)",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-borderRadius-badge": {
-        "value": "var(--primitives-borderRadius-sm)",
+        "value": "var(--primitives-borderRadius-4)",
         "products": [
           "app",
           "website"
@@ -3665,14 +3707,14 @@
         ]
       },
       "--semantic-borderRadius-card": {
-        "value": "var(--primitives-borderRadius-lg)",
+        "value": "var(--primitives-borderRadius-8)",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-borderRadius-item": {
-        "value": "8",
+        "value": "var(--primitives-borderRadius-8)",
         "products": [
           "app",
           "website"
@@ -3687,7 +3729,7 @@
         ]
       },
       "--semantic-radius-surface-featured": {
-        "value": "var(--primitives-borderRadius-3xl)",
+        "value": "var(--primitives-borderRadius-20)",
         "comment": "Banners and the bottom sheet. Opaque.",
         "products": [
           "app",
@@ -3695,7 +3737,7 @@
         ]
       },
       "--semantic-radius-surface-subtle": {
-        "value": "var(--primitives-borderRadius-xl)",
+        "value": "var(--primitives-borderRadius-12)",
         "comment": "Activity cards and fields. Frost.",
         "products": [
           "app",
@@ -3703,7 +3745,7 @@
         ]
       },
       "--semantic-radius-surface-item": {
-        "value": "var(--primitives-borderRadius-lg)",
+        "value": "var(--primitives-borderRadius-8)",
         "comment": "Icon tiles, image tiles, and chips.",
         "products": [
           "app",
@@ -3801,14 +3843,14 @@
         ]
       },
       "--semantic-borderRadius-input": {
-        "value": "var(--primitives-borderRadius-md)",
+        "value": "var(--primitives-borderRadius-6)",
         "products": [
           "app",
           "website"
         ]
       },
       "--semantic-borderRadius-badge": {
-        "value": "var(--primitives-borderRadius-sm)",
+        "value": "var(--primitives-borderRadius-4)",
         "products": [
           "app",
           "website"
@@ -5534,6 +5576,62 @@
       "scopes": [
         ":root"
       ],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-xs",
+      "aliasOf": "--primitives-borderRadius-2",
+      "use": "borderRadius-2",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-sm",
+      "aliasOf": "--primitives-borderRadius-4",
+      "use": "borderRadius-4",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-md",
+      "aliasOf": "--primitives-borderRadius-6",
+      "use": "borderRadius-6",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-lg",
+      "aliasOf": "--primitives-borderRadius-8",
+      "use": "borderRadius-8",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-xl",
+      "aliasOf": "--primitives-borderRadius-12",
+      "use": "borderRadius-12",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-2xl",
+      "aliasOf": "--primitives-borderRadius-16",
+      "use": "borderRadius-16",
+      "products": ["app", "website"],
+      "scopes": [":root"],
+      "deprecated": true
+    },
+    {
+      "name": "--primitives-borderRadius-3xl",
+      "aliasOf": "--primitives-borderRadius-20",
+      "use": "borderRadius-20",
+      "products": ["app", "website"],
+      "scopes": [":root"],
       "deprecated": true
     }
   ],

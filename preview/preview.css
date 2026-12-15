@@ -460,7 +460,7 @@ h3 {
   justify-content: center;
   width: var(--deposit-tooltip-icon);
   height: var(--deposit-tooltip-icon);
-  border-radius: calc(var(--primitives-borderRadius-xl) * 1px);
+  border-radius: calc(var(--primitives-borderRadius-12) * 1px);
   background: var(--primitives-color-lavender-100);
 }
 

@@ -68,12 +68,18 @@
   --primitives-spacing-16: 64px;
   --primitives-spacing-20: 80px;
   --primitives-spacing-24: 96px;
-  --primitives-borderRadius-sm: 4;
-  --primitives-borderRadius-md: 6;
-  --primitives-borderRadius-lg: 8;
-  --primitives-borderRadius-xl: 12;
-  --primitives-borderRadius-2xl: 16;
-  --primitives-borderRadius-3xl: 20;
+  --primitives-borderRadius-2: 2;
+  --primitives-borderRadius-4: 4;
+  --primitives-borderRadius-6: 6;
+  --primitives-borderRadius-8: 8;
+  --primitives-borderRadius-10: 10;
+  --primitives-borderRadius-12: 12;
+  --primitives-borderRadius-14: 14;
+  --primitives-borderRadius-16: 16;
+  --primitives-borderRadius-20: 20;
+  --primitives-borderRadius-24: 24;
+  --primitives-borderRadius-32: 32;
+  --primitives-borderRadius-40: 40;
   --primitives-borderRadius-full: 999;
   --primitives-borderWidth-default: 1;
   --primitives-color-purple-50: var(--primitives-color-lavender-50); /* deprecated: use --primitives-color-lavender-50 */
@@ -86,6 +92,13 @@
   --primitives-color-purple-700: var(--primitives-color-lavender-700); /* deprecated: use --primitives-color-lavender-700 */
   --primitives-color-purple-800: var(--primitives-color-lavender-800); /* deprecated: use --primitives-color-lavender-800 */
   --primitives-color-purple-900: var(--primitives-color-lavender-900); /* deprecated: use --primitives-color-lavender-900 */
+  --primitives-borderRadius-xs: var(--primitives-borderRadius-2); /* deprecated: use borderRadius-2 */
+  --primitives-borderRadius-sm: var(--primitives-borderRadius-4); /* deprecated: use borderRadius-4 */
+  --primitives-borderRadius-md: var(--primitives-borderRadius-6); /* deprecated: use borderRadius-6 */
+  --primitives-borderRadius-lg: var(--primitives-borderRadius-8); /* deprecated: use borderRadius-8 */
+  --primitives-borderRadius-xl: var(--primitives-borderRadius-12); /* deprecated: use borderRadius-12 */
+  --primitives-borderRadius-2xl: var(--primitives-borderRadius-16); /* deprecated: use borderRadius-16 */
+  --primitives-borderRadius-3xl: var(--primitives-borderRadius-20); /* deprecated: use borderRadius-20 */
 }
 
 [data-theme="dark"] {
@@ -182,12 +195,12 @@
   --semantic-spacing-page-block: calc(var(--primitives-spacing-24) + var(--primitives-spacing-1));
   --semantic-spacing-site-title-to-body: calc(var(--semantic-typography-title-font-size) * 0.5);
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
-  --semantic-borderRadius-card: var(--primitives-borderRadius-lg);
-  --semantic-borderRadius-item: 8;
+  --semantic-borderRadius-card: var(--primitives-borderRadius-8);
+  --semantic-borderRadius-item: var(--primitives-borderRadius-8);
   --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
-  --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
-  --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
-  --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-12); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-item: var(--primitives-borderRadius-8); /* Icon tiles, image tiles, and chips. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
   --semantic-color-segment-indicator: var(--primitives-color-white-full); /* Sliding segment. White in dark, neutral-50 in light. */
@@ -201,8 +214,8 @@
   --semantic-motion-duration-segment: 220ms; /* SegmentedControl indicator slide. */
   --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
-  --semantic-borderRadius-input: var(--primitives-borderRadius-md);
-  --semantic-borderRadius-badge: var(--primitives-borderRadius-sm);
+  --semantic-borderRadius-input: var(--primitives-borderRadius-6);
+  --semantic-borderRadius-badge: var(--primitives-borderRadius-4);
   --semantic-component-button-sm-height: var(--primitives-spacing-8);
   --semantic-component-button-md-height: var(--primitives-spacing-10);
   --semantic-component-button-lg-height: var(--primitives-spacing-12);
@@ -518,12 +531,12 @@
   --semantic-spacing-page-block: calc(var(--primitives-spacing-24) + var(--primitives-spacing-1));
   --semantic-spacing-site-title-to-body: calc(var(--semantic-typography-title-font-size) * 0.5);
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
-  --semantic-borderRadius-card: var(--primitives-borderRadius-lg);
-  --semantic-borderRadius-item: 8;
+  --semantic-borderRadius-card: var(--primitives-borderRadius-8);
+  --semantic-borderRadius-item: var(--primitives-borderRadius-8);
   --semantic-radius-surface-hero: 40; /* spacing-10 (40px) as a radius. Balance panel and side panel. */
-  --semantic-radius-surface-featured: var(--primitives-borderRadius-3xl); /* Banners and the bottom sheet. Opaque. */
-  --semantic-radius-surface-subtle: var(--primitives-borderRadius-xl); /* Activity cards and fields. Frost. */
-  --semantic-radius-surface-item: var(--primitives-borderRadius-lg); /* Icon tiles, image tiles, and chips. */
+  --semantic-radius-surface-featured: var(--primitives-borderRadius-20); /* Banners and the bottom sheet. Opaque. */
+  --semantic-radius-surface-subtle: var(--primitives-borderRadius-12); /* Activity cards and fields. Frost. */
+  --semantic-radius-surface-item: var(--primitives-borderRadius-8); /* Icon tiles, image tiles, and chips. */
   --semantic-color-segment-track-wash: var(--semantic-color-frost-control); /* SegmentedControl track on a wash. */
   --semantic-color-segment-track-panel: var(--semantic-color-surface-raised); /* SegmentedControl track on an opaque panel. */
   --semantic-color-segment-indicator: var(--primitives-color-neutral-50); /* Sliding segment. White in dark, neutral-50 in light. */
@@ -537,8 +550,8 @@
   --semantic-motion-duration-segment: 220ms; /* SegmentedControl indicator slide. */
   --semantic-borderRadius-modal: var(--semantic-radius-surface-featured);
   --semantic-borderRadius-button: var(--primitives-borderRadius-full);
-  --semantic-borderRadius-input: var(--primitives-borderRadius-md);
-  --semantic-borderRadius-badge: var(--primitives-borderRadius-sm);
+  --semantic-borderRadius-input: var(--primitives-borderRadius-6);
+  --semantic-borderRadius-badge: var(--primitives-borderRadius-4);
   --semantic-component-button-sm-height: var(--primitives-spacing-8);
   --semantic-component-button-md-height: var(--primitives-spacing-10);
   --semantic-component-button-lg-height: var(--primitives-spacing-12);
