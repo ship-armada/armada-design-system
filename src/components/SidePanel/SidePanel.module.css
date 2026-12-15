@@ -31,7 +31,9 @@
 }
 
 .panel:focus {
-  outline: var(--semantic-focus-ring-width) solid var(--semantic-color-border-focus);
+  outline-style: solid;
+  outline-width: var(--semantic-focus-ring-width);
+  outline-color: var(--semantic-color-border-focus);
   outline-offset: var(--semantic-focus-ring-offset);
 }
 
