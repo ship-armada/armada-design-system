@@ -64,6 +64,27 @@ export declare type ArmadaLogoTone = 'gem' | 'deep' | 'current' | 'auto';
 
 export declare type ArmadaLogoVariant = 'full' | 'mark';
 
+/** Matches `.sheetExit` slide duration. */
+export declare const BOTTOM_SHEET_EXIT_MS = 320;
+
+export declare function BottomSheet({ open, onClose, onExited, title, ariaLabel, showClose, sheetClassName, headerClassName, bodyClassName, scrimClassName, children, }: BottomSheetProps): ReactPortal | null;
+
+export declare interface BottomSheetProps {
+    open: boolean;
+    onClose: () => void;
+    /** Fires after the close animation finishes (when `open` becomes false). */
+    onExited?: () => void;
+    title?: string;
+    ariaLabel?: string;
+    /** When `title` is set, show the header close control. Default true. */
+    showClose?: boolean;
+    sheetClassName?: string;
+    headerClassName?: string;
+    bodyClassName?: string;
+    scrimClassName?: string;
+    children: ReactNode;
+}
+
 export declare function Button({ variant, size, surface, label, leadingIcon, trailingIcon, loading, disabled, notReady, onNotReadyClick, href, target, rel, onClick, type, className, }: ButtonProps): JSX.Element;
 
 export declare interface ButtonProps {
@@ -308,6 +329,22 @@ export declare function sanitizeAmountEdit(raw: string, previousDisplay: string)
 
 /** Sanitize free-form decimal entry (digits + single dot), capped at USDC's 6 decimal places. */
 export declare function sanitizeAmountInput(raw: string): string;
+
+export declare const SIDE_PANEL_EXIT_MS = 240;
+
+export declare function SidePanel({ open, onClose, title, ariaLabel, panelClassName, headerClassName, bodyClassName, scrimClassName, children, }: SidePanelProps): ReactPortal | null;
+
+export declare interface SidePanelProps {
+    open: boolean;
+    onClose: () => void;
+    title?: string;
+    ariaLabel?: string;
+    panelClassName?: string;
+    headerClassName?: string;
+    bodyClassName?: string;
+    scrimClassName?: string;
+    children: ReactNode;
+}
 
 export declare function Spinner({ size, tone, variant }: SpinnerProps): JSX.Element;
 

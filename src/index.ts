@@ -61,6 +61,10 @@ export { FlowFooter } from "./components/FlowFooter/FlowFooter"
 export type { FlowFooterProps, FlowAction } from "./components/FlowFooter/FlowFooter"
 export { FlowShell } from "./components/FlowShell"
 export type { FlowShellProps } from "./components/FlowShell"
+export { SidePanel, SIDE_PANEL_EXIT_MS } from "./components/SidePanel"
+export type { SidePanelProps } from "./components/SidePanel"
+export { BottomSheet, BOTTOM_SHEET_EXIT_MS } from "./components/BottomSheet"
+export type { BottomSheetProps } from "./components/BottomSheet"
 
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export const incompleteCtaShakeClass = incompleteCtaNudgeStyles.shake
