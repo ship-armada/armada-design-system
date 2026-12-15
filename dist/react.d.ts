@@ -413,6 +413,16 @@ export declare interface StepsProps {
     hideStepCount?: boolean;
 }
 
+export declare function Tag({ label, dot, className }: TagProps): JSX.Element;
+
+export declare type TagDot = 'active' | 'warning' | 'error' | 'neutral' | 'lavender';
+
+export declare interface TagProps {
+    label: string;
+    dot?: TagDot;
+    className?: string;
+}
+
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
 

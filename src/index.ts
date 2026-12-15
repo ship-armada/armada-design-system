@@ -65,6 +65,8 @@ export { SidePanel, SIDE_PANEL_EXIT_MS, sidePanelExitMs } from "./components/Sid
 export type { SidePanelProps } from "./components/SidePanel"
 export { BottomSheet, BOTTOM_SHEET_EXIT_MS, bottomSheetExitMs } from "./components/BottomSheet"
 export type { BottomSheetProps } from "./components/BottomSheet"
+export { Tag } from "./components/Tag"
+export type { TagProps, TagDot } from "./components/Tag"
 export { SegmentedControl } from "./components/SegmentedControl"
 export type {
   SegmentedControlProps,
