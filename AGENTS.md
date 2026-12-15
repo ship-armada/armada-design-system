@@ -28,6 +28,7 @@ Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -e
 
 Surfaces come in four levels: hero (40, hero gradient: the balance panel, side panel), featured (20, opaque: banners, bottom sheet), subtle (12, frost: activity cards, fields), item (8: icon tiles, image tiles, chips). Pick a level, not a radius.
 Nested surfaces are concentric: inner radius = outer radius − the padding between them, never below the item radius (8). Write it as calc(var(--semantic-radius-surface-…) - var(--padding-token)).
+A featured surface is a banner: one message and at most one action (title, one or two lines, an image tile or info icon). If it needs more, it is a screen, a sheet or a panel, not a featured surface.
 
 The page wash is those same stops, vertical (to bottom), over `surface-bg`. It shows in light only, at `gradient-wash-strength` (0.4). In dark that token is 0, so the page is solid `surface-bg`.
 
