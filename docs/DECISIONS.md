@@ -2,7 +2,7 @@
 
 ## 2026-12-09 — Scaffold
 
-Package name is `@armada/design-system`. Repo folder and GitHub repo are `armada-design-system`, created on the personal account `didips` (not `ship-armada`). No `prepare` script. `files` is `["dist"]`. `exports` is an empty placeholder until generated files exist.
+Package name is `@armada/design-system`. The repo folder is `armada-design-system`. No `prepare` script. `files` is `["dist"]`. `exports` is an empty placeholder until generated files exist.
 
 Review of `armada-homepage`, `armada-interface`, and `armada-poc` (read only) before this scaffold:
 
