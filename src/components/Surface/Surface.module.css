@@ -19,11 +19,7 @@
 
 .hero {
   --surface-level: calc(var(--semantic-radius-surface-hero) * 1px);
-  background: linear-gradient(
-    to bottom,
-    var(--semantic-color-surface-hero-from),
-    var(--semantic-color-surface-hero-to)
-  );
+  background: var(--semantic-color-surface-hero);
 }
 
 .featured {

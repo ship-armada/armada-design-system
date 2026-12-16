@@ -48,17 +48,20 @@
   --segment-scroll-fade: var(--semantic-component-segment-scroll-fade);
 }
 
+/* The mask uses alpha. These stops are opaque, so the edge stays solid until transparent. */
 .scrollerFadeEnd {
   -webkit-mask-image: linear-gradient(
     to right,
-    black 0%,
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) 0%,
+    var(--semantic-color-gradient-sunrise-mid) calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
-    black 0%,
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) 0%,
+    var(--semantic-color-gradient-sunrise-mid) calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
 }
@@ -66,14 +69,16 @@
 .scrollerFadeStart {
   -webkit-mask-image: linear-gradient(
     to left,
-    black 0%,
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) 0%,
+    var(--semantic-color-gradient-sunrise-mid) calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to left,
-    black 0%,
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) 0%,
+    var(--semantic-color-gradient-sunrise-mid) calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
 }
@@ -82,15 +87,17 @@
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black var(--segment-scroll-fade),
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) var(--segment-scroll-fade),
+    var(--semantic-color-gradient-sunrise-mid) var(--segment-scroll-fade),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    black var(--segment-scroll-fade),
-    black calc(100% - var(--segment-scroll-fade)),
+    var(--semantic-color-gradient-sunrise-start) var(--segment-scroll-fade),
+    var(--semantic-color-gradient-sunrise-mid) var(--segment-scroll-fade),
+    var(--semantic-color-gradient-sunrise-end) calc(100% - var(--segment-scroll-fade)),
     transparent 100%
   );
 }

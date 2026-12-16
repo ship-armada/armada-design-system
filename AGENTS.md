@@ -194,7 +194,7 @@ The wallet network name is this component with no dot. The website uses it for U
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
-`surface` is `wash` or `panel` (the surface context, wash unless a panel sets it), the same meaning as Button and fields. Hero and featured stay on wash. The hero fill is the frost hero wash, to bottom. The featured fill is `surface-featured`. Subtle is `surface-subtle` on a wash and `surface-raised` on a panel. An item is `surface-thumb` on a wash and `surface-default` on a panel. (Principle 7)
+`surface` is `wash` or `panel` (the surface context, wash unless a panel sets it), the same meaning as Button and fields. Hero and featured stay on wash. The hero fill is `surface-hero`, the frost wash, to bottom. The featured fill is `surface-featured`. Subtle is `surface-subtle` on a wash and `surface-raised` on a panel. An item is `surface-thumb` on a wash and `surface-default` on a panel. (Principle 7)
 
 On any surface, a secondary button and a field share the same fill: frost-raised on the wash, surface-raised on panels. A disabled button has the same fill in light; the label colour tells them apart. (Principle 7)
 

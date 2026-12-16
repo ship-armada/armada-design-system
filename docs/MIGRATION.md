@@ -2,6 +2,7 @@
 
 ## Decisions to review
 
+- The hero surface keeps the frost wash, not Sunrise. Sunrise is the brand gradient. The hero card is `surface-hero`, the frost wash to the bottom, because painting that card with Sunrise would make the balance look like a button.
 - The export preview does not encrypt. Download backup saves a placeholder JSON and advances, and Verify backup marks it verified when a file is chosen and the passphrase is not empty, because the preview has no wallet to check. Verify stays full colour until both are present, and a click before that focuses the missing file or shakes the passphrase.
 
 ### When the app connects

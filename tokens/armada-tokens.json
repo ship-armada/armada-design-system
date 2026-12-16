@@ -927,6 +927,14 @@
           "website"
         ]
       },
+      "--semantic-color-surface-hero": {
+        "value": "linear-gradient(to bottom, var(--semantic-color-surface-hero-from), var(--semantic-color-surface-hero-to))",
+        "comment": "Hero fill. The frost wash, to bottom. Not the Sunrise.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-color-surface-featured": {
         "value": "var(--semantic-color-frost-control)",
         "comment": "Featured page surface. Frost in dark, so a banner stays glass.",
@@ -3455,6 +3463,14 @@
       "--semantic-color-surface-hero-to": {
         "value": "var(--semantic-color-frost-hero-to)",
         "comment": "Bottom of the hero surface.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-color-surface-hero": {
+        "value": "linear-gradient(to bottom, var(--semantic-color-surface-hero-from), var(--semantic-color-surface-hero-to))",
+        "comment": "Hero fill. The frost wash, to bottom. Not the Sunrise.",
         "products": [
           "app",
           "website"
