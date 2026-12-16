@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Tokens
 
-Read `docs/COMPONENT-CLEANUP.md` before changing tokens or components.
+Read `AGENTS.md` and `docs/PRINCIPLES.md` before changing tokens or components.
 
 Never use a legacy token name in new code. Use `lavender-*`, never `purple-*`. Never use a name listed in `legacyAliases` in `tokens/armada-tokens.json`.
 
@@ -13,12 +13,12 @@ Primitive names are current, not legacy. `neutral-50`, `--primitives-color-white
 
 Radius primitives are named by value. Never use the t-shirt names.
 
-Legacy names are deprecated aliases for products that have not migrated. They are removed in plan step 7. Never add a new alias unless a rename needs one.
+Legacy names are deprecated aliases. Do not add a new alias unless a rename needs one.
 
 Never hardcode hex, px, or ms in a component when a token exists. Check `dist/tokens.css` first.
 
 Components are named by role (hero, primary, secondary, ghost). Tokens are named by material (the Frost family).
 
-Every gradient is the Sunrise (semantic-color-gradient-sunrise-start / -mid / -end, three stops). If you find a gradient with only lavender and amber, or any other copy of the brand gradient, replace it with the Sunrise tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces.
+Every gradient is the Sunrise (`semantic-color-gradient-sunrise-start` / `-mid` / `-end`, three stops). Replace any other copy of the brand gradient with those tokens. Direction: 135deg on round controls, 90deg on pills, to bottom on full-screen or page-size surfaces. Never on a disabled control.
 
-Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4).
+Surface radii are hero 40, featured 20, subtle 10. Item is the floor, 4. A nested radius is the parent's radius minus the padding, and never below the floor.
