@@ -885,7 +885,7 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
         </div>
         <ListRow
           id={`${idPrefix}-earn-row`}
-          style={{ "--surface-nested-pad": "var(--balance-card-padding)" }}
+          nestedPad="var(--balance-card-padding)"
           aria-label="Manage shielded vault"
           onClick={() => undefined}
           leading={
@@ -893,7 +893,7 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
               level="item"
               id={`${idPrefix}-earn-icon`}
               className="earnRowIcon"
-              style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+              nestedPad="spacing-3"
               aria-hidden
             >
               <ChartBarIcon />
@@ -969,7 +969,7 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
                 <Surface
                   level="item"
                   className="activityGlyph"
-                  style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                  nestedPad="spacing-3"
                   aria-hidden
                 >
                   {row.icon}
@@ -1458,7 +1458,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                   id="radius-earn"
                   level="item"
                   className="surfaceEarnTile"
-                  style={{ "--surface-nested-pad": "var(--primitives-spacing-2)" }}
+                  nestedPad="spacing-2"
                 >
                   <span className="earnCluster" aria-hidden>
                     <TokenBadge size="sm" className="tokenBadge" />
@@ -1485,7 +1485,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                   id="radius-activity"
                   level="item"
                   className="surfaceActivityIcon"
-                  style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                  nestedPad="spacing-3"
                   aria-hidden
                 >
                   <PlusIcon />
@@ -1509,13 +1509,13 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 <Surface
                   level="subtle"
                   className="nestSubtle"
-                  style={{ "--surface-nested-pad": "var(--primitives-spacing-8)" }}
+                  nestedPad="spacing-8"
                 >
                   <Surface
                     id="radius-nest-item"
                     level="item"
                     className="nestItem"
-                    style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                    nestedPad="spacing-3"
                     aria-hidden
                   >
                     <ChartBarIcon />
@@ -1532,7 +1532,7 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
                 level="item"
                 surface="panel"
                 className="surfaceToken"
-                style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+                nestedPad="spacing-3"
                 aria-hidden
               >
                 <TokenBadge size="md" />
@@ -1620,7 +1620,7 @@ function ListRowTile({ surface }: { surface: "wash" | "panel" }) {
       level="item"
       surface={surface}
       className="listRowTile"
-      style={{ "--surface-nested-pad": "var(--primitives-spacing-3)" }}
+      nestedPad="spacing-3"
       aria-hidden
     >
       <ChartBarIcon />
@@ -1884,7 +1884,7 @@ function DialogStage() {
               <Surface
                 level="subtle"
                 className="secretSurface"
-                style={{ "--surface-nested-pad": "var(--primitives-spacing-5)" }}
+                nestedPad="spacing-5"
               >
                 <CopyButton
                   className="secretCopy"

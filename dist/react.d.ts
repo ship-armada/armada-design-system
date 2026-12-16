@@ -318,7 +318,7 @@ declare type IconButtonWithLabel = IconButtonShared & {
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export declare const incompleteCtaShakeClass: string | undefined;
 
-export declare function ListRow({ leading, title, subtitle, trailing, chevron, surface: surfaceProp, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
+export declare function ListRow({ leading, title, subtitle, trailing, chevron, surface: surfaceProp, onClick, href, id, nestedPad, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
 
 export declare interface ListRowProps {
     leading?: ReactNode;
@@ -331,6 +331,8 @@ export declare interface ListRowProps {
     onClick?: (event: MouseEvent_2<HTMLElement>) => void;
     href?: string;
     id?: string;
+    /** Spacing token name or CSS length. Sets the nested radius pad. */
+    nestedPad?: NestedPad;
     style?: CSSProperties;
     'aria-label'?: string;
     className?: string;
@@ -385,6 +387,9 @@ export declare interface ModalStepSwitchProps {
     /** When the whole modal is closing, skip step exit — overlay/content exit owns motion. */
     skipExit?: boolean;
 }
+
+/** A spacing token name (`spacing-3`) or a CSS length (`var(--primitives-spacing-3)`, `12px`). */
+export declare type NestedPad = string;
 
 export declare function Notice({ tone, title, body, action, className }: NoticeProps): JSX.Element;
 
@@ -547,7 +552,7 @@ export declare interface StepsProps {
     hideStepCount?: boolean;
 }
 
-export declare function Surface({ level, surface: surfaceProp, as: Component, className, children, ...props }: SurfaceProps): JSX.Element;
+export declare function Surface({ level, surface: surfaceProp, as: Component, className, nestedPad, style, children, ...props }: SurfaceProps): JSX.Element;
 
 export declare const SurfaceContext: Context<SurfaceContextValue>;
 
@@ -560,6 +565,7 @@ declare type SurfaceDom = {
     target?: string;
     rel?: string;
     type?: 'button' | 'submit' | 'reset';
+    nestedPad?: NestedPad;
 } & Omit<HTMLAttributes<HTMLElement>, 'className'>;
 
 export declare type SurfaceLevel = 'hero' | 'featured' | 'subtle' | 'item';

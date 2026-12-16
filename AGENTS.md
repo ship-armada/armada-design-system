@@ -214,7 +214,7 @@ Featured is a page surface: opaque in light, frost in dark. Panels (side panel, 
 
 There is no padding prop. The content sets the padding, so a nested radius can subtract it. There is no border.
 
-Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. Item is the floor (4). A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4). Set `--surface-nested-pad` to that padding. (Principle 6)
+Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. Item is the floor (4). A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4). `nestedPad` is that padding: a spacing token name (`spacing-3`) or a CSS length. It sets `--surface-nested-pad`. (Principle 6)
 
 ## [Pattern] Notice
 
@@ -238,7 +238,7 @@ Any Armada product shortens an Armada address the same way: shielded 8 + 4, EVM 
 
 A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value. When the row has `onClick` or `href`, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. `onClick` and `href` make it a control: a button, or a link when `href` is set. `className` is for layout only. [App] In the Armada app, settings label and value rows are not this.
 
-Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` on the row's style to the padding between them. `aria-label` names the control when the title is not the name.
+Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, `nestedPad` is the padding between them, a spacing token name or a CSS length. `aria-label` names the control when the title is not the name.
 
 Hover and press exist only on a control. On a wash they are frost-hover and frost-pressed. On a panel they are surface-raised-hover and surface-raised-pressed. Press also uses the shared press offset. Focus uses the shared ring on :focus-visible.
 

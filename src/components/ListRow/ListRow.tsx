@@ -3,7 +3,7 @@
 
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { ChevronRightIcon } from '@heroicons/react/24/outline'
-import { Surface } from '../Surface'
+import { Surface, type NestedPad } from '../Surface'
 import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './ListRow.module.css'
 
@@ -18,6 +18,8 @@ export interface ListRowProps {
   onClick?: (event: MouseEvent<HTMLElement>) => void
   href?: string
   id?: string
+  /** Spacing token name or CSS length. Sets the nested radius pad. */
+  nestedPad?: NestedPad
   style?: CSSProperties
   'aria-label'?: string
   className?: string
@@ -33,6 +35,7 @@ export function ListRow({
   onClick,
   href,
   id,
+  nestedPad,
   style,
   'aria-label': ariaLabel,
   className,
@@ -49,6 +52,7 @@ export function ListRow({
       level="subtle"
       surface={surface}
       id={id}
+      nestedPad={nestedPad}
       style={style}
       className={cls}
       href={href}
