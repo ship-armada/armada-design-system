@@ -14,6 +14,9 @@
  *
  * Opacity on :hover, :active, :disabled, and [aria-disabled] is a fade when
  * the value is below 1. opacity: 1 is a reset, not a fade.
+ *
+ * A denylisted name matches in either case, and only as a whole word.
+ * The list's contents are never printed.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
@@ -488,21 +491,30 @@ function checkDenylist() {
   }
 }
 
-function findNames(file, text, names, only) {
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
+function denylistedLines(text, names, only) {
+  const lines = []
   const seen = new Set()
   for (const name of names) {
-    let from = 0
-    while (from < text.length) {
-      const index = text.indexOf(name, from)
-      if (index === -1) break
-      from = index + name.length
+    const pattern = new RegExp(`\\b${escapeRegExp(name)}\\b`, "gi")
+    for (const match of text.matchAll(pattern)) {
+      const index = match.index ?? 0
       if (only && !only.some(([start, end]) => index >= start && index < end)) continue
       const line = lineAt(text, index)
-      const key = `${line}`
-      if (seen.has(key)) continue
-      seen.add(key)
-      violations.push({ file: rel(file), line, rule: "denylisted name" })
+      if (seen.has(line)) continue
+      seen.add(line)
+      lines.push(line)
     }
+  }
+  return lines
+}
+
+function findNames(file, text, names, only) {
+  for (const line of denylistedLines(text, names, only)) {
+    violations.push({ file: rel(file), line, rule: "denylisted name" })
   }
 }
 
@@ -526,6 +538,12 @@ function selfTest() {
   if (!fade.some((hit) => hit.rule === "opacity on an interactive state")) {
     failures.push("opacity: 0.4 on :disabled should fail")
   }
+
+  const named = denylistedLines("Diego wrote this.\ndiego wrote this.", ["Diego"])
+  if (named.length !== 2) failures.push("a name in either case in a doc should fail")
+
+  const inside = denylistedLines("NumericKeypad", ["rick"])
+  if (inside.length !== 0) failures.push("a name inside another word should pass")
 
   if (failures.length > 0) {
     for (const failure of failures) console.log(`check:rules test failed: ${failure}`)
