@@ -1,0 +1,490 @@
+/**
+ * Dependency-free rule check. Prints file:line and the rule, and exits 1
+ * when anything fails.
+ *
+ * A px length is hardcoded when it is a size. The unit on a unitless token
+ * (`* 1px` or `/ 1px`), a zero fallback (`0px`), and an `@media` prelude are
+ * not sizes: custom properties are invalid in a media condition, and the
+ * token files keep lengths unitless on purpose.
+ *
+ * A gradient is built from the Sunrise tokens when the function uses
+ * gradient-sunrise-start, gradient-sunrise-mid, and gradient-sunrise-end.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
+import { dirname, join, relative } from "node:path"
+import { fileURLToPath } from "node:url"
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..")
+const violations = []
+
+function rel(file) {
+  return relative(root, file).split("\\").join("/")
+}
+
+function lineAt(text, index) {
+  let line = 1
+  for (let i = 0; i < index && i < text.length; i++) {
+    if (text[i] === "\n") line++
+  }
+  return line
+}
+
+function add(file, index, text, rule) {
+  violations.push({ file: rel(file), line: lineAt(text, index), rule })
+}
+
+function blankComments(source) {
+  let out = ""
+  let i = 0
+  while (i < source.length) {
+    if (source.startsWith("/*", i)) {
+      const end = source.indexOf("*/", i + 2)
+      const stop = end === -1 ? source.length : end + 2
+      out += source.slice(i, stop).replace(/[^\n]/g, " ")
+      i = stop
+      continue
+    }
+    out += source[i]
+    i++
+  }
+  return out
+}
+
+function walk(dir, out = []) {
+  if (!existsSync(dir)) return out
+  for (const name of readdirSync(dir)) {
+    if (name === "node_modules" || name === "dist") continue
+    const file = join(dir, name)
+    const stat = statSync(file)
+    if (stat.isDirectory()) walk(file, out)
+    else out.push(file)
+  }
+  return out
+}
+
+function isText(file) {
+  const sample = readFileSync(file)
+  return !sample.includes(0)
+}
+
+function mediaPreludeRanges(css) {
+  const ranges = []
+  let i = 0
+  while (i < css.length) {
+    if (css.startsWith("@media", i)) {
+      const brace = css.indexOf("{", i)
+      if (brace === -1) break
+      ranges.push([i, brace])
+      i = brace + 1
+      continue
+    }
+    i++
+  }
+  return ranges
+}
+
+function inRanges(index, ranges) {
+  return ranges.some(([start, end]) => index >= start && index < end)
+}
+
+function skipString(text, i) {
+  const quote = text[i]
+  i++
+  while (i < text.length) {
+    if (text[i] === "\\") {
+      i += 2
+      continue
+    }
+    if (text[i] === quote) return i + 1
+    i++
+  }
+  return i
+}
+
+function checkComponentCss(file) {
+  const raw = readFileSync(file, "utf8")
+  const css = blankComments(raw)
+  const preludes = mediaPreludeRanges(css)
+  const textField = /\/TextField\.module\.css$|\/TextArea\.module\.css$/.test(rel(file))
+
+  for (const match of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+    add(file, match.index, css, "hex colour")
+  }
+
+  for (const match of css.matchAll(/(?<![\w-])(\d*\.?\d+)px\b/g)) {
+    if (inRanges(match.index, preludes)) continue
+    const value = Number(match[1])
+    if (value === 0) continue
+    const before = css.slice(Math.max(0, match.index - 4), match.index)
+    if (value === 1 && /[*\/]\s*$/.test(before)) continue
+    add(file, match.index, css, "hardcoded px")
+  }
+
+  for (const match of css.matchAll(/(?<![\w-])(\d*\.?\d+)(ms|s)\b/g)) {
+    add(file, match.index, css, "raw duration")
+  }
+
+  for (const match of css.matchAll(/z-index\s*:\s*-?\d+(?:\.\d+)?/g)) {
+    add(file, match.index, css, "raw z-index")
+  }
+
+  for (const match of css.matchAll(/\[data-theme\b/g)) {
+    add(file, match.index, css, "[data-theme]")
+  }
+
+  for (const match of css.matchAll(/(?<![\w-])(?:linear|radial)-gradient\s*\(/g)) {
+    const open = match.index + match[0].length - 1
+    let depth = 0
+    let i = open
+    for (; i < css.length; i++) {
+      if (css[i] === "(") depth++
+      else if (css[i] === ")") {
+        depth--
+        if (depth === 0) break
+      }
+    }
+    const body = css.slice(open, i + 1)
+    const sunrise = ["start", "mid", "end"].every((stop) =>
+      body.includes(`--semantic-color-gradient-sunrise-${stop}`),
+    )
+    if (!sunrise) add(file, match.index, css, "gradient is not built from the Sunrise tokens")
+  }
+
+  walkRules(css, (header, body, bodyStart) => {
+    if (!/:(?:hover|active|disabled)\b|\[aria-disabled\b/.test(header)) return
+    for (const match of body.matchAll(/opacity\s*:/g)) {
+      add(file, bodyStart + match.index, css, "opacity on an interactive state")
+    }
+  })
+
+  if (!textField) {
+    for (const match of css.matchAll(/(?<![\w-]):focus(?!-)/g)) {
+      add(file, match.index, css, ":focus without :focus-visible")
+    }
+  }
+}
+
+function walkRules(css, onRule) {
+  const stack = []
+  let headerStart = 0
+  let i = 0
+  while (i < css.length) {
+    const ch = css[i]
+    if (ch === '"' || ch === "'") {
+      i = skipString(css, i)
+      continue
+    }
+    if (ch === "{") {
+      const header = css.slice(headerStart, i)
+      stack.push({
+        at: header.trim().startsWith("@"),
+        header,
+        bodyStart: i + 1,
+      })
+      headerStart = i + 1
+      i++
+      continue
+    }
+    if (ch === "}") {
+      const frame = stack.pop()
+      if (frame && !frame.at) onRule(frame.header, css.slice(frame.bodyStart, i), frame.bodyStart)
+      headerStart = i + 1
+      i++
+      continue
+    }
+    i++
+  }
+}
+
+function legacyNeedles() {
+  const json = JSON.parse(readFileSync(join(root, "tokens/armada-tokens.json"), "utf8"))
+  const aliases = Array.isArray(json.legacyAliases) ? json.legacyAliases : []
+  return aliases.map((alias) => {
+    const name = String(alias.name ?? "")
+    const bare = name.replace(/^--/, "")
+    const needles = new Set([bare])
+    const purple = bare.match(/purple-\d+/)
+    if (purple) needles.add(purple[0])
+    const radius = bare.match(/borderRadius-(?:xs|sm|md|lg|xl|2xl|3xl)/)
+    if (radius) needles.add(radius[0])
+    if (bare.includes("surface-item")) needles.add("radius-surface-item")
+    return { name, needles: [...needles] }
+  })
+}
+
+function checkLegacy(file, needles) {
+  const text = readFileSync(file, "utf8")
+  for (const alias of needles) {
+    const lines = new Set()
+    for (const needle of alias.needles) {
+      const pattern = new RegExp(`(?<![\\w-])${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`, "g")
+      for (const match of text.matchAll(pattern)) {
+        const line = lineAt(text, match.index)
+        if (lines.has(line)) continue
+        lines.add(line)
+        violations.push({
+          file: rel(file),
+          line,
+          rule: `legacy token name ${alias.name}`,
+        })
+      }
+    }
+  }
+}
+
+function packageComponents(source) {
+  const names = new Set()
+  const re = /import\s+(type\s+)?([\s\S]*?)\s+from\s+['"]([^'"]+)['"]/g
+  for (const match of source.matchAll(re)) {
+    if (match[1]) continue
+    const from = match[3]
+    const packageImport =
+      from.includes("dist/react") ||
+      from.includes("/components/") ||
+      from === "@armada/design-system" ||
+      from.endsWith("/react.js")
+    if (!packageImport) continue
+    const spec = match[2]
+    const braced = spec.match(/\{([\s\S]*)\}/)
+    if (braced) {
+      for (const part of braced[1].split(",")) {
+        const piece = part.trim()
+        if (!piece || piece.startsWith("type ")) continue
+        const local = piece.split(/\s+as\s+/).pop().trim()
+        if (/^[A-Z]/.test(local)) names.add(local)
+      }
+    }
+  }
+  return names
+}
+
+function scanJsxTag(source, from) {
+  let depth = 0
+  let i = from
+  while (i < source.length) {
+    const ch = source[i]
+    if (ch === '"' || ch === "'" || ch === "`") {
+      i = skipString(source, i)
+      continue
+    }
+    if (ch === "{") depth++
+    else if (ch === "}") depth = Math.max(0, depth - 1)
+    else if (ch === ">" && depth === 0) return i
+    i++
+  }
+  return source.length
+}
+
+function readBalanced(source, openIndex, open, close) {
+  let depth = 0
+  let i = openIndex
+  while (i < source.length) {
+    const ch = source[i]
+    if (ch === '"' || ch === "'" || ch === "`") {
+      i = skipString(source, i)
+      continue
+    }
+    if (ch === open) depth++
+    else if (ch === close) {
+      depth--
+      if (depth === 0) return i
+    }
+    i++
+  }
+  return source.length - 1
+}
+
+function styleKeysAreCustom(objectSource) {
+  const innerStart = objectSource.indexOf("{")
+  const innerEnd = objectSource.lastIndexOf("}")
+  const inner = objectSource.slice(innerStart + 1, innerEnd)
+  let depth = 0
+  let i = 0
+  const bad = []
+  while (i < inner.length) {
+    while (i < inner.length && /[\s,]/.test(inner[i])) i++
+    if (i >= inner.length) break
+    if (depth === 0 && inner.startsWith("...", i)) {
+      bad.push("spread")
+      break
+    }
+    if (inner[i] === "{") {
+      depth++
+      i++
+      continue
+    }
+    if (inner[i] === "}") {
+      depth = Math.max(0, depth - 1)
+      i++
+      continue
+    }
+    if (depth !== 0) {
+      i++
+      continue
+    }
+    let key = ""
+    if (inner[i] === '"' || inner[i] === "'") {
+      const end = skipString(inner, i)
+      key = inner.slice(i + 1, end - 1)
+      i = end
+    } else if (inner[i] === "[") {
+      bad.push("computed")
+      break
+    } else {
+      const start = i
+      while (i < inner.length && /[\w$-]/.test(inner[i])) i++
+      key = inner.slice(start, i)
+    }
+    while (i < inner.length && /\s/.test(inner[i])) i++
+    if (inner[i] !== ":") continue
+    if (!key.startsWith("--")) bad.push(key || "key")
+    i++
+  }
+  return bad
+}
+
+function checkPreviewStyles(file) {
+  const source = readFileSync(file, "utf8")
+  if (!file.endsWith(".tsx") && !file.endsWith(".jsx")) return
+  const names = packageComponents(source)
+  for (let i = 0; i < source.length; i++) {
+    if (source[i] !== "<" || source[i + 1] === "/" || source[i + 1] === "!") continue
+    const name = source.slice(i + 1).match(/^([A-Z][A-Za-z0-9]*)\b/)
+    if (!name || !names.has(name[1])) continue
+    const attrStart = i + 1 + name[1].length
+    const tagEnd = scanJsxTag(source, attrStart)
+    const attrs = source.slice(attrStart, tagEnd)
+    const style = attrs.match(/(?:^|\s)style\s*=/)
+    if (!style) {
+      i = tagEnd
+      continue
+    }
+    const eq = attrStart + style.index + style[0].length
+    const valueStart = source.slice(eq).search(/\S/)
+    const at = eq + valueStart
+    if (source[at] !== "{") {
+      add(file, at, source, "style prop on a package component")
+      i = tagEnd
+      continue
+    }
+    const exprEnd = readBalanced(source, at, "{", "}")
+    const expr = source.slice(at, exprEnd + 1).trim()
+    const body = expr.slice(1, -1).trim()
+    if (!body.startsWith("{")) {
+      add(file, at, source, "style prop on a package component")
+    } else {
+      const objectEnd = readBalanced(source, at + expr.indexOf("{", 1) - 0, "{", "}")
+      const objectSource = source.slice(source.indexOf("{", at + 1), objectEnd + 1)
+      const bad = styleKeysAreCustom(objectSource)
+      if (bad.length > 0) add(file, at, source, "style prop on a package component")
+    }
+    i = tagEnd
+  }
+}
+
+function checkPreviewCssImports(file) {
+  const source = readFileSync(file, "utf8")
+  const re = /(?:import\s+(?:[^'";]*?\s+from\s+)?|import\(\s*)['"]([^'"]+\.module\.css)['"]/g
+  for (const match of source.matchAll(re)) {
+    const spec = match[1]
+    if (spec.includes("/components/") || spec.includes("components\\")) {
+      add(file, match.index, source, "import of a component .module.css")
+    }
+  }
+}
+
+function commentRanges(source) {
+  const ranges = []
+  let i = 0
+  while (i < source.length) {
+    if (source.startsWith("/*", i)) {
+      const end = source.indexOf("*/", i + 2)
+      const stop = end === -1 ? source.length : end + 2
+      ranges.push([i, stop])
+      i = stop
+      continue
+    }
+    if (source.startsWith("//", i)) {
+      const end = source.indexOf("\n", i)
+      const stop = end === -1 ? source.length : end
+      ranges.push([i, stop])
+      i = stop
+      continue
+    }
+    if (source[i] === '"' || source[i] === "'" || source[i] === "`") {
+      i = skipString(source, i)
+      continue
+    }
+    i++
+  }
+  return ranges
+}
+
+function checkDenylist() {
+  const file = join(root, ".names-denylist")
+  if (!existsSync(file)) {
+    console.log("check:rules: .names-denylist is not present, so that check was skipped.")
+    return
+  }
+  const names = readFileSync(file, "utf8")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !line.startsWith("#"))
+  if (names.length === 0) return
+
+  const docs = walk(join(root, "docs"))
+  const cursor = walk(join(root, ".cursor"))
+  const roots = [join(root, "AGENTS.md"), join(root, "README.md")].filter(existsSync)
+  for (const target of [...docs, ...cursor, ...roots]) {
+    if (!isText(target)) continue
+    const text = readFileSync(target, "utf8")
+    findNames(target, text, names, null)
+  }
+
+  for (const target of walk(join(root, "src"))) {
+    if (!/\.(?:ts|tsx|js|jsx|mjs|cjs|css)$/.test(target)) continue
+    const text = readFileSync(target, "utf8")
+    findNames(target, text, names, commentRanges(text))
+  }
+}
+
+function findNames(file, text, names, only) {
+  const seen = new Set()
+  for (const name of names) {
+    let from = 0
+    while (from < text.length) {
+      const index = text.indexOf(name, from)
+      if (index === -1) break
+      from = index + name.length
+      if (only && !only.some(([start, end]) => index >= start && index < end)) continue
+      const line = lineAt(text, index)
+      const key = `${line}`
+      if (seen.has(key)) continue
+      seen.add(key)
+      violations.push({ file: rel(file), line, rule: "denylisted name" })
+    }
+  }
+}
+
+const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
+for (const file of componentCss) checkComponentCss(file)
+
+const needles = legacyNeedles()
+for (const file of [...walk(join(root, "src")), ...walk(join(root, "preview"))]) {
+  if (!isText(file)) continue
+  checkLegacy(file, needles)
+}
+
+for (const file of walk(join(root, "preview"))) {
+  if (!isText(file)) continue
+  checkPreviewStyles(file)
+  checkPreviewCssImports(file)
+}
+
+checkDenylist()
+
+violations.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.rule.localeCompare(b.rule))
+for (const hit of violations) {
+  console.log(`${hit.file}:${hit.line}  ${hit.rule}`)
+}
+if (violations.length > 0) process.exit(1)

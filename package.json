@@ -23,6 +23,7 @@
   "scripts": {
     "build": "node scripts/build.mjs && vite build",
     "typecheck": "tsc --noEmit",
+    "check:rules": "node scripts/check-rules.mjs",
     "check:parity": "node scripts/check-parity.mjs",
     "preview": "vite --config vite.preview.config.ts"
   },
