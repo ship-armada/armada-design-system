@@ -1,0 +1,113 @@
+# Rules
+
+Every rule in `AGENTS.md` and `docs/PRINCIPLES.md`, once. The tag is what enforces it.
+
+API names the prop or the type. The component applies it, and a caller cannot paint around it without leaving the prop.
+
+Check names the script.
+
+Review names the question in `docs/REVIEW.md`. Where a small API change could enforce a Review rule, that change is named on the same line.
+
+The commit-author line in `AGENTS.md` is not a design rule and is not listed.
+
+## API
+
+- **API** — `Button` and `IconButton` `variant`: `hero` | `primary` | `secondary` | `ghost`.
+- **API** — `Button` and `IconButton` `size`: `sm` | `md` | `lg`. One scale: the `button-*` and `iconButton-*` tokens for height, padding, icon, label, and gap.
+- **API** — `surface`: `wash` | `panel` on `Button`, `IconButton`, `TextField`, `TextArea`, `ClearButton`, `SegmentedControl`, `ListRow`, and `Surface`. Wash is frost. Panel is the grey control tint, the same fill as a field.
+- **API** — `SurfaceProvider`. `Dialog`, `SidePanel`, and `BottomSheet` set `panel`. The default is `wash`.
+- **API** — `Button` `label` is a required string. `IconButton` `icon` is required. `IconButtonWithLabel` | `IconButtonIconOnly`: a visible `label` names the button, and without it `aria-label` is required.
+- **API** — `leadingIcon` and `trailingIcon`. That side uses the icon-side padding.
+- **API** — `loading` on `Button` and `IconButton`. The variant colours stay, a spinner shows, the click is blocked, and `aria-busy` is set.
+- **API** — `disabled` on `Button` and `IconButton`. Native disabled, grey (`control-disabled-bg`, `control-disabled-text`), including hero, and a default cursor. Disabled fields use the same grey.
+- **API** — `notReady` and `onNotReadyClick` on `Button` and `IconButton`. Full colour, pointer, hover, and press stay. `aria-disabled` is set. The click is the nudge, not `onClick`. `onClick` also does not run while `loading` or `disabled`.
+- **API** — `href`, `target`, and `rel` render a link with the same classes. A disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `type` is ignored when `href` is set.
+- **API** — `FlowFooter` `primary`, `secondary`, and `layout` (`row` | `stack`). The row is two equal-width buttons, secondary left, primary right. Stack puts the primary on top. Secondary defaults to `secondary`.
+- **API** — `IconButton` `size="sm"` is 40px with the 44px tap target (`size-tap-target`). Medium and large are already at least 44. The ref goes to the button.
+- **API** — `Text` `variant` (`TypographyVariant`, required) and `tone` (`primary` | `secondary` | `muted`), mapping to `text-primary`, `text-secondary`, and `text-muted`.
+- **API** — `ArmadaLogo` `variant` (`full` | `mark`), `tone` (`gem` | `deep` | `current` | `auto`), `size` (the mark only), and `decorative`. `gem` is the Sunrise, vertical. `auto` reads the logo-auto tokens. One gradient id per logo. The logo is `role="img"` named Armada.
+- **API** — `Tooltip` `variant` (`centered` | `rich` | `action`) and its props: `content`, `announce`, `open`, `title`, `description`, `bullets`. The trigger carries `aria-describedby` except on `action`. Fine pointers open on hover and focus. Coarse pointers toggle on tap. A tap outside and Escape close. Light is `tooltip-bg` (`brand-ink`). Dark mixes white into `surface-bg`. The tooltip draws no ring. Button-ink tokens are not used.
+- **API** — `TextField` `size` (`md` | `lg`), `valueFont` (`ui` | `mono`), `clearable`, and `label` (only with `size="lg"`, linked to the input). `leading` and `trailing` are `aria-hidden`. Below a narrow width the type steps up. The floating label is a transform over `motion-duration-base`.
+- **API** — `ClearButton` `surface`, `hidden`, `label`, and `onClear`. Rest is transparent. Hover is mouse-only. Focus stays in the field.
+- **API** — `TextArea` `surface` and `showCount` with `maxLength` (`aria-describedby`). Wash and panel use the TextField fills. Radius, focus, and the type step match TextField.
+- **API** — `AmountInput` `value`, `onChange` (digits and one decimal point; a comma is the decimal point), `aria-label`, `error`, `mode` (`auto` | `input` | `keypad`), `focusOnOpen`, `inputRef`, `shaking`, and `onShakeAnimationEnd`. It has no `surface` prop and does not read `SurfaceProvider`. Keypad mode is read-only, `tabIndex={-1}`, and nothing is focused. The amount shrinks so the whole number stays visible.
+- **API** — `NumericKeypad` `onKey` and `applyKeypadKey`. The group is named Amount keypad. Delete and the decimal point keep their own names. Digits use Geist Mono. Press uses `motion-press-offset`. Focus uses the shared ring.
+- **API** — `Steps` `steps`, `currentStep` (1-based), `status`, `label`, and `hideStepCount`. Capitals are `text-transform` on the eyebrow.
+- **API** — `ModalShell` `title`, `headerCenter`, `steps`, `currentStep`, `status`, `chrome` (`default` | `simple`), `surface` (`default` | `immersive`), `onBack`, `onClose`, and `exiting`. Immersive is `immersive-bg`: Sunrise, to bottom, in light, and solid `surface-bg` in dark. The close is `IconButton` `ghost` `sm`, and `secondary` `sm` on immersive. The mark is `ArmadaLogo` `variant="mark"` `tone="auto"`.
+- **API** — `FlowShell` `title`, `steps`, `open`, `onClose`, `fill`, and `stepKey`. The column is `content-column` (420). `fill` drops the cap so a keypad step can use the height.
+- **API** — `SidePanel`, `BottomSheet`, and `Dialog` use the panel fill (`surface-default`). The side panel radius is `surface-hero` (40) from 480px. The sheet's top corners are `surface-featured` (20). The dialog radius is featured (20). None of them use the featured fill. The close is `IconButton` `ghost` `sm`.
+- **API** — `Dialog` `title`, `open`, `onClose`, `dismissible`, `children`, and `footer`. `dismissible={false}` blocks Escape, the overlay, and the close. The title-to-content gap is `dialog-title-to-content` (16). The body gap is `dialog-group-gap` (24). The content-to-footer gap is `dialog-content-to-footer` (32). The width is `content-column` (420).
+- **API** — `SegmentedControl` `options`, `value`, `onChange`, `size`, `width` (`fit` | `fill`), `layout` (`equal` | `scroll`), `surface`, `aria-label`, and `panelIdPrefix`. With the prefix the track is a tablist; without it, a radiogroup. Arrow keys wrap. Home and End jump. Only the selected option is in the tab order. State is styled from data attributes, not ARIA attributes.
+- **API** — `Tag` `label` and `dot` (`active` | `warning` | `error` | `neutral` | `lavender`). One size. The label is uppercase. `tag-bg` and `tag-label` stay dark in both themes.
+- **API** — `Surface` `level`: `hero` | `featured` | `subtle` | `item`. The level radius is hero 40, featured 20, subtle 10. Item is the floor (4). `--surface-nested-pad` is the parent's radius minus the padding; when the padding is at least the radius, the floor applies. Hero and featured stay on the wash. Subtle and item follow `surface`. There is no padding prop and no border.
+- **API** — `Notice` `tone` (`info` | `warning` | `error`), `title`, `body`, and `action`. Tone changes the icon only. Info and warning are `role="status"`. Error is `role="alert"`. It is a featured surface. Without a title the body is `text-primary`; with a title it is `text-secondary`.
+- **API** — `shortAddress`, `splitAddressForDisplay`, `formatHash`, `groupAddress`, `Address`, `AddressGroups`, and `CopyButton`. Shielded is 8 + 4, EVM is `0x` + 4 + 4, hashes are 6 + 6, with a single `…`. `Address` is mono and puts the full value in the title. `CopyButton` `label` and `copiedLabel` override the names.
+- **API** — `ListRow` `leading`, `title`, `subtitle`, `trailing`, `onClick`, and `href`. Without `onClick` or `href` there is no hover. Wash hover is frost. Panel hover is `surface-raised`. Focus uses `:focus-visible`.
+- **API** — `TokenBadge` `size`: `md` | `sm`.
+- **API** — `ThemeToggle` `theme` and `onToggle`. It is `IconButton` `secondary` `sm`. The product keeps theme storage.
+- **API** — `RollingBalanceValue` `value`, `enableRoll`, `mode`, `fromValue`, `rollTrigger`, and the motion overrides. Reduced motion shows the value still.
+- **API** — `FlowModalOverlay` `label`, `onClose`, `initialFocusRef`, and `skipEnter`. The backdrop is `overlay-flow` at `zIndex-flow`. Reduced motion drops the fade. `onClose` does not run while exiting.
+- **API** — `Spinner` `size`, `tone`, and `variant`. It is `aria-hidden`. `current` uses the parent's text colour. `sweep` uses `motion-duration-sweep`. `static` and reduced motion show the ticks still.
+- **API** — Page layers use `zIndex-panel`, `zIndex-flow`, `zIndex-dialog`, and `zIndex-tooltip`, low to high. A dialog opens over a panel and a flow.
+- **API** — `--semantic-gradient-wash-strength` is 0.4 in light and 0 in dark, so the page wash (Sunrise, to bottom, over `surface-bg`) shows in light only.
+- **API** — `Button` and `IconButton` hero mix each Sunrise stop toward transparent by `gradient-rest-strength` (80%) at rest, and use the stops at full strength on hover. The angle is 135° on a round button and 90° on a pill. Disabled does not use the gradient. Buttons have no border.
+- **API** — `modalActionRowEnter` uses `animation-fill-mode: backwards`, so a not-ready footer button stays full colour after the enter, including with reduced motion. `ModalStepSwitch` plays the exit, then mounts the next step.
+- **API** — `sidePanelExitMs()` and `bottomSheetExitMs()` return 0 when the user prefers reduced motion. Otherwise they are `SIDE_PANEL_EXIT_MS` (240) and `BOTTOM_SHEET_EXIT_MS` (320).
+- **API** — Focus containers (`SidePanel`, `BottomSheet`, `Dialog`, `FlowModalOverlay`) take focus on open and draw no ring. Focus is trapped, restored on close, and a nested dialog pauses the trap. The page does not scroll behind a sheet.
+
+## Check
+
+- **Check** — `check:rules`. No legacy token name in `src` or `preview`: the deprecated `legacyAliases` in `tokens/armada-tokens.json`, including `purple-*` and the radius t-shirt names. Current primitives (`neutral-50`, `--primitives-color-white-*`, `--primitives-color-neutral-*`, `--primitives-color-gray-*`, `--primitives-color-status-*`) are not aliases. Radius primitives are named by value.
+- **Check** — `check:rules`. In `src/components/**/*.css`: no hex colour, no hardcoded px (a `* 1px` or `/ 1px` unit on a unitless token, a `0px` fallback, and an `@media` prelude are not sizes), no raw `ms` or `s` duration, no raw `z-index` number, and no `[data-theme]`.
+- **Check** — `check:rules`. In `src/components/**/*.css`: no `opacity` on `:hover`, `:active`, `:disabled`, or `[aria-disabled]`.
+- **Check** — `check:rules`. In `src/components/**/*.css`: no `:focus` without `-visible`, except TextField and TextArea, which show focus on click.
+- **Check** — `check:rules`. In `src/components/**/*.css`: a `linear-gradient` or `radial-gradient` is built from `gradient-sunrise-start`, `gradient-sunrise-mid`, and `gradient-sunrise-end`.
+- **Check** — `check:rules`. In `preview`: no `style` prop on a package component unless every property is a custom property (for example `--surface-nested-pad`). No import of a component's `.module.css` from outside that component.
+- **Check** — `check:rules`. In `docs`, `AGENTS.md`, `README.md`, `.cursor`, and comments in `src`: no name from the local `.names-denylist`. If that file is absent, this part is skipped.
+- **Check** — `check:parity`. `dist/tokens.css` and `dist/typography.css` match the website and the app. A legacy-name count is printed and does not fail the run. Extras are printed and do not fail the run.
+- **Check** — `npm run check`. Typecheck, `check:rules`, and `check:parity`. A failing check means the code is wrong. The check is not loosened to pass.
+
+## Review
+
+- **Review** — "What is the one thing to read first?" One primary message per screen, dialog, and card. Primary text is that message and the values.
+- **Review** — "Which text is secondary or muted, and what does each support?" Secondary supports something primary next to it. Muted is metadata. Never stack paragraphs of the same tone.
+- **Review** — "Does the title say the outcome?" The title says the outcome, not the mechanism. Copy says what happens and what to do next.
+- **Review** — "What is grouped, and what separates the groups?" Related things sit tight (a field and its hint are 8 apart). Groups are 24 apart. When something seems to need more space, it usually needs grouping. A `FieldHint` prop that always applies the 8px gap would enforce the field and its hint.
+- **Review** — "Is the gap between the content and the actions the largest one?" Content and actions get 32. `Dialog` already applies `dialog-content-to-footer`. The same tokens on `FlowFooter`'s margin would enforce it for a flow.
+- **Review** — "Is any risky or advanced path given equal weight?" The safe path leads. An advanced or risky path is a quieter control, not a peer of the safe path.
+- **Review** — "Are the tabs peers?" Tabs are for peers. `SegmentedControl` `panelIdPrefix` only switches the role. It cannot know whether the options are peers, and no small prop would know that.
+- **Review** — "Is anything disabled that could guide instead?" If it cannot happen yet, the control stays full colour and a click points at what is missing. Disabled is only for something that cannot happen here.
+- **Review** — "Is a control that cannot run here grey, with no fade?" Grey comes from `disabled`. The fade is `check:rules`. This question is the screen that still looks faded.
+- **Review** — "Is there more than one primary?" One primary per view.
+- **Review** — "Is the Sunrise hero used for anything other than Shield?" `variant="hero"` is allowed on any button. A screen-level `Shield` type would be a new flow API, not a small change to `Button`.
+- **Review** — "Are all actions in the footer?" Dialog and flow actions live in `footer` / `FlowFooter`. Never a loose button in the dialog body. Rejecting a `Button` inside `children` would need to walk arbitrary children, which is not a small prop change.
+- **Review** — "Is ghost the pair of a primary?" Ghost is never the pair of a primary. `FlowFooter` still honours `variant="ghost"` when a screen sets it. Rejecting `ghost` on `FlowAction.variant` when both actions are set would enforce it.
+- **Review** — "Does a trailing arrow mean this leaves the current flow?" A trailing arrow-right means another site, the app, or an external link. An `external` boolean that is the only way to pass that icon would enforce it.
+- **Review** — "Does every nested surface set its pad?" Nesting decides the radius. The level decides the fill. A `nestedPad` prop on `Surface` and `ListRow`, instead of a style variable, would make the pad part of the API.
+- **Review** — "Is a featured surface one message, with at most one action?" A featured surface is a banner. If it needs more, it is a screen, a sheet, or a panel. `Surface` cannot count messages inside `children`.
+- **Review** — "Does a panel use a level's fill?" A panel shares a radius with a level and never that level's fill. The three panel components already use `surface-default`. This question is a screen that paints the featured fill on a panel anyway.
+- **Review** — "Are controls on the wash frost, and controls on a panel grey?" `surface` applies it when the control uses the prop. This question is a control that does not.
+- **Review** — "Does a secondary button share its fill with a field on the same surface?" On a wash both are frost-raised. On a panel both are `surface-raised`. In light, a disabled button shares that fill and the label colour tells them apart.
+- **Review** — "Did a screen set the surface by hand inside a panel?" Only override `surface` when the control sits on a different background. The provider already exists. Removing the prop would also remove the legitimate override.
+- **Review** — "Is any gradient other than Sunrise, or is Sunrise on a disabled control?" `check:rules` covers a gradient in component CSS. This question covers a gradient painted outside that CSS, and Sunrise on a disabled control the component styles do not own.
+- **Review** — "Does tone show as a tinted fill or a border?" `Notice` `tone` changes the icon only. There is no tinted fill and no border. This question is any other surface that tints by status.
+- **Review** — "Does a state use opacity?" `check:rules` covers component CSS. This question covers opacity set from a screen.
+- **Review** — "Does any copy explain a mechanism instead of an outcome?"
+- **Review** — "Does a placeholder repeat the label, or show a format?" The label says what the field is. The placeholder shows a format or an example (`0zk…`, `0x…`). Search and compact fields stay unlabelled. `TextField` could reject a `placeholder` equal to `label`.
+- **Review** — "Do focus rings use :focus-visible, and do focus containers stay unringed?" `check:rules` covers `:focus` in component CSS. This question covers a ring added outside that CSS. Tooltip triggers must be focusable controls.
+- **Review** — "Is every tap target at least 44?" `IconButton` `sm` already extends the hit area. This question covers any other control under 44.
+- **Review** — "Is every duration a token, and is reduced motion respected?" `check:rules` covers raw durations in component CSS. Reduced motion in a screen's own animation is this question.
+- **Review** — `className` is for layout only, on every component that takes it. Putting `className` on an outer wrapper, and not on the node that paints the fill, would stop it from overriding colour.
+- **Review** — Do not add a legacy alias unless a rename needs one. No REVIEW.md question covers aliases. A check that fails when `legacyAliases` grows would enforce it. That is a check, not a small prop change.
+- **Review** — Name components by role (`hero`, `primary`, `secondary`, `ghost`). Name tokens by material (the Frost family). No REVIEW.md question covers naming.
+- **Review** — Use `Tooltip` `centered` for a one-line name or a confirmation, `rich` for a title and a few lines, and `action` for the label under a round icon button. Put the trigger's position on the Tooltip's `className`, not on the trigger.
+- **Review** — Use a label on a form field the person must keep reading. Field icons sit at the same inset on both sides.
+- **Review** — Every amount entry uses `AmountInput`. Numbers only. Focus on open on desktop. On phones the keypad is shown and nothing is focused.
+- **Review** — `SegmentedControl` `width="fill"` when it switches the content below it. `width="fit"` in a header or a filter. Shield and Unshield use `sm` on wash. The activity filter uses `sm`, `scroll`, on panel.
+- **Review** — The balance card actions use `IconButton` `size="lg"`. The wallet network name is `Tag` with no dot.
+- **Review** — Validation of an address stays in the app. The package shortens and groups. Never slice an address by hand. No small prop can stop a caller from slicing a string. The helpers are `shortAddress` and `formatHash`.
+- **Review** — Settings label and value rows are not `ListRow`. Page-wide messages are not `Notice`. `Notice` sits after the content and before the footer. Several notices stack error, then warning, then info.
+- **Review** — A dialog is a decision or a secret, not a flow. A flow uses `FlowShell`. Lead a dialog with one primary sentence. Secondary text is only a hint.
+- **Review** — Read `docs/PRINCIPLES.md` before designing. Before finishing, answer `docs/REVIEW.md`. Copy a source in unchanged first, and clean it in a second commit. When unsure, choose the closest rule, list it under "Decisions to review" in `docs/MIGRATION.md`, and continue.
+- **Review** — The preview shows components and their states, never a full product screen.
+- **Review** — Products load Geist and Geist Mono, and set font smoothing on `html`. The package does not do this.
