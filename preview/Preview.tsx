@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -1698,6 +1698,7 @@ function DialogStage() {
   const [verifyPassphrase, setVerifyPassphrase] = useState("")
   const [verified, setVerified] = useState(false)
   const [revealed, setRevealed] = useState(false)
+  const passphraseHintId = useId()
   const passphraseRef = useRef<HTMLInputElement>(null)
   const verifyPassphraseRef = useRef<HTMLInputElement>(null)
   const backupFileRef = useRef<HTMLInputElement>(null)
@@ -1728,6 +1729,11 @@ function DialogStage() {
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 1000)
     setDownloaded(true)
+  }
+  const focusExportSwitch = () => {
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLButtonElement>(".exportSwitch")?.focus()
+    })
   }
 
   return (
@@ -1794,147 +1800,81 @@ function DialogStage() {
       <Dialog
         open={which === "export"}
         onClose={close}
-        title="Export recovery secret"
+        title="Back up your wallet"
         footer={
-          exportMode === "hex" ? (
-            revealed ? (
-              <FlowFooter primary={{ label: "Done", onClick: close }} />
-            ) : (
-              <FlowFooter
-                primary={{ label: "Reveal secret", onClick: () => setRevealed(true) }}
-                secondary={{ label: "Cancel", onClick: close }}
-              />
-            )
-          ) : downloaded ? (
-            verified ? (
-              <FlowFooter primary={{ label: "Done", onClick: close }} />
+          <div className="exportFooter">
+            {exportMode === "hex" ? (
+              revealed ? (
+                <FlowFooter primary={{ label: "Done", onClick: close }} />
+              ) : (
+                <FlowFooter
+                  primary={{ label: "Reveal secret", onClick: () => setRevealed(true) }}
+                  secondary={{ label: "Cancel", onClick: close }}
+                />
+              )
+            ) : downloaded ? (
+              verified ? (
+                <FlowFooter primary={{ label: "Done", onClick: close }} />
+              ) : (
+                <FlowFooter
+                  primary={{
+                    label: "Verify backup",
+                    notReady: !verifyReady,
+                    onNotReadyClick: () => {
+                      if (!backupFile) {
+                        backupFileRef.current?.focus()
+                        return
+                      }
+                      verifyShake.nudge()
+                      verifyPassphraseRef.current?.focus()
+                    },
+                    onClick: () => setVerified(true),
+                  }}
+                  secondary={{ label: "Skip", onClick: close }}
+                />
+              )
             ) : (
               <FlowFooter
                 primary={{
-                  label: "Verify backup",
-                  notReady: !verifyReady,
+                  label: "Download backup",
+                  notReady: !passphraseReady,
                   onNotReadyClick: () => {
-                    if (!backupFile) {
-                      backupFileRef.current?.focus()
-                      return
-                    }
-                    verifyShake.nudge()
-                    verifyPassphraseRef.current?.focus()
+                    exportShake.nudge()
+                    passphraseRef.current?.focus()
                   },
-                  onClick: () => setVerified(true),
+                  onClick: downloadBackup,
                 }}
-                secondary={{ label: "Skip", onClick: close }}
+                secondary={{ label: "Cancel", onClick: close }}
               />
-            )
-          ) : (
-            <FlowFooter
-              primary={{
-                label: "Download backup",
-                notReady: !passphraseReady,
-                onNotReadyClick: () => {
-                  exportShake.nudge()
-                  passphraseRef.current?.focus()
-                },
-                onClick: downloadBackup,
-              }}
-              secondary={{ label: "Cancel", onClick: close }}
-            />
-          )
+            )}
+            {exportMode === "hex" ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="exportSwitch"
+                label="Back to backup file"
+                onClick={() => {
+                  setExportMode("file")
+                  focusExportSwitch()
+                }}
+              />
+            ) : !downloaded ? (
+              <Button
+                variant="ghost"
+                size="sm"
+                className="exportSwitch"
+                label="Show the raw secret instead"
+                onClick={() => {
+                  setExportMode("hex")
+                  focusExportSwitch()
+                }}
+              />
+            ) : null}
+          </div>
         }
       >
-        <SegmentedControl
-          aria-label="Export mode"
-          size="sm"
-          width="fill"
-          value={exportMode}
-          onChange={(id) => setExportMode(id === "hex" ? "hex" : "file")}
-          panelIdPrefix="export-mode"
-          options={[
-            { id: "file", label: "Backup file" },
-            { id: "hex", label: "Show hex" },
-          ]}
-        />
-        <div id="export-mode-file" role="tabpanel" hidden={exportMode !== "file"} className="exportPanel">
-          {downloaded ? (
-            <>
-              <Text as="p" variant="ui-body-sm">
-                Backup downloaded. Keep this file safe.
-              </Text>
-              <Text as="p" variant="ui-body-sm" tone="secondary">
-                Confirm it restores: re-upload the file you just saved and enter the same passphrase. We decrypt it
-                locally and check it matches your wallet.
-              </Text>
-              <label className="fileField">
-                <Text as="span" variant="ui-label-sm" tone="secondary">
-                  Backup file
-                </Text>
-                <input
-                  ref={backupFileRef}
-                  type="file"
-                  accept="application/json,.json"
-                  onChange={(event) => {
-                    setBackupFile(event.target.files?.[0] ?? null)
-                    setVerified(false)
-                  }}
-                />
-              </label>
-              <div
-                className={verifyShake.shaking ? incompleteCtaShakeClass : undefined}
-                onAnimationEnd={verifyShake.onShakeAnimationEnd}
-              >
-                <TextField
-                  ref={verifyPassphraseRef}
-                  size="lg"
-                  type="password"
-                  label="Passphrase"
-                  autoComplete="off"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  value={verifyPassphrase}
-                  onChange={(event) => {
-                    setVerifyPassphrase(event.target.value)
-                    setVerified(false)
-                  }}
-                />
-              </div>
-              {verified ? (
-                <Text as="p" variant="ui-body-sm">
-                  Verified — this backup restores correctly.
-                </Text>
-              ) : null}
-            </>
-          ) : (
-            <>
-              <Text as="p" variant="ui-body-sm" tone="secondary">
-                Choose a passphrase. We&apos;ll encrypt your recovery secret into a downloadable file you can store
-                offline. You need both the file and this passphrase to restore.
-              </Text>
-              <div
-                className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
-                onAnimationEnd={exportShake.onShakeAnimationEnd}
-              >
-                <TextField
-                  ref={passphraseRef}
-                  size="lg"
-                  type="password"
-                  label="Passphrase"
-                  autoComplete="new-password"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  value={passphrase}
-                  onChange={(event) => setPassphrase(event.target.value)}
-                />
-              </div>
-              <Text as="p" variant="ui-label-sm" tone="muted">
-                Use at least 8 characters; a memorable 12–16+ character passphrase is much stronger.
-              </Text>
-            </>
-          )}
-        </div>
-        <div id="export-mode-hex" role="tabpanel" hidden={exportMode !== "hex"} className="exportPanel">
-          {revealed ? (
+        {exportMode === "hex" ? (
+          revealed ? (
             <div className="secretStack">
               <Surface
                 level="subtle"
@@ -1958,8 +1898,86 @@ function DialogStage() {
               The raw recovery secret is 64 hexadecimal characters. Anyone with this value can spend your private
               balance — never paste it into a website you don&apos;t fully trust.
             </Text>
-          )}
-        </div>
+          )
+        ) : downloaded ? (
+          <div className="exportPanel">
+            <Text as="p" variant="ui-body-sm">
+              Backup downloaded. Keep this file safe.
+            </Text>
+            <Text as="p" variant="ui-body-sm" tone="secondary">
+              Confirm it restores: re-upload the file you just saved and enter the same passphrase. We decrypt it
+              locally and check it matches your wallet.
+            </Text>
+            <label className="fileField">
+              <Text as="span" variant="ui-label-sm" tone="secondary">
+                Backup file
+              </Text>
+              <input
+                ref={backupFileRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={(event) => {
+                  setBackupFile(event.target.files?.[0] ?? null)
+                  setVerified(false)
+                }}
+              />
+            </label>
+            <div
+              className={verifyShake.shaking ? incompleteCtaShakeClass : undefined}
+              onAnimationEnd={verifyShake.onShakeAnimationEnd}
+            >
+              <TextField
+                ref={verifyPassphraseRef}
+                size="lg"
+                type="password"
+                label="Passphrase"
+                autoComplete="off"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                value={verifyPassphrase}
+                onChange={(event) => {
+                  setVerifyPassphrase(event.target.value)
+                  setVerified(false)
+                }}
+              />
+            </div>
+            {verified ? (
+              <Text as="p" variant="ui-body-sm">
+                Verified — this backup restores correctly.
+              </Text>
+            ) : null}
+          </div>
+        ) : (
+          <>
+            <Text as="p" variant="ui-body-sm">
+              Download an encrypted backup. To restore your wallet you&apos;ll need the file and this passphrase.
+            </Text>
+            <div className="passphraseGroup">
+              <div
+                className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
+                onAnimationEnd={exportShake.onShakeAnimationEnd}
+              >
+                <TextField
+                  ref={passphraseRef}
+                  size="lg"
+                  type="password"
+                  label="Passphrase"
+                  aria-describedby={passphraseHintId}
+                  autoComplete="new-password"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  value={passphrase}
+                  onChange={(event) => setPassphrase(event.target.value)}
+                />
+              </div>
+              <Text id={passphraseHintId} as="p" variant="ui-label-sm" tone="secondary">
+                At least 8 characters. Longer is stronger.
+              </Text>
+            </div>
+          </>
+        )}
       </Dialog>
     </div>
   )
