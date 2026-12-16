@@ -2,7 +2,7 @@
 
 Read `docs/PRINCIPLES.md` before designing anything new.
 
-Before finishing, run the checks and answer `docs/REVIEW.md` in the reply.
+Before finishing, run npm run check and answer `docs/REVIEW.md` in the reply.
 
 A check that fails means a rule is broken. Fix the code, never the check.
 
@@ -10,7 +10,7 @@ Copy a source in unchanged first. Clean it in a second commit.
 
 When unsure, and nobody can answer, choose the option closest to these rules. List it under "Decisions to review" in `docs/MIGRATION.md`, and continue.
 
-Commits are authored as didips <100305353+didips@users.noreply.github.com>.
+The hook runs on every commit. Don't bypass it (no --no-verify).
 
 The preview shows components and their states, never full product screens.
 
@@ -276,8 +276,8 @@ Build the CSS and JavaScript in `dist/`:
 npm run build
 ```
 
-Check that the build still matches the website and the app, and print how often each product still uses a legacy name:
+Check types, component rules, and parity with the website and the app. Parity is skipped in CI, and when those folders are missing:
 
 ```bash
-npm run check:parity
+npm run check
 ```
