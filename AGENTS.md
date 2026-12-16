@@ -6,6 +6,8 @@ Before finishing, run npm run check and answer `docs/REVIEW.md` in the reply.
 
 A check that fails means a rule is broken. Fix the code, never the check.
 
+If a check flags something the rule was not meant for, don't change the code to satisfy it. Stop and report the check as wrong (unattended: list it under Decisions to review in docs/MIGRATION.md). Only a person changes a check.
+
 Copy a source in unchanged first. Clean it in a second commit.
 
 When unsure, and nobody can answer, choose the option closest to these rules. List it under "Decisions to review" in `docs/MIGRATION.md`, and continue.
