@@ -574,12 +574,14 @@ export declare interface TagProps {
 declare function Text_2({ variant, as: Component, tone, className, ...props }: TextProps): JSX.Element;
 export { Text_2 as Text }
 
-export declare function TextArea({ surface: surfaceProp, showCount, className, id, maxLength, value, 'aria-describedby': describedBy, ...textareaProps }: TextAreaProps): JSX.Element;
+export declare function TextArea({ surface: surfaceProp, showCount, hint, className, id, maxLength, value, 'aria-describedby': describedBy, ...textareaProps }: TextAreaProps): JSX.Element;
 
 export declare interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'className'> {
     /** Wash is frost-raised. Panel is the raised surface. */
     surface?: TextAreaSurface;
     showCount?: boolean;
+    /** Under the field, 8 apart. Linked with aria-describedby, after any error the screen already set. */
+    hint?: ReactNode;
     className?: string;
 }
 
@@ -607,6 +609,8 @@ declare type TextFieldShared = Omit<InputHTMLAttributes<HTMLInputElement>, 'size
     clearable?: boolean;
     clearAriaLabel?: string;
     onClear?: () => void;
+    /** Under the field, 8 apart. Linked with aria-describedby, after any error the screen already set. */
+    hint?: ReactNode;
     className?: string;
 };
 
