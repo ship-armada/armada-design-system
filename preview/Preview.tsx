@@ -6,7 +6,6 @@ import {
   ChartBarIcon,
   CheckIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
   ClipboardDocumentIcon,
   EyeIcon,
   EyeSlashIcon,
@@ -911,12 +910,9 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
           }
           subtitle="Earning 4.20% APY"
           trailing={
-            <span className="earnRowTrail">
-              <Text as="span" variant="mono-sm" className="earnRowEarned">
-                +18.20
-              </Text>
-              <ChevronRightIcon className="earnRowChevron" aria-hidden />
-            </span>
+            <Text as="span" variant="mono-sm" className="earnRowEarned">
+              +18.20
+            </Text>
           }
         />
       </Surface>
@@ -1631,14 +1627,11 @@ function ListRowTile({ surface }: { surface: "wash" | "panel" }) {
   )
 }
 
-function ListRowValue({ chevron = false }: { chevron?: boolean }) {
+function ListRowValue() {
   return (
-    <span className="listRowTrailing">
-      <Text as="span" variant="ui-body-sm">
-        1,250.00
-      </Text>
-      {chevron ? <ChevronRightIcon /> : null}
-    </span>
+    <Text as="span" variant="ui-body-sm">
+      1,250.00
+    </Text>
   )
 }
 
@@ -1656,7 +1649,7 @@ function ListRowStage({ surface }: { surface: "wash" | "panel" }) {
           leading={<TokenBadge />}
           title="USDC"
           subtitle="Shielded balance"
-          trailing={<ListRowValue chevron />}
+          trailing={<ListRowValue />}
           onClick={() => undefined}
         />
         <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
@@ -1678,7 +1671,6 @@ function ListRowStage({ surface }: { surface: "wash" | "panel" }) {
           leading={<TokenBadge />}
           title="Ethereum"
           subtitle="Send on this network"
-          trailing={<ChevronRightIcon className="listRowChevron" />}
           onClick={() => undefined}
         />
       </div>

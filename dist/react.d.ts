@@ -313,13 +313,15 @@ declare type IconButtonWithLabel = IconButtonShared & {
 /** One-shot nudge shake class. Pair with useNudgeShake. */
 export declare const incompleteCtaShakeClass: string | undefined;
 
-export declare function ListRow({ leading, title, subtitle, trailing, surface: surfaceProp, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
+export declare function ListRow({ leading, title, subtitle, trailing, chevron, surface: surfaceProp, onClick, href, id, style, 'aria-label': ariaLabel, className, }: ListRowProps): JSX.Element;
 
 export declare interface ListRowProps {
     leading?: ReactNode;
     title: ReactNode;
     subtitle?: ReactNode;
     trailing?: ReactNode;
+    /** Shown after the trailing value when the row is a control. A plain row never shows one. */
+    chevron?: boolean;
     surface?: 'wash' | 'panel';
     onClick?: (event: MouseEvent_2<HTMLElement>) => void;
     href?: string;

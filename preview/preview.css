@@ -173,17 +173,9 @@ h3 {
   height: var(--primitives-spacing-10);
 }
 
-.listRowTile svg,
-.listRowChevron,
-.listRowTrailing svg {
+.listRowTile svg {
   width: var(--primitives-spacing-4);
   height: var(--primitives-spacing-4);
-}
-
-.listRowTrailing {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--primitives-spacing-2);
 }
 
 .listRowHoverWash {
@@ -543,23 +535,8 @@ h3 {
   min-width: 0;
 }
 
-.earnRowTrail {
-  display: flex;
-  align-items: center;
-  gap: var(--primitives-spacing-2);
-  flex-shrink: 0;
-  margin-left: auto;
-}
-
 .earnRowEarned {
   color: var(--semantic-color-status-success);
-}
-
-.earnRowChevron {
-  width: var(--primitives-spacing-5);
-  height: var(--primitives-spacing-5);
-  flex-shrink: 0;
-  color: var(--semantic-color-text-muted);
 }
 
 .balanceEye {
