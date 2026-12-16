@@ -391,6 +391,13 @@ export declare interface NoticeProps {
     className?: string;
 }
 
+export declare function NoticeStack({ children, className }: NoticeStackProps): JSX.Element;
+
+export declare interface NoticeStackProps {
+    children?: ReactNode;
+    className?: string;
+}
+
 export declare type NoticeTone = 'info' | 'warning' | 'error';
 
 export declare function NumericKeypad({ onKey, className, fullWidth }: NumericKeypadProps): JSX.Element;

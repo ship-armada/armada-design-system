@@ -37,6 +37,7 @@ import {
   IconButton,
   ListRow,
   Notice,
+  NoticeStack,
   NumericKeypad,
   RollingBalanceValue,
   formatHash,
@@ -1971,6 +1972,22 @@ function NoticeStage() {
   return (
     <div className="stage wash">
       <div className="noticeStack">
+        <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
+          Stack
+        </Text>
+        <NoticeStack>
+          <Notice tone="info" title="You cancelled in your wallet, so nothing was shielded." body="Confirm to try again." />
+          <Notice
+            tone="error"
+            title="No relayer configured"
+            body="This transaction can't be submitted right now."
+          />
+          <Notice
+            tone="warning"
+            title="New recipient"
+            body="You haven't sent to this address before. Check it carefully."
+          />
+        </NoticeStack>
         <Text as="p" variant="ui-label-sm" tone="muted" className="surfaceCaption">
           Error · title
         </Text>

@@ -1,0 +1,6 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--semantic-spacing-dialog-group-gap);
+  width: 100%;
+}
