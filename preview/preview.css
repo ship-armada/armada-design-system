@@ -207,6 +207,10 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
+.exportPanel[hidden] {
+  display: none;
+}
+
 .fileField {
   display: flex;
   flex-direction: column;
