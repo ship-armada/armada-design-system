@@ -2013,6 +2013,30 @@
         ],
         "comment": "Step bar radius. 2px is not on the spacing scale."
       },
+      "--semantic-zIndex-local": {
+        "value": "0",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Behind a sibling inside one component. Not a page layer."
+      },
+      "--semantic-zIndex-local-raised": {
+        "value": "1",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Above zIndex-local, inside one component."
+      },
+      "--semantic-zIndex-local-top": {
+        "value": "2",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Above zIndex-local-raised, inside one component."
+      },
       "--semantic-zIndex-panel": {
         "value": "40",
         "products": [
@@ -4522,6 +4546,30 @@
           "website"
         ],
         "comment": "Step bar radius. 2px is not on the spacing scale."
+      },
+      "--semantic-zIndex-local": {
+        "value": "0",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Behind a sibling inside one component. Not a page layer."
+      },
+      "--semantic-zIndex-local-raised": {
+        "value": "1",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Above zIndex-local, inside one component."
+      },
+      "--semantic-zIndex-local-top": {
+        "value": "2",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Above zIndex-local-raised, inside one component."
       },
       "--semantic-zIndex-panel": {
         "value": "40",

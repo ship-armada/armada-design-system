@@ -48,7 +48,7 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **API** — `RollingBalanceValue` `value`, `enableRoll`, `mode`, `fromValue`, `rollTrigger`, and the motion overrides. Reduced motion shows the value still.
 - **API** — `FlowModalOverlay` `label`, `onClose`, `initialFocusRef`, and `skipEnter`. The backdrop is `overlay-flow` at `zIndex-flow`. Reduced motion drops the fade. `onClose` does not run while exiting.
 - **API** — `Spinner` `size`, `tone`, and `variant`. It is `aria-hidden`. `current` uses the parent's text colour. `sweep` uses `motion-duration-sweep`. `static` and reduced motion show the ticks still.
-- **API** — Page layers use `zIndex-panel`, `zIndex-flow`, `zIndex-dialog`, and `zIndex-tooltip`, low to high. A dialog opens over a panel and a flow.
+- **API** — Page layers use `zIndex-panel`, `zIndex-flow`, `zIndex-dialog`, and `zIndex-tooltip`, low to high. A dialog opens over a panel and a flow. Inside one component, stacking uses `zIndex-local`, `zIndex-local-raised`, and `zIndex-local-top`.
 - **API** — `--semantic-gradient-wash-strength` is 0.4 in light and 0 in dark, so the page wash (Sunrise, to bottom, over `surface-bg`) shows in light only.
 - **API** — `Button` and `IconButton` hero mix each Sunrise stop toward transparent by `gradient-rest-strength` (80%) at rest, and use the stops at full strength on hover. The angle is 135° on a round button and 90° on a pill. Disabled does not use the gradient. Buttons have no border.
 - **API** — `modalActionRowEnter` uses `animation-fill-mode: backwards`, so a not-ready footer button stays full colour after the enter, including with reduced motion. `ModalStepSwitch` plays the exit, then mounts the next step.

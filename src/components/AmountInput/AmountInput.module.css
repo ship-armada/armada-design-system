@@ -104,7 +104,7 @@
 .caret {
   position: absolute;
   top: 50%;
-  z-index: 1;
+  z-index: var(--semantic-zIndex-local-raised);
   width: var(--semantic-component-amount-caret-width);
   height: calc(
     var(--amount-font-size, var(--semantic-component-amount-font-size)) *

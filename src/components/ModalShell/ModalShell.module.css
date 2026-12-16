@@ -5,7 +5,7 @@
     var(--primitives-spacing-11) + var(--primitives-spacing-1) * 0.5
   );
   position: relative;
-  z-index: 1;
+  z-index: var(--semantic-zIndex-local-raised);
   width: 100%;
   min-height: 100dvh;
   background: transparent;
@@ -33,7 +33,7 @@
 
 .headerImmersive {
   position: relative;
-  z-index: 2;
+  z-index: var(--semantic-zIndex-local-top);
   display: block;
   height: 0;
   overflow: visible;

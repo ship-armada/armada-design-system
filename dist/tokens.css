@@ -299,6 +299,9 @@
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
+  --semantic-zIndex-local: 0; /* Behind a sibling inside one component. Not a page layer. */
+  --semantic-zIndex-local-raised: 1; /* Above zIndex-local, inside one component. */
+  --semantic-zIndex-local-top: 2; /* Above zIndex-local-raised, inside one component. */
   --semantic-zIndex-panel: 40; /* Side panel and bottom sheet. Below the flow. */
   --semantic-zIndex-flow: 60; /* Flow overlay. Above a panel, below a dialog. */
   --semantic-zIndex-dialog: 80; /* Dialog. Above a flow, below a tooltip. */
@@ -643,6 +646,9 @@
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
+  --semantic-zIndex-local: 0; /* Behind a sibling inside one component. Not a page layer. */
+  --semantic-zIndex-local-raised: 1; /* Above zIndex-local, inside one component. */
+  --semantic-zIndex-local-top: 2; /* Above zIndex-local-raised, inside one component. */
   --semantic-zIndex-panel: 40; /* Side panel and bottom sheet. Below the flow. */
   --semantic-zIndex-flow: 60; /* Flow overlay. Above a panel, below a dialog. */
   --semantic-zIndex-dialog: 80; /* Dialog. Above a flow, below a tooltip. */
