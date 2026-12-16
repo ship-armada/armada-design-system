@@ -1,8 +1,9 @@
 // A multiline field. surface is wash or panel.
 // When the count is shown, it describes the field so the limit is announced.
 
-import { useId, type TextareaHTMLAttributes } from 'react'
+import { useId, type ReactNode, type TextareaHTMLAttributes } from 'react'
 import { useSurfaceContext } from '../Surface/SurfaceContext'
+import { Text } from '../Text'
 import styles from './TextArea.module.css'
 
 export type TextAreaSurface = 'wash' | 'panel'
@@ -11,12 +12,15 @@ export interface TextAreaProps extends Omit<TextareaHTMLAttributes<HTMLTextAreaE
   /** Wash is frost-raised. Panel is the raised surface. */
   surface?: TextAreaSurface
   showCount?: boolean
+  /** Under the field, 8 apart. Linked with aria-describedby, after any error the screen already set. */
+  hint?: ReactNode
   className?: string
 }
 
 export function TextArea({
   surface: surfaceProp,
   showCount = false,
+  hint,
   className,
   id,
   maxLength,
@@ -29,9 +33,13 @@ export function TextArea({
   const generatedId = useId()
   const inputId = id ?? generatedId
   const countId = useId()
+  const hintId = useId()
   const length = String(value ?? '').length
   const counted = showCount && maxLength != null
-  const description = [describedBy, counted ? countId : undefined].filter(Boolean).join(' ') || undefined
+  const hasHint = hint != null && hint !== ''
+  const description =
+    [describedBy, hasHint ? hintId : undefined, counted ? countId : undefined].filter(Boolean).join(' ') ||
+    undefined
 
   return (
     <div className={[styles.root, className].filter(Boolean).join(' ')}>
@@ -43,6 +51,11 @@ export function TextArea({
         aria-describedby={description}
         className={[styles.input, surface === 'panel' ? styles.surfacePanel : styles.surfaceWash].join(' ')}
       />
+      {hasHint ? (
+        <Text id={hintId} as="p" variant="ui-label-sm" tone="secondary">
+          {hint}
+        </Text>
+      ) : null}
       {counted ? (
         <p id={countId} className={styles.count}>
           {length}/{maxLength}

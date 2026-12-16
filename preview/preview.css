@@ -207,12 +207,6 @@ h3 {
   gap: var(--primitives-spacing-3);
 }
 
-.passphraseGroup {
-  display: flex;
-  flex-direction: column;
-  gap: var(--primitives-spacing-2);
-}
-
 .exportFooter {
   display: flex;
   flex-direction: column;

@@ -1,4 +1,13 @@
-/* A single-line field. One radius. Wash or panel. Focus matches the other controls. */
+/* A single-line field. One radius. Wash or panel. Focus matches the other controls.
+   The hint sits 8 under the field. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primitives-spacing-2);
+  width: 100%;
+  min-width: 0;
+}
 
 .field {
   display: flex;

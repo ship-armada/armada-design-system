@@ -4,6 +4,7 @@
 
 import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { useSurfaceContext } from '../Surface/SurfaceContext'
+import { Text } from '../Text'
 import { ClearButton } from './ClearButton'
 import styles from './TextField.module.css'
 
@@ -22,6 +23,8 @@ type TextFieldShared = Omit<InputHTMLAttributes<HTMLInputElement>, 'size' | 'cla
   clearable?: boolean
   clearAriaLabel?: string
   onClear?: () => void
+  /** Under the field, 8 apart. Linked with aria-describedby, after any error the screen already set. */
+  hint?: ReactNode
   className?: string
 }
 
@@ -51,6 +54,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     clearable = false,
     clearAriaLabel = 'Clear',
     onClear,
+    hint,
     className,
     id,
     type = 'text',
@@ -60,6 +64,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
     onInput,
     disabled,
     'aria-label': ariaLabel,
+    'aria-describedby': describedBy,
     ...inputProps
   },
   ref,
@@ -67,7 +72,9 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   const inherited = useSurfaceContext()
   const surface = surfaceProp ?? inherited
   const generatedId = useId()
+  const hintId = useId()
   const inputId = id ?? (label ? generatedId : undefined)
+  const described = [describedBy, hint != null && hint !== '' ? hintId : undefined].filter(Boolean).join(' ') || undefined
   const hasValue = String(value ?? '').length > 0
   const [uncontrolledFilled, setUncontrolledFilled] = useState(
     () => String(defaultValue ?? '').length > 0,
@@ -84,6 +91,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       defaultValue={defaultValue}
       disabled={disabled}
       aria-label={label ? undefined : ariaLabel}
+      aria-describedby={described}
       onInput={(event) => {
         if (value === undefined) setUncontrolledFilled(event.currentTarget.value.length > 0)
         onInput?.(event)
@@ -93,6 +101,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
   )
 
   return (
+    <span className={[styles.root, className].filter(Boolean).join(' ')}>
     <span
       className={[
         styles.field,
@@ -101,7 +110,6 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
         label ? styles.labelled : '',
         label && filled ? styles.floating : '',
         (clearable && !disabled) || trailing ? styles.insetEnd : '',
-        className,
       ]
         .filter(Boolean)
         .join(' ')}
@@ -129,6 +137,12 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
           {trailing}
         </span>
       ) : null}
+    </span>
+    {hint != null && hint !== '' ? (
+      <Text id={hintId} as="p" variant="ui-label-sm" tone="secondary">
+        {hint}
+      </Text>
+    ) : null}
     </span>
   )
 })

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -1698,7 +1698,6 @@ function DialogStage() {
   const [verifyPassphrase, setVerifyPassphrase] = useState("")
   const [verified, setVerified] = useState(false)
   const [revealed, setRevealed] = useState(false)
-  const passphraseHintId = useId()
   const passphraseRef = useRef<HTMLInputElement>(null)
   const verifyPassphraseRef = useRef<HTMLInputElement>(null)
   const backupFileRef = useRef<HTMLInputElement>(null)
@@ -1953,28 +1952,23 @@ function DialogStage() {
             <Text as="p" variant="ui-body-sm">
               Download an encrypted backup. To restore your wallet you&apos;ll need the file and this passphrase.
             </Text>
-            <div className="passphraseGroup">
-              <div
-                className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
-                onAnimationEnd={exportShake.onShakeAnimationEnd}
-              >
-                <TextField
-                  ref={passphraseRef}
-                  size="lg"
-                  type="password"
-                  label="Passphrase"
-                  aria-describedby={passphraseHintId}
-                  autoComplete="new-password"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  value={passphrase}
-                  onChange={(event) => setPassphrase(event.target.value)}
-                />
-              </div>
-              <Text id={passphraseHintId} as="p" variant="ui-label-sm" tone="secondary">
-                At least 8 characters. Longer is stronger.
-              </Text>
+            <div
+              className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
+              onAnimationEnd={exportShake.onShakeAnimationEnd}
+            >
+              <TextField
+                ref={passphraseRef}
+                size="lg"
+                type="password"
+                label="Passphrase"
+                hint="At least 8 characters. Longer is stronger."
+                autoComplete="new-password"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                value={passphrase}
+                onChange={(event) => setPassphrase(event.target.value)}
+              />
             </div>
           </>
         )}
