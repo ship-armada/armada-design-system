@@ -1,8 +1,8 @@
 # Review
 
-Answer this in writing at the end of any UI task. One line under each Answer. A check that fails is a broken rule: fix the screen, not the question.
+First list the principles your change touches. Answer only the questions under those principles, in full. End with one line naming the principles that don't apply. A check that fails is a broken rule: fix the screen, not the question.
 
-## 1. One thing to read first
+## Principle 1. One thing to read first
 
 What is the one thing to read first?
 
@@ -16,7 +16,7 @@ Does the title say the outcome?
 
 Answer:
 
-## 2. Space shows what belongs together
+## Principle 2. Space shows what belongs together
 
 What is grouped, and what separates the groups?
 
@@ -26,7 +26,7 @@ Is the gap between the content and the actions the largest one?
 
 Answer:
 
-## 3. Unequal choices don't look equal
+## Principle 3. Unequal choices don't look equal
 
 Is any risky or advanced path given equal weight?
 
@@ -36,7 +36,7 @@ Are the tabs peers?
 
 Answer:
 
-## 4. Don't disable, guide
+## Principle 4. Don't disable, guide
 
 Is anything disabled that could guide instead?
 
@@ -46,7 +46,7 @@ Is a control that cannot run here grey, with no fade?
 
 Answer:
 
-## 5. Actions have one place and one leader
+## Principle 5. Actions have one place and one leader
 
 Is there more than one primary?
 
@@ -68,7 +68,7 @@ Does a trailing arrow mean this leaves the current flow?
 
 Answer:
 
-## 6. Surfaces: level, then nesting
+## Principle 6. Surfaces: level, then nesting
 
 Does every nested surface set its pad?
 
@@ -82,7 +82,7 @@ Does a panel use a level's fill?
 
 Answer:
 
-## 7. Fill follows the background
+## Principle 7. Fill follows the background
 
 Are controls on the wash frost, and controls on a panel grey?
 
@@ -96,7 +96,7 @@ Did a screen set the surface by hand inside a panel?
 
 Answer:
 
-## 8. One gradient, few colours
+## Principle 8. One gradient, few colours
 
 Is any gradient other than Sunrise, or is Sunrise on a disabled control?
 
@@ -110,7 +110,7 @@ Does a state use opacity?
 
 Answer:
 
-## 9. Speak in outcomes, not mechanisms
+## Principle 9. Speak in outcomes, not mechanisms
 
 Does any copy explain a mechanism instead of an outcome?
 
@@ -120,7 +120,7 @@ Does a placeholder repeat the label, or show a format?
 
 Answer:
 
-## 10. Keyboard and motion are first class
+## Principle 10. Keyboard and motion are first class
 
 Do focus rings use :focus-visible, and do focus containers stay unringed?
 
