@@ -114,13 +114,15 @@ Field icons sit at the same inset on both sides.
 
 Disabled fields use the same grey as disabled buttons.
 
+`hint` is optional. It sits under the field at the hint gap (8), label-sm in text-secondary, and is linked with `aria-describedby` after any error the screen already set. (Principle 2)
+
 ## ClearButton
 
 Clears a field without moving focus out of it. `surface` is `wash` or `panel` (default `wash`). Rest is transparent. Hover is mouse-only: `frost-hover` on wash, `surface-hover` on panel. Colour motion is `motion-duration-base`. `hidden` hides it and removes it from the tab order. `label` is the accessible name (default `Clear`). `onClear` runs the clear.
 
 ## TextArea
 
-A multiline field. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash and panel use the same fills as TextField. (Principle 7) Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `showCount` with `maxLength` renders the count and links it with `aria-describedby`.
+A multiline field. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash and panel use the same fills as TextField. (Principle 7) Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `hint` matches TextField. `showCount` with `maxLength` renders the count and links it with `aria-describedby` after the hint.
 
 ## AmountInput
 
@@ -210,11 +212,13 @@ Nesting decides the radius, the level decides the fill. A surface on the page or
 
 ## Notice
 
-A Notice is a message on the page inside a flow: one message, at most one action. (Principle 1) (Principle 6) It sits after the content and before the footer, because it qualifies the action. Several notices stack error, then warning, then info. Tone shows only in the icon. (Principle 8) Page-wide messages (like the activity recovery strip) are not Notices.
+A Notice is a message on the page inside a flow: one message, at most one action. (Principle 1) (Principle 6) It sits after the content and before the footer, because it qualifies the action. Tone shows only in the icon. (Principle 8) Page-wide messages (like the activity recovery strip) are not Notices.
 
 `tone` is `info`, `warning`, or `error`, and it is required. `title` is optional. `body` is the message. `action` is optional, usually a Button `secondary` `sm`. Info and warning are `role="status"` and polite. Error is `role="alert"`. `className` is for layout only.
 
 It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in status-warning, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). Without a title the body is text-primary; with a title it is text-secondary. (Principle 1) The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border. (Principle 8)
+
+`NoticeStack` takes `Notice` children and renders them ordered error, then warning, then info, with the group gap between them. `className` is for layout only.
 
 ## Address
 
@@ -226,7 +230,7 @@ Addresses and hashes are always shortened by the package rule: shielded 8 + 4, E
 
 ## ListRow
 
-A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value or a chevron. `onClick` and `href` make it a control: a button, or a link when `href` is set. Without either, it is a plain row and has no hover. `className` is for layout only. Settings label and value rows are not this.
+A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value. When the row has `onClick` or `href`, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. `onClick` and `href` make it a control: a button, or a link when `href` is set. `className` is for layout only. Settings label and value rows are not this.
 
 Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` on the row's style to the padding between them. `aria-label` names the control when the title is not the name.
 
@@ -236,11 +240,11 @@ Hover and press exist only on a control. On a wash they are frost-hover and fros
 
 A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
 
-`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. `intro` is the one primary sentence, body-sm in text-primary, between the title and the body. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
 
 Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body. (Principle 5)
 
-Group related things (a field and its hint) tightly (8); separate groups with the group gap (24). The title sits 16 above the first group, and the content sits 32 above the footer. Lead with one primary sentence; secondary text only for hints. The title says the outcome. (Principle 1) (Principle 2) (Principle 9)
+Group related things (a field and its hint) tightly (8); separate groups with the group gap (24). The title sits 16 above the intro, and the body follows at the group gap. The content sits 32 above the footer. Secondary text is only a hint. The title says the outcome. (Principle 1) (Principle 2) (Principle 9)
 
 The width is content-column (420). On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is the panel fill (`surface-default`), the same as the side panel. The radius is featured (20). It shares that radius and never the featured fill. (Principle 6) The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring. (Principle 10)
 
