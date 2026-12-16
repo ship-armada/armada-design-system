@@ -14,11 +14,11 @@ When unsure, and nobody can answer, choose the option closest to these rules. Li
 
 The hook runs on every commit. Don't bypass it (no --no-verify).
 
-The preview shows components and their states, never full product screens.
+[Brand] The preview shows components and their states, never full product screens.
 
-Products must load Geist and Geist Mono, and set font smoothing on `html`. The package does not do this.
+[Brand] Products must load Geist and Geist Mono, and set font smoothing on `html`. The package does not do this.
 
-## Tokens
+## [Brand] Tokens
 
 Never use a legacy token name in new code. Use `lavender-*`, never `purple-*`. Never use a name listed in `legacyAliases` in `tokens/armada-tokens.json`.
 
@@ -32,19 +32,19 @@ Do not hardcode a hex colour, a px size, or an ms duration in a component when a
 
 Name components by role: hero, primary, secondary, ghost. Name tokens by material: the Frost family.
 
-## Sizes
+## [Pattern] Sizes
 
 Sizes are product settings. A product sets them once at its root (for example a wide dashboard sets size-dialog and size-side-panel, and may not use a flow column at all), never per screen.
 
-`size-dialog`, `size-side-panel`, and `size-flow-column` each default to `content-column` (420). Dialog reads `size-dialog`. SidePanel reads `size-side-panel`. FlowShell and the step header read `size-flow-column`.
+`size-dialog`, `size-side-panel`, and `size-flow-column` each default to `content-column` (420). Dialog reads `size-dialog`. SidePanel reads `size-side-panel`. FlowShell and the step header read `size-flow-column`. Focused tasks keep one reading width across a product; in the Armada app that's 420.
 
-## Frost
+## [Brand] Frost
 
 Frost is the translucent surface on buttons, cards, sheets, inputs, and selects. `frost-pigment` is the colour being mixed in. `frost`, `frost-raised`, `frost-control`, `frost-hover`, and `frost-pressed` are that pigment at a stronger mix, with one set of amounts for light and another for dark. `frost-hero-from` and `frost-hero-to` are the two ends of a frost wash. `control-tint`, `control-tint-hover`, and `control-tint-pressed` are the secondary fill when the control sits on an opaque panel: grey (`surface-raised`), the same fill as a field. On a wash, that fill is frost. (Principle 7)
 
-Panels (Dialog, SidePanel, BottomSheet) set the surface for everything inside them. Don't pass surface='panel' by hand; only override when a control really sits on a different background. (Principle 7)
+[Pattern] Panels (Dialog, SidePanel, BottomSheet) set the surface for everything inside them. Don't pass surface='panel' by hand; only override when a control really sits on a different background. (Principle 7)
 
-## Sunrise gradient
+## [Brand] Sunrise gradient
 
 Sunrise is the brand gradient, the same in both themes: lavender, then rose, then amber (`gradient-sunrise-start`, `gradient-sunrise-mid`, `gradient-sunrise-end`). `gradient-rest-strength` is 80%. At rest, mix each stop toward transparent by that amount so the label stays solid. Hover uses the stops at full strength. The component sets the angle: 135 degrees on a round button, 90 degrees on a pill. Do not use this gradient for a disabled control. (Principle 8)
 
@@ -56,7 +56,7 @@ A featured surface is a banner: one message and at most one action (title, one o
 
 The page wash is those same stops, vertical (to bottom), over `surface-bg`. It shows in light only, at `gradient-wash-strength` (0.4). In dark that token is 0, so the page is solid `surface-bg`.
 
-## Buttons and controls
+## [Brand] Buttons and controls
 
 One size scale for every button variant.
 
@@ -72,35 +72,33 @@ One size scale for every button variant.
 
 Buttons have no borders. Disabled is grey, with no opacity fade. A not-ready button keeps its full colour, says what is missing, and a click points at it. Disabled is only for something that cannot happen here. (Principle 4) (Principle 8)
 
-## Focus
+## [Brand] Focus
 
 The focus ring is for keyboard users. Interactive controls use :focus-visible, never :focus. Text fields are the one exception: they show focus on click too. A container that takes focus only to move it inside (a panel, sheet or dialog with tabIndex={-1}) never shows a ring; its controls do. (Principle 10)
 
-## Button
+## [Brand] Button
 
-A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). The hero variant is reserved for Shield. One primary per view. (Principle 5) `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint, grey, the same fill as a field. (Principle 7) `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. (Principle 4) `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
+A pill for one action. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). One signature action per product gets the hero (Sunrise) treatment. In the Armada app that is Shield. One primary per view. (Principle 5) `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint, grey, the same fill as a field. (Principle 7) `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. (Principle 4) `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.
 
 A trailing arrow-right means this takes you somewhere else (another site, the app, an external link). Don't use it as decoration on buttons that stay in the same flow. (Principle 5)
 
 A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary. (Principle 5)
 
-## IconButton
+## [Brand] IconButton
 
-A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). The hero variant is reserved for Shield. (Principle 5) `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint, grey, the same fill as a field. (Principle 7) `icon` is a required node. `label` is an optional string under the circle. When it is set, the circle and the label are one button, and `aria-label` is optional because the visible label names it. Without a label, `aria-label` is required. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. (Principle 4) `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.
+A round button for one action, shown as an icon. `variant` is `hero`, `primary`, `secondary`, or `ghost` (default `primary`). One signature action per product gets the hero (Sunrise) treatment. In the Armada app that is Shield. (Principle 5) `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint, grey, the same fill as a field. (Principle 7) `icon` is a required node. `label` is an optional string under the circle. When it is set, the circle and the label are one button, and `aria-label` is optional because the visible label names it. Without a label, `aria-label` is required. `loading` keeps the variant colours, replaces the icon with the spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. (Principle 4) `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`). `className` is for layout only. The component forwards a ref to the button.
 
 Small is 40px with a 44px tap area; medium and large are already at least 44px. (Principle 10)
 
-The balance card actions use lg.
+[App] In the Armada app, the balance card actions use lg.
 
-## Text
+## [Brand] Text `variant` is a `TypographyVariant` and is required. `as` is the element (default `p`). `tone` is `primary`, `secondary`, or `muted` (default `primary`): `text-primary`, `text-secondary`, and `text-muted`. Primary is the message and the values. Secondary supports something primary next to it. Muted is metadata. Never stack paragraphs of the same tone. (Principle 1) `className` is for layout only. Any other attribute is passed to the element.
 
-A line of text. `variant` is a `TypographyVariant` and is required. `as` is the element (default `p`). `tone` is `primary`, `secondary`, or `muted` (default `primary`): `text-primary`, `text-secondary`, and `text-muted`. Primary is the message and the values. Secondary supports something primary next to it. Muted is metadata. Never stack paragraphs of the same tone. (Principle 1) `className` is for layout only. Any other attribute is passed to the element.
-
-## ArmadaLogo
+## [Brand] ArmadaLogo
 
 The mark, with the wordmark or on its own. ArmadaSymbol is this component at `variant="mark"`. `variant` is `full` or `mark` (default `full`). `tone` is `gem`, `deep`, `current`, or `auto` (default `auto`). `gem` paints the mark with the Sunrise gradient, vertical, lavender at the top, rose in the middle, amber at the bottom, and the wordmark in `text-primary`. `deep` is deep in light and light in dark (`logo-deep`). `current` paints both in `currentColor`, which replaces `white` and `mono`. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark`: the gem in dark, and deep in light, where all three stops are `brand-deep` so the mark is solid. One gradient per logo, with its own id. `size` is the mark in px (default 32) and does not change the full logo. The logo is `role="img"` named Armada. `decorative` hides it and drops the name.
 
-## Tooltip
+## [Brand] Tooltip
 
 A short explanation on a control. `variant` is `centered`, `rich`, or `action`. `centered` takes `content` (one string), optional `announce` (a polite live region when the text changes), and optional `open` (shown exactly while true). `rich` takes `title`, optional `description`, and optional `bullets`. `action` takes `content`, a short label for an icon button. `open` works on every variant. The child is the trigger, and it carries `aria-describedby` except on `action`. Fine pointers open on hover and focus. Coarse pointers toggle on tap, and a tap outside closes. Escape closes. Light is an ink bubble (`tooltip-bg` is `brand-ink`, text is white). Dark is a raised grey bubble (`tooltip-bg` mixes white into `surface-bg`). Do not use button-ink tokens.
 
@@ -110,7 +108,7 @@ Use `centered` for a one-line name or a confirmation. Use `rich` when the tip ne
 
 To position a tooltip trigger, put the position on the Tooltip's className, not on the trigger.
 
-## TextField
+## [Brand] TextField
 
 A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). Both sizes use `field-radius`. Value and placeholder are `fontSize-md` (15px) on both sizes. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton. `label` is optional and only allowed with `size="lg"`. It is a real label linked to the input. Empty and unfocused, it sits centred at the value size. Focused or filled, it floats to the top at the label size and the value sits below. The move is a transform (translate and scale), over `motion-duration-base` with `motion-ease-out`. Reduced motion switches with no transition. (Principle 10) Use a label on form fields where the user needs to keep seeing what the field is for. Search and compact fields stay unlabelled, with a placeholder.
 
@@ -122,29 +120,29 @@ Disabled fields use the same grey as disabled buttons.
 
 `hint` is optional. It sits under the field at the hint gap (8), label-sm in text-secondary, and is linked with `aria-describedby` after any error the screen already set. (Principle 2)
 
-## ClearButton
+## [Brand] ClearButton
 
 Clears a field without moving focus out of it. `surface` is `wash` or `panel` (default `wash`). Rest is transparent. Hover is mouse-only: `frost-hover` on wash, `surface-hover` on panel. Colour motion is `motion-duration-base`. `hidden` hides it and removes it from the tab order. `label` is the accessible name (default `Clear`). `onClear` runs the clear.
 
-## TextArea
+## [Brand] TextArea
 
 A multiline field. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash and panel use the same fills as TextField. (Principle 7) Radius and focus match TextField. The type is `fontSize-md`, and it steps up to `fontSize-lg` on a narrow width so iOS does not zoom. `hint` matches TextField. `showCount` with `maxLength` renders the count and links it with `aria-describedby` after the hint.
 
-## AmountInput
+## [Pattern] AmountInput
 
 A large amount. `value` is the ungrouped string. `onChange` receives a sanitised value: digits and one decimal point, and a typed comma counts as the decimal point. `aria-label` is required. `error` marks the field invalid and points `aria-describedby` at that text. The screen renders the message. `mode` is `auto`, `input`, or `keypad` (default `auto`). `auto` follows `useAmountEntryMode`: keypad on the mobile layout, keyboard otherwise, and `?keypad=1` or `?keypad=0` overrides it. `focusOnOpen` (default true) focuses on the next tick after mount, with `preventScroll`, only in input mode. In keypad mode the field is read-only, `inputMode` is `none`, `tabIndex` is -1, and nothing is focused. `inputRef` is forwarded. `shaking` and `onShakeAnimationEnd` pair with `useNudgeShake`. The amount shrinks continuously only when it doesn't fit, as far as needed so the whole number is always visible; no scrolling.
 
 Every amount entry uses AmountInput. Numbers only. Focus on open on desktop; on phones the keypad is shown instead and nothing is focused. It has no wash or panel fill, so it does not read the surface context.
 
-## NumericKeypad
+## [Pattern] NumericKeypad
 
 On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Keypad digits use Geist Mono like every numeric value. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
 
-## Steps
+## [Pattern] Steps
 
 The step name, the count, and a segmented bar. `steps` is the list of names. `currentStep` is 1-based. `status` is `default`, `error`, or `confirmed` (default `default`). `label` is optional and replaces the current step name. The screen passes the final step name. Capitals are `text-transform` on the eyebrow, not code. `hideStepCount` hides the count. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px). The header width is `size-flow-column`.
 
-## ModalShell
+## [Pattern] ModalShell
 
 The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title (for example Shield and Unshield tabs). `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
 
@@ -152,19 +150,19 @@ The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immer
 
 `modalActionRowEnter` is the footer class. Its enter uses `animation-fill-mode: backwards`, so after it runs the button's own colour, opacity, and press nudge win. A not-ready footer button stays full colour, including with reduced motion. (Principle 4) (Principle 10) `modalStepBodyEnter` is the step body class. `ModalStepSwitch` plays the step exit, then mounts the next step.
 
-## FlowShell
+## [Pattern] FlowShell
 
 The dialog a flow renders: the overlay, the modal chrome, and a centred content column. `title` is required. It is the dialog name, the step label, and the simple-chrome title. `steps` is required. `currentStep` is 1-based. `status`, `hideSteps`, `exiting`, `stepKey`, `chrome`, `headerCenter`, `onBack`, and `fill` are kept. `fill` drops the column cap so a keypad step can use the height. `stepKey` plays the step exit, then mounts the next step. `open` shows it. `onClose` is required.
 
 Flows use FlowShell: a centred column at `size-flow-column`.
 
-## FlowFooter
+## [Pattern] FlowFooter
 
 A pair of actions at the end of a flow. `primary` is required. `secondary` is optional. Each action takes `label`, `onClick`, `loading`, `disabled`, `notReady`, `onNotReadyClick`, `variant`, `trailingIcon` (none unless the screen passes one), and `type`. `layout` is `row` (default) or `stack`. Secondary defaults to `secondary`. Ghost only when the action sets `variant`. `className` is for layout only.
 
 A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary. (Principle 5)
 
-## SidePanel
+## [Pattern] SidePanel
 
 A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
@@ -172,7 +170,7 @@ The width is `size-side-panel`, and `min(100%, …)` on a phone. From 480px it f
 
 `sidePanelExitMs()` is 0 when the user prefers reduced motion, so the panel unmounts without waiting. Otherwise it is `SIDE_PANEL_EXIT_MS` (240). (Principle 10)
 
-## BottomSheet
+## [Pattern] BottomSheet
 
 A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `onExited` runs when the sheet has unmounted. `title` is optional. `showClose` (default true) shows the close when a title is set. Without a title, pass `ariaLabel`. `sheetClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
@@ -180,7 +178,7 @@ The top corners are `surface-featured` (20). The fill is the panel fill (`surfac
 
 `bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (320). (Principle 10)
 
-## SegmentedControl
+## [Pattern] SegmentedControl
 
 A track of options with a sliding indicator. `options` is the list of `{ id, label }`. `value` is the selected id. `onChange` receives that id. `size` is `sm` or `md` (default `md`). `width` is `fit` or `fill` (default `fit`). `layout` is `equal` or `scroll` (default `equal`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash is `segment-track-wash` (frost-control). Panel is `segment-track-panel` (surface-raised). `aria-label` is required and names the group. `className` is for layout only.
 
@@ -192,15 +190,17 @@ Arrow keys move the selection and wrap. Home and End jump to the ends. Only the 
 
 Style state from data attributes, not ARIA attributes. ARIA changes with the role.
 
-Shield and Unshield use size sm on wash. The activity filter uses size sm, layout scroll, on panel: All, Shield, Unshield, Sent, Requests, Received, Earn.
+[App] In the Armada app, Shield and Unshield use size sm on wash. The activity filter uses size sm, layout scroll, on panel: All, Shield, Unshield, Sent, Requests, Received, Earn.
 
-## Tag
+## [Brand] Tag
 
 A dark pill in both themes. `label` is required. `dot` is `active`, `warning`, `error`, `neutral`, or `lavender`. `className` is for layout only. One size, from the tag tokens. The label is uppercase. The fill is `tag-bg` and the type is `tag-label` in both themes, so the pill stays dark on a light page.
 
-The wallet network name is this component with no dot. The website uses it for Use cases, What Armada is not (dot lavender), and Shielded MPC.
+[App] In the Armada app, the wallet network name is this component with no dot.
 
-## Surface
+The website uses it for Use cases, What Armada is not (dot lavender), and Shielded MPC.
+
+## [Brand] Surface
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
 
@@ -216,7 +216,7 @@ There is no padding prop. The content sets the padding, so a nested radius can s
 
 Nesting decides the radius, the level decides the fill. A surface on the page or a panel uses its level radius: hero 40, featured 20, subtle 10. Item is the floor (4). A surface inside another surface uses the parent's radius minus the padding between them, so the corners look connected. When the padding is as large as the parent's radius or larger, the corners can't connect, and the inner surface sits at the floor (4). Set `--surface-nested-pad` to that padding. (Principle 6)
 
-## Notice
+## [Pattern] Notice
 
 A Notice is a message on the page inside a flow: one message, at most one action. (Principle 1) (Principle 6) It sits after the content and before the footer, because it qualifies the action. Tone shows only in the icon. (Principle 8) Page-wide messages (like the activity recovery strip) are not Notices.
 
@@ -226,23 +226,23 @@ It is a featured surface: opaque in light, frost in dark, radius 20. Min-height 
 
 `NoticeStack` takes `Notice` children and renders them ordered error, then warning, then info, with the group gap between them. `className` is for layout only.
 
-## Address
+## [Pattern] Address
 
 Addresses and hashes are always shortened by the package rule: shielded 8 + 4, EVM 0x + 4 + 4, hashes 6 + 6, with a single … (one character wide in mono). Never slice an address by hand.
 
-`shortAddress` and `splitAddressForDisplay` shorten a shielded or EVM address. `formatHash` shortens a transaction hash. `groupAddress` splits any value into groups of 4. Validation stays in the app.
+`shortAddress` and `splitAddressForDisplay` shorten a shielded or EVM address. `formatHash` shortens a transaction hash. `groupAddress` splits any value into groups of 4. [App] Validation stays in the Armada app.
 
 `Address` is mono, shortened, with the full address in the title. `className` is for layout only. `AddressGroups` shows the whole value in mono groups of 4 that wrap, for an address or a secret. `CopyButton` copies any value and swaps to a check for a moment. `label` and `copiedLabel` override the accessible names.
 
-## ListRow
+## [Pattern] ListRow
 
-A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value. When the row has `onClick` or `href`, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. `onClick` and `href` make it a control: a button, or a link when `href` is set. `className` is for layout only. Settings label and value rows are not this.
+A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value. When the row has `onClick` or `href`, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. `onClick` and `href` make it a control: a button, or a link when `href` is set. `className` is for layout only. [App] In the Armada app, settings label and value rows are not this.
 
 Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, set `--surface-nested-pad` on the row's style to the padding between them. `aria-label` names the control when the title is not the name.
 
 Hover and press exist only on a control. On a wash they are frost-hover and frost-pressed. On a panel they are surface-raised-hover and surface-raised-pressed. Press also uses the shared press offset. Focus uses the shared ring on :focus-visible.
 
-## Dialog
+## [Pattern] Dialog
 
 A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
 
@@ -258,27 +258,27 @@ It uses the package focus trap, Escape stack, focus restore, scroll lock, and th
 
 Layer order, low to high: panel (SidePanel, BottomSheet), flow (FlowModalOverlay), dialog (Dialog), tooltip. A dialog opens over panels and flows. Inside one component, stacking uses `zIndex-local` (0), `zIndex-local-raised` (1), and `zIndex-local-top` (2).
 
-## TokenBadge
+## [App] TokenBadge
 
-The USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
+[App] In the Armada app, this is the USDC mark, clipped to a square. `size` is `md` or `sm` (default `md`). `md` is `token-badge-md` (spacing-10, 40). `sm` is `token-badge-sm` (34), the badge inside the earn and deposit tile. `className` is for layout only. The mark is TokenUSDC from `@web3icons/react`, branded. The frame is the pill radius, so the square clips to a circle. The icon is drawn at 24/18 of the frame, which is the asset's circle inside its viewBox.
 
-## ThemeToggle
+## [Brand] ThemeToggle
 
 A round control that switches theme. `theme` is `light` or `dark`. `onToggle` runs the switch. The product keeps its own theme logic and storage. In dark the label is Switch to light theme and the icon is the sun. In light the label is Switch to dark theme and the icon is the moon. It is IconButton `secondary` `sm`. The glyph is spacing-4.
 
-## RollingBalanceValue
+## [Brand] RollingBalanceValue
 
 An odometer for one amount. `value` is the formatted string. `className` is for layout only. `enableRoll` (default true) turns the roll on. `mode` is `fromZero` or `fromValue` (default `fromZero`). `fromValue` is the string it rolls from. `rollTrigger` restarts a fromZero roll when it changes after the first. `rollStartMs`, `rollDurationMs`, and `digitStaggerMs` override the motion tokens. `onRollEnd` runs when the last column has landed, or immediately when nothing rolls. `rollSettleMs(value, options)` is that wait, for a caller timing several odometers.
 
 Reduced motion shows the value still, with no roll. (Principle 10) The roll ease, the start delay (220ms), the column duration (1000ms), the stagger (70ms), the fold (450ms), the settle pause (80ms), and the fades (120ms, 200ms) are the balance-roll motion tokens.
 
-## FlowModalOverlay
+## [Pattern] FlowModalOverlay
 
 The portaled dialog around ModalShell. `label` is the accessible name. `onClose` runs from Escape, and not while `exiting`. `initialFocusRef` is focused on open, or the dialog itself. `skipEnter` skips the backdrop fade. The backdrop is `overlay-flow` with `backdrop-blur`, at `zIndex-flow`. It locks scroll, traps focus, and restores focus on close. A nested dialog pauses the trap. Reduced motion drops the fade. (Principle 10)
 
-## Spinner
+## [Brand] Spinner
 
-A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. (Principle 10) The component is `aria-hidden`.
+A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). [App] In the Armada app, medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. (Principle 10) The component is `aria-hidden`.
 
 ## Commands
 

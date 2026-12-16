@@ -2,6 +2,14 @@
 
 Ten rules for a screen, a dialog, or a card. Component details live in `AGENTS.md`.
 
+## Scope
+
+- **Brand.** Any Armada product: colour, Sunrise, type, the radius scale, surface levels and nesting, focus, motion, and these principles.
+- **Pattern.** Products that use the pattern: flows, dialogs, panels, notices, and lists. The pattern is shared; its sizes are settings. Focused tasks keep one reading width across a product; in the Armada app that's 420.
+- **Armada app.** The current app only.
+
+A rule in `AGENTS.md` and `docs/RULES.md` carries one of these tags. A rule tagged [App] names the Armada app.
+
 ## 1. One thing to read first
 
 Every screen, dialog, and card has one primary message. Primary text is that message and the values. Secondary supports something primary next to it: a description under a title, a hint under a field. Muted is metadata: a time, a count. Never stack paragraphs of the same tone. If everything is grey, nothing leads. A title says the outcome, not the mechanism.
@@ -36,7 +44,7 @@ Example: Download backup stays full colour until the passphrase has 8 characters
 
 ## 5. Actions have one place and one leader
 
-The hero action, the Sunrise gradient, is reserved for Shield. One primary per view. A footer pair is equal width, secondary on the left and primary on the right. Ghost is never the pair of a primary. Dialog actions live in the footer. A trailing arrow means this takes you somewhere else.
+One signature action per product gets the hero (Sunrise) treatment. In the Armada app that is Shield. One primary per view. A footer pair is equal width, secondary on the left and primary on the right. Ghost is never the pair of a primary. Dialog actions live in the footer. A trailing arrow means this takes you somewhere else.
 
 Why: two primaries, or a ghost beside a primary, make the next step a guess. An arrow on a button that stays here is decoration.
 
