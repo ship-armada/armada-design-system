@@ -171,12 +171,14 @@ export declare interface CopyButtonProps {
     className?: string;
 }
 
-export declare function Dialog({ open, onClose, title, dismissible, children, footer, }: DialogProps): ReactPortal | null;
+export declare function Dialog({ open, onClose, title, intro, dismissible, children, footer, }: DialogProps): ReactPortal | null;
 
 export declare interface DialogProps {
     open: boolean;
     onClose: () => void;
     title: string;
+    /** The one primary sentence. Body-sm, between the title and the body. */
+    intro?: ReactNode;
     dismissible?: boolean;
     children: ReactNode;
     footer?: ReactNode;

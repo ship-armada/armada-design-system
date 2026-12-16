@@ -1734,6 +1734,16 @@ function DialogStage() {
       document.querySelector<HTMLButtonElement>(".exportSwitch")?.focus()
     })
   }
+  const exportIntro =
+    exportMode === "hex"
+      ? revealed
+        ? "Anyone with this can spend your balance."
+        : "The raw recovery secret is 64 hexadecimal characters."
+      : downloaded
+        ? verified
+          ? "Verified — this backup restores correctly."
+          : "Backup downloaded. Keep this file safe."
+        : "Download an encrypted backup. To restore your wallet you'll need the file and this passphrase."
 
   return (
     <div className="stage wash">
@@ -1746,6 +1756,7 @@ function DialogStage() {
         open={which === "clear"}
         onClose={close}
         title="Clear local history"
+        intro="This deletes the locally-stored activity records on this device."
         footer={
           <FlowFooter
             primary={{ label: "Clear history", onClick: close }}
@@ -1754,15 +1765,16 @@ function DialogStage() {
         }
       >
         <Text as="p" variant="ui-body-sm" tone="secondary">
-          This deletes the locally-stored activity records on this device. Your wallet stays intact and your funds
-          are unaffected. Past transactions that hit the chain will be re-scanned and reappear automatically;
-          locally-only state (pending/failed records that never reached the chain) cannot be recovered.
+          Your wallet stays intact and your funds are unaffected. Past transactions that hit the chain will be
+          re-scanned and reappear automatically; locally-only state (pending/failed records that never reached the
+          chain) cannot be recovered.
         </Text>
       </Dialog>
       <Dialog
         open={which === "reset"}
         onClose={close}
         title="Reset private wallet"
+        intro="This deletes your wallet and key material from this device."
         footer={
           <FlowFooter
             primary={{
@@ -1779,9 +1791,8 @@ function DialogStage() {
         }
       >
         <Text as="p" variant="ui-body-sm" tone="secondary">
-          This deletes your wallet and key material from this device. You&apos;ll need to re-sign with your EVM wallet
-          (or paste your recovery secret) afterwards. Anything not also preserved in an exported backup will be lost
-          permanently.
+          You&apos;ll need to re-sign with your EVM wallet (or paste your recovery secret) afterwards. Anything not
+          also preserved in an exported backup will be lost permanently.
         </Text>
         <div className={shaking ? incompleteCtaShakeClass : undefined} onAnimationEnd={onShakeAnimationEnd}>
           <TextField
@@ -1800,6 +1811,7 @@ function DialogStage() {
         open={which === "export"}
         onClose={close}
         title="Back up your wallet"
+        intro={exportIntro}
         footer={
           <div className="exportFooter">
             {exportMode === "hex" ? (
@@ -1888,25 +1900,21 @@ function DialogStage() {
                 />
                 <AddressGroups value={RECOVERY_SECRET} />
               </Surface>
-              <Text as="p" variant="ui-body-sm" tone="secondary">
-                Anyone with this can spend your balance.
-              </Text>
             </div>
           ) : (
             <Text as="p" variant="ui-body-sm" tone="secondary">
-              The raw recovery secret is 64 hexadecimal characters. Anyone with this value can spend your private
-              balance — never paste it into a website you don&apos;t fully trust.
+              Anyone with this value can spend your private balance — never paste it into a website you don&apos;t
+              fully trust.
             </Text>
           )
         ) : downloaded ? (
           <div className="exportPanel">
-            <Text as="p" variant="ui-body-sm">
-              Backup downloaded. Keep this file safe.
-            </Text>
-            <Text as="p" variant="ui-body-sm" tone="secondary">
-              Confirm it restores: re-upload the file you just saved and enter the same passphrase. We decrypt it
-              locally and check it matches your wallet.
-            </Text>
+            {verified ? null : (
+              <Text as="p" variant="ui-body-sm" tone="secondary">
+                Confirm it restores: re-upload the file you just saved and enter the same passphrase. We decrypt it
+                locally and check it matches your wallet.
+              </Text>
+            )}
             <label className="fileField">
               <Text as="span" variant="ui-label-sm" tone="secondary">
                 Backup file
@@ -1941,36 +1949,26 @@ function DialogStage() {
                 }}
               />
             </div>
-            {verified ? (
-              <Text as="p" variant="ui-body-sm">
-                Verified — this backup restores correctly.
-              </Text>
-            ) : null}
           </div>
         ) : (
-          <>
-            <Text as="p" variant="ui-body-sm">
-              Download an encrypted backup. To restore your wallet you&apos;ll need the file and this passphrase.
-            </Text>
-            <div
-              className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
-              onAnimationEnd={exportShake.onShakeAnimationEnd}
-            >
-              <TextField
-                ref={passphraseRef}
-                size="lg"
-                type="password"
-                label="Passphrase"
-                hint="At least 8 characters. Longer is stronger."
-                autoComplete="new-password"
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                value={passphrase}
-                onChange={(event) => setPassphrase(event.target.value)}
-              />
-            </div>
-          </>
+          <div
+            className={exportShake.shaking ? incompleteCtaShakeClass : undefined}
+            onAnimationEnd={exportShake.onShakeAnimationEnd}
+          >
+            <TextField
+              ref={passphraseRef}
+              size="lg"
+              type="password"
+              label="Passphrase"
+              hint="At least 8 characters. Longer is stronger."
+              autoComplete="new-password"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              value={passphrase}
+              onChange={(event) => setPassphrase(event.target.value)}
+            />
+          </div>
         )}
       </Dialog>
     </div>

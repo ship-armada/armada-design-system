@@ -13,12 +13,15 @@ import { useRegisterNestedDialog } from '../../hooks/nestedDialog'
 import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
 import { SurfaceProvider } from '../Surface/SurfaceContext'
+import { Text } from '../Text'
 import styles from './Dialog.module.css'
 
 export interface DialogProps {
   open: boolean
   onClose: () => void
   title: string
+  /** The one primary sentence. Body-sm, between the title and the body. */
+  intro?: ReactNode
   dismissible?: boolean
   children: ReactNode
   footer?: ReactNode
@@ -28,6 +31,7 @@ export function Dialog({
   open,
   onClose,
   title,
+  intro,
   dismissible = true,
   children,
   footer,
@@ -78,7 +82,14 @@ export function Dialog({
             />
           ) : null}
         </div>
-        <div className={styles.body}>{children}</div>
+        <div className={styles.body}>
+          {intro != null && intro !== '' ? (
+            <Text as="p" variant="ui-body-sm">
+              {intro}
+            </Text>
+          ) : null}
+          {children}
+        </div>
         {footer != null ? <div className={styles.footer}>{footer}</div> : null}
       </div>
     </div>
