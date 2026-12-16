@@ -13,16 +13,21 @@ export interface FlowAction {
   /** Full colour. The click calls onNotReadyClick instead of onClick. */
   notReady?: boolean
   onNotReadyClick?: () => void
-  /** Override. Secondary defaults to secondary. Ghost only when a screen sets it. */
+  /** Secondary, or another role. Ghost is not the pair of a primary. */
   variant?: ButtonVariant
   /** Optional icon after the label. None unless the screen passes one. */
   trailingIcon?: ReactNode
   type?: 'button' | 'submit' | 'reset'
 }
 
+export type FlowSecondaryAction = Omit<FlowAction, 'variant'> & {
+  /** Not ghost. Ghost is never the pair of a primary. */
+  variant?: Exclude<ButtonVariant, 'ghost'>
+}
+
 export interface FlowFooterProps {
   primary: FlowAction
-  secondary?: FlowAction
+  secondary?: FlowSecondaryAction
   /** Layout only. */
   className?: string
   /** Row: two equal buttons, secondary left, primary right. Stack: primary on top, secondary below. */
@@ -46,23 +51,30 @@ function FooterButton({ action, fallback }: { action: FlowAction; fallback: Butt
   )
 }
 
+function withoutGhost(action: FlowAction): FlowAction {
+  if (action.variant !== 'ghost') return action
+  console.warn('FlowFooter: the secondary action cannot be ghost.')
+  return { ...action, variant: 'secondary' }
+}
+
 export function FlowFooter({ primary, secondary, className, layout = 'row' }: FlowFooterProps) {
   const cls = [styles.root, layout === 'stack' && styles.rootStack, className].filter(Boolean).join(' ')
+  const pair = secondary ? withoutGhost(secondary) : undefined
 
   if (layout === 'stack') {
     return (
       <footer className={cls}>
         <FooterButton action={primary} fallback="primary" />
-        {secondary ? <FooterButton action={secondary} fallback="secondary" /> : null}
+        {pair ? <FooterButton action={pair} fallback="secondary" /> : null}
       </footer>
     )
   }
 
   return (
     <footer className={cls}>
-      {secondary ? (
+      {pair ? (
         <div className={styles.slot}>
-          <FooterButton action={secondary} fallback="secondary" />
+          <FooterButton action={pair} fallback="secondary" />
         </div>
       ) : null}
       <div className={styles.slot}>

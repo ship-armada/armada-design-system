@@ -193,7 +193,7 @@ export declare interface FlowAction {
     /** Full colour. The click calls onNotReadyClick instead of onClick. */
     notReady?: boolean;
     onNotReadyClick?: () => void;
-    /** Override. Secondary defaults to secondary. Ghost only when a screen sets it. */
+    /** Secondary, or another role. Ghost is not the pair of a primary. */
     variant?: ButtonVariant;
     /** Optional icon after the label. None unless the screen passes one. */
     trailingIcon?: ReactNode;
@@ -204,7 +204,7 @@ export declare function FlowFooter({ primary, secondary, className, layout }: Fl
 
 export declare interface FlowFooterProps {
     primary: FlowAction;
-    secondary?: FlowAction;
+    secondary?: FlowSecondaryAction;
     /** Layout only. */
     className?: string;
     /** Row: two equal buttons, secondary left, primary right. Stack: primary on top, secondary below. */
@@ -223,6 +223,11 @@ export declare interface FlowModalOverlayProps {
     skipEnter?: boolean;
     children: ReactNode;
 }
+
+export declare type FlowSecondaryAction = Omit<FlowAction, 'variant'> & {
+    /** Not ghost. Ghost is never the pair of a primary. */
+    variant?: Exclude<ButtonVariant, 'ghost'>;
+};
 
 export declare function FlowShell({ open, onClose, title, steps, currentStep, status, hideSteps, exiting, stepKey, chrome, headerCenter, onBack, fill, children, }: FlowShellProps): JSX.Element | null;
 

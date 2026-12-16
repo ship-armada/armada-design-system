@@ -160,7 +160,7 @@ Flows use FlowShell: a centred column at `size-flow-column`.
 
 ## [Pattern] FlowFooter
 
-A pair of actions at the end of a flow. `primary` is required. `secondary` is optional. Each action takes `label`, `onClick`, `loading`, `disabled`, `notReady`, `onNotReadyClick`, `variant`, `trailingIcon` (none unless the screen passes one), and `type`. `layout` is `row` (default) or `stack`. Secondary defaults to `secondary`. Ghost only when the action sets `variant`. `className` is for layout only.
+A pair of actions at the end of a flow. `primary` is required. `secondary` is optional. Each action takes `label`, `onClick`, `loading`, `disabled`, `notReady`, `onNotReadyClick`, `variant`, `trailingIcon` (none unless the screen passes one), and `type`. `layout` is `row` (default) or `stack`. Secondary defaults to `secondary`. Ghost only when the action is alone. When both actions are set, the secondary cannot be ghost. `className` is for layout only.
 
 A footer pair is always two equal-width buttons filling its container, secondary left, primary right. Stack only for long labels (primary on top). Ghost is never the pair of a primary. (Principle 5)
 
