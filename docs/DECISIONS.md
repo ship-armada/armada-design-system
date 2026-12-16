@@ -102,3 +102,7 @@ The connecting state is the wallet pill with a spinner. A separate button that e
 
 Neutral-200 mixed at 40% into neutral-100 is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Hover mixes neutral-300 at 40%, and press at 55%.
 
+## 2026-12-16 — The hero surface stays frost
+
+The hero card is `surface-hero`, the frost wash to the bottom. Sunrise on that card would make the balance look like a button.
+

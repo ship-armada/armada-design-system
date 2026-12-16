@@ -114,7 +114,7 @@ To position a tooltip trigger, put the position on the Tooltip's className, not 
 
 A single-line field. `size` is `md` or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). Wash is `field-bg-wash` (frost-raised). Panel is `field-bg-panel` (surface-raised). Both sizes use `field-radius`. Value and placeholder are `fontSize-md` (15px) on both sizes. Focus is the shared ring (`focus-ring-width`, `border-focus`) on the field when the input is focused. `valueFont` is `ui` or `mono` (default `ui`). The ref goes to the input, and native input attributes pass through. Below a narrow width the type steps up so iOS does not zoom. `leading` and `trailing` are decorative only (`aria-hidden`). Put interactive controls outside the field. `clearable` shows ClearButton. `label` is optional and only allowed with `size="lg"`. It is a real label linked to the input. Empty and unfocused, it sits centred at the value size. Focused or filled, it floats to the top at the label size and the value sits below. The move is a transform (translate and scale), over `motion-duration-base` with `motion-ease-out`. Reduced motion switches with no transition. (Principle 10) Use a label on form fields where the user needs to keep seeing what the field is for. Search and compact fields stay unlabelled, with a placeholder.
 
-Label says what the field is. Placeholder shows the expected format or an example of a valid answer (e.g. 0zk… or 0x… address). Never repeat the label in the placeholder, and never use the placeholder as the only instruction. (Principle 9)
+Label says what the field is. [Brand] A placeholder on an Armada address shows `0zk…` or `0x…`. Never repeat the label in the placeholder, and never use the placeholder as the only instruction. (Principle 9)
 
 Field icons sit at the same inset on both sides.
 
@@ -134,7 +134,7 @@ A multiline field. `surface` is `wash` or `panel` (the surface context, wash unl
 
 A large amount. `value` is the ungrouped string. `onChange` receives a sanitised value: digits and one decimal point, and a typed comma counts as the decimal point. `aria-label` is required. `error` marks the field invalid and points `aria-describedby` at that text. The screen renders the message. `mode` is `auto`, `input`, or `keypad` (default `auto`). `auto` follows `useAmountEntryMode`: keypad on the mobile layout, keyboard otherwise, and `?keypad=1` or `?keypad=0` overrides it. `focusOnOpen` (default true) focuses on the next tick after mount, with `preventScroll`, only in input mode. In keypad mode the field is read-only, `inputMode` is `none`, `tabIndex` is -1, and nothing is focused. `inputRef` is forwarded. `shaking` and `onShakeAnimationEnd` pair with `useNudgeShake`. The amount shrinks continuously only when it doesn't fit, as far as needed so the whole number is always visible; no scrolling.
 
-Every amount entry uses AmountInput. Numbers only. Focus on open on desktop; on phones the keypad is shown instead and nothing is focused. It has no wash or panel fill, so it does not read the surface context.
+Every amount entry uses AmountInput. Numbers only. Focus on open on desktop. [App] In the Armada app, a phone shows the keypad instead and nothing is focused. It has no wash or panel fill, so it does not read the surface context.
 
 ## [Pattern] NumericKeypad
 
@@ -146,7 +146,7 @@ The step name, the count, and a segmented bar. `steps` is the list of names. `cu
 
 ## [Pattern] ModalShell
 
-The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title (for example Shield and Unshield tabs). `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
+The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title. [App] In the Armada app, that is the Shield and Unshield tabs. `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
 
 The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immersive"` it is `secondary` `sm`, so the circle stays visible on the gradient. The mark is one `ArmadaLogo` `variant="mark"` `tone="auto"`.
 
@@ -200,8 +200,6 @@ A dark pill in both themes. `label` is required. `dot` is `active`, `warning`, `
 
 [App] In the Armada app, the wallet network name is this component with no dot.
 
-The website uses it for Use cases, What Armada is not (dot lavender), and Shielded MPC.
-
 ## [Brand] Surface
 
 A surface at one of four levels. `level` is `hero`, `featured`, `subtle`, or `item`, and it is required. `as` is the element (default `div`). `className` is for layout only. Any other attribute is passed to the element.
@@ -220,7 +218,7 @@ Nesting decides the radius, the level decides the fill. A surface on the page or
 
 ## [Pattern] Notice
 
-A Notice is a message on the page inside a flow: one message, at most one action. (Principle 1) (Principle 6) It sits after the content and before the footer, because it qualifies the action. Tone shows only in the icon. (Principle 8) Page-wide messages (like the activity recovery strip) are not Notices.
+A Notice is a message on the page inside a flow: one message, at most one action. (Principle 1) (Principle 6) It sits after the content and before the footer, because it qualifies the action. Tone shows only in the icon. (Principle 8) Page-wide messages are not Notices. [App] In the Armada app, the activity recovery strip is one.
 
 `tone` is `info`, `warning`, or `error`, and it is required. `title` is optional. `body` is the message. `action` is optional, usually a Button `secondary` `sm`. Info and warning are `role="status"` and polite. Error is `role="alert"`. `className` is for layout only.
 
@@ -228,9 +226,9 @@ It is a featured surface: opaque in light, frost in dark, radius 20. Min-height 
 
 `NoticeStack` takes `Notice` children and renders them ordered error, then warning, then info, with the group gap between them. `className` is for layout only.
 
-## [Pattern] Address
+## [Brand] Address
 
-Addresses and hashes are always shortened by the package rule: shielded 8 + 4, EVM 0x + 4 + 4, hashes 6 + 6, with a single … (one character wide in mono). Never slice an address by hand.
+Any Armada product shortens an Armada address the same way: shielded 8 + 4, EVM 0x + 4 + 4, hashes 6 + 6, with a single …. Never slice an address by hand.
 
 `shortAddress` and `splitAddressForDisplay` shorten a shielded or EVM address. `formatHash` shortens a transaction hash. `groupAddress` splits any value into groups of 4. [App] Validation stays in the Armada app.
 
@@ -280,7 +278,7 @@ The portaled dialog around ModalShell. `label` is the accessible name. `onClose`
 
 ## [Pattern] Spinner
 
-A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). [App] In the Armada app, medium is the activity ring: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. (Principle 10) The component is `aria-hidden`.
+A ring of ticks. `size` is `sm` or `md` (default `md`). `tone` is `lavender` or `current` (default `lavender`). `variant` is `sweep` or `static` (default `sweep`). Medium is the medium spinner: 32px, 24 ticks, tick length `spinner-md-tick-length`, tick width `spinner-md-tick-width`, colour `text-lavender`. [App] In the Armada app, the medium spinner is the activity ring. Small fills an icon slot and draws at `spinner-sm-size` (75% of the slot, centred), with 12 ticks scaled down so they stay readable. `current` uses the text colour of the parent, which is what a loading button uses. The sweep takes `motion-duration-sweep` (2.1s). `static` and reduced motion show the ticks still. (Principle 10) The component is `aria-hidden`.
 
 ## Commands
 

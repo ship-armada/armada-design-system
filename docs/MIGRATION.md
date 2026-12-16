@@ -2,17 +2,6 @@
 
 ## Decisions to review
 
-- On a phone, amount entry shows a keypad and focuses nothing. That is written as how every amount entry works. It may be only the Armada app.
-- Shield and Unshield as the small wash control, and the activity filter's names (All, Shield, Unshield, Sent, Requests, Received, Earn), are this app's screens. Not decided whether the package rules should name them.
-- The balance card's large icon buttons, the wallet network name as a tag with no dot, and the USDC mark on the earn and deposit tile are this app. Not decided whether those sentences stay in the package.
-- The medium spinner is called the activity ring. Not decided whether that name is the component or this app.
-- Shielded addresses shorten to 8 + 4, EVM addresses to 0x + 4 + 4, and hashes to 6 + 6. Written as the package rule. Not decided whether every product uses those cuts, or only the Armada app. Placeholders `0zk…` and `0x…` are the same question.
-- The activity recovery strip is the example of a page-wide message that is not a Notice. That strip is this app. The rule that a page-wide message is not a Notice is separate.
-- Shield and Unshield are the example of tabs in a flow header. Not decided whether that pair is the pattern or this app.
-- The website uses Tag for Use cases, What Armada is not, and Shielded MPC. That is the website, not a rule for every product.
-- The hero surface keeps the frost wash, not Sunrise. Sunrise is the brand gradient. The hero card is `surface-hero`, the frost wash to the bottom, because painting that card with Sunrise would make the balance look like a button.
-- The export preview does not encrypt. Download backup saves a placeholder JSON and advances, and Verify backup marks it verified when a file is chosen and the passphrase is not empty, because the preview has no wallet to check. Verify stays full colour until both are present, and a click before that focuses the missing file or shakes the passphrase.
-
 ### When the app connects
 
 Renames. These names already exist in the package. Do not add the old name. Use the package name.

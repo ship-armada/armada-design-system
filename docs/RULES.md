@@ -42,13 +42,14 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **API** — [Brand] `Surface` `level`: `hero` | `featured` | `subtle` | `item`. The level radius is hero 40, featured 20, subtle 10. Item is the floor (4). `--surface-nested-pad` is the parent's radius minus the padding; when the padding is at least the radius, the floor applies. Hero and featured stay on the wash. Subtle and item follow `surface`. There is no padding prop and no border.
 - **API** — [Pattern] `Notice` `tone` (`info` | `warning` | `error`), `title`, `body`, and `action`. Tone changes the icon only. Info and warning are `role="status"`. Error is `role="alert"`. It is a featured surface. Without a title the body is `text-primary`; with a title it is `text-secondary`.
 - **API** — [Pattern] `NoticeStack` takes `Notice` children and renders them error, then warning, then info, with the group gap between them.
-- **API** — [Pattern] `shortAddress`, `splitAddressForDisplay`, `formatHash`, `groupAddress`, `Address`, `AddressGroups`, and `CopyButton`. Shielded is 8 + 4, EVM is `0x` + 4 + 4, hashes are 6 + 6, with a single `…`. `Address` is mono and puts the full value in the title. `CopyButton` `label` and `copiedLabel` override the names.
+- **API** — [Brand] `shortAddress`, `splitAddressForDisplay`, `formatHash`, `groupAddress`, `Address`, `AddressGroups`, and `CopyButton`. Any Armada product shortens an Armada address the same way: shielded 8 + 4, EVM `0x` + 4 + 4, hashes 6 + 6, with a single `…`. `Address` is mono and puts the full value in the title. `CopyButton` `label` and `copiedLabel` override the names.
 - **API** — [Pattern] `ListRow` `leading`, `title`, `subtitle`, `trailing`, `chevron`, `onClick`, and `href`. `trailing` is a value. When `onClick` or `href` is set, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. Wash hover is frost. Panel hover is `surface-raised`. Focus uses `:focus-visible`.
 - **API** — [App] In the Armada app, `TokenBadge` is the USDC mark. `size`: `md` | `sm`.
 - **API** — [Pattern] `ThemeToggle` `theme` and `onToggle`. It is `IconButton` `secondary` `sm`. The product keeps theme storage.
 - **API** — [Pattern] `RollingBalanceValue` `value`, `enableRoll`, `mode`, `fromValue`, `rollTrigger`, and the motion overrides. Reduced motion shows the value still.
 - **API** — [Pattern] `FlowModalOverlay` `label`, `onClose`, `initialFocusRef`, and `skipEnter`. The backdrop is `overlay-flow` at `zIndex-flow`. Reduced motion drops the fade. `onClose` does not run while exiting.
-- **API** — [Pattern] `Spinner` `size`, `tone`, and `variant`. It is `aria-hidden`. `current` uses the parent's text colour. `sweep` uses `motion-duration-sweep`. `static` and reduced motion show the ticks still. In the Armada app, medium is the activity ring.
+- **API** — [Pattern] `Spinner` `size`, `tone`, and `variant`. It is `aria-hidden`. `current` uses the parent's text colour. The medium size is the medium spinner. `sweep` uses `motion-duration-sweep`. `static` and reduced motion show the ticks still.
+- **API** — [App] In the Armada app, the medium spinner is the activity ring.
 - **API** — [Pattern] Page layers use `zIndex-panel`, `zIndex-flow`, `zIndex-dialog`, and `zIndex-tooltip`, low to high. A dialog opens over a panel and a flow. Inside one component, stacking uses `zIndex-local`, `zIndex-local-raised`, and `zIndex-local-top`.
 - **API** — [Brand] `--semantic-gradient-wash-strength` is 0.4 in light and 0 in dark, so the page wash (Sunrise, to bottom, over `surface-bg`) shows in light only.
 - **API** — [Brand] `Button` and `IconButton` hero mix each Sunrise stop toward transparent by `gradient-rest-strength` (80%) at rest, and use the stops at full strength on hover. The angle is 135° on a round button and 90° on a pill. Disabled does not use the gradient. Buttons have no border.
@@ -94,7 +95,7 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **Review** — [Brand] "Does tone show as a tinted fill or a border?" `Notice` `tone` changes the icon only. There is no tinted fill and no border. This question is any other surface that tints by status.
 - **Review** — [Brand] "Does a state use opacity?" `check:rules` covers component CSS. This question covers opacity set from a screen.
 - **Review** — [Brand] "Does any copy explain a mechanism instead of an outcome?"
-- **Review** — [Brand] "Does a placeholder repeat the label, or show a format?" The label says what the field is. The placeholder shows a format or an example (`0zk…`, `0x…`). Search and compact fields stay unlabelled. `TextField` could reject a `placeholder` equal to `label`.
+- **Review** — [Brand] "Does a placeholder repeat the label, or show a format?" The label says what the field is. A placeholder on an Armada address shows `0zk…` or `0x…`. Search and compact fields stay unlabelled. `TextField` could reject a `placeholder` equal to `label`.
 - **Review** — [Brand] "Do focus rings use :focus-visible, and do focus containers stay unringed?" `check:rules` covers `:focus` in component CSS. This question covers a ring added outside that CSS. Tooltip triggers must be focusable controls.
 - **Review** — [Brand] "Is every tap target at least 44?" `IconButton` `sm` already extends the hit area. This question covers any other control under 44.
 - **Review** — [Brand] "Is every duration a token, and is reduced motion respected?" `check:rules` covers raw durations in component CSS. Reduced motion in a screen's own animation is this question.
@@ -103,14 +104,17 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **Review** — [Brand] Name components by role (`hero`, `primary`, `secondary`, `ghost`). Name tokens by material (the Frost family). No REVIEW.md question covers naming.
 - **Review** — [Pattern] Use `Tooltip` `centered` for a one-line name or a confirmation, `rich` for a title and a few lines, and `action` for the label under a round icon button. Put the trigger's position on the Tooltip's `className`, not on the trigger.
 - **Review** — [Pattern] Use a label on a form field the person must keep reading. Field icons sit at the same inset on both sides.
-- **Review** — [Pattern] Every amount entry uses `AmountInput`. Numbers only. Focus on open on desktop. On phones the keypad is shown and nothing is focused.
+- **Review** — [Pattern] Every amount entry uses `AmountInput`. Numbers only. Focus on open on desktop.
+- **Review** — [App] In the Armada app, a phone shows the keypad for an amount and nothing is focused.
 - **Review** — [Pattern] `SegmentedControl` `width="fill"` when it switches the content below it. `width="fit"` in a header or a filter.
 - **Review** — [App] In the Armada app, Shield and Unshield use `sm` on wash. The activity filter uses `sm`, `scroll`, on panel.
 - **Review** — [App] In the Armada app, the balance card actions use `IconButton` `size="lg"`.
 - **Review** — [App] In the Armada app, the wallet network name is `Tag` with no dot.
-- **Review** — [App] Validation of an address stays in the Armada app. The package shortens and groups. Never slice an address by hand. No small prop can stop a caller from slicing a string. The helpers are `shortAddress` and `formatHash`.
+- **Review** — [Brand] Any Armada product shortens an address: shielded 8 + 4, EVM `0x` + 4 + 4, hashes 6 + 6. Never slice an address by hand. The helpers are `shortAddress` and `formatHash`.
+- **Review** — [App] Validation of an address stays in the Armada app. No small prop can stop a caller from slicing a string.
 - **Review** — [App] In the Armada app, settings label and value rows are not `ListRow`.
 - **Review** — [Pattern] Page-wide messages are not `Notice`. `Notice` sits after the content and before the footer.
+- **Review** — [App] In the Armada app, the activity recovery strip is a page-wide message, not a Notice.
 - **Review** — [Pattern] A dialog is a decision or a secret, not a flow. A flow uses `FlowShell`. Secondary text is only a hint.
 - **Review** — [Brand] Read `docs/PRINCIPLES.md` before designing. Before finishing, answer `docs/REVIEW.md`. Copy a source in unchanged first, and clean it in a second commit. When unsure, choose the closest rule, list it under "Decisions to review" in `docs/MIGRATION.md`, and continue.
 - **Review** — [Brand] The preview shows components and their states, never a full product screen.

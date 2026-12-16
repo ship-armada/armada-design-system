@@ -1710,6 +1710,7 @@ function DialogStage() {
     setRevealed(false)
     if (backupFileRef.current) backupFileRef.current.value = ""
   }
+  // The preview does not encrypt. Download saves a placeholder JSON. Verify only checks that a file is chosen and the passphrase is not empty.
   const downloadBackup = () => {
     const blob = new Blob([JSON.stringify({ kind: "armada-backup-preview" }, null, 2)], {
       type: "application/json",
