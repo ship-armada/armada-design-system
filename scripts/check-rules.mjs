@@ -7,8 +7,13 @@
  * not sizes: custom properties are invalid in a media condition, and the
  * token files keep lengths unitless on purpose.
  *
- * A gradient is built from the Sunrise tokens when the function uses
+ * A colour gradient (background, background-image, border-image, fill) is
+ * built from the Sunrise tokens when the function uses
  * gradient-sunrise-start, gradient-sunrise-mid, and gradient-sunrise-end.
+ * mask-image and -webkit-mask-image are alpha, not colour, and are not checked.
+ *
+ * Opacity on :hover, :active, :disabled, and [aria-disabled] is a fade when
+ * the value is below 1. opacity: 1 is a reset, not a fade.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
@@ -101,14 +106,37 @@ function skipString(text, i) {
   return i
 }
 
-function checkComponentCss(file) {
-  const raw = readFileSync(file, "utf8")
+const COLOUR_GRADIENT_PROPS = new Set([
+  "background",
+  "background-image",
+  "border-image",
+  "border-image-source",
+  "fill",
+])
+
+function declarationProperty(css, index) {
+  let start = index
+  while (start > 0) {
+    const ch = css[start - 1]
+    if (ch === ";" || ch === "{" || ch === "}") break
+    start--
+  }
+  const head = css.slice(start, index)
+  const colon = head.lastIndexOf(":")
+  if (colon === -1) return ""
+  const prop = head.slice(0, colon).trim().match(/(-?[\w-]+)\s*$/)
+  return prop ? prop[1].toLowerCase() : ""
+}
+
+function inspectComponentCss(fileLabel, raw) {
+  const found = []
   const css = blankComments(raw)
   const preludes = mediaPreludeRanges(css)
-  const textField = /\/TextField\.module\.css$|\/TextArea\.module\.css$/.test(rel(file))
+  const textField = /\/TextField\.module\.css$|\/TextArea\.module\.css$/.test(fileLabel)
+  const push = (index, rule) => found.push({ file: fileLabel, line: lineAt(css, index), rule })
 
   for (const match of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-    add(file, match.index, css, "hex colour")
+    push(match.index, "hex colour")
   }
 
   for (const match of css.matchAll(/(?<![\w-])(\d*\.?\d+)px\b/g)) {
@@ -117,22 +145,24 @@ function checkComponentCss(file) {
     if (value === 0) continue
     const before = css.slice(Math.max(0, match.index - 4), match.index)
     if (value === 1 && /[*\/]\s*$/.test(before)) continue
-    add(file, match.index, css, "hardcoded px")
+    push(match.index, "hardcoded px")
   }
 
   for (const match of css.matchAll(/(?<![\w-])(\d*\.?\d+)(ms|s)\b/g)) {
-    add(file, match.index, css, "raw duration")
+    push(match.index, "raw duration")
   }
 
   for (const match of css.matchAll(/z-index\s*:\s*-?\d+(?:\.\d+)?/g)) {
-    add(file, match.index, css, "raw z-index")
+    push(match.index, "raw z-index")
   }
 
   for (const match of css.matchAll(/\[data-theme\b/g)) {
-    add(file, match.index, css, "[data-theme]")
+    push(match.index, "[data-theme]")
   }
 
   for (const match of css.matchAll(/(?<![\w-])(?:linear|radial)-gradient\s*\(/g)) {
+    const property = declarationProperty(css, match.index)
+    if (!COLOUR_GRADIENT_PROPS.has(property)) continue
     const open = match.index + match[0].length - 1
     let depth = 0
     let i = open
@@ -147,21 +177,31 @@ function checkComponentCss(file) {
     const sunrise = ["start", "mid", "end"].every((stop) =>
       body.includes(`--semantic-color-gradient-sunrise-${stop}`),
     )
-    if (!sunrise) add(file, match.index, css, "gradient is not built from the Sunrise tokens")
+    if (!sunrise) push(match.index, "gradient is not built from the Sunrise tokens")
   }
 
   walkRules(css, (header, body, bodyStart) => {
     if (!/:(?:hover|active|disabled)\b|\[aria-disabled\b/.test(header)) return
-    for (const match of body.matchAll(/opacity\s*:/g)) {
-      add(file, bodyStart + match.index, css, "opacity on an interactive state")
+    for (const match of body.matchAll(/opacity\s*:\s*([^;}]+)/g)) {
+      const rawValue = match[1].replace(/!important/g, "").trim()
+      const numeric = rawValue.endsWith("%") ? Number(rawValue.slice(0, -1)) / 100 : Number(rawValue)
+      if (Number.isFinite(numeric) && numeric < 1) {
+        push(bodyStart + match.index, "opacity on an interactive state")
+      }
     }
   })
 
   if (!textField) {
     for (const match of css.matchAll(/(?<![\w-]):focus(?!-)/g)) {
-      add(file, match.index, css, ":focus without :focus-visible")
+      push(match.index, ":focus without :focus-visible")
     }
   }
+
+  return found
+}
+
+function checkComponentCss(file) {
+  violations.push(...inspectComponentCss(rel(file), readFileSync(file, "utf8")))
 }
 
 function walkRules(css, onRule) {
@@ -465,6 +505,35 @@ function findNames(file, text, names, only) {
     }
   }
 }
+
+function selfTest() {
+  const failures = []
+  const mask = inspectComponentCss(
+    "fixture.css",
+    ".fade { mask-image: linear-gradient(black, transparent); -webkit-mask-image: linear-gradient(black, transparent); }",
+  )
+  if (mask.length !== 0) failures.push("a mask gradient should pass")
+
+  const background = inspectComponentCss("fixture.css", ".swatch { background: linear-gradient(red, blue); }")
+  if (!background.some((hit) => hit.rule === "gradient is not built from the Sunrise tokens")) {
+    failures.push("a background gradient with other colours should fail")
+  }
+
+  const solid = inspectComponentCss("fixture.css", ".input:disabled { opacity: 1; }")
+  if (solid.length !== 0) failures.push("opacity: 1 on :disabled should pass")
+
+  const fade = inspectComponentCss("fixture.css", ".input:disabled { opacity: 0.4; }")
+  if (!fade.some((hit) => hit.rule === "opacity on an interactive state")) {
+    failures.push("opacity: 0.4 on :disabled should fail")
+  }
+
+  if (failures.length > 0) {
+    for (const failure of failures) console.log(`check:rules test failed: ${failure}`)
+    process.exit(1)
+  }
+}
+
+selfTest()
 
 const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
 for (const file of componentCss) checkComponentCss(file)

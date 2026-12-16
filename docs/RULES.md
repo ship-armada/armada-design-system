@@ -59,9 +59,9 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 
 - **Check** — `check:rules`. No legacy token name in `src` or `preview`: the deprecated `legacyAliases` in `tokens/armada-tokens.json`, including `purple-*` and the radius t-shirt names. Current primitives (`neutral-50`, `--primitives-color-white-*`, `--primitives-color-neutral-*`, `--primitives-color-gray-*`, `--primitives-color-status-*`) are not aliases. Radius primitives are named by value.
 - **Check** — `check:rules`. In `src/components/**/*.css`: no hex colour, no hardcoded px (a `* 1px` or `/ 1px` unit on a unitless token, a `0px` fallback, and an `@media` prelude are not sizes), no raw `ms` or `s` duration, no raw `z-index` number, and no `[data-theme]`.
-- **Check** — `check:rules`. In `src/components/**/*.css`: no `opacity` on `:hover`, `:active`, `:disabled`, or `[aria-disabled]`.
+- **Check** — `check:rules`. In `src/components/**/*.css`: no `opacity` below 1 on `:hover`, `:active`, `:disabled`, or `[aria-disabled]`. `opacity: 1` is allowed.
 - **Check** — `check:rules`. In `src/components/**/*.css`: no `:focus` without `-visible`, except TextField and TextArea, which show focus on click.
-- **Check** — `check:rules`. In `src/components/**/*.css`: a `linear-gradient` or `radial-gradient` is built from `gradient-sunrise-start`, `gradient-sunrise-mid`, and `gradient-sunrise-end`.
+- **Check** — `check:rules`. In `src/components/**/*.css`: a `linear-gradient` or `radial-gradient` on `background`, `background-image`, `border-image`, or `fill` is built from `gradient-sunrise-start`, `gradient-sunrise-mid`, and `gradient-sunrise-end`. A gradient on `mask-image` or `-webkit-mask-image` is not a colour.
 - **Check** — `check:rules`. In `preview`: no `style` prop on a package component unless every property is a custom property (for example `--surface-nested-pad`). No import of a component's `.module.css` from outside that component.
 - **Check** — `check:rules`. In `docs`, `AGENTS.md`, `README.md`, `.cursor`, and comments in `src`: no name from the local `.names-denylist`. If that file is absent, this part is skipped.
 - **Check** — `check:parity`. `dist/tokens.css` and `dist/typography.css` match the website and the app. A legacy-name count is printed and does not fail the run. Extras are printed and do not fail the run.
