@@ -234,6 +234,8 @@ A small centred decision on top of the page or another surface. Confirm somethin
 
 Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body.
 
+Group related things (a field and its hint) tightly; separate groups with the group gap. Lead with one primary sentence; secondary text only for hints.
+
 The width is content-column (420). On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is surface-default, the same as the side panel. The radius is featured (20). The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring.
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.

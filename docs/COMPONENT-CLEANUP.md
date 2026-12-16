@@ -176,11 +176,12 @@ Secondary button hover/pressed: the app goes from frost to opaque neutral-100/20
 - Layer order is panel, then flow, then dialog, then tooltip. The side panel's raw 200 is gone, and a dialog no longer shares `zIndex-modal` with the flow, so a dialog opened over a side panel sits on top.
 - Connecting… uses WalletMenu's pill with a Spinner in place of the provider icon. WalletButton is deleted.
 - Export recovery secret gets a container and a copy button for the revealed hex.
+- Export recovery secret: no tabs, title 'Back up your wallet', hex behind a link, new copy.
 - Pale lavender chips on opaque panels become grey (surface-raised). Affects the wallet panel's action circles.
 
 ActivityAllPanel passes panelClassName that forces the old 380px width; remove it so the panel uses the 420px content column like the wallet panel.
 
-The app's Tabs is deleted. RecoverySecretExportDialog switches to SegmentedControl when the app connects. Pass `panelIdPrefix` so each tab's `aria-controls` points at the panel id the screen renders.
+The app's Tabs is deleted. Where a control still switches the content under it, use SegmentedControl and pass `panelIdPrefix` so each tab's `aria-controls` points at the panel id the screen renders.
 
 ### Not done, and why
 

@@ -198,6 +198,9 @@
   --semantic-spacing-page-block: calc(var(--primitives-spacing-24) + var(--primitives-spacing-1));
   --semantic-spacing-site-title-to-body: calc(var(--semantic-typography-title-font-size) * 0.5);
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
+  --semantic-spacing-dialog-title-to-content: var(--primitives-spacing-4); /* Title to the first group in a dialog. */
+  --semantic-spacing-dialog-group-gap: var(--primitives-spacing-6); /* Between groups in a dialog. */
+  --semantic-spacing-dialog-content-to-footer: var(--primitives-spacing-8); /* Last group in a dialog to the footer. */
   --semantic-borderRadius-card: var(--primitives-borderRadius-8);
   --semantic-borderRadius-item: var(--primitives-borderRadius-8);
   --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */
@@ -539,6 +542,9 @@
   --semantic-spacing-page-block: calc(var(--primitives-spacing-24) + var(--primitives-spacing-1));
   --semantic-spacing-site-title-to-body: calc(var(--semantic-typography-title-font-size) * 0.5);
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
+  --semantic-spacing-dialog-title-to-content: var(--primitives-spacing-4); /* Title to the first group in a dialog. */
+  --semantic-spacing-dialog-group-gap: var(--primitives-spacing-6); /* Between groups in a dialog. */
+  --semantic-spacing-dialog-content-to-footer: var(--primitives-spacing-8); /* Last group in a dialog to the footer. */
   --semantic-borderRadius-card: var(--primitives-borderRadius-8);
   --semantic-borderRadius-item: var(--primitives-borderRadius-8);
   --semantic-radius-surface-hero: var(--primitives-borderRadius-40); /* Balance panel and side panel. */

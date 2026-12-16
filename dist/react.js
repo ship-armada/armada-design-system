@@ -1744,7 +1744,7 @@ function fl({
     }
   );
 }
-const $s = "_overlay_1nhui_4", Ls = "_dialog_1nhui_16", js = "_header_1nhui_28", Bs = "_title_1nhui_37", Is = "_body_1nhui_48", Rs = "_footer_1nhui_56", ne = {
+const $s = "_overlay_12lq0_4", Ls = "_dialog_12lq0_16", js = "_header_12lq0_28", Bs = "_title_12lq0_37", Is = "_body_12lq0_48", Rs = "_footer_12lq0_56", ne = {
   overlay: $s,
   dialog: Ls,
   header: js,

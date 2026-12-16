@@ -1277,6 +1277,30 @@
           "website"
         ]
       },
+      "--semantic-spacing-dialog-title-to-content": {
+        "value": "var(--primitives-spacing-4)",
+        "comment": "Title to the first group in a dialog.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-spacing-dialog-group-gap": {
+        "value": "var(--primitives-spacing-6)",
+        "comment": "Between groups in a dialog.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-spacing-dialog-content-to-footer": {
+        "value": "var(--primitives-spacing-8)",
+        "comment": "Last group in a dialog to the footer.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--semantic-borderRadius-card": {
         "value": "var(--primitives-borderRadius-8)",
         "products": [
@@ -3758,6 +3782,30 @@
       },
       "--semantic-spacing-site-body-to-cta": {
         "value": "calc(var(--semantic-typography-body-font-size) * 1.6)",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-spacing-dialog-title-to-content": {
+        "value": "var(--primitives-spacing-4)",
+        "comment": "Title to the first group in a dialog.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-spacing-dialog-group-gap": {
+        "value": "var(--primitives-spacing-6)",
+        "comment": "Between groups in a dialog.",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--semantic-spacing-dialog-content-to-footer": {
+        "value": "var(--primitives-spacing-8)",
+        "comment": "Last group in a dialog to the footer.",
         "products": [
           "app",
           "website"
