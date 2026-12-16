@@ -2,17 +2,7 @@
 
 ## Decisions to review
 
-- ListRow's press is the pressed fill plus the shared press offset, and reduced motion drops the offset, matching buttons.
-- The subtitle keeps the label-sm letter-spacing. Only the weight (regular) and the line-height (tight) change.
-- The unchanged ListRow commit copies VaultPositionBar, ChainSelect, and the WalletMenu and RecentActivityList stylesheets, not the whole menu and activity screens.
-- Dialog copies `components/ui/Modal` only. The three settings dialogs stay app logic, and the preview repeats their copy.
-- Dialog has no border. The side panel has none, and the spec does not ask for the app modal's border.
-- Dialog's overlay padding is spacing-4, the phone page padding, so a phone dialog is the column width minus that inset.
-- A dialog registers on the nested-dialog stack and traps focus only while it is the top one. When it is not dismissible, Escape is swallowed so the surface underneath does not close.
-- Surface accepts `href` and `type` so a row can be a link or a button.
-- Dark panel hover mixes neutral-300 at 40% into neutral-100, and press at 55%. Neutral-200 at 40% is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Neutral-300 is the next step.
 - The export preview does not encrypt. Download backup saves a placeholder JSON and advances, and Verify backup marks it verified when a file is chosen and the passphrase is not empty, because the preview has no wallet to check. Verify stays full colour until both are present, and a click before that focuses the missing file or shakes the passphrase.
-- AmountInput has no wash or panel fill, so it does not read the surface context.
 
 ### When the app connects
 

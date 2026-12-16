@@ -53,3 +53,52 @@ React is a peer dependency, `^18.3.0 || ^19.0.0`, and is not bundled. The websit
 ## 2026-12-11 — IconButton carries the label
 
 BalanceActionButton was a second round chip: a circle with a caption under it, used for the dashboard actions and the wallet panel. IconButton already owns that circle, the size scale, the frost and hero fills, and the focus, press, and disabled behaviour. An optional label keeps those actions as one control. The caption is part of the button, so hovering the word lights the circle. A separate component would have to repeat all of that.
+
+## 2026-12-11 — Surfaces halve, and the floor is 4
+
+Levels are hero 40, featured 20, and subtle 10. Halving makes the next level predictable. Item is the floor, 4. A nested radius is the parent's radius minus the padding between them, so the corners connect. The floor is 4 rather than 8, because an icon tile inside a padded card was still too large at 8, and rather than 0, because a square corner no longer belongs to the outer shape. When the padding is as large as the parent's radius, the corners cannot connect, so the floor applies.
+
+Surface accepts `href` and `type` so a row can be a link or a button.
+
+## 2026-12-12 — Featured is frost in the dark
+
+A featured surface is one message and at most one action. It is opaque in light and frost in dark. A panel, a sheet, or a dialog may share a level's radius and never its fill. The sheet uses the featured radius (20) and the panel fill (`surface-default`).
+
+## 2026-12-13 — Fill follows the background
+
+On a wash, controls are frost. On an opaque panel, they are grey (`surface-raised`). A secondary button and a field share that fill. In light, a disabled button uses the same grey; the label colour tells them apart. The container sets the surface. AmountInput has no wash or panel fill, so it does not read the surface context.
+
+Secondary on a light panel used to be pale lavender. Grey matches the field.
+
+## 2026-12-14 — Focus is for the keyboard
+
+Interactive controls use `:focus-visible`. Text fields also show focus on click, because that is where the caret is. A container that takes focus only to move it inside never shows a ring.
+
+## 2026-12-14 — A dialog opens over panels and flows
+
+Layer order, low to high, is panel, flow, dialog, tooltip. A dialog is opened from a panel or from inside a flow, so it has to paint above both. A tooltip paints above the dialog it describes.
+
+## 2026-12-15 — Notice
+
+A Notice is one message and at most one action. Tone shows only in the icon. There is no tinted fill and no border. Page-wide messages are not Notices.
+
+## 2026-12-15 — ListRow
+
+Press is the pressed fill plus the shared press offset. Reduced motion drops the offset, matching buttons. The subtitle keeps the label-sm letter-spacing. Only the weight (regular) and the line-height (tight) change. The component took the row styles from the position bar, the chain list, the wallet menu, and the activity list. Those screens stay in the product.
+
+## 2026-12-15 — Address
+
+Addresses and hashes are shortened by one rule: shielded 8 + 4, EVM 0x + 4 + 4, hashes 6 + 6, with a single ellipsis. Slicing by hand made the lengths drift.
+
+## 2026-12-15 — Dialog
+
+Dialog is the modal chrome. The settings flows stay product logic, and the preview repeats their copy. There is no border. Overlay padding is spacing-4, so a phone dialog is the column width minus that inset. It traps focus only while it is the top dialog. When it is not dismissible, Escape is swallowed so the surface underneath does not close. Actions live in the footer. One primary sentence leads. A field and its hint are one group.
+
+## 2026-12-16 — WalletButton is removed
+
+The connecting state is the wallet pill with a spinner. A separate button that existed only while connecting is gone.
+
+## 2026-12-16 — Dark panel hover uses neutral-300
+
+Neutral-200 mixed at 40% into neutral-100 is rgb(34, 33, 38) on rgb(29, 28, 31), contrast 1.06, which does not show. Hover mixes neutral-300 at 40%, and press at 55%.
+
