@@ -26,7 +26,8 @@
     "check:rules": "node scripts/check-rules.mjs",
     "check:parity": "node scripts/check-parity.mjs",
     "check": "node scripts/check.mjs",
-    "preview": "vite --config vite.preview.config.ts"
+    "preview": "vite --config vite.preview.config.ts",
+    "prepare": "simple-git-hooks"
   },
   "peerDependencies": {
     "react": "^18.3.0 || ^19.0.0",
@@ -36,6 +37,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "simple-git-hooks": "^2.14.0",
     "typescript": "^5.9.3",
     "vite": "^7.3.8",
     "vite-plugin-dts": "^4.5.4"
@@ -44,5 +46,8 @@
     "@floating-ui/react": "^0.27.20",
     "@heroicons/react": "^2.2.0",
     "@web3icons/react": "^4.1.28"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npm run typecheck && npm run check:rules"
   }
 }
