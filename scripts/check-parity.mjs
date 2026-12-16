@@ -223,7 +223,7 @@ function cssColorName(name) {
 
 /** App names listed under "When the app connects" as `old` → `new`. */
 export function readRenames(root) {
-  const text = readFileSync(join(root, "docs/COMPONENT-CLEANUP.md"), "utf8")
+  const text = readFileSync(join(root, "docs/MIGRATION.md"), "utf8")
   const start = text.indexOf("### When the app connects")
   if (start < 0) return new Map()
   const rest = text.slice(start)
