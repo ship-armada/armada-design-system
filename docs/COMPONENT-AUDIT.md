@@ -1,3 +1,5 @@
+Historical record. Current rules are in AGENTS.md and docs/PRINCIPLES.md.
+
 # Component audit
 
 To be worked through when the core components move into the package. Copy each component as it is first, then clean it in a separate commit.

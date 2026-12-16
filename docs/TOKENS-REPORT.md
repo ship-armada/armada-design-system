@@ -1,3 +1,5 @@
+Historical record. Current rules are in AGENTS.md and docs/PRINCIPLES.md.
+
 # Token source report
 
 Merged file: `tokens/armada-tokens.json`. Colors come from the live `tokens.css` files. Typography composites come from the website JSON. `theme-overrides.css` and `global.css` are not included.

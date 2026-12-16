@@ -1,3 +1,5 @@
+Historical record. Current rules are in AGENTS.md and docs/PRINCIPLES.md.
+
 # Parity report
 
 `npm run check:parity` rebuilds `dist/`, then resolves every custom property in `tokens.css` and `typography.css` (that load order) for `dark` and `light`. `var()` chains are followed, including fallbacks with nested parentheses. Whitespace is collapsed and hex is lowercased. Nothing else is rewritten.
