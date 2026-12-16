@@ -4,8 +4,8 @@ Ten rules for a screen, a dialog, or a card. Component details live in `AGENTS.m
 
 ## Scope
 
-- **Brand.** Any Armada product: colour, Sunrise, type, the radius scale, surface levels and nesting, focus, motion, and these principles.
-- **Pattern.** Products that use the pattern: flows, dialogs, panels, notices, and lists. The pattern is shared; its sizes are settings. Focused tasks keep one reading width across a product; in the Armada app that's 420.
+- **Brand.** How Armada looks and feels: tokens, colour, Sunrise, type, the radius scale and surface levels, nesting, focus style, motion, and these principles. Focused tasks keep one reading width across a product; in the Armada app that's 420.
+- **Pattern.** How a component works: its props, its behaviour, and its accessibility.
 - **Armada app.** The current app only.
 
 A rule in `AGENTS.md` and `docs/RULES.md` carries one of these tags. A rule tagged [App] names the Armada app.
