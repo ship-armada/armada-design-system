@@ -25,6 +25,7 @@
     "typecheck": "tsc --noEmit",
     "check:rules": "node scripts/check-rules.mjs",
     "check:parity": "node scripts/check-parity.mjs",
+    "check": "node scripts/check.mjs",
     "preview": "vite --config vite.preview.config.ts"
   },
   "peerDependencies": {
