@@ -16,7 +16,7 @@
 
 .panel {
   --side-panel-inset: var(--primitives-spacing-5);
-  width: min(100%, var(--semantic-size-content-column));
+  width: min(100%, var(--semantic-size-side-panel));
   height: 100%;
   max-height: 100dvh;
   display: flex;

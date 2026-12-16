@@ -256,7 +256,10 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
-  --semantic-size-content-column: 420px; /* The one content width: dashboard, flow steps, processing, and the success screen. */
+  --semantic-size-content-column: 420px; /* Shared default for the dialog, the side panel, and the flow column. */
+  --semantic-size-dialog: var(--semantic-size-content-column); /* Dialog width. A product sets this once at its root. */
+  --semantic-size-side-panel: var(--semantic-size-content-column); /* Side panel width. A product sets this once at its root. */
+  --semantic-size-flow-column: var(--semantic-size-content-column); /* Flow column and the step header. A product sets this once at its root. */
   --semantic-size-safe-area-top: env(safe-area-inset-top, 0px); /* Inset at the top of the screen. 0px where the browser has no safe area. */
   --semantic-size-safe-area-bottom: env(safe-area-inset-bottom, 0px); /* Inset at the bottom of the screen. 0px where the browser has no safe area. */
   --mobile-safe-area-top: var(--semantic-size-safe-area-top); /* Deprecated. Use semantic-size-safe-area-top. */
@@ -604,7 +607,10 @@
   --semantic-component-iconButton-md-icon-size: 20px;
   --semantic-component-iconButton-lg-icon-size: 24px;
   --semantic-size-tap-target: var(--primitives-spacing-11);
-  --semantic-size-content-column: 420px; /* The one content width: dashboard, flow steps, processing, and the success screen. */
+  --semantic-size-content-column: 420px; /* Shared default for the dialog, the side panel, and the flow column. */
+  --semantic-size-dialog: var(--semantic-size-content-column); /* Dialog width. A product sets this once at its root. */
+  --semantic-size-side-panel: var(--semantic-size-content-column); /* Side panel width. A product sets this once at its root. */
+  --semantic-size-flow-column: var(--semantic-size-content-column); /* Flow column and the step header. A product sets this once at its root. */
   --semantic-size-safe-area-top: env(safe-area-inset-top, 0px); /* Inset at the top of the screen. 0px where the browser has no safe area. */
   --semantic-size-safe-area-bottom: env(safe-area-inset-bottom, 0px); /* Inset at the bottom of the screen. 0px where the browser has no safe area. */
   --mobile-safe-area-top: var(--semantic-size-safe-area-top); /* Deprecated. Use semantic-size-safe-area-top. */

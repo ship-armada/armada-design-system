@@ -32,6 +32,12 @@ Do not hardcode a hex colour, a px size, or an ms duration in a component when a
 
 Name components by role: hero, primary, secondary, ghost. Name tokens by material: the Frost family.
 
+## Sizes
+
+Sizes are product settings. A product sets them once at its root (for example a wide dashboard sets size-dialog and size-side-panel, and may not use a flow column at all), never per screen.
+
+`size-dialog`, `size-side-panel`, and `size-flow-column` each default to `content-column` (420). Dialog reads `size-dialog`. SidePanel reads `size-side-panel`. FlowShell and the step header read `size-flow-column`.
+
 ## Frost
 
 Frost is the translucent surface on buttons, cards, sheets, inputs, and selects. `frost-pigment` is the colour being mixed in. `frost`, `frost-raised`, `frost-control`, `frost-hover`, and `frost-pressed` are that pigment at a stronger mix, with one set of amounts for light and another for dark. `frost-hero-from` and `frost-hero-to` are the two ends of a frost wash. `control-tint`, `control-tint-hover`, and `control-tint-pressed` are the secondary fill when the control sits on an opaque panel: grey (`surface-raised`), the same fill as a field. On a wash, that fill is frost. (Principle 7)
@@ -136,7 +142,7 @@ On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKe
 
 ## Steps
 
-The step name, the count, and a segmented bar. `steps` is the list of names. `currentStep` is 1-based. `status` is `default`, `error`, or `confirmed` (default `default`). `label` is optional and replaces the current step name. The screen passes the final step name. Capitals are `text-transform` on the eyebrow, not code. `hideStepCount` hides the count. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px).
+The step name, the count, and a segmented bar. `steps` is the list of names. `currentStep` is 1-based. `status` is `default`, `error`, or `confirmed` (default `default`). `label` is optional and replaces the current step name. The screen passes the final step name. Capitals are `text-transform` on the eyebrow, not code. `hideStepCount` hides the count. The bar is `steps-bar-height` (3px) and `steps-bar-radius` (2px). The header width is `size-flow-column`.
 
 ## ModalShell
 
@@ -150,7 +156,7 @@ The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immer
 
 The dialog a flow renders: the overlay, the modal chrome, and a centred content column. `title` is required. It is the dialog name, the step label, and the simple-chrome title. `steps` is required. `currentStep` is 1-based. `status`, `hideSteps`, `exiting`, `stepKey`, `chrome`, `headerCenter`, `onBack`, and `fill` are kept. `fill` drops the column cap so a keypad step can use the height. `stepKey` plays the step exit, then mounts the next step. `open` shows it. `onClose` is required.
 
-Flows use FlowShell: a centred 420px content column, the same width as the dashboard.
+Flows use FlowShell: a centred column at `size-flow-column`.
 
 ## FlowFooter
 
@@ -162,7 +168,7 @@ A footer pair is always two equal-width buttons filling its container, secondary
 
 A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
-The width is `content-column` (420), and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is the panel fill (`surface-default`). The close is IconButton `ghost` `sm`. The panel takes focus on open and shows no ring. (Principle 10) Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the panel on open and returns to the control that opened it on close.
+The width is `size-side-panel`, and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is the panel fill (`surface-default`). The close is IconButton `ghost` `sm`. The panel takes focus on open and shows no ring. (Principle 10) Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the panel on open and returns to the control that opened it on close.
 
 `sidePanelExitMs()` is 0 when the user prefers reduced motion, so the panel unmounts without waiting. Otherwise it is `SIDE_PANEL_EXIT_MS` (240). (Principle 10)
 
@@ -246,7 +252,7 @@ Actions always live in the footer (FlowFooter pair). Never put a button loose in
 
 Group related things (a field and its hint) tightly (8); separate groups with the group gap (24). The title sits 16 above the intro, and the body follows at the group gap. The content sits 32 above the footer. Secondary text is only a hint. The title says the outcome. (Principle 1) (Principle 2) (Principle 9)
 
-The width is content-column (420). On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is the panel fill (`surface-default`), the same as the side panel. The radius is featured (20). It shares that radius and never the featured fill. (Principle 6) The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring. (Principle 10)
+The width is `size-dialog`. On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is the panel fill (`surface-default`), the same as the side panel. The radius is featured (20). It shares that radius and never the featured fill. (Principle 6) The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring. (Principle 10)
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
 

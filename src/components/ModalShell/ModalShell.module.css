@@ -246,7 +246,7 @@
 
 .stepsWrap {
   flex: 1;
-  max-width: var(--semantic-size-content-column);
+  max-width: var(--semantic-size-flow-column);
   margin-inline: auto;
 }
 

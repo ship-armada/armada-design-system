@@ -1697,7 +1697,31 @@
           "app",
           "website"
         ],
-        "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
+        "comment": "Shared default for the dialog, the side panel, and the flow column."
+      },
+      "--semantic-size-dialog": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog width. A product sets this once at its root."
+      },
+      "--semantic-size-side-panel": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel width. A product sets this once at its root."
+      },
+      "--semantic-size-flow-column": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Flow column and the step header. A product sets this once at its root."
       },
       "--semantic-size-safe-area-top": {
         "value": "env(safe-area-inset-top, 0px)",
@@ -4239,7 +4263,31 @@
           "app",
           "website"
         ],
-        "comment": "The one content width: dashboard, flow steps, processing, and the success screen."
+        "comment": "Shared default for the dialog, the side panel, and the flow column."
+      },
+      "--semantic-size-dialog": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog width. A product sets this once at its root."
+      },
+      "--semantic-size-side-panel": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel width. A product sets this once at its root."
+      },
+      "--semantic-size-flow-column": {
+        "value": "var(--semantic-size-content-column)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Flow column and the step header. A product sets this once at its root."
       },
       "--semantic-size-safe-area-top": {
         "value": "env(safe-area-inset-top, 0px)",

@@ -16,7 +16,7 @@
 .dialog {
   display: flex;
   flex-direction: column;
-  width: min(100%, var(--semantic-size-content-column));
+  width: min(100%, var(--semantic-size-dialog));
   max-height: 100%;
   overflow: auto;
   box-sizing: border-box;
