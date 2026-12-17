@@ -642,7 +642,6 @@ const DEPRECATED_TYPE_SKIP = new Set([
   "src/components/IconButton/IconButton.tsx",
   "src/components/Address/Address.tsx",
   "src/components/Address/AddressGroups.module.css",
-  "src/components/Tooltip/Tooltip.module.css",
   "src/components/SegmentedControl/SegmentedControl.module.css",
 ])
 

@@ -57,11 +57,11 @@
 
 .centeredText {
   margin: 0;
-  font-family: var(--semantic-typography-ui-body-sm-font-family);
-  font-weight: var(--semantic-typography-ui-body-sm-font-weight);
-  font-size: var(--semantic-typography-ui-body-sm-font-size);
-  line-height: var(--semantic-typography-ui-body-sm-line-height);
-  letter-spacing: var(--semantic-typography-ui-body-sm-letter-spacing);
+  font-family: var(--semantic-typography-role-supporting-font-family);
+  font-weight: var(--semantic-typography-role-supporting-font-weight);
+  font-size: var(--semantic-typography-role-supporting-font-size);
+  line-height: var(--semantic-typography-role-supporting-line-height);
+  letter-spacing: var(--semantic-typography-role-supporting-letter-spacing);
   color: var(--semantic-color-tooltip-text);
   white-space: pre-line;
 }
@@ -77,17 +77,18 @@
 .title {
   margin: 0;
   font-family: var(--primitives-fontFamily-ui);
-  font-size: var(--semantic-typography-ui-body-sm-font-size);
+  font-size: calc(var(--primitives-fontSize-base) * 1px);
   font-weight: var(--primitives-fontWeight-medium);
   color: var(--semantic-color-tooltip-text);
 }
 
 .description {
   margin: 0;
-  font-family: var(--primitives-fontFamily-ui);
-  font-size: var(--semantic-typography-ui-body-sm-font-size);
-  font-weight: var(--primitives-fontWeight-regular);
-  line-height: var(--primitives-lineHeight-normal);
+  font-family: var(--semantic-typography-role-supporting-font-family);
+  font-size: var(--semantic-typography-role-supporting-font-size);
+  font-weight: var(--semantic-typography-role-supporting-font-weight);
+  line-height: var(--semantic-typography-role-supporting-line-height);
+  letter-spacing: var(--semantic-typography-role-supporting-letter-spacing);
   color: var(--semantic-color-tooltip-text-secondary);
 }
 
@@ -116,10 +117,11 @@
 }
 
 .bulletText {
-  font-family: var(--primitives-fontFamily-ui);
-  font-size: var(--semantic-typography-ui-body-sm-font-size);
-  font-weight: var(--primitives-fontWeight-regular);
-  line-height: var(--primitives-lineHeight-normal);
+  font-family: var(--semantic-typography-role-supporting-font-family);
+  font-size: var(--semantic-typography-role-supporting-font-size);
+  font-weight: var(--semantic-typography-role-supporting-font-weight);
+  line-height: var(--semantic-typography-role-supporting-line-height);
+  letter-spacing: var(--semantic-typography-role-supporting-letter-spacing);
   color: var(--semantic-color-tooltip-text-secondary);
 }
 
@@ -141,11 +143,11 @@
 
 .actionText {
   margin: 0;
-  font-family: var(--semantic-typography-ui-label-md-font-family);
-  font-weight: var(--semantic-typography-ui-label-md-font-weight);
-  font-size: var(--semantic-typography-ui-label-md-font-size);
-  line-height: var(--primitives-spacing-4);
-  letter-spacing: var(--semantic-typography-ui-label-md-letter-spacing);
+  font-family: var(--semantic-typography-role-label-font-family);
+  font-weight: var(--semantic-typography-role-label-font-weight);
+  font-size: var(--semantic-typography-role-label-font-size);
+  line-height: var(--semantic-typography-role-label-line-height);
+  letter-spacing: var(--semantic-typography-role-label-letter-spacing);
   color: var(--semantic-color-tooltip-text);
   white-space: nowrap;
 }
