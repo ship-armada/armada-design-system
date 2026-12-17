@@ -12,7 +12,7 @@ Did you introduce any value, colour, type style, or surface the system doesn't h
 
 Answer:
 
-Did you build anything that wasn't asked for?
+What did you build beyond the request, and what in the task or the code made it needed?
 
 Answer:
 

@@ -114,13 +114,13 @@ An open design decision does not stop the work. Two or three options of that one
 
 A screen can be any shape made from the tokens, surface levels, type, spacing, states, and patterns the system already has. It does not invent a value, a colour, a type style, or a surface. A token is multiplied only by 1px or 1ms, to give a unitless token a unit. A missing value uses the nearest token, and says so. A new number is a decision for the system. A line that scales a token passes only with `/* allow scaled-token: <reason> */` on that line or the line above, written by a person. An agent never adds that comment. Definitions in `tokens/armada-tokens.json` and `scripts/build.mjs` are not part of the check. The preview is not checked.
 
-A one-off stays in the screen. A component that would be reused is a proposal, with the need, why the existing components do not fit, the API, and at least two real places it would be used. It is not a new folder in the package until it is reviewed, because a folder there is a component every product can import. Build only what was asked.
+A one-off stays in the screen. A component that would be reused is a proposal, with the need, why the existing components do not fit, the API, and at least two real places it would be used. It is not a new folder in the package until it is reviewed, because a folder there is a component every product can import. Build what the task needs to work, including the states and steps it implies. An unrelated screen is a decision nobody asked for.
 
 When money is involved, the copy says what happened to it and what happens next. It does not say may or might. A hedge leaves the person unsure whether the amount moved.
 
 A Notice uses error only when the primary action cannot run as it is. That action becomes notReady and points at the notice. If the action still works, the tone is warning. An error on an action that still runs says the action failed.
 
-A review answers what was assumed, whether a new value was introduced, and whether anything was built that was not asked for. It answers the principles the change touches, usually three to five. Listing every principle is a sign you didn't decide.
+A review answers what was assumed, whether a new value was introduced, and what was built beyond the request and why it was needed. It answers the principles the change touches, usually three to five. Listing every principle is a sign you didn't decide.
 
 A decision entry says what was decided, the options, the assumptions, and what a person needs to choose.
 

@@ -30,7 +30,7 @@ Use a token for what it means, never because its number fits. Rows in a list are
 
 A one-off stays in the screen's own folder. If it would be reused, build it in `proposals/<name>/` with a README covering the need, why existing components don't fit, the API, and at least two real places it would be used. Say so in your reply. Never add a folder to `src/components` without review. `proposals/` is not built, not exported, and not imported by `src`. A folder in the package is a component every product can import.
 
-Build what was asked. Don't add screens, sections, or flows nobody asked for. If more would help, say it in the reply instead. An extra screen decides something that was not asked for.
+Build what the task needs to actually work. That includes the states and steps it implies (empty, loading, error, success, the next step of a flow), even if nobody listed them. "Needed" comes from evidence: the task, the product code, and the existing flows. Don't add features the task doesn't lead to. List every addition in your reply under "Also built", with one line on why it is needed, and put it in its own commit so it can be dropped. A missing state is a bug; an unrelated screen is a decision nobody asked for.
 
 The hook runs on every commit. Don't bypass it (no --no-verify).
 
