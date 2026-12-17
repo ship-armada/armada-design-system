@@ -199,10 +199,18 @@
     background: transparent;
     color: var(--semantic-color-text-muted);
   }
+
+  .danger:hover:not(:disabled):not(.disabled) {
+    background: var(--semantic-component-button-danger-bg-hover);
+  }
 }
 
 .primary:active:not(:disabled):not(.disabled) {
   background: var(--semantic-component-button-primary-bg-active);
+}
+
+.danger:active:not(:disabled):not(.disabled) {
+  background: var(--semantic-component-button-danger-bg-active);
 }
 
 .secondary:active:not(:disabled):not(.disabled) {

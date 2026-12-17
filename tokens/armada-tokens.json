@@ -92,6 +92,27 @@
           "website"
         ]
       },
+      "--primitives-color-red-600": {
+        "value": "#dc2626",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-red-700": {
+        "value": "#b91c1c",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
+      "--primitives-color-red-800": {
+        "value": "#991b1b",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--primitives-color-amber-50": {
         "value": "#fdf6ec",
         "products": [
@@ -576,7 +597,7 @@
         ]
       },
       "--primitives-color-status-error-light": {
-        "value": "#dc2626",
+        "value": "var(--primitives-color-red-600)",
         "products": [
           "app",
           "website"
@@ -2305,6 +2326,22 @@
           "website"
         ],
         "comment": "One red in both themes: the light error red. An action, not the error tone."
+      },
+      "--semantic-component-button-danger-bg-hover": {
+        "value": "var(--primitives-color-red-700)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "One step darker, the same step primary takes on violet."
+      },
+      "--semantic-component-button-danger-bg-active": {
+        "value": "var(--primitives-color-red-800)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Two steps darker, the same step primary takes when pressed."
       },
       "--semantic-component-button-danger-text": {
         "value": "var(--semantic-component-button-primary-text)",
@@ -4903,6 +4940,22 @@
           "website"
         ],
         "comment": "One red in both themes: the light error red. An action, not the error tone."
+      },
+      "--semantic-component-button-danger-bg-hover": {
+        "value": "var(--primitives-color-red-700)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "One step darker, the same step primary takes on violet."
+      },
+      "--semantic-component-button-danger-bg-active": {
+        "value": "var(--primitives-color-red-800)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Two steps darker, the same step primary takes when pressed."
       },
       "--semantic-component-button-danger-text": {
         "value": "var(--semantic-component-button-primary-text)",
