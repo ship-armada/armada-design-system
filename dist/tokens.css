@@ -83,6 +83,7 @@
   --primitives-borderRadius-40: 40;
   --primitives-borderRadius-full: 999;
   --primitives-borderWidth-default: 1;
+  --primitives-color-status-error-light: #dc2626; /* The light error red. Stable in both themes, so a danger action can use it. The light status-error points here. */
   --primitives-color-purple-50: var(--primitives-color-lavender-50); /* deprecated: use --primitives-color-lavender-50 */
   --primitives-color-purple-100: var(--primitives-color-lavender-100); /* deprecated: use --primitives-color-lavender-100 */
   --primitives-color-purple-200: var(--primitives-color-lavender-200); /* deprecated: use --primitives-color-lavender-200 */
@@ -336,6 +337,8 @@
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
   --semantic-component-button-primary-bg-disabled: var(--primitives-color-neutral-100);
   --semantic-component-button-primary-text: #ffffff;
+  --semantic-component-button-danger-bg: var(--primitives-color-status-error-light); /* One red in both themes: the light error red. An action, not the error tone. */
+  --semantic-component-button-danger-text: var(--semantic-component-button-primary-text); /* White in both themes. The primary label is already that white. */
   --semantic-component-button-primary-text-disabled: var(--primitives-color-neutral-400);
   --semantic-component-button-primary-border: rgba(0,0,0,0);
   --semantic-component-button-primary-sm-height: var(--primitives-spacing-8);
@@ -545,7 +548,7 @@
   --semantic-color-text-amber: var(--primitives-color-amber-700);
   --semantic-color-status-success: #1aab74;
   --semantic-color-status-warning: #b8860f;
-  --semantic-color-status-error: #dc2626;
+  --semantic-color-status-error: var(--primitives-color-status-error-light);
   --semantic-color-status-info: #2563eb;
   --semantic-spacing-card-padding: var(--primitives-spacing-6);
   --semantic-spacing-section-gap: var(--primitives-spacing-10);
@@ -689,6 +692,8 @@
   --semantic-component-button-primary-bg-active: var(--primitives-color-violet-700);
   --semantic-component-button-primary-bg-disabled: var(--primitives-color-neutral-100);
   --semantic-component-button-primary-text: #ffffff;
+  --semantic-component-button-danger-bg: var(--primitives-color-status-error-light); /* One red in both themes: the light error red. An action, not the error tone. */
+  --semantic-component-button-danger-text: var(--semantic-component-button-primary-text); /* White in both themes. The primary label is already that white. */
   --semantic-component-button-primary-text-disabled: var(--primitives-color-neutral-400);
   --semantic-component-button-primary-border: rgba(0,0,0,0);
   --semantic-component-button-primary-sm-height: var(--primitives-spacing-8);
@@ -805,6 +810,6 @@
   --primitives-fontWeight-bold: 700;
   --primitives-color-status-success: #1aab74;
   --primitives-color-status-warning: #b8860f;
-  --primitives-color-status-error: #dc2626;
+  --primitives-color-status-error: var(--primitives-color-status-error-light);
   --primitives-color-status-info: #2563eb;
 }
