@@ -53,10 +53,7 @@ Rules are tagged [Brand] (how Armada looks), [Pattern] (how a component works), 
 
 ```bash
 npm install
-npm run preview
 ```
-
-The preview is at http://localhost:5178/preview/.
 
 `npm run check:quick` while working. `npm run check` before pushing. The pre-commit hook runs the typecheck and the component rules, so a broken rule does not land. `dist/` is committed. CI rebuilds and fails if that build changes `dist/`.
 
