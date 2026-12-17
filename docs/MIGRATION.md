@@ -9,6 +9,21 @@ A new entry says what was decided, the options considered (if any), the assumpti
 - Assumptions:
 - A person needs to choose:
 
+- Decided: the dialog intro stays body-sm.
+- Options: `role-body` (15, 400, line height 1.4) or `role-supporting` (13, 400, no tracking).
+- Assumptions: none. It is a primary sentence.
+- A person needs to choose: which role the intro belongs to.
+
+- Decided: the floating field label stays on the field-label tokens (12, weight 400, line height 16px).
+- Options: `role-label` (12, 500, line height 1, tracking +0.02em), or keep the 16px line box.
+- Assumptions: a labelled field is 56px, from 11 + 16 + 20 + 9.
+- A person needs to choose: `role-label`'s line height is 1 (12px). The field's line height token is 16px, and the height is built from it.
+
+- Decided: `--primitives-fontSize-12` exists. `ui-label-md` and `ui-label-tag` still store the literal 12.
+- Options: point those two at the primitive, or keep the literal.
+- Assumptions: none.
+- A person needs to choose: pointing them emits `calc(12 * 1px)`. Parity treats that as different from `12px`. Only a person changes the check.
+
 ### When the app connects
 
 Renames. These names already exist in the package. Do not add the old name. Use the package name.
@@ -50,6 +65,10 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 - The flow header is spacing-11 (44). It was 46.
 - A tooltip action is spacing-8 (32). It was 30.
 - The side panel and the sheet shadow blur is spacing-12 (48). It was 50.
+- "Recent activity", activity times, and "View all": 11 with +0.06em becomes role-meta (12, +0.02em).
+- Flow card and modal titles: 500 becomes 600 (role-title), except the line above a big amount, which is role-step-label (500).
+- The banner's supporting line uses the secondary colour token instead of a hand-mixed 60% of primary.
+- Charis SIL in the shield amount step is a leftover. The app uses Geist only.
 
 ### When the website connects
 

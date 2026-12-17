@@ -126,3 +126,15 @@ A decision entry says what was decided, the options, the assumptions, and what a
 
 `check:rules` can take a folder and apply the CSS value rules there, so a product can be checked the same way. `sandbox/` and `proposals/` get those rules when they exist. Every component folder has a section in `AGENTS.md`. Nothing under `src` imports from `proposals/`. `check:quick` is typecheck and the rules, for use while working. `npm run check` stays the check before pushing.
 
+## 2026-12-17 — Type roles
+
+A screen picks a role, not a size. A role carries the weight, the line height, and the tracking, so a 13px line cannot pick up the tracking of a tag.
+
+Why: size names let those three drift. A row title and a caption were both "small", and the caption kept the tracking of a pill.
+
+Example: the line above a balance is a label, `role-balance-label` or `role-step-label`, not a title. A title next to a 44px number fights it.
+
+`role-body` uses line height normal (1.4). Relaxed is 1.6 and normal is 1.4. There is no 1.5.
+
+12 is a font size primitive, named by value. The rest of the scale can follow, with the t-shirt names as aliases.
+
