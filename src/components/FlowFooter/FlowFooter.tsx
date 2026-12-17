@@ -21,8 +21,8 @@ export interface FlowAction {
 }
 
 export type FlowSecondaryAction = Omit<FlowAction, 'variant'> & {
-  /** Not ghost. Ghost is never the pair of a primary. */
-  variant?: Exclude<ButtonVariant, 'ghost'>
+  /** Not ghost, and not danger. Ghost is never the pair of a primary. Danger replaces the primary. */
+  variant?: Exclude<ButtonVariant, 'ghost' | 'danger'>
 }
 
 export interface FlowFooterProps {
@@ -52,6 +52,10 @@ function FooterButton({ action, fallback }: { action: FlowAction; fallback: Butt
 }
 
 function withoutGhost(action: FlowAction): FlowAction {
+  if (action.variant === 'danger') {
+    console.warn('FlowFooter: danger replaces the primary. It is not the secondary.')
+    return { ...action, variant: 'secondary' }
+  }
   if (action.variant !== 'ghost') return action
   console.warn('FlowFooter: the secondary action cannot be ghost.')
   return { ...action, variant: 'secondary' }

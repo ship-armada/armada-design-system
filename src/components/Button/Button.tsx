@@ -1,12 +1,13 @@
-// A pill button for one action: hero, primary, secondary, or ghost.
+// A pill button for one action: hero, primary, secondary, ghost, link, or danger.
 // Secondary follows the surface under it, wash or panel. Icons are optional on either side.
+// Link is text with an underline: no fill, no icon. Danger replaces primary when the action cannot be undone.
 
 import type { MouseEvent, ReactNode } from 'react'
 import { Spinner } from '../Spinner'
 import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './Button.module.css'
 
-export type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost'
+export type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost' | 'link' | 'danger'
 export type ButtonSize = 'sm' | 'md' | 'lg'
 export type ButtonSurface = 'wash' | 'panel'
 
@@ -55,7 +56,8 @@ export function Button({
 }: ButtonProps) {
   const inherited = useSurfaceContext()
   const surface = surfaceProp ?? inherited
-  const showTrailing = trailingIcon != null || loading
+  const isLink = variant === 'link'
+  const showTrailing = loading || (!isLink && trailingIcon != null)
   const nudge = notReady && !disabled
 
   const cls = [
@@ -63,7 +65,7 @@ export function Button({
     styles[variant],
     styles[size],
     surface === 'panel' && styles.panel,
-    leadingIcon != null && styles.leading,
+    !isLink && leadingIcon != null && styles.leading,
     showTrailing && styles.trailing,
     loading && styles.loading,
     disabled && styles.disabled,
@@ -88,7 +90,7 @@ export function Button({
 
   const content = (
     <>
-      {leadingIcon != null ? (
+      {!isLink && leadingIcon != null ? (
         <span className={styles.icon} aria-hidden="true">
           {leadingIcon}
         </span>

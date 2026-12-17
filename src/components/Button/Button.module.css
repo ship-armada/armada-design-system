@@ -107,6 +107,42 @@
   color: var(--semantic-color-text-primary);
 }
 
+.link {
+  position: relative;
+  height: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--semantic-color-text-primary);
+  text-decoration: underline;
+  /* The app offsets by half of spacing-1 (2px). That scales a token. The nearest length is the border width. */
+  text-underline-offset: calc(var(--primitives-borderWidth-default) * 1px);
+}
+
+.sm.link,
+.md.link,
+.lg.link {
+  height: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  min-width: var(--semantic-size-tap-target);
+  height: var(--semantic-size-tap-target);
+  transform: translate(-50%, -50%);
+}
+
+.danger {
+  background: var(--semantic-color-status-error);
+  color: var(--semantic-color-surface-default);
+}
+
 .loading {
   cursor: wait;
   pointer-events: none;
@@ -122,6 +158,11 @@
   color: var(--semantic-color-control-disabled-text);
   cursor: default;
   transform: none;
+}
+
+.btn.link:disabled,
+.btn.link.disabled {
+  background: transparent;
 }
 
 .btn:focus-visible {
@@ -152,6 +193,11 @@
 
   .ghost:hover:not(:disabled):not(.disabled) {
     background: var(--semantic-component-button-ghost-bg-hover);
+  }
+
+  .link:hover:not(:disabled):not(.disabled) {
+    background: transparent;
+    color: var(--semantic-color-text-muted);
   }
 }
 
