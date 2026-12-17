@@ -1,8 +1,18 @@
 # Agents
 
+## Start here
+
+Building a screen: `docs/PRINCIPLES.md`, then the component sections you use.
+
+Changing or adding a component: its section here, and `docs/RULES.md`.
+
+Changing tokens: the Tokens section, and `docs/RULES.md`.
+
+Finishing any work: `docs/REVIEW.md`, `npm run check:quick`, and `npm run check` before pushing.
+
 Read `docs/PRINCIPLES.md` before designing anything new.
 
-Before finishing, run npm run check and answer `docs/REVIEW.md` in the reply.
+Before finishing, answer `docs/REVIEW.md` in the reply. Run `npm run check:quick` while working, and `npm run check` before pushing.
 
 A check that fails means a rule is broken. Fix the code, never the check.
 
@@ -10,7 +20,15 @@ If a check flags something the rule was not meant for, don't change the code to 
 
 Copy a source in unchanged first. Clean it in a second commit.
 
-When unsure, and nobody can answer, choose the option closest to these rules. List it under "Decisions to review" in `docs/MIGRATION.md`, and continue.
+The design system doesn't know how the product works. When a task depends on product behaviour (timings, states, what an action does, what exists), list every product fact you relied on under "Assumptions" at the top of your reply, and in the Decisions to review entry in `docs/MIGRATION.md`. If one assumption decides the whole design, ask before building. Never invent product behaviour (a fallback, a timing, a step) without listing it as an assumption. Never rename existing product copy (labels, titles) without flagging it. A guessed fact reads as a product decision.
+
+When no rule or component covers a design decision, don't stop. Build 2 or 3 options of that one part, side by side, each with one line on what it optimises for. Name the one you recommend, continue the rest of the work with it, and list the decision under "Decisions to review" in `docs/MIGRATION.md`. Options are only for the open part, never whole screens. Options don't replace assumptions: a product fact you don't know is still listed as one. An open corner should not hold up the rest of the screen.
+
+You can build any shape the package doesn't have, made from what the system has: tokens, surface levels, type, spacing, states, and existing patterns. Never introduce a value, a colour, a type style, or a surface the system doesn't have. A token is only multiplied by 1px or 1ms to give it a unit, never scaled into a new value. If a value is missing, use the nearest token and say so, or ask. A new number or a new colour is a token decision, not a choice for one screen.
+
+A one-off stays in the screen's own folder. If it would be reused, build it in `proposals/<name>/` with a README covering the need, why existing components don't fit, the API, and at least two real places it would be used. Say so in your reply. Never add a folder to `src/components` without review. `proposals/` is not built, not exported, and not imported by `src`. A folder in the package is a component every product can import.
+
+Build what was asked. Don't add screens, sections, or flows nobody asked for. If more would help, say it in the reply instead. An extra screen decides something that was not asked for.
 
 The hook runs on every commit. Don't bypass it (no --no-verify).
 

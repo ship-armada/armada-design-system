@@ -1,6 +1,22 @@
 # Review
 
-First list the principles your change touches. Answer only the questions under those principles, in full. End with one line naming the principles that don't apply. A check that fails is a broken rule: fix the screen, not the question.
+## Always
+
+Answer these in every review.
+
+Which product facts did you assume? (or "none")
+
+Answer:
+
+Did you introduce any value, colour, type style, or surface the system doesn't have?
+
+Answer:
+
+Did you build anything that wasn't asked for?
+
+Answer:
+
+First list the principles your change touches. Answer only the questions under those principles, in full. Most changes touch three to five. Listing every principle is a sign you didn't decide. End with one line naming the principles that don't apply. A check that fails is a broken rule: fix the screen, not the question.
 
 ## Principle 1. One thing to read first
 
