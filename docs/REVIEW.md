@@ -42,6 +42,10 @@ Is the gap between the content and the actions the largest one?
 
 Answer:
 
+Does any line that explains another line sit 24 away, as if it were a new group?
+
+Answer:
+
 ## Principle 3. Unequal choices don't look equal
 
 Is any risky or advanced path given equal weight?

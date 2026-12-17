@@ -323,11 +323,13 @@ Hover and press exist only on a control. On a wash they are frost-hover and fros
 
 A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
 
-`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. The title is role-title. `intro` is the one primary sentence, role-body in text-primary, between the title and the body. It sits one step above the 13 hint. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. The title is role-title. `intro` is the one primary sentence, role-body in text-primary, between the title and the body. It sits one step above the 13 hint. `detail` is the secondary line that explains the intro. It is role-supporting in text-secondary, 8 below the intro. It needs an intro. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+
+A line that explains the intro goes in `detail`, never as the first child of the body. The body is for the next group: a field, a list, a choice.
 
 Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body. (Principle 5)
 
-Group related things (a field and its hint) tightly (8); separate groups with the group gap (24). The title sits 16 above the intro, and the body follows at the group gap. The content sits 32 above the footer. Secondary text is only a hint. The title says the outcome. (Principle 1) (Principle 2) (Principle 9)
+Group related things (a field and its hint, the intro and its detail) tightly (8); separate groups with the group gap (24). The title sits 16 above the intro. The body follows the intro group at the group gap. The content sits 32 above the footer. A field hint is secondary text under the field. The title says the outcome. (Principle 1) (Principle 2) (Principle 9)
 
 The width is `size-dialog`. On a phone the overlay padding is spacing-4, so the dialog is that width minus the page padding. The fill is the panel fill (`surface-default`), the same as the side panel. The radius is featured (20). It shares that radius and never the featured fill. (Principle 6) The overlay is the overlay token. The close is IconButton ghost sm. The title and the close sit on one line, vertically centred. The container takes focus and draws no ring. (Principle 10)
 

@@ -20,7 +20,7 @@ Example: the backup dialog. Before, it was tabs and three grey paragraphs, title
 
 ## 2. Space shows what belongs together
 
-Related things sit tight. A field and its hint are 8 apart. Groups are separated by 24. Content and actions get the largest gap, 32. When something seems to need more space, it usually needs grouping.
+Related things sit tight. A field and its hint are 8 apart. Groups are separated by 24. Content and actions get the largest gap, 32. When something seems to need more space, it usually needs grouping. A line that explains the one above it sits 8 below it. 24 separates groups, not lines of the same message.
 
 Why: even gaps make a form look like a list. The gap should say whether two things are one idea.
 
