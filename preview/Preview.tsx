@@ -960,7 +960,7 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
           <Text as="h2" variant="ui-label-sm" tone="secondary">
             Recent activity
           </Text>
-          <Button variant="ghost" size="sm" label="View all" onClick={() => undefined} />
+          <Button variant="link" size="sm" label="View all" onClick={() => undefined} />
         </div>
         <ul className="activityList">
           {ACTIVITY_ROWS.map((row) => (
@@ -1754,7 +1754,7 @@ function DialogStage() {
         detail="Your wallet stays intact and your funds are unaffected. Past transactions that hit the chain will be re-scanned and reappear automatically; locally-only state (pending/failed records that never reached the chain) cannot be recovered."
         footer={
           <FlowFooter
-            primary={{ label: "Clear history", onClick: close }}
+            primary={{ label: "Clear history", variant: "danger", onClick: close }}
             secondary={{ label: "Cancel", onClick: close }}
           />
         }
@@ -1769,6 +1769,7 @@ function DialogStage() {
           <FlowFooter
             primary={{
               label: "Reset wallet",
+              variant: "danger",
               onClick: close,
               notReady: !resetReady,
               onNotReadyClick: () => {
@@ -1857,7 +1858,7 @@ function DialogStage() {
               />
             ) : !downloaded ? (
               <Button
-                variant="ghost"
+                variant="link"
                 size="sm"
                 className="exportSwitch"
                 label="Show the raw secret instead"
