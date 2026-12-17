@@ -136,6 +136,10 @@ Does a placeholder repeat the label, or show a format?
 
 Answer:
 
+If money is involved, does the copy say what happened to it and what happens next, with no may or might?
+
+Answer:
+
 ## Principle 10. Keyboard and motion are first class
 
 Do focus rings use :focus-visible, and do focus containers stay unringed?

@@ -78,9 +78,13 @@ Example: a Notice uses the featured fill in both themes. Info, warning, and erro
 
 A person should not need to know how the protocol works in order to act. Copy says what happens and what to do next. A label says what a field is. A placeholder shows the format.
 
-Why: a mechanism in the title or the placeholder makes the screen a spec.
+When money is involved, say what happened to it and what happens next. Never "may" or "might".
+
+Why: a mechanism in the title or the placeholder makes the screen a spec. A hedge on money leaves the person unsure whether the amount moved.
 
 Example: the backup title is "Back up your wallet", not "Export recovery secret". The passphrase label is "Passphrase". A placeholder on an address field shows `0zk…` or `0x…`, and does not repeat the label.
+
+Example: "Sending is paused right now. Your 25 USDC hasn't moved. Try again in a few minutes."
 
 ## 10. Keyboard and motion are first class
 
