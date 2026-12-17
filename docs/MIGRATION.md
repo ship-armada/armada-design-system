@@ -64,6 +64,7 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 - Flow card and modal titles: 500 becomes 600 (role-title), except the line above a big amount, which is role-step-label (500).
 - The banner's supporting line uses the secondary colour token instead of a hand-mixed 60% of primary.
 - Charis SIL in the shield amount step is a leftover. The app uses Geist only.
+- The flow modal title, the side panel title, and the sheet title are role-title (15, 600, line height 1.2). The flow modal title was 20. The side panel and the sheet were 17.
 
 ### When the website connects
 

@@ -113,7 +113,7 @@ export function SidePanel({
       >
         {title ? (
           <div className={[styles.header, headerClassName].filter(Boolean).join(' ')}>
-            <h2 id={titleId} className={styles.title}>
+            <h2 id={titleId} className={`${styles.title} armada-text-role-title`}>
               {title}
             </h2>
             <IconButton

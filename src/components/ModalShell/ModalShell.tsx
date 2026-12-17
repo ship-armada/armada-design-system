@@ -110,7 +110,7 @@ export function ModalShell({
             {headerCenter ? (
               <div className={styles.headerCenter}>{headerCenter}</div>
             ) : (
-              <h1 className={isImmersive ? a11y.srOnly : styles.headerTitle}>{title}</h1>
+              <h1 className={isImmersive ? a11y.srOnly : `${styles.headerTitle} armada-text-role-title`}>{title}</h1>
             )}
             {close}
           </>

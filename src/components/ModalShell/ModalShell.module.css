@@ -137,11 +137,6 @@
   margin: 0;
   justify-self: center;
   text-align: center;
-  font-family: var(--primitives-fontFamily-ui), sans-serif;
-  font-size: calc(var(--primitives-fontSize-xl) * 1px);
-  font-weight: var(--primitives-fontWeight-semibold);
-  line-height: var(--primitives-lineHeight-tight);
-  letter-spacing: var(--primitives-letterSpacing-normal);
   color: var(--semantic-color-text-primary);
 }
 

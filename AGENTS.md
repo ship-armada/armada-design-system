@@ -215,7 +215,7 @@ The step name, the count, and a segmented bar. `steps` is the list of names. `cu
 
 ## [Pattern] ModalShell
 
-The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title. [App] In the Armada app, that is the Shield and Unshield tabs. `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
+The chrome around a flow. `title` is a required string. It is the step label, and the simple-chrome heading when `headerCenter` is not set. `headerCenter` replaces the visible title. [App] In the Armada app, that is the Shield and Unshield tabs. `steps`, `currentStep`, and `status` go to Steps. While the status is not confirmed, Steps receives `title` as `label`. `hideSteps` and `hideStepCount` hide those parts. `chrome` is `default` or `simple` (default `default`). Simple is a back control, the title, and close, with no logo or steps. That title is role-title. `surface` is `default` or `immersive` (default `default`). Immersive is `immersive-bg`: the Sunrise, to bottom, full strength, in light, and solid `surface-bg` in dark. `onBack` shows the back control on simple chrome. `exiting` plays the close. `onClose` is required. `closeButtonRef` goes to the close button.
 
 The close is IconButton `ghost` `sm` (40px circle, 44px tap). On `surface="immersive"` it is `secondary` `sm`, so the circle stays visible on the gradient. The mark is one `ArmadaLogo` `variant="mark"` `tone="auto"`.
 
@@ -235,7 +235,7 @@ A footer pair is always two equal-width buttons filling its container, secondary
 
 ## [Pattern] SidePanel
 
-A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
+A panel from the right edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `title` is optional. When it is set, the header shows the title and the close. The title is role-title. Without a title, pass `ariaLabel`. `panelClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
 The width is `size-side-panel`, and `min(100%, …)` on a phone. From 480px it floats, with radius `surface-hero` (40). The fill is the panel fill (`surface-default`). The close is IconButton `ghost` `sm`. The panel takes focus on open and shows no ring. (Principle 10) Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the panel on open and returns to the control that opened it on close.
 
@@ -243,7 +243,7 @@ The width is `size-side-panel`, and `min(100%, …)` on a phone. From 480px it f
 
 ## [Pattern] BottomSheet
 
-A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `onExited` runs when the sheet has unmounted. `title` is optional. `showClose` (default true) shows the close when a title is set. Without a title, pass `ariaLabel`. `sheetClassName`, `headerClassName`, and `bodyClassName` are layout only.
+A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the scrim, and the close control. `onExited` runs when the sheet has unmounted. `title` is optional. The title is role-title. `showClose` (default true) shows the close when a title is set. Without a title, pass `ariaLabel`. `sheetClassName`, `headerClassName`, and `bodyClassName` are layout only.
 
 The top corners are `surface-featured` (20). The fill is the panel fill (`surface-default`), the same as the side panel. It shares that radius and never the featured fill. (Principle 6) (Principle 7) The tallest it grows is `sheet-max`. Safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom`, each with a 0px fallback. The close is IconButton `ghost` `sm`. The grab handle stays. Escape closes it, and the page does not scroll behind it. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the sheet on open and returns to the control that opened it on close.
 
