@@ -43,10 +43,6 @@
   min-width: 0;
 }
 
-.title {
-  font-weight: var(--primitives-fontWeight-semibold);
-}
-
 .action {
   flex-shrink: 0;
 }

@@ -39,20 +39,10 @@
 }
 
 .title {
-  font-family: var(--semantic-typography-ui-body-sm-font-family);
-  font-size: var(--semantic-typography-ui-body-sm-font-size);
-  font-weight: var(--primitives-fontWeight-medium);
-  line-height: var(--primitives-lineHeight-tight);
-  letter-spacing: var(--semantic-typography-ui-body-sm-letter-spacing);
   color: var(--semantic-color-text-primary);
 }
 
 .subtitle {
-  font-family: var(--semantic-typography-ui-label-sm-font-family);
-  font-size: var(--semantic-typography-ui-label-sm-font-size);
-  font-weight: var(--primitives-fontWeight-regular);
-  line-height: var(--primitives-lineHeight-tight);
-  letter-spacing: var(--semantic-typography-ui-label-sm-letter-spacing);
   color: var(--semantic-color-text-muted);
 }
 

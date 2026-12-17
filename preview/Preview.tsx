@@ -869,10 +869,10 @@ function DashboardColumn({ idPrefix }: { idPrefix: string }) {
             </button>
           </Tooltip>
           <div className="balanceStack">
-            <Text variant="ui-label-md" tone="secondary" className="balanceLabel">
+            <Text variant="role-balance-label" tone="secondary" className="balanceLabel">
               USDC shielded balance
             </Text>
-            <Text as="p" variant="display-xl" className="balanceFigure">
+            <Text as="p" variant="role-display-amount" className="balanceFigure">
               10,000
             </Text>
           </div>
@@ -1442,10 +1442,10 @@ function SurfaceStage({ title, id, surface }: { title: string; id: string; surfa
             <div className="surfaceExample">
               <Surface level="hero" className="surfaceHero">
                 <div className="balanceStack">
-                  <Text variant="ui-label-md" tone="secondary" className="balanceLabel">
+                  <Text variant="role-balance-label" tone="secondary" className="balanceLabel">
                     USDC shielded balance
                   </Text>
-                  <Text as="p" variant="display-xl" className="balanceFigure">
+                  <Text as="p" variant="role-display-amount" className="balanceFigure">
                     10,000
                   </Text>
                 </div>

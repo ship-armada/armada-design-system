@@ -69,7 +69,7 @@ export function Dialog({
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.header}>
-          <h2 id={titleId} className={styles.title}>
+          <h2 id={titleId} className={`${styles.title} armada-text-role-title`}>
             {title}
           </h2>
           {dismissible ? (

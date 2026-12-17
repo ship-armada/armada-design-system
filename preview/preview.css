@@ -281,10 +281,11 @@ h3 {
 }
 
 .rollValue {
-  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
-  font-size: calc(var(--primitives-fontSize-4xl) * 1px);
-  font-weight: var(--primitives-fontWeight-regular);
-  line-height: 1;
+  font-family: var(--semantic-typography-role-display-amount-font-family), ui-monospace, monospace;
+  font-size: var(--semantic-typography-role-display-amount-font-size);
+  font-weight: var(--semantic-typography-role-display-amount-font-weight);
+  line-height: var(--semantic-typography-role-display-amount-line-height);
+  letter-spacing: var(--semantic-typography-role-display-amount-letter-spacing);
   font-variant-numeric: tabular-nums;
 }
 
@@ -581,10 +582,7 @@ h3 {
 
 .balanceFigure {
   margin: 0;
-  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
-  font-weight: var(--primitives-fontWeight-regular);
   font-variant-numeric: tabular-nums;
-  line-height: 1;
 }
 
 .balanceActions {

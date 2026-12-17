@@ -43,11 +43,11 @@ export function Notice({ tone, title, body, action, className }: NoticeProps) {
       </span>
       <span className={styles.copy}>
         {title ? (
-          <Text as="span" variant="ui-body-sm" className={styles.title}>
+          <Text as="span" variant="role-title">
             {title}
           </Text>
         ) : null}
-        <Text as="span" variant="ui-body-sm" tone={title ? 'secondary' : 'primary'}>
+        <Text as="span" variant="role-supporting" tone={title ? 'secondary' : 'primary'}>
           {body}
         </Text>
       </span>

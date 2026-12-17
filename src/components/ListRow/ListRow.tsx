@@ -62,8 +62,8 @@ export function ListRow({
     >
       {leading}
       <span className={styles.copy}>
-        <span className={styles.title}>{title}</span>
-        {subtitle != null ? <span className={styles.subtitle}>{subtitle}</span> : null}
+        <span className={`${styles.title} armada-text-role-row-title`}>{title}</span>
+        {subtitle != null ? <span className={`${styles.subtitle} armada-text-role-meta`}>{subtitle}</span> : null}
       </span>
       {trailing != null || showChevron ? (
         <span className={styles.end}>

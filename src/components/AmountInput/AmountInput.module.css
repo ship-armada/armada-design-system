@@ -35,18 +35,19 @@
   visibility: hidden;
   white-space: nowrap;
   pointer-events: none;
-  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
-  font-weight: var(--primitives-fontWeight-regular);
+  font-family: var(--semantic-typography-role-display-amount-font-family), ui-monospace, monospace;
+  font-weight: var(--semantic-typography-role-display-amount-font-weight);
   font-size: calc(var(--semantic-component-amount-font-size) * 1px);
-  letter-spacing: var(--primitives-letterSpacing-normal);
+  letter-spacing: var(--semantic-typography-role-display-amount-letter-spacing);
 }
 
 .display,
 .input {
-  font-family: var(--primitives-fontFamily-mono), ui-monospace, monospace;
+  font-family: var(--semantic-typography-role-display-amount-font-family), ui-monospace, monospace;
   font-size: calc(var(--amount-font-size, var(--semantic-component-amount-font-size)) * 1px);
-  font-weight: var(--primitives-fontWeight-regular);
+  font-weight: var(--semantic-typography-role-display-amount-font-weight);
   line-height: calc(var(--semantic-component-amount-font-size) * 1px);
+  letter-spacing: var(--semantic-typography-role-display-amount-letter-spacing);
   font-variant-numeric: tabular-nums;
 }
 

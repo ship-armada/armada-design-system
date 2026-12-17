@@ -139,7 +139,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
       ) : null}
     </span>
     {hint != null && hint !== '' ? (
-      <Text id={hintId} as="p" variant="ui-label-sm" tone="secondary">
+      <Text id={hintId} as="p" variant="role-supporting" tone="secondary">
         {hint}
       </Text>
     ) : null}

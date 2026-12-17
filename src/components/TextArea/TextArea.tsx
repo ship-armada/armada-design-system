@@ -52,7 +52,7 @@ export function TextArea({
         className={[styles.input, surface === 'panel' ? styles.surfacePanel : styles.surfaceWash].join(' ')}
       />
       {hasHint ? (
-        <Text id={hintId} as="p" variant="ui-label-sm" tone="secondary">
+        <Text id={hintId} as="p" variant="role-supporting" tone="secondary">
           {hint}
         </Text>
       ) : null}
