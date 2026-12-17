@@ -171,18 +171,29 @@ export declare interface CopyButtonProps {
     className?: string;
 }
 
-export declare function Dialog({ open, onClose, title, intro, dismissible, children, footer, }: DialogProps): ReactPortal | null;
+export declare function Dialog({ open, onClose, title, intro, detail, dismissible, children, footer, }: DialogProps): ReactPortal | null;
 
-export declare interface DialogProps {
+declare interface DialogBaseProps {
     open: boolean;
     onClose: () => void;
     title: string;
-    /** The one primary sentence. Role-body, between the title and the body. */
-    intro?: ReactNode;
     dismissible?: boolean;
-    children: ReactNode;
+    /** The next group: a field, a list, a choice. Absent when the dialog is only the intro group. */
+    children?: ReactNode;
     footer?: ReactNode;
 }
+
+export declare type DialogProps = DialogBaseProps & ({
+    /** The one primary sentence. Role-body, between the title and the body. */
+    intro?: undefined;
+    /** Explains the intro. Not allowed without an intro. */
+    detail?: undefined;
+} | {
+    /** The one primary sentence. Role-body, between the title and the body. */
+    intro: ReactNode;
+    /** The secondary line that explains the intro. Role-supporting, 8 below it. */
+    detail?: ReactNode;
+});
 
 export declare interface FlowAction {
     label: string;
