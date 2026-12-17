@@ -8,6 +8,8 @@ Changing or adding a component: its section here, and `docs/RULES.md`.
 
 Changing tokens: the Tokens section, and `docs/RULES.md`.
 
+Type: pick a role in the Text section. A role carries the size, the weight, the line height, and the tracking.
+
 Finishing any work: `docs/REVIEW.md`, `npm run check:quick`, and `npm run check` before pushing.
 
 Read `docs/PRINCIPLES.md` before designing anything new.
@@ -116,6 +118,53 @@ Small is 40px with a 44px tap area; medium and large are already at least 44px. 
 
 A line of text. `variant` is a `TypographyVariant` and is required. `as` is the element (default `p`). `tone` is `primary`, `secondary`, or `muted` (default `primary`): `text-primary`, `text-secondary`, and `text-muted`. Primary is the message and the values. Secondary supports something primary next to it. Muted is metadata. Never stack paragraphs of the same tone. (Principle 1) `className` is for layout only. Any other attribute is passed to the element.
 
+Pick a role, never a size. A role carries the weight, the line height, and the tracking together, so a screen cannot pair a size with a tracking that belongs to something else.
+
+Why: a 13px line with the tracking of a tag looks like a different voice.
+
+Example: a row title is `role-row-title`. It is not a body size set to medium.
+
+| Role | What it is for | Size | Weight | Line height | Tracking |
+| --- | --- | --- | --- | --- | --- |
+| `role-display-amount` | A balance or a flow amount. Geist Mono. | 44 | 400 | 1 | 0 |
+| `role-step-label` | The line above a flow amount. Colour is the text tone, secondary. | 15 | 500 | 1.4 | 0 |
+| `role-balance-label` | The line above a dashboard balance. | 12 | 500 | 1 | +0.02em |
+| `role-title` | A title. | 15 | 600 | 1.2 | 0 |
+| `role-body` | Body. Line height is normal (1.4), because there is no 1.5. | 15 | 400 | 1.4 | 0 |
+| `role-supporting` | Supporting text. | 13 | 400 | 1.4 | 0 |
+| `role-row-title` | A row title. | 13 | 500 | 1.1 | 0 |
+| `role-meta` | Metadata. | 12 | 400 | 1 | +0.02em |
+| `role-label` | A field label. | 12 | 500 | 1 | +0.02em |
+| `role-inline-amount` | An amount in a row. Geist Mono. | 13 | 500 | 1.1 | 0 |
+
+The gaps between roles: title to supporting is 4; row title to meta is 4; step label to display amount is 12; balance label to display amount is 8; field to hint is 8.
+
+Why: the gap says which two lines are one idea.
+
+Example: a field and its hint are 8 apart. A title and its supporting line are 4 apart.
+
+A line above a big amount is a label (`role-step-label` in a flow, `role-balance-label` on the dashboard balance), not a title, so it does not fight the number.
+
+Why: a title next to a 44px number competes with it.
+
+Example: the dashboard balance uses `role-balance-label`. A flow amount uses `role-step-label`.
+
+Wide tracking is for caps (tags). Lowercase text never uses more than +0.02em.
+
+Why: tracking meant for a tag opens lowercase text until the letters look spaced apart.
+
+Example: a tag uses the wider tracking. A label uses +0.02em.
+
+The app uses Geist and Geist Mono only. The serif is for the website.
+
+Why: the serif is the website's voice.
+
+Example: a balance is Geist Mono. A headline on the website can be the serif.
+
+Button and Tag keep their own type. They do not take a role.
+
+The `ui-*` and `mono-*` variants are deprecated for new work. They stay, because the products still use them. The website styles (`title`, `body`, `detail`, `display-hero-*`) stay as they are. They are [Brand] website only.
+
 ## [Pattern] ArmadaLogo
 
 The mark, with the wordmark or on its own. ArmadaSymbol is this component at `variant="mark"`. `variant` is `full` or `mark` (default `full`). `tone` is `gem`, `deep`, `current`, or `auto` (default `auto`). `gem` paints the mark with the Sunrise gradient, vertical, lavender at the top, rose in the middle, amber at the bottom, and the wordmark in `text-primary`. `deep` is deep in light and light in dark (`logo-deep`). `current` paints both in `currentColor`, which replaces `white` and `mono`. `auto` reads `logo-auto-start`, `logo-auto-mid`, `logo-auto-end`, and `logo-auto-wordmark`: the gem in dark, and deep in light, where all three stops are `brand-deep` so the mark is solid. One gradient per logo, with its own id. `size` is the mark in px (default 32) and does not change the full logo. The logo is `role="img"` named Armada. `decorative` hides it and drops the name.
@@ -140,7 +189,7 @@ Field icons sit at the same inset on both sides.
 
 Disabled fields use the same grey as disabled buttons.
 
-`hint` is optional. It sits under the field at the hint gap (8), label-sm in text-secondary, and is linked with `aria-describedby` after any error the screen already set. (Principle 2)
+`hint` is optional. It sits under the field at the hint gap (8), role-supporting in text-secondary, and is linked with `aria-describedby` after any error the screen already set. (Principle 2)
 
 ## [Pattern] ClearButton
 
@@ -154,7 +203,7 @@ A multiline field. `surface` is `wash` or `panel` (the surface context, wash unl
 
 A large amount. `value` is the ungrouped string. `onChange` receives a sanitised value: digits and one decimal point, and a typed comma counts as the decimal point. `aria-label` is required. `error` marks the field invalid and points `aria-describedby` at that text. The screen renders the message. `mode` is `auto`, `input`, or `keypad` (default `auto`). `auto` follows `useAmountEntryMode`: keypad on the mobile layout, keyboard otherwise, and `?keypad=1` or `?keypad=0` overrides it. `focusOnOpen` (default true) focuses on the next tick after mount, with `preventScroll`, only in input mode. In keypad mode the field is read-only, `inputMode` is `none`, `tabIndex` is -1, and nothing is focused. `inputRef` is forwarded. `shaking` and `onShakeAnimationEnd` pair with `useNudgeShake`. The amount shrinks continuously only when it doesn't fit, as far as needed so the whole number is always visible; no scrolling.
 
-Every amount entry uses AmountInput. Numbers only. Focus on open on desktop. [App] In the Armada app, a phone shows the keypad instead and nothing is focused. It has no wash or panel fill, so it does not read the surface context.
+The amount is `role-display-amount`. A long value sets a smaller font size so the whole number stays visible. The line box stays the full size. Every amount entry uses AmountInput. Numbers only. Focus on open on desktop. [App] In the Armada app, a phone shows the keypad instead and nothing is focused. It has no wash or panel fill, so it does not read the surface context.
 
 ## [Pattern] NumericKeypad
 
@@ -244,7 +293,7 @@ A Notice is a message on the page inside a flow: one message, at most one action
 
 Tone follows the consequence. An error means the primary action can't run as it is: it becomes notReady and points at the notice. If the action still works, the tone is warning, not error. An error on an action that still runs says the action failed.
 
-It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in status-warning, error is ExclamationCircleIcon in status-error. The title and the body stack with gap spacing-1 (4). Without a title the body is text-primary; with a title it is text-secondary. (Principle 1) The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border. (Principle 8)
+It is a featured surface: opaque in light, frost in dark, radius 20. Min-height is spacing-16 (64), padding is spacing-4 (16), and the gap is spacing-3 (12). The icon is spacing-6 (24): info is InformationCircleIcon in text-lavender, warning is ExclamationTriangleIcon in status-warning, error is ExclamationCircleIcon in status-error. The title is role-title. The message is role-supporting. They stack with gap spacing-1 (4). Without a title the message is text-primary; with a title it is text-secondary. (Principle 1) The action sits on the right, centred vertically. One line of text centres in the 64px. There is no tinted fill and no border. (Principle 8)
 
 `NoticeStack` takes `Notice` children and renders them ordered error, then warning, then info, with the group gap between them. `className` is for layout only.
 
@@ -260,7 +309,7 @@ Any Armada product shortens an Armada address the same way: shielded 8 + 4, EVM 
 
 A row on a subtle surface. `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it). `leading` is optional, usually an item tile. `title` is required. `subtitle` and `trailing` are optional. `trailing` is a value. When the row has `onClick` or `href`, a chevron follows that value. `chevron={false}` hides it. A plain row never shows one, and has no hover. `onClick` and `href` make it a control: a button, or a link when `href` is set. `className` is for layout only. [App] In the Armada app, settings label and value rows are not this.
 
-Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is body-sm, medium, lineHeight-tight. The subtitle is label-sm, regular, muted, lineHeight-tight. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, `nestedPad` is the padding between them, a spacing token name or a CSS length. `aria-label` names the control when the title is not the name.
+Min-height is spacing-16 (64), padding is spacing-3 (12), and the row gap is spacing-3 (12). The title is role-row-title. The subtitle is role-meta, muted. The title and subtitle stack with gap spacing-1 (4). Nesting decides the radius: inside another surface, `nestedPad` is the padding between them, a spacing token name or a CSS length. `aria-label` names the control when the title is not the name.
 
 Hover and press exist only on a control. On a wash they are frost-hover and frost-pressed. On a panel they are surface-raised-hover and surface-raised-pressed. Press also uses the shared press offset. Focus uses the shared ring on :focus-visible.
 
@@ -268,7 +317,7 @@ Hover and press exist only on a control. On a wash they are frost-hover and fros
 
 A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
 
-`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. `intro` is the one primary sentence, body-sm in text-primary, between the title and the body. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. The title is role-title. `intro` is the one primary sentence, body-sm in text-primary, between the title and the body. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
 
 Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body. (Principle 5)
 
