@@ -21,7 +21,7 @@
 .digitTrack {
   display: flex;
   flex-direction: column;
-  transform: translateY(calc(-1 * var(--digit-offset, 0) * 1em));
+  transform: translateY(calc(-1 * var(--digit-offset, 0) * 1em)); /* allow scaled-token: one line per digit */
   will-change: transform;
 }
 
@@ -29,7 +29,7 @@
   display: flex;
   flex-direction: column;
   will-change: transform;
-  transform: translateY(calc(-1 * var(--digit-offset, 0) * 1em));
+  transform: translateY(calc(-1 * var(--digit-offset, 0) * 1em)); /* allow scaled-token: one line per digit */
   transition-property: transform;
   transition-timing-function: var(--semantic-motion-ease-balance-roll);
 }

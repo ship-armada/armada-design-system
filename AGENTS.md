@@ -24,7 +24,7 @@ The design system doesn't know how the product works. When a task depends on pro
 
 When no rule or component covers a design decision, don't stop. Build 2 or 3 options of that one part, side by side, each with one line on what it optimises for. Name the one you recommend, continue the rest of the work with it, and list the decision under "Decisions to review" in `docs/MIGRATION.md`. Options are only for the open part, never whole screens. Options don't replace assumptions: a product fact you don't know is still listed as one. An open corner should not hold up the rest of the screen.
 
-You can build any shape the package doesn't have, made from what the system has: tokens, surface levels, type, spacing, states, and existing patterns. Never introduce a value, a colour, a type style, or a surface the system doesn't have. A token is only multiplied by 1px or 1ms to give it a unit, never scaled into a new value. If a value is missing, use the nearest token and say so, or ask. A new number or a new colour is a token decision, not a choice for one screen.
+You can build any shape the package doesn't have, made from what the system has: tokens, surface levels, type, spacing, states, and existing patterns. Never introduce a value, a colour, a type style, or a surface the system doesn't have. A token is only multiplied by 1px or 1ms to give it a unit, never scaled into a new value. If a value is missing, use the nearest token and say so, or ask. A new number or a new colour is a token decision, not a choice for one screen. An agent never adds an allow comment. A scaled token needs a person's review.
 
 Use a token for what it means, never because its number fits. Rows in a list are one group (8 apart), not sections (24). A 24 between rows says they are separate sections.
 
@@ -126,7 +126,7 @@ A short explanation on a control. `variant` is `centered`, `rich`, or `action`. 
 
 Tooltip triggers must be focusable controls; the tooltip draws no focus ring of its own.
 
-Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button. `className` is for layout only.
+Use `centered` for a one-line name or a confirmation. Use `rich` when the tip needs a title and a few lines. Use `action` for the label under a round icon button. A centered tip is at most `size-tooltip` (240). A rich tip is `size-tooltip-rich-width` (260). The action height is spacing-8 (32). `className` is for layout only.
 
 To position a tooltip trigger, put the position on the Tooltip's className, not on the trigger.
 
@@ -158,7 +158,7 @@ Every amount entry uses AmountInput. Numbers only. Focus on open on desktop. [Ap
 
 ## [Pattern] NumericKeypad
 
-On-screen digits, a decimal point, and delete. `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Keypad digits use Geist Mono like every numeric value. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
+On-screen digits, a decimal point, and delete. The widest it grows is `size-keypad` (320). `onKey` reports the key. `applyKeypadKey(value, key)` returns the next sanitised value, so a screen wires `<NumericKeypad onKey={k => onChange(applyKeypadKey(value, k))} />`. The group is named Amount keypad. Delete and the decimal point keep their own names. Keypad digits use Geist Mono like every numeric value. Hover is mouse-only. Press uses `motion-press-offset`. Focus uses the shared ring.
 
 ## [Pattern] Steps
 

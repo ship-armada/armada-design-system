@@ -47,6 +47,9 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 - ConfirmedScreenLayout and DepositAmountCard stay in the app. DepositAmountCard is rebuilt on AmountInput. "View on explorer" is secondary.
 - Old per-variant button size tokens stay until the app no longer reads them.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused. Delete them once the app no longer needs the names.
+- The flow header is spacing-11 (44). It was 46.
+- A tooltip action is spacing-8 (32). It was 30.
+- The side panel and the sheet shadow blur is spacing-12 (48). It was 50.
 
 ### When the website connects
 
@@ -61,6 +64,12 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 ### Later
 
 The dialog spacing tokens (`dialog-title-to-content`, `dialog-group-gap`, `dialog-content-to-footer`) are the general spacing rhythm from Principle 2, used outside dialogs too (NoticeStack, FlowFooter). Rename them to rhythm names with the old names as deprecated aliases.
+
+The scaled-token check does not read token definitions. These multiply a token and need a person's review:
+
+- `semantic-spacing-site-title-to-body` is the title size times 0.5, in `tokens/armada-tokens.json` and `scripts/build.mjs`.
+- `semantic-spacing-site-body-to-cta` is the body size times 1.6, in the same places.
+- `semantic-component-token-badge-sm` is `spacing-8` plus `spacing-1` times 0.5, in `tokens/armada-tokens.json`.
 
 Decimals are fixed at 6 because the asset is USDC. Before adding another asset, such as ETH with 18 decimals, make that cap a parameter in the amount helper and a `decimals` prop on AmountInput, defaulting to 6.
 

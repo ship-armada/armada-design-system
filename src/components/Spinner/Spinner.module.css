@@ -44,7 +44,7 @@
   inset: 0;
   --tick-length: var(--semantic-component-spinner-md-tick-length);
   --tick-width: var(--semantic-component-spinner-md-tick-width);
-  transform: rotate(calc(var(--i) * 360deg / var(--tick-count)));
+  transform: rotate(calc(var(--i) * 360deg / var(--tick-count))); /* allow scaled-token: full turn for the spinner */
 }
 
 .sm .tick {
@@ -64,18 +64,18 @@
   opacity: 0.4;
   transform: translateX(-50%);
   animation: tickSweep var(--semantic-motion-duration-sweep) linear infinite;
-  animation-delay: calc(var(--i) * var(--semantic-motion-duration-sweep) / var(--tick-count));
+  animation-delay: calc(var(--i) * var(--semantic-motion-duration-sweep) / var(--tick-count)); /* allow scaled-token: each tick one step through the sweep */
 }
 
 @keyframes tickSweep {
   0% {
     opacity: 1;
-    width: calc(var(--tick-width) * 2);
+    width: calc(var(--tick-width) * 2); /* allow scaled-token: keyframe, the leading tick is twice as wide */
   }
 
   12% {
     opacity: 0.7;
-    width: calc(var(--tick-width) * 1.5);
+    width: calc(var(--tick-width) * 1.5); /* allow scaled-token: keyframe, the leading tick narrows */
   }
 
   30% {

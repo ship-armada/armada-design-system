@@ -31,7 +31,7 @@
     calc(var(--semantic-radius-surface-featured) * 1px) 0 0;
   box-shadow: 0
     calc(var(--primitives-spacing-6) * -1)
-    calc(var(--primitives-spacing-12) + var(--primitives-spacing-1) * 0.5)
+    var(--primitives-spacing-12)
     0 color-mix(in srgb, var(--semantic-color-brand-ink) 12%, transparent);
   cursor: default;
   animation: bottomSheetSlideIn var(--semantic-motion-duration-panel-in) var(--semantic-motion-ease-out);

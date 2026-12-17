@@ -1,9 +1,7 @@
 /* Header, content, and the enter and exit motion for the modal chrome. */
 /* Simple chrome is back and title. Immersive is a full-screen surface. */
 .shell {
-  --modal-header-height: calc(
-    var(--primitives-spacing-11) + var(--primitives-spacing-1) * 0.5
-  );
+  --modal-header-height: var(--primitives-spacing-11);
   position: relative;
   z-index: var(--semantic-zIndex-local-raised);
   width: 100%;
@@ -343,14 +341,14 @@
 .actionRowEnter > *:nth-child(3) {
   animation-delay: calc(
     var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
-      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 2
+      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 2 /* allow scaled-token: two staggers, for the third action */
   );
 }
 
 .actionRowEnter > *:nth-child(4) {
   animation-delay: calc(
     var(--modal-step-enter-delay, var(--semantic-motion-duration-modal-body)) +
-      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 3
+      var(--semantic-motion-duration-modal-body) + var(--semantic-motion-duration-modal-stagger) * 3 /* allow scaled-token: three staggers, for the fourth action */
   );
 }
 

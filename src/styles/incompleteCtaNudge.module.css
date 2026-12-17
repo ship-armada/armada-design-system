@@ -15,10 +15,10 @@
     transform: translateX(var(--primitives-spacing-1));
   }
   60% {
-    transform: translateX(calc(var(--primitives-spacing-1) * -0.5));
+    transform: translateX(calc(var(--primitives-spacing-1) * -0.5)); /* allow scaled-token: keyframe offset, half a step back */
   }
   80% {
-    transform: translateX(calc(var(--primitives-spacing-1) * 0.5));
+    transform: translateX(calc(var(--primitives-spacing-1) * 0.5)); /* allow scaled-token: keyframe offset, half a step on */
   }
 }
 

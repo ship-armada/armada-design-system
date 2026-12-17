@@ -46,7 +46,7 @@
 
 .centered {
   width: max-content;
-  max-width: calc(var(--primitives-spacing-20) * 3);
+  max-width: var(--semantic-size-tooltip);
   padding: var(--primitives-spacing-2) var(--primitives-spacing-3);
   text-align: center;
   background: var(--semantic-color-tooltip-bg);
@@ -130,7 +130,7 @@
   justify-content: center;
   gap: var(--primitives-spacing-2);
   width: max-content;
-  height: calc(var(--primitives-spacing-5) + var(--primitives-spacing-3) - var(--primitives-spacing-1) * 0.5);
+  height: var(--primitives-spacing-8);
   padding: 0 var(--primitives-spacing-4);
   background: var(--semantic-color-tooltip-bg);
   border-style: solid;
@@ -162,19 +162,19 @@
 }
 
 .tail[data-side='top']::after {
-  bottom: calc(var(--primitives-spacing-1) * -0.75);
+  bottom: calc(var(--primitives-spacing-1) * -0.75); /* allow scaled-token: overlap the seam */
 }
 
 .tail[data-side='bottom']::after {
-  top: calc(var(--primitives-spacing-1) * -0.75);
+  top: calc(var(--primitives-spacing-1) * -0.75); /* allow scaled-token: overlap the seam */
 }
 
 .tail[data-side='left']::after {
-  right: calc(var(--primitives-spacing-1) * -0.75);
+  right: calc(var(--primitives-spacing-1) * -0.75); /* allow scaled-token: overlap the seam */
 }
 
 .tail[data-side='right']::after {
-  left: calc(var(--primitives-spacing-1) * -0.75);
+  left: calc(var(--primitives-spacing-1) * -0.75); /* allow scaled-token: overlap the seam */
 }
 
 .tail[data-align='center'][data-side='top']::after,

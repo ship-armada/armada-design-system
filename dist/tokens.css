@@ -266,6 +266,8 @@
   --mobile-safe-area-bottom: var(--semantic-size-safe-area-bottom); /* Deprecated. Use semantic-size-safe-area-bottom. */
   --mobile-touch-target-min: var(--semantic-size-tap-target); /* Deprecated. Use semantic-size-tap-target. */
   --semantic-size-sheet-max: 88dvh; /* Tallest a bottom sheet grows. */
+  --semantic-size-keypad: 320px; /* Widest the keypad grows. */
+  --semantic-size-tooltip: 240px; /* Centered tooltip. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);
@@ -617,6 +619,8 @@
   --mobile-safe-area-bottom: var(--semantic-size-safe-area-bottom); /* Deprecated. Use semantic-size-safe-area-bottom. */
   --mobile-touch-target-min: var(--semantic-size-tap-target); /* Deprecated. Use semantic-size-tap-target. */
   --semantic-size-sheet-max: 88dvh; /* Tallest a bottom sheet grows. */
+  --semantic-size-keypad: 320px; /* Widest the keypad grows. */
+  --semantic-size-tooltip: 240px; /* Centered tooltip. */
   --semantic-size-tooltip-rich-width: 260px;
   --semantic-color-control-disabled-bg: var(--primitives-color-neutral-100);
   --semantic-color-control-disabled-text: var(--primitives-color-neutral-400);

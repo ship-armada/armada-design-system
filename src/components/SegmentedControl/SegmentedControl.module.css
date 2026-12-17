@@ -106,8 +106,8 @@
   position: absolute;
   top: var(--segmented-inset);
   left: var(--segmented-inset);
-  width: calc((100% - var(--segmented-inset) * 2) / var(--segment-count));
-  height: calc(100% - var(--segmented-inset) * 2);
+  width: calc((100% - var(--segmented-inset) * 2) / var(--segment-count)); /* allow scaled-token: inset on both sides */
+  height: calc(100% - var(--segmented-inset) * 2); /* allow scaled-token: inset on both sides */
   border-radius: calc(var(--primitives-borderRadius-full) * 1px);
   background: var(--semantic-color-segment-indicator);
   transition: transform var(--semantic-motion-duration-segment) var(--semantic-motion-ease-out);

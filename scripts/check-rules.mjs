@@ -13,8 +13,16 @@
  *
  * The CSS value rules are: a hardcoded px size, a raw duration, a raw
  * z-index, opacity below 1 on :hover, :active, :disabled, and
- * [aria-disabled], a colour gradient that is not Sunrise, and a legacy
- * token name.
+ * [aria-disabled], a colour gradient that is not Sunrise, a legacy
+ * token name, and a scaled token.
+ *
+ * A token is scaled when var(--...) is multiplied by anything other than
+ * 1px, 1ms, 1, or -1. That line passes only when it, or the line above,
+ * carries a block comment `allow scaled-token:` followed by a reason.
+ * The comment is for a person. An agent does not add one. Component CSS
+ * and src/styles are checked, and so is a folder passed on the command.
+ * The preview is not: it is a workbench, not shipped code.
+ * tokens/armada-tokens.json and scripts/build.mjs are not.
  *
  * A px length is hardcoded when it is a size. The unit on a unitless token
  * (`* 1px` or `/ 1px`), a zero fallback (`0px`), and an `@media` prelude are
@@ -218,7 +226,35 @@ function inspectComponentCss(fileLabel, raw, mode = "component") {
     }
   }
 
+  found.push(...scaledTokenHits(fileLabel, raw))
+
   return found
+}
+
+function allowsScaledToken(line) {
+  return /\/\*\s*allow scaled-token:\s*\S(?:(?!\*\/)[\s\S])*\*\//.test(line ?? "")
+}
+
+function isUnitScale(factor) {
+  return /^(?:1px|1ms|1|-1)$/.test(factor)
+}
+
+function scaledTokenHits(fileLabel, raw) {
+  const hits = []
+  const ranges = commentRanges(raw)
+  const lines = raw.split("\n")
+  const pattern =
+    /var\(\s*--[\w-]+(?:\s*,[^)]*)?\)\s*\*\s*(var\(\s*--[\w-]+(?:\s*,[^)]*)?\)|-?(?:\d+\.?\d*|\.\d+)(?:px|ms|em|deg|s|%)?)/g
+  for (const match of raw.matchAll(pattern)) {
+    const index = match.index ?? 0
+    if (inRanges(index, ranges)) continue
+    const factor = match[1].replace(/\s+/g, "")
+    if (isUnitScale(factor)) continue
+    const line = lineAt(raw, index)
+    if (allowsScaledToken(lines[line - 1]) || allowsScaledToken(lines[line - 2])) continue
+    hits.push({ file: fileLabel, line, rule: "scaled token" })
+  }
+  return hits
 }
 
 function checkComponentCss(file) {
@@ -592,6 +628,11 @@ function checkPackage() {
   const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
   for (const file of componentCss) checkComponentCss(file)
 
+  for (const file of walk(join(root, "src/styles"))) {
+    if (!file.endsWith(".css")) continue
+    violations.push(...scaledTokenHits(rel(file), readFileSync(file, "utf8")))
+  }
+
   const needles = legacyNeedles()
   for (const file of [...walk(join(root, "src")), ...walk(join(root, "preview"))]) {
     if (!isText(file)) continue
@@ -667,6 +708,43 @@ function selfTest() {
   }
   if (proposalsImportAt('import { A } from "./components/Button"').length !== 0) {
     failures.push("an import from a component should pass")
+  }
+
+  if (scaledTokenHits("fixture.css", ".a { width: calc(var(--t) * 0.5); }").length !== 1) {
+    failures.push("a scaled token should fail")
+  }
+  if (
+    scaledTokenHits(
+      "fixture.css",
+      ".a { width: calc(var(--t) * 0.5); /* allow scaled-token: half a step */ }",
+    ).length !== 0
+  ) {
+    failures.push("an allow comment on the same line should pass")
+  }
+  if (
+    scaledTokenHits(
+      "fixture.css",
+      "/* allow scaled-token: half a step */\n.a { width: calc(var(--t) * 0.5); }",
+    ).length !== 0
+  ) {
+    failures.push("an allow comment on the line above should pass")
+  }
+  if (scaledTokenHits("fixture.css", ".a { width: calc(var(--t) * 0.5); /* allow scaled-token: */ }").length !== 1) {
+    failures.push("an allow comment without a reason should fail")
+  }
+  if (scaledTokenHits("fixture.css", ".a { width: calc(var(--t) * 1px); }").length !== 0) {
+    failures.push("a unit of 1px should pass")
+  }
+  if (scaledTokenHits("fixture.css", ".a { width: calc(var(--t) * -1); }").length !== 0) {
+    failures.push("a multiplier of -1 should pass")
+  }
+  if (
+    scaledTokenHits("fixture.css", ".a { transform: translateY(calc(-1 * var(--d, 0) * 1em)); }").length !== 1
+  ) {
+    failures.push("a multiplier of 1em should fail")
+  }
+  if (scaledTokenHits("fixture.css", ".a { animation-delay: calc(var(--i) * var(--d)); }").length !== 1) {
+    failures.push("a multiplier that is another token should fail")
   }
 
   if (failures.length > 0) {

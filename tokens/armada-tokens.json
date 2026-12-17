@@ -1771,6 +1771,22 @@
         ],
         "comment": "Tallest a bottom sheet grows."
       },
+      "--semantic-size-keypad": {
+        "value": "320px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Widest the keypad grows."
+      },
+      "--semantic-size-tooltip": {
+        "value": "240px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Centered tooltip."
+      },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",
         "products": [
@@ -4336,6 +4352,22 @@
           "website"
         ],
         "comment": "Tallest a bottom sheet grows."
+      },
+      "--semantic-size-keypad": {
+        "value": "320px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Widest the keypad grows."
+      },
+      "--semantic-size-tooltip": {
+        "value": "240px",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Centered tooltip."
       },
       "--semantic-size-tooltip-rich-width": {
         "value": "260px",

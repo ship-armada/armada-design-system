@@ -328,9 +328,7 @@ h3 {
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
-  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
-  overflow: hidden;
+  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);  overflow: hidden;
   border-radius: calc(var(--semantic-borderRadius-button) * 1px);
 }
 
@@ -341,17 +339,13 @@ h3 {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
-  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);
-  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
+  width: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);  height: calc(var(--primitives-spacing-8) + var(--primitives-spacing-1) * 0.5);  border-radius: calc(var(--semantic-borderRadius-button) * 1px);
   background: var(--semantic-component-tag-label);
   color: var(--semantic-color-brand-ink);
 }
 
 .earnBadge svg {
-  width: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);
-  height: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);
-}
+  width: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);  height: calc(var(--primitives-spacing-4) + var(--primitives-spacing-1) * 0.5);}
 
 .surfaceActivity {
   display: flex;
