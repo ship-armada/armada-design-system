@@ -106,3 +106,23 @@ Neutral-200 mixed at 40% into neutral-100 is rgb(34, 33, 38) on rgb(29, 28, 31),
 
 The hero card is `surface-hero`, the frost wash to the bottom. Sunrise on that card would make the balance look like a button.
 
+## 2026-12-17 — Working rules
+
+The design system does not know how a product behaves. A timing, a state, or what an action does is an assumption, listed before the work and again under Decisions to review. One assumption that decides the whole design is asked before building. Existing product copy is not renamed without flagging it. A guessed fact would read as a product decision.
+
+An open design decision does not stop the work. Two or three options of that one part sit side by side, each with what it optimises for. The recommended one is used for the rest, and the decision is listed for a person. Options are not whole screens, and they do not stand in for a product fact. An open corner should not hold up the rest of the screen.
+
+A screen can be any shape made from the tokens, surface levels, type, spacing, states, and patterns the system already has. It does not invent a value, a colour, a type style, or a surface. A token is multiplied only by 1px or 1ms, to give a unitless token a unit. A missing value uses the nearest token, and says so. A new number is a decision for the system. Some current CSS still multiplies a token by another number. That code stays, and the check does not flag it, until a person decides those values.
+
+A one-off stays in the screen. A component that would be reused is a proposal, with the need, why the existing components do not fit, the API, and at least two real places it would be used. It is not a new folder in the package until it is reviewed, because a folder there is a component every product can import. Build only what was asked.
+
+When money is involved, the copy says what happened to it and what happens next. It does not say may or might. A hedge leaves the person unsure whether the amount moved.
+
+A Notice uses error only when the primary action cannot run as it is. That action becomes notReady and points at the notice. If the action still works, the tone is warning. An error on an action that still runs says the action failed.
+
+A review answers what was assumed, whether a new value was introduced, and whether anything was built that was not asked for. It answers the principles the change touches, usually three to five. Listing every principle is a sign you didn't decide.
+
+A decision entry says what was decided, the options, the assumptions, and what a person needs to choose.
+
+`check:rules` can take a folder and apply the CSS value rules there, so a product can be checked the same way. `sandbox/` and `proposals/` get those rules when they exist. Every component folder has a section in `AGENTS.md`. Nothing under `src` imports from `proposals/`. `check:quick` is typecheck and the rules, for use while working. `npm run check` stays the check before pushing.
+
