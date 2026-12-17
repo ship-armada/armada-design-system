@@ -52,6 +52,14 @@ Are the tabs peers?
 
 Answer:
 
+For a setting that stays chosen, does every option have a name and a visible selected state?
+
+Answer:
+
+For a setting that stays chosen, does choosing the risky option show a warning Notice?
+
+Answer:
+
 ## Principle 4. Don't disable, guide
 
 Is anything disabled that could guide instead?

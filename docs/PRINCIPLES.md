@@ -30,9 +30,13 @@ Example: the passphrase and "At least 8 characters. Longer is stronger." are one
 
 The safe, normal path leads. An advanced or risky path sits behind a quieter control, a link rather than a tab. Tabs are for peers.
 
-Why: a tab says both options are normal. A risky option then looks as safe as the default.
+There are two kinds of unequal choice. When the quieter option is another way to do the task, it is a link, and a link has no selected state. When the choice is a setting that stays chosen, every option has a name and a line saying its outcome, every option shows a selected state whichever one is picked, and choosing the risky one shows a warning Notice. Unequal is not hidden: the quieter setting is still clearly an option.
+
+Why: a tab says both options are normal. A risky option then looks as safe as the default. A link does not stay chosen. A setting does, so the quieter one stays visible and the risky one is marked.
 
 Example: downloading an encrypted backup is the footer action. "Show the raw secret instead" is a ghost link under the footer, not a tab beside it.
+
+Example: who can see a transfer is a setting that stays chosen. Each option has a name and a line saying its outcome. Whichever is picked shows a selected state. The risky one shows a warning Notice.
 
 ## 4. Don't disable, guide
 

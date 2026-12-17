@@ -83,6 +83,8 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **Review** — [Brand] "Is the gap between the content and the actions the largest one?" Content and actions get 32. `Dialog` already applies `dialog-content-to-footer`. The same tokens on `FlowFooter`'s margin would enforce it for a flow.
 - **Review** — [Brand] "Is any risky or advanced path given equal weight?" The safe path leads. An advanced or risky path is a quieter control, not a peer of the safe path.
 - **Review** — [Brand] "Are the tabs peers?" Tabs are for peers. `SegmentedControl` `panelIdPrefix` only switches the role. It cannot know whether the options are peers, and no small prop would know that.
+- **Review** — [Brand] "For a setting that stays chosen, does every option have a name and a visible selected state?" A link that is another way to do the task has no selected state. A setting does. The quieter setting is still clearly an option.
+- **Review** — [Brand] "For a setting that stays chosen, does choosing the risky option show a warning Notice?"
 - **Review** — [Brand] "Is anything disabled that could guide instead?" If it cannot happen yet, the control stays full colour and a click points at what is missing. Disabled is only for something that cannot happen here.
 - **Review** — [Brand] "Is a control that cannot run here grey, with no fade?" Grey comes from `disabled`. The fade is `check:rules`. This question is the screen that still looks faded.
 - **Review** — [Brand] "Is there more than one primary?" One primary per view.
