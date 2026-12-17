@@ -1751,24 +1751,20 @@ function DialogStage() {
         onClose={close}
         title="Clear local history"
         intro="This deletes the locally-stored activity records on this device."
+        detail="Your wallet stays intact and your funds are unaffected. Past transactions that hit the chain will be re-scanned and reappear automatically; locally-only state (pending/failed records that never reached the chain) cannot be recovered."
         footer={
           <FlowFooter
             primary={{ label: "Clear history", onClick: close }}
             secondary={{ label: "Cancel", onClick: close }}
           />
         }
-      >
-        <Text as="p" variant="ui-body-sm" tone="secondary">
-          Your wallet stays intact and your funds are unaffected. Past transactions that hit the chain will be
-          re-scanned and reappear automatically; locally-only state (pending/failed records that never reached the
-          chain) cannot be recovered.
-        </Text>
-      </Dialog>
+      />
       <Dialog
         open={which === "reset"}
         onClose={close}
         title="Reset private wallet"
         intro="This deletes your wallet and key material from this device."
+        detail="You'll need to re-sign with your EVM wallet (or paste your recovery secret) afterwards. Anything not also preserved in an exported backup will be lost permanently."
         footer={
           <FlowFooter
             primary={{
@@ -1784,10 +1780,6 @@ function DialogStage() {
           />
         }
       >
-        <Text as="p" variant="ui-body-sm" tone="secondary">
-          You&apos;ll need to re-sign with your EVM wallet (or paste your recovery secret) afterwards. Anything not
-          also preserved in an exported backup will be lost permanently.
-        </Text>
         <div className={shaking ? incompleteCtaShakeClass : undefined} onAnimationEnd={onShakeAnimationEnd}>
           <TextField
             ref={resetFieldRef}
