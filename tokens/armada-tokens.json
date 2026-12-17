@@ -6339,6 +6339,118 @@
           "type": "typography",
           "description": "Marketing detail/caption — 13px"
         }
+      },
+      "role": {
+        "display-amount": {
+          "value": {
+            "fontFamily": "{fontFamily.mono}",
+            "fontWeight": "{fontWeight.regular}",
+            "fontSize": "{fontSize.4xl}",
+            "lineHeight": "{lineHeight.none}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "44px — a balance or a flow amount"
+        },
+        "step-label": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.medium}",
+            "fontSize": "{fontSize.md}",
+            "lineHeight": "{lineHeight.normal}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "15px — the line above a flow amount. Colour is the text tone."
+        },
+        "balance-label": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.medium}",
+            "fontSize": "{fontSize.12}",
+            "lineHeight": "{lineHeight.none}",
+            "letterSpacing": "{letterSpacing.wide}"
+          },
+          "type": "typography",
+          "description": "12px — the line above a dashboard balance"
+        },
+        "title": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.semibold}",
+            "fontSize": "{fontSize.md}",
+            "lineHeight": "{lineHeight.snug}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "15px — a title"
+        },
+        "body": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.regular}",
+            "fontSize": "{fontSize.md}",
+            "lineHeight": "{lineHeight.normal}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "15px — body. Line height is normal (1.4). There is no 1.5."
+        },
+        "supporting": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.regular}",
+            "fontSize": "{fontSize.base}",
+            "lineHeight": "{lineHeight.normal}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "13px — supporting text, no tracking"
+        },
+        "row-title": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.medium}",
+            "fontSize": "{fontSize.base}",
+            "lineHeight": "{lineHeight.tight}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "13px — a row title"
+        },
+        "meta": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.regular}",
+            "fontSize": "{fontSize.12}",
+            "lineHeight": "{lineHeight.none}",
+            "letterSpacing": "{letterSpacing.wide}"
+          },
+          "type": "typography",
+          "description": "12px — metadata under a row"
+        },
+        "label": {
+          "value": {
+            "fontFamily": "{fontFamily.ui}",
+            "fontWeight": "{fontWeight.medium}",
+            "fontSize": "{fontSize.12}",
+            "lineHeight": "{lineHeight.none}",
+            "letterSpacing": "{letterSpacing.wide}"
+          },
+          "type": "typography",
+          "description": "12px — a field label"
+        },
+        "inline-amount": {
+          "value": {
+            "fontFamily": "{fontFamily.mono}",
+            "fontWeight": "{fontWeight.medium}",
+            "fontSize": "{fontSize.base}",
+            "lineHeight": "{lineHeight.tight}",
+            "letterSpacing": "{letterSpacing.normal}"
+          },
+          "type": "typography",
+          "description": "13px — an amount in a row"
+        }
       }
     },
     "textVariants": [
@@ -6364,7 +6476,17 @@
       "mono-xs",
       "title",
       "body",
-      "detail"
+      "detail",
+      "role-display-amount",
+      "role-step-label",
+      "role-balance-label",
+      "role-title",
+      "role-body",
+      "role-supporting",
+      "role-row-title",
+      "role-meta",
+      "role-label",
+      "role-inline-amount"
     ],
     "inTypographyCssButNotInJson": [
       {

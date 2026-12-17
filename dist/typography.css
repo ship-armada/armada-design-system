@@ -117,6 +117,56 @@
   --semantic-typography-detail-font-size: calc(var(--primitives-fontSize-base) * 1px);
   --semantic-typography-detail-line-height: var(--primitives-lineHeight-snug);
   --semantic-typography-detail-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-display-amount-font-family: var(--primitives-fontFamily-mono);
+  --semantic-typography-role-display-amount-font-weight: var(--primitives-fontWeight-regular);
+  --semantic-typography-role-display-amount-font-size: calc(var(--primitives-fontSize-4xl) * 1px);
+  --semantic-typography-role-display-amount-line-height: var(--primitives-lineHeight-none);
+  --semantic-typography-role-display-amount-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-step-label-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-step-label-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-typography-role-step-label-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  --semantic-typography-role-step-label-line-height: var(--primitives-lineHeight-normal);
+  --semantic-typography-role-step-label-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-balance-label-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-balance-label-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-typography-role-balance-label-font-size: calc(var(--primitives-fontSize-12) * 1px);
+  --semantic-typography-role-balance-label-line-height: var(--primitives-lineHeight-none);
+  --semantic-typography-role-balance-label-letter-spacing: var(--primitives-letterSpacing-wide);
+  --semantic-typography-role-title-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-title-font-weight: var(--primitives-fontWeight-semibold);
+  --semantic-typography-role-title-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  --semantic-typography-role-title-line-height: var(--primitives-lineHeight-snug);
+  --semantic-typography-role-title-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-body-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-body-font-weight: var(--primitives-fontWeight-regular);
+  --semantic-typography-role-body-font-size: calc(var(--primitives-fontSize-md) * 1px);
+  --semantic-typography-role-body-line-height: var(--primitives-lineHeight-normal);
+  --semantic-typography-role-body-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-supporting-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-supporting-font-weight: var(--primitives-fontWeight-regular);
+  --semantic-typography-role-supporting-font-size: calc(var(--primitives-fontSize-base) * 1px);
+  --semantic-typography-role-supporting-line-height: var(--primitives-lineHeight-normal);
+  --semantic-typography-role-supporting-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-row-title-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-row-title-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-typography-role-row-title-font-size: calc(var(--primitives-fontSize-base) * 1px);
+  --semantic-typography-role-row-title-line-height: var(--primitives-lineHeight-tight);
+  --semantic-typography-role-row-title-letter-spacing: var(--primitives-letterSpacing-normal);
+  --semantic-typography-role-meta-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-meta-font-weight: var(--primitives-fontWeight-regular);
+  --semantic-typography-role-meta-font-size: calc(var(--primitives-fontSize-12) * 1px);
+  --semantic-typography-role-meta-line-height: var(--primitives-lineHeight-none);
+  --semantic-typography-role-meta-letter-spacing: var(--primitives-letterSpacing-wide);
+  --semantic-typography-role-label-font-family: var(--primitives-fontFamily-ui);
+  --semantic-typography-role-label-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-typography-role-label-font-size: calc(var(--primitives-fontSize-12) * 1px);
+  --semantic-typography-role-label-line-height: var(--primitives-lineHeight-none);
+  --semantic-typography-role-label-letter-spacing: var(--primitives-letterSpacing-wide);
+  --semantic-typography-role-inline-amount-font-family: var(--primitives-fontFamily-mono);
+  --semantic-typography-role-inline-amount-font-weight: var(--primitives-fontWeight-medium);
+  --semantic-typography-role-inline-amount-font-size: calc(var(--primitives-fontSize-base) * 1px);
+  --semantic-typography-role-inline-amount-line-height: var(--primitives-lineHeight-tight);
+  --semantic-typography-role-inline-amount-letter-spacing: var(--primitives-letterSpacing-normal);
   --semantic-spacing-site-title-to-body: calc(var(--semantic-typography-title-font-size) * 0.5);
   --semantic-spacing-site-body-to-cta: calc(var(--semantic-typography-body-font-size) * 1.6);
 }
@@ -312,6 +362,86 @@
   font-size: var(--semantic-typography-detail-font-size);
   line-height: var(--semantic-typography-detail-line-height);
   letter-spacing: var(--semantic-typography-detail-letter-spacing);
+}
+
+.armada-text-role-display-amount {
+  font-family: var(--semantic-typography-role-display-amount-font-family);
+  font-weight: var(--semantic-typography-role-display-amount-font-weight);
+  font-size: var(--semantic-typography-role-display-amount-font-size);
+  line-height: var(--semantic-typography-role-display-amount-line-height);
+  letter-spacing: var(--semantic-typography-role-display-amount-letter-spacing);
+}
+
+.armada-text-role-step-label {
+  font-family: var(--semantic-typography-role-step-label-font-family);
+  font-weight: var(--semantic-typography-role-step-label-font-weight);
+  font-size: var(--semantic-typography-role-step-label-font-size);
+  line-height: var(--semantic-typography-role-step-label-line-height);
+  letter-spacing: var(--semantic-typography-role-step-label-letter-spacing);
+}
+
+.armada-text-role-balance-label {
+  font-family: var(--semantic-typography-role-balance-label-font-family);
+  font-weight: var(--semantic-typography-role-balance-label-font-weight);
+  font-size: var(--semantic-typography-role-balance-label-font-size);
+  line-height: var(--semantic-typography-role-balance-label-line-height);
+  letter-spacing: var(--semantic-typography-role-balance-label-letter-spacing);
+}
+
+.armada-text-role-title {
+  font-family: var(--semantic-typography-role-title-font-family);
+  font-weight: var(--semantic-typography-role-title-font-weight);
+  font-size: var(--semantic-typography-role-title-font-size);
+  line-height: var(--semantic-typography-role-title-line-height);
+  letter-spacing: var(--semantic-typography-role-title-letter-spacing);
+}
+
+.armada-text-role-body {
+  font-family: var(--semantic-typography-role-body-font-family);
+  font-weight: var(--semantic-typography-role-body-font-weight);
+  font-size: var(--semantic-typography-role-body-font-size);
+  line-height: var(--semantic-typography-role-body-line-height);
+  letter-spacing: var(--semantic-typography-role-body-letter-spacing);
+}
+
+.armada-text-role-supporting {
+  font-family: var(--semantic-typography-role-supporting-font-family);
+  font-weight: var(--semantic-typography-role-supporting-font-weight);
+  font-size: var(--semantic-typography-role-supporting-font-size);
+  line-height: var(--semantic-typography-role-supporting-line-height);
+  letter-spacing: var(--semantic-typography-role-supporting-letter-spacing);
+}
+
+.armada-text-role-row-title {
+  font-family: var(--semantic-typography-role-row-title-font-family);
+  font-weight: var(--semantic-typography-role-row-title-font-weight);
+  font-size: var(--semantic-typography-role-row-title-font-size);
+  line-height: var(--semantic-typography-role-row-title-line-height);
+  letter-spacing: var(--semantic-typography-role-row-title-letter-spacing);
+}
+
+.armada-text-role-meta {
+  font-family: var(--semantic-typography-role-meta-font-family);
+  font-weight: var(--semantic-typography-role-meta-font-weight);
+  font-size: var(--semantic-typography-role-meta-font-size);
+  line-height: var(--semantic-typography-role-meta-line-height);
+  letter-spacing: var(--semantic-typography-role-meta-letter-spacing);
+}
+
+.armada-text-role-label {
+  font-family: var(--semantic-typography-role-label-font-family);
+  font-weight: var(--semantic-typography-role-label-font-weight);
+  font-size: var(--semantic-typography-role-label-font-size);
+  line-height: var(--semantic-typography-role-label-line-height);
+  letter-spacing: var(--semantic-typography-role-label-letter-spacing);
+}
+
+.armada-text-role-inline-amount {
+  font-family: var(--semantic-typography-role-inline-amount-font-family);
+  font-weight: var(--semantic-typography-role-inline-amount-font-weight);
+  font-size: var(--semantic-typography-role-inline-amount-font-size);
+  line-height: var(--semantic-typography-role-inline-amount-line-height);
+  letter-spacing: var(--semantic-typography-role-inline-amount-letter-spacing);
 }
 
 .armada-site-stack {
