@@ -2,6 +2,13 @@
 
 ## Decisions to review
 
+A new entry says what was decided, the options considered (if any), the assumptions (if any), and what a person needs to choose.
+
+- Decided:
+- Options:
+- Assumptions:
+- A person needs to choose:
+
 ### When the app connects
 
 Renames. These names already exist in the package. Do not add the old name. Use the package name.
