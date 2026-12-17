@@ -60,6 +60,8 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 
 ### Later
 
+The dialog spacing tokens (`dialog-title-to-content`, `dialog-group-gap`, `dialog-content-to-footer`) are the general spacing rhythm from Principle 2, used outside dialogs too (NoticeStack, FlowFooter). Rename them to rhythm names with the old names as deprecated aliases.
+
 Decimals are fixed at 6 because the asset is USDC. Before adding another asset, such as ETH with 18 decimals, make that cap a parameter in the amount helper and a `decimals` prop on AmountInput, defaulting to 6.
 
 For ETH, what someone types is capped at 8 decimals. An amount filled in by Max, a percent, or paste is shown at up to 8 decimals, always rounded down, with no ellipsis. Max sends the exact full balance, with no leftover dust, minus the gas reserve. The review screen shows the full exact amount.

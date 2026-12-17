@@ -26,6 +26,8 @@ When no rule or component covers a design decision, don't stop. Build 2 or 3 opt
 
 You can build any shape the package doesn't have, made from what the system has: tokens, surface levels, type, spacing, states, and existing patterns. Never introduce a value, a colour, a type style, or a surface the system doesn't have. A token is only multiplied by 1px or 1ms to give it a unit, never scaled into a new value. If a value is missing, use the nearest token and say so, or ask. A new number or a new colour is a token decision, not a choice for one screen.
 
+Use a token for what it means, never because its number fits. Rows in a list are one group (8 apart), not sections (24). A 24 between rows says they are separate sections.
+
 A one-off stays in the screen's own folder. If it would be reused, build it in `proposals/<name>/` with a README covering the need, why existing components don't fit, the API, and at least two real places it would be used. Say so in your reply. Never add a folder to `src/components` without review. `proposals/` is not built, not exported, and not imported by `src`. A folder in the package is a component every product can import.
 
 Build what was asked. Don't add screens, sections, or flows nobody asked for. If more would help, say it in the reply instead. An extra screen decides something that was not asked for.
