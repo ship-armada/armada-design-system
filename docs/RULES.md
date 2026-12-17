@@ -68,6 +68,10 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **Check** — [Brand] `check:rules`. In `preview`: no `style` prop on a package component unless every property is a custom property. No import of a component's `.module.css` from outside that component.
 - **Check** — [Brand] `check:rules`. In `docs`, `AGENTS.md`, `README.md`, `.cursor`, and comments in `src`: no name from the local `.names-denylist`. If that file is absent, this part is skipped.
 - **Check** — [Brand] `check:parity`. `dist/tokens.css` and `dist/typography.css` match the website and the app. A legacy-name count is printed and does not fail the run. Extras are printed and do not fail the run.
+- **Check** — [Brand] `check:rules -- <folder>`. That folder is checked with the CSS value rules: hardcoded px, a raw duration, a raw z-index, opacity below 1 on `:hover`, `:active`, `:disabled`, or `[aria-disabled]`, a colour gradient that is not Sunrise, and a legacy token name. With no folder, the package checks are unchanged. If `sandbox/` or `proposals/` exists, the default run applies those same rules there.
+- **Check** — [Brand] `check:rules`. Every folder in `src/components` has a section in `AGENTS.md`.
+- **Check** — [Brand] `check:rules`. Nothing under `src` imports from `proposals/`.
+- **Check** — [Brand] `npm run check:quick`. Typecheck and `check:rules`, while working. `npm run check` is the check before pushing. The pre-commit hook stays typecheck and `check:rules`.
 - **Check** — [Brand] `npm run check`. Typecheck, `check:rules`, and `check:parity`. A failing check means the code is wrong. The check is not loosened to pass.
 
 ## Review

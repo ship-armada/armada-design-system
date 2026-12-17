@@ -288,7 +288,13 @@ Build the CSS and JavaScript in `dist/`:
 npm run build
 ```
 
-Check types, component rules, and parity with the website and the app. Parity is skipped in CI, and when those folders are missing:
+Check types and the component rules while working:
+
+```bash
+npm run check:quick
+```
+
+Check types, component rules, and parity with the website and the app before pushing. Parity is skipped in CI, and when those folders are missing:
 
 ```bash
 npm run check

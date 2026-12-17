@@ -24,6 +24,7 @@
     "build": "node scripts/build.mjs && vite build",
     "typecheck": "tsc --noEmit",
     "check:rules": "node scripts/check-rules.mjs",
+    "check:quick": "npm run typecheck && npm run check:rules",
     "check:parity": "node scripts/check-parity.mjs",
     "check": "node scripts/check.mjs",
     "preview": "vite --config vite.preview.config.ts",

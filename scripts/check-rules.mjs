@@ -2,6 +2,20 @@
  * Dependency-free rule check. Prints file:line and the rule, and exits 1
  * when anything fails.
  *
+ * With no paths, this package is checked: component CSS, legacy token names
+ * in src and preview, preview style props, the name denylist, that every
+ * folder in src/components has a section in AGENTS.md, and that nothing
+ * under src imports from proposals/. If sandbox/ or proposals/ is present,
+ * that folder is also checked with the CSS value rules.
+ *
+ * A path (`npm run check:rules -- <folder>`) checks that folder with the
+ * CSS value rules only. The package checks do not run.
+ *
+ * The CSS value rules are: a hardcoded px size, a raw duration, a raw
+ * z-index, opacity below 1 on :hover, :active, :disabled, and
+ * [aria-disabled], a colour gradient that is not Sunrise, and a legacy
+ * token name.
+ *
  * A px length is hardcoded when it is a size. The unit on a unitless token
  * (`* 1px` or `/ 1px`), a zero fallback (`0px`), and an `@media` prelude are
  * not sizes: custom properties are invalid in a media condition, and the
@@ -19,7 +33,7 @@
  * The list's contents are never printed.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
-import { dirname, join, relative } from "node:path"
+import { dirname, isAbsolute, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
@@ -61,7 +75,7 @@ function blankComments(source) {
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out
   for (const name of readdirSync(dir)) {
-    if (name === "node_modules" || name === "dist") continue
+    if (name === "node_modules" || name === "dist" || name === ".git") continue
     const file = join(dir, name)
     const stat = statSync(file)
     if (stat.isDirectory()) walk(file, out)
@@ -131,15 +145,17 @@ function declarationProperty(css, index) {
   return prop ? prop[1].toLowerCase() : ""
 }
 
-function inspectComponentCss(fileLabel, raw) {
+function inspectComponentCss(fileLabel, raw, mode = "component") {
   const found = []
   const css = blankComments(raw)
   const preludes = mediaPreludeRanges(css)
   const textField = /\/TextField\.module\.css$|\/TextArea\.module\.css$/.test(fileLabel)
   const push = (index, rule) => found.push({ file: fileLabel, line: lineAt(css, index), rule })
 
-  for (const match of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
-    push(match.index, "hex colour")
+  if (mode !== "values") {
+    for (const match of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) {
+      push(match.index, "hex colour")
+    }
   }
 
   for (const match of css.matchAll(/(?<![\w-])(\d*\.?\d+)px\b/g)) {
@@ -159,8 +175,10 @@ function inspectComponentCss(fileLabel, raw) {
     push(match.index, "raw z-index")
   }
 
-  for (const match of css.matchAll(/\[data-theme\b/g)) {
-    push(match.index, "[data-theme]")
+  if (mode !== "values") {
+    for (const match of css.matchAll(/\[data-theme\b/g)) {
+      push(match.index, "[data-theme]")
+    }
   }
 
   for (const match of css.matchAll(/(?<![\w-])(?:linear|radial)-gradient\s*\(/g)) {
@@ -194,7 +212,7 @@ function inspectComponentCss(fileLabel, raw) {
     }
   })
 
-  if (!textField) {
+  if (mode !== "values" && !textField) {
     for (const match of css.matchAll(/(?<![\w-]):focus(?!-)/g)) {
       push(match.index, ":focus without :focus-visible")
     }
@@ -518,6 +536,84 @@ function findNames(file, text, names, only) {
   }
 }
 
+function checkCssValues(dir) {
+  const needles = legacyNeedles()
+  for (const file of walk(dir)) {
+    if (!isText(file)) continue
+    checkLegacy(file, needles)
+    if (file.endsWith(".css")) {
+      violations.push(...inspectComponentCss(rel(file), readFileSync(file, "utf8"), "values"))
+    }
+  }
+}
+
+function checkComponentSections() {
+  const agents = readFileSync(join(root, "AGENTS.md"), "utf8")
+  const names = new Set()
+  for (const match of agents.matchAll(/^## \[(?:Brand|Pattern|App)\] (\S+)/gm)) {
+    names.add(match[1])
+  }
+  const dir = join(root, "src/components")
+  for (const name of readdirSync(dir)) {
+    if (!statSync(join(dir, name)).isDirectory()) continue
+    if (names.has(name)) continue
+    violations.push({
+      file: "AGENTS.md",
+      line: 1,
+      rule: `component folder ${name} has no section`,
+    })
+  }
+}
+
+function proposalsImportAt(source) {
+  const ranges = commentRanges(source)
+  const hits = []
+  const re = /\bfrom\s+['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]|\bimport\s+['"]([^'"]+)['"]/g
+  for (const match of source.matchAll(re)) {
+    const index = match.index ?? 0
+    if (ranges.some(([start, end]) => index >= start && index < end)) continue
+    const spec = match[1] || match[2] || match[3]
+    if (/(?:^|\/)proposals(?:\/|$)/.test(spec)) hits.push(index)
+  }
+  return hits
+}
+
+function checkProposalsImports() {
+  for (const file of walk(join(root, "src"))) {
+    if (!/\.(?:ts|tsx|js|jsx|mjs|cjs)$/.test(file)) continue
+    const text = readFileSync(file, "utf8")
+    for (const index of proposalsImportAt(text)) {
+      add(file, index, text, "import from proposals/")
+    }
+  }
+}
+
+function checkPackage() {
+  const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
+  for (const file of componentCss) checkComponentCss(file)
+
+  const needles = legacyNeedles()
+  for (const file of [...walk(join(root, "src")), ...walk(join(root, "preview"))]) {
+    if (!isText(file)) continue
+    checkLegacy(file, needles)
+  }
+
+  for (const file of walk(join(root, "preview"))) {
+    if (!isText(file)) continue
+    checkPreviewStyles(file)
+    checkPreviewCssImports(file)
+  }
+
+  checkDenylist()
+  checkComponentSections()
+  checkProposalsImports()
+
+  for (const name of ["sandbox", "proposals"]) {
+    const dir = join(root, name)
+    if (existsSync(dir) && statSync(dir).isDirectory()) checkCssValues(dir)
+  }
+}
+
 function selfTest() {
   const failures = []
   const mask = inspectComponentCss(
@@ -545,6 +641,34 @@ function selfTest() {
   const inside = denylistedLines("NumericKeypad", ["rick"])
   if (inside.length !== 0) failures.push("a name inside another word should pass")
 
+  const valuesFocus = inspectComponentCss("fixture.css", ".a:focus { color: #fff; }", "values")
+  if (valuesFocus.some((hit) => hit.rule === ":focus without :focus-visible")) {
+    failures.push("a folder check should not apply the :focus rule")
+  }
+  if (valuesFocus.some((hit) => hit.rule === "hex colour")) {
+    failures.push("a folder check should not apply the hex rule")
+  }
+
+  const valuesPx = inspectComponentCss("fixture.css", ".a { width: 8px; }", "values")
+  if (!valuesPx.some((hit) => hit.rule === "hardcoded px")) {
+    failures.push("a folder check should flag a hardcoded px")
+  }
+
+  const valuesFade = inspectComponentCss("fixture.css", ".input:disabled { opacity: 0.4; }", "values")
+  if (!valuesFade.some((hit) => hit.rule === "opacity on an interactive state")) {
+    failures.push("a folder check should flag opacity on a state")
+  }
+
+  if (proposalsImportAt('import { A } from "../proposals/a"').length !== 1) {
+    failures.push("an import from proposals should fail")
+  }
+  if (proposalsImportAt('// import { A } from "../proposals/a"').length !== 0) {
+    failures.push("a commented import from proposals should pass")
+  }
+  if (proposalsImportAt('import { A } from "./components/Button"').length !== 0) {
+    failures.push("an import from a component should pass")
+  }
+
   if (failures.length > 0) {
     for (const failure of failures) console.log(`check:rules test failed: ${failure}`)
     process.exit(1)
@@ -553,22 +677,19 @@ function selfTest() {
 
 selfTest()
 
-const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
-for (const file of componentCss) checkComponentCss(file)
-
-const needles = legacyNeedles()
-for (const file of [...walk(join(root, "src")), ...walk(join(root, "preview"))]) {
-  if (!isText(file)) continue
-  checkLegacy(file, needles)
+const targets = process.argv.slice(2).filter((arg) => arg !== "--")
+if (targets.length === 0) {
+  checkPackage()
+} else {
+  for (const arg of targets) {
+    const dir = isAbsolute(arg) ? arg : join(process.cwd(), arg)
+    if (!existsSync(dir) || !statSync(dir).isDirectory()) {
+      console.log(`check:rules: ${arg} is not a folder`)
+      process.exit(1)
+    }
+    checkCssValues(dir)
+  }
 }
-
-for (const file of walk(join(root, "preview"))) {
-  if (!isText(file)) continue
-  checkPreviewStyles(file)
-  checkPreviewCssImports(file)
-}
-
-checkDenylist()
 
 violations.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.rule.localeCompare(b.rule))
 for (const hit of violations) {
