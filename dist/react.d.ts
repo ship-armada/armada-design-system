@@ -146,7 +146,7 @@ export declare type ButtonSize = 'sm' | 'md' | 'lg';
 
 export declare type ButtonSurface = 'wash' | 'panel';
 
-export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost';
+export declare type ButtonVariant = 'hero' | 'primary' | 'secondary' | 'ghost' | 'link' | 'danger';
 
 export declare function ClearButton({ surface, label, hidden, onClear, onMouseDown, onClick, className, disabled, ...props }: ClearButtonProps): JSX.Element;
 
@@ -236,8 +236,8 @@ export declare interface FlowModalOverlayProps {
 }
 
 export declare type FlowSecondaryAction = Omit<FlowAction, 'variant'> & {
-    /** Not ghost. Ghost is never the pair of a primary. */
-    variant?: Exclude<ButtonVariant, 'ghost'>;
+    /** Not ghost, and not danger. Ghost is never the pair of a primary. Danger replaces the primary. */
+    variant?: Exclude<ButtonVariant, 'ghost' | 'danger'>;
 };
 
 export declare function FlowShell({ open, onClose, title, steps, currentStep, status, hideSteps, exiting, stepKey, chrome, headerCenter, onBack, fill, children, }: FlowShellProps): JSX.Element | null;
