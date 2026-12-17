@@ -16,22 +16,38 @@ import { SurfaceProvider } from '../Surface/SurfaceContext'
 import { Text } from '../Text'
 import styles from './Dialog.module.css'
 
-export interface DialogProps {
+interface DialogBaseProps {
   open: boolean
   onClose: () => void
   title: string
-  /** The one primary sentence. Role-body, between the title and the body. */
-  intro?: ReactNode
   dismissible?: boolean
-  children: ReactNode
+  /** The next group: a field, a list, a choice. Absent when the dialog is only the intro group. */
+  children?: ReactNode
   footer?: ReactNode
 }
+
+export type DialogProps = DialogBaseProps &
+  (
+    | {
+        /** The one primary sentence. Role-body, between the title and the body. */
+        intro?: undefined
+        /** Explains the intro. Not allowed without an intro. */
+        detail?: undefined
+      }
+    | {
+        /** The one primary sentence. Role-body, between the title and the body. */
+        intro: ReactNode
+        /** The secondary line that explains the intro. Role-supporting, 8 below it. */
+        detail?: ReactNode
+      }
+  )
 
 export function Dialog({
   open,
   onClose,
   title,
   intro,
+  detail,
   dismissible = true,
   children,
   footer,
@@ -49,6 +65,12 @@ export function Dialog({
     if (!open || !isTop) return
     dialogRef.current?.focus({ preventScroll: true })
   }, [open, isTop])
+
+  const hasIntro = intro != null && intro !== ''
+  const hasDetail = detail != null && detail !== ''
+  if (hasDetail && !hasIntro) {
+    console.warn('Dialog: detail explains the intro, so it needs an intro.')
+  }
 
   if (!open) return null
 
@@ -83,10 +105,17 @@ export function Dialog({
           ) : null}
         </div>
         <div className={styles.body}>
-          {intro != null && intro !== '' ? (
-            <Text as="p" variant="role-body">
-              {intro}
-            </Text>
+          {hasIntro ? (
+            <div className={styles.introGroup}>
+              <Text as="p" variant="role-body">
+                {intro}
+              </Text>
+              {hasDetail ? (
+                <Text as="p" variant="role-supporting" tone="secondary">
+                  {detail}
+                </Text>
+              ) : null}
+            </div>
           ) : null}
           {children}
         </div>
