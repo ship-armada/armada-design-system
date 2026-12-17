@@ -9,11 +9,6 @@ A new entry says what was decided, the options considered (if any), the assumpti
 - Assumptions:
 - A person needs to choose:
 
-- Decided: the dialog intro stays body-sm.
-- Options: `role-body` (15, 400, line height 1.4) or `role-supporting` (13, 400, no tracking).
-- Assumptions: none. It is a primary sentence.
-- A person needs to choose: which role the intro belongs to.
-
 - Decided: the floating field label stays on the field-label tokens (12, weight 400, line height 16px).
 - Options: `role-label` (12, 500, line height 1, tracking +0.02em), or keep the 16px line box.
 - Assumptions: a labelled field is 56px, from 11 + 16 + 20 + 9.

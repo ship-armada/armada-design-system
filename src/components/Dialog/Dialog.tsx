@@ -20,7 +20,7 @@ export interface DialogProps {
   open: boolean
   onClose: () => void
   title: string
-  /** The one primary sentence. Body-sm, between the title and the body. */
+  /** The one primary sentence. Role-body, between the title and the body. */
   intro?: ReactNode
   dismissible?: boolean
   children: ReactNode
@@ -84,7 +84,7 @@ export function Dialog({
         </div>
         <div className={styles.body}>
           {intro != null && intro !== '' ? (
-            <Text as="p" variant="ui-body-sm">
+            <Text as="p" variant="role-body">
               {intro}
             </Text>
           ) : null}

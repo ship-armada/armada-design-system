@@ -317,7 +317,7 @@ Hover and press exist only on a control. On a wash they are frost-hover and fros
 
 A small centred decision on top of the page or another surface. Confirm something, or handle a secret. Not a flow.
 
-`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. The title is role-title. `intro` is the one primary sentence, body-sm in text-primary, between the title and the body. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
+`open` shows it. `onClose` runs from Escape, the overlay, and the close control. `title` is required and names the dialog. The title is role-title. `intro` is the one primary sentence, role-body in text-primary, between the title and the body. It sits one step above the 13 hint. `dismissible` defaults to true. False blocks Escape, the overlay click, and the close control. `children` is the body. `footer` is optional, usually FlowFooter.
 
 Actions always live in the footer (FlowFooter pair). Never put a button loose in the dialog body. (Principle 5)
 

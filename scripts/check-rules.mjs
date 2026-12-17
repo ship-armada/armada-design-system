@@ -635,11 +635,10 @@ const DEPRECATED_TYPE_VARIANT =
 
 /**
  * Still on a ui-* or mono-* variant. Left out until that type is a role.
- * Dialog intro is still body-sm. The icon button caption is part of the button.
+ * The icon button caption is part of the button.
  * An address is not an amount. Tooltip and the segment labels were not given a role.
  */
 const DEPRECATED_TYPE_SKIP = new Set([
-  "src/components/Dialog/Dialog.tsx",
   "src/components/IconButton/IconButton.tsx",
   "src/components/Address/Address.tsx",
   "src/components/Address/AddressGroups.module.css",
