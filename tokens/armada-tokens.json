@@ -183,6 +183,13 @@
           "website"
         ]
       },
+      "--primitives-fontSize-12": {
+        "value": "12",
+        "products": [
+          "app",
+          "website"
+        ]
+      },
       "--primitives-fontSize-base": {
         "value": "13",
         "products": [
@@ -5928,6 +5935,11 @@
           "value": "11",
           "type": "fontSizes",
           "description": "Tags, status pills"
+        },
+        "12": {
+          "value": "12",
+          "type": "fontSizes",
+          "description": "Labels and meta. Named by value."
         },
         "base": {
           "value": "13",

@@ -63,6 +63,8 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 
 ### Later
 
+The rest of the font size scale could move to value names (`--primitives-fontSize-12` is the first), with the t-shirt names as aliases.
+
 The dialog spacing tokens (`dialog-title-to-content`, `dialog-group-gap`, `dialog-content-to-footer`) are the general spacing rhythm from Principle 2, used outside dialogs too (NoticeStack, FlowFooter). Rename them to rhythm names with the old names as deprecated aliases.
 
 The scaled-token check does not read token definitions. These multiply a token and need a person's review:
