@@ -138,3 +138,13 @@ Example: the line above a balance is a label, `role-balance-label` or `role-step
 
 12 is a font size primitive, named by value. The rest of the scale can follow, with the t-shirt names as aliases.
 
+## 2026-12-17 — Link and danger
+
+`link` is the quieter way to do a task, and navigation inside a screen. It is text with an underline, not a ghost button. Ghost stays for an icon-only control and a toolbar action.
+
+Why: a ghost button is a second button. "Show the raw secret instead" and "View all" are a quieter line of text.
+
+`danger` replaces primary when the action destroys something the person cannot get back. It is the only primary in that footer. Red is the error tone and this action. A Notice still carries an error or a warning. The fill is `status-error`. The label is `surface-default`: white is 2.77 on the dark-theme error and 4.83 on the light-theme error, and `surface-default` is 6.64 and 4.83.
+
+Why: a violet primary on "Reset wallet" looks like the safe next step.
+

@@ -92,6 +92,10 @@ Is ghost the pair of a primary?
 
 Answer:
 
+Does an action that destroys something use danger, and is it the only primary in its footer?
+
+Answer:
+
 Does a trailing arrow mean this leaves the current flow?
 
 Answer:

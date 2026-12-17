@@ -28,13 +28,13 @@ Example: the passphrase and "At least 8 characters. Longer is stronger." are one
 
 ## 3. Unequal choices don't look equal
 
-The safe, normal path leads. An advanced or risky path sits behind a quieter control, a link rather than a tab. Tabs are for peers.
+The safe, normal path leads. An advanced or risky path sits behind a quieter control, a link rather than a tab. Tabs are for peers. The quieter way is a `link` variant Button, not a ghost button. Ghost stays for icon-only and toolbar actions. It is still never the pair of a primary.
 
 There are two kinds of unequal choice. When the quieter option is another way to do the task, it is a link, and a link has no selected state. When the choice is a setting that stays chosen, every option has a name and a line saying its outcome, every option shows a selected state whichever one is picked, and choosing the risky one shows a warning Notice. Unequal is not hidden: the quieter setting is still clearly an option.
 
 Why: a tab says both options are normal. A risky option then looks as safe as the default. A link does not stay chosen. A setting does, so the quieter one stays visible and the risky one is marked.
 
-Example: downloading an encrypted backup is the footer action. "Show the raw secret instead" is a ghost link under the footer, not a tab beside it.
+Example: downloading an encrypted backup is the footer action. "Show the raw secret instead" is a link variant Button under the footer, not a tab beside it.
 
 Example: who can see a transfer is a setting that stays chosen. Each option has a name and a line saying its outcome. Whichever is picked shows a selected state. The risky one shows a warning Notice.
 
@@ -72,7 +72,7 @@ Example: inside a dialog, Cancel and the passphrase field are both surface-raise
 
 ## 8. One gradient, few colours
 
-Sunrise is the only gradient: 135° on a round control, 90° on a pill, to the bottom on a full-screen or page-size surface. Never use it on a disabled control. Tone shows in an icon, not in a tinted fill or a border. States never use opacity.
+Sunrise is the only gradient: 135° on a round control, 90° on a pill, to the bottom on a full-screen or page-size surface. Never use it on a disabled control. Tone shows in an icon, not in a tinted fill or a border. States never use opacity. Red shows only as the error tone and the danger action.
 
 Why: a second gradient, or a faded state, makes the brand and the disabled look accidental.
 
