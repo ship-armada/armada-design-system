@@ -134,7 +134,7 @@ Example: a row title is `role-row-title`. It is not a body size set to medium.
 | `role-supporting` | Supporting text. | 13 | 400 | 1.4 | 0 |
 | `role-row-title` | A row title. | 13 | 500 | 1.1 | 0 |
 | `role-meta` | Metadata. | 12 | 400 | 1 | +0.02em |
-| `role-label` | A field label. | 12 | 500 | 1 | +0.02em |
+| `role-label` | A label outside a control. | 12 | 500 | 1 | +0.02em |
 | `role-inline-amount` | An amount in a row. Geist Mono. | 13 | 500 | 1.1 | 0 |
 
 The gaps between roles: title to supporting is 4; row title to meta is 4; step label to display amount is 12; balance label to display amount is 8; field to hint is 8.
@@ -161,7 +161,13 @@ Why: the serif is the website's voice.
 
 Example: a balance is Geist Mono. A headline on the website can be the serif.
 
-Button and Tag keep their own type. They do not take a role.
+A control's text belongs to the control. Content uses a role.
+
+Why: a button, a tab, and a field label are part of the control. A role is for reading.
+
+Example: the IconButton caption stays with the button. A label beside a value uses `role-label`.
+
+The control's own text is Button, Tag, the IconButton caption, SegmentedControl tabs, the keypad digits, the Steps eyebrow, the floating field label, the TextArea counter, and Address. Leave those on the control's type. `role-label` is for a label outside a control.
 
 The `ui-*` and `mono-*` variants are deprecated for new work. They stay, because the products still use them. The website styles (`title`, `body`, `detail`, `display-hero-*`) stay as they are. They are [Brand] website only.
 

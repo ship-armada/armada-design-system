@@ -11,8 +11,8 @@
  * Deprecated type variants (`ui-*` and `mono-*`) are flagged in
  * src/components, and in sandbox/ and proposals/ when those folders exist.
  * preview/ is not read. Website styles (`title`, `body`, `detail`,
- * `display-hero-*`) are not these variants. A file that still uses one,
- * and was not moved, is listed in DEPRECATED_TYPE_SKIP.
+ * `display-hero-*`) are not these variants. A control's text belongs to
+ * the control, so those files are listed in DEPRECATED_TYPE_SKIP.
  *
  * A path (`npm run check:rules -- <folder>`) checks that folder with the
  * CSS value rules only. The package checks do not run.
@@ -634,15 +634,28 @@ const DEPRECATED_TYPE_VARIANT =
   /armada-text-(?:ui|mono)-|--semantic-typography-(?:ui|mono)-|variant\s*=\s*(?:\{[`'"]|[`'"])(?:ui|mono)-/g
 
 /**
- * Still on a ui-* or mono-* variant. Left out until that type is a role.
- * The icon button caption is part of the button.
- * An address is not an amount. Tooltip and the segment labels were not given a role.
+ * A control's text belongs to the control, so these stay on the control's type.
+ * Button, Tag, the IconButton caption, SegmentedControl tabs, the keypad digits,
+ * the Steps eyebrow, the floating field label, the TextArea counter, and Address.
  */
 const DEPRECATED_TYPE_SKIP = new Set([
+  "src/components/Button/Button.module.css",
+  "src/components/Button/Button.tsx",
+  "src/components/Tag/Tag.module.css",
+  "src/components/Tag/Tag.tsx",
   "src/components/IconButton/IconButton.tsx",
+  "src/components/IconButton/IconButton.module.css",
+  "src/components/SegmentedControl/SegmentedControl.module.css",
+  "src/components/SegmentedControl/SegmentedControl.tsx",
+  "src/components/NumericKeypad/NumericKeypad.module.css",
+  "src/components/NumericKeypad/NumericKeypad.tsx",
+  "src/components/Steps/Steps.module.css",
+  "src/components/Steps/Steps.tsx",
+  "src/components/TextField/TextField.module.css",
+  "src/components/TextArea/TextArea.module.css",
   "src/components/Address/Address.tsx",
   "src/components/Address/AddressGroups.module.css",
-  "src/components/SegmentedControl/SegmentedControl.module.css",
+  "src/components/Address/AddressGroups.tsx",
 ])
 
 function deprecatedTypeHits(text) {

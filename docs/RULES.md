@@ -61,7 +61,7 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 ## Check
 
 - **Check** — [Brand] `check:rules`. No legacy token name in `src` or `preview`: the deprecated `legacyAliases` in `tokens/armada-tokens.json`, including `purple-*` and the radius t-shirt names. Current primitives (`neutral-50`, `--primitives-color-white-*`, `--primitives-color-neutral-*`, `--primitives-color-gray-*`, `--primitives-color-status-*`) are not aliases. Radius primitives are named by value.
-- **Check** — [Brand] `check:rules`. In `src/components`, `sandbox/`, and `proposals/`: no deprecated `ui-*` or `mono-*` type variant. `preview/` is not read. The website styles (`title`, `body`, `detail`, `display-hero-*`) are not these variants. A file that still uses one, and was not moved, is left out until it is.
+- **Check** — [Brand] `check:rules`. In `src/components`, `sandbox/`, and `proposals/`: no deprecated `ui-*` or `mono-*` type variant. `preview/` is not read. The website styles (`title`, `body`, `detail`, `display-hero-*`) are not these variants. A control's text belongs to the control, so those files are left out.
 - **Check** — [Brand] `check:rules`. In `src/components/**/*.css`: no hex colour, no hardcoded px (a `* 1px` or `/ 1px` unit on a unitless token, a `0px` fallback, and an `@media` prelude are not sizes), no raw `ms` or `s` duration, no raw `z-index` number, and no `[data-theme]`.
 - **Check** — [Brand] `check:rules`. In `src/components/**/*.css`: no `opacity` below 1 on `:hover`, `:active`, `:disabled`, or `[aria-disabled]`. `opacity: 1` is allowed.
 - **Check** — [Brand] `check:rules`. In `src/components/**/*.css`: no `:focus` without `-visible`, except TextField and TextArea, which show focus on click.

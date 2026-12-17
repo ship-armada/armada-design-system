@@ -9,16 +9,6 @@ A new entry says what was decided, the options considered (if any), the assumpti
 - Assumptions:
 - A person needs to choose:
 
-- Decided: the floating field label stays on the field-label tokens (12, weight 400, line height 16px).
-- Options: `role-label` (12, 500, line height 1, tracking +0.02em), or keep the 16px line box.
-- Assumptions: a labelled field is 56px, from 11 + 16 + 20 + 9.
-- A person needs to choose: `role-label`'s line height is 1 (12px). The field's line height token is 16px, and the height is built from it.
-
-- Decided: `--primitives-fontSize-12` exists. `ui-label-md` and `ui-label-tag` still store the literal 12.
-- Options: point those two at the primitive, or keep the literal.
-- Assumptions: none.
-- A person needs to choose: pointing them emits `calc(12 * 1px)`. Parity treats that as different from `12px`. Only a person changes the check.
-
 ### When the app connects
 
 Renames. These names already exist in the package. Do not add the old name. Use the package name.
@@ -65,6 +55,7 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 - The banner's supporting line uses the secondary colour token instead of a hand-mixed 60% of primary.
 - Charis SIL in the shield amount step is a leftover. The app uses Geist only.
 - The flow modal title, the side panel title, and the sheet title are role-title (15, 600, line height 1.2). The flow modal title was 20. The side panel and the sheet were 17.
+- `ui-label-md` and `ui-label-tag` keep the literal 12px, so parity with the products keeps passing. Point them at `--primitives-fontSize-12` when the products move.
 
 ### When the website connects
 
