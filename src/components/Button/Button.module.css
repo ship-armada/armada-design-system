@@ -139,8 +139,8 @@
 }
 
 .danger {
-  background: var(--semantic-color-status-error);
-  color: var(--semantic-color-surface-default);
+  background: var(--semantic-component-button-danger-bg);
+  color: var(--semantic-component-button-danger-text);
 }
 
 .loading {

@@ -144,7 +144,7 @@ Example: the line above a balance is a label, `role-balance-label` or `role-step
 
 Why: a ghost button is a second button. "Show the raw secret instead" and "View all" are a quieter line of text.
 
-`danger` replaces primary when the action destroys something the person cannot get back. It is the only primary in that footer. Red is the error tone and this action. A Notice still carries an error or a warning. The fill is `status-error`. The label is `surface-default`: white is 2.77 on the dark-theme error and 4.83 on the light-theme error, and `surface-default` is 6.64 and 4.83.
+`danger` replaces primary when the action destroys something the person cannot get back. It is the only primary in that footer. The fill is one red in both themes, the light error red (`button-danger-bg`), with white text (`button-danger-text`). It reads as an action, like the violet primary. It is not the error tone. A Notice still uses `status-error`, which stays the lighter red in dark. White on `#dc2626` is 4.83 in both themes.
 
-Why: a violet primary on "Reset wallet" looks like the safe next step.
+Why: a violet primary on "Reset wallet" looks like the safe next step. The pale dark-theme error reads as a status, not as that action.
 

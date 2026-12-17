@@ -574,6 +574,14 @@
           "app",
           "website"
         ]
+      },
+      "--primitives-color-status-error-light": {
+        "value": "#dc2626",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "The light error red. Stable in both themes, so a danger action can use it. The light status-error points here."
       }
     },
     "[data-theme=\"dark\"]": {
@@ -2290,6 +2298,22 @@
           "website"
         ]
       },
+      "--semantic-component-button-danger-bg": {
+        "value": "var(--primitives-color-status-error-light)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "One red in both themes: the light error red. An action, not the error tone."
+      },
+      "--semantic-component-button-danger-text": {
+        "value": "var(--semantic-component-button-primary-text)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "White in both themes. The primary label is already that white."
+      },
       "--semantic-component-button-primary-text-disabled": {
         "products": [
           "app",
@@ -3819,7 +3843,7 @@
         ]
       },
       "--semantic-color-status-error": {
-        "value": "#dc2626",
+        "value": "var(--primitives-color-status-error-light)",
         "products": [
           "app",
           "website"
@@ -4872,6 +4896,22 @@
           "website"
         ]
       },
+      "--semantic-component-button-danger-bg": {
+        "value": "var(--primitives-color-status-error-light)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "One red in both themes: the light error red. An action, not the error tone."
+      },
+      "--semantic-component-button-danger-text": {
+        "value": "var(--semantic-component-button-primary-text)",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "White in both themes. The primary label is already that white."
+      },
       "--semantic-component-button-primary-text-disabled": {
         "products": [
           "app",
@@ -5722,7 +5762,7 @@
         ]
       },
       "--primitives-color-status-error": {
-        "value": "#dc2626",
+        "value": "var(--primitives-color-status-error-light)",
         "products": [
           "app",
           "website"
