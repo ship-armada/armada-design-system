@@ -74,7 +74,4 @@ Start at [AGENTS.md](AGENTS.md).
 - [docs/REVIEW.md](docs/REVIEW.md) — the checks to answer before finishing
 - [docs/MIGRATION.md](docs/MIGRATION.md) — what changes when a product connects
 - [docs/DECISIONS.md](docs/DECISIONS.md) — why the rules are what they are
-- [docs/COMPONENT-AUDIT.md](docs/COMPONENT-AUDIT.md) — historical audit of the interface components
-- [docs/PARITY-REPORT.md](docs/PARITY-REPORT.md) — historical parity result
-- [docs/TOKENS-REPORT.md](docs/TOKENS-REPORT.md) — historical record of how the token source was merged
 - [.cursor/rules/tokens.mdc](.cursor/rules/tokens.mdc) — token rule applied in every session
