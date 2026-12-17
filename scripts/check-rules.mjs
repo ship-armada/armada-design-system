@@ -8,6 +8,12 @@
  * under src imports from proposals/. If sandbox/ or proposals/ is present,
  * that folder is also checked with the CSS value rules.
  *
+ * Deprecated type variants (`ui-*` and `mono-*`) are flagged in
+ * src/components, and in sandbox/ and proposals/ when those folders exist.
+ * preview/ is not read. Website styles (`title`, `body`, `detail`,
+ * `display-hero-*`) are not these variants. A file that still uses one,
+ * and was not moved, is listed in DEPRECATED_TYPE_SKIP.
+ *
  * A path (`npm run check:rules -- <folder>`) checks that folder with the
  * CSS value rules only. The package checks do not run.
  *
@@ -624,6 +630,46 @@ function checkProposalsImports() {
   }
 }
 
+const DEPRECATED_TYPE_VARIANT =
+  /armada-text-(?:ui|mono)-|--semantic-typography-(?:ui|mono)-|variant\s*=\s*(?:\{[`'"]|[`'"])(?:ui|mono)-/g
+
+/**
+ * Still on a ui-* or mono-* variant. Left out until that type is a role.
+ * Dialog intro is still body-sm. The icon button caption is part of the button.
+ * An address is not an amount. Tooltip and the segment labels were not given a role.
+ */
+const DEPRECATED_TYPE_SKIP = new Set([
+  "src/components/Dialog/Dialog.tsx",
+  "src/components/IconButton/IconButton.tsx",
+  "src/components/Address/Address.tsx",
+  "src/components/Address/AddressGroups.module.css",
+  "src/components/Tooltip/Tooltip.module.css",
+  "src/components/SegmentedControl/SegmentedControl.module.css",
+])
+
+function deprecatedTypeHits(text) {
+  const ranges = commentRanges(text)
+  const hits = []
+  for (const match of text.matchAll(DEPRECATED_TYPE_VARIANT)) {
+    const index = match.index ?? 0
+    if (ranges.some(([start, end]) => index >= start && index < end)) continue
+    hits.push(index)
+  }
+  return hits
+}
+
+function checkDeprecatedType(dir) {
+  for (const file of walk(dir)) {
+    if (!/\.(?:ts|tsx|js|jsx|mjs|cjs|css)$/.test(file)) continue
+    const path = rel(file)
+    if (DEPRECATED_TYPE_SKIP.has(path)) continue
+    const text = readFileSync(file, "utf8")
+    for (const index of deprecatedTypeHits(text)) {
+      add(file, index, text, "deprecated type variant")
+    }
+  }
+}
+
 function checkPackage() {
   const componentCss = walk(join(root, "src/components")).filter((file) => file.endsWith(".css"))
   for (const file of componentCss) checkComponentCss(file)
@@ -648,10 +694,14 @@ function checkPackage() {
   checkDenylist()
   checkComponentSections()
   checkProposalsImports()
+  checkDeprecatedType(join(root, "src/components"))
 
   for (const name of ["sandbox", "proposals"]) {
     const dir = join(root, name)
-    if (existsSync(dir) && statSync(dir).isDirectory()) checkCssValues(dir)
+    if (existsSync(dir) && statSync(dir).isDirectory()) {
+      checkCssValues(dir)
+      checkDeprecatedType(dir)
+    }
   }
 }
 
@@ -745,6 +795,34 @@ function selfTest() {
   }
   if (scaledTokenHits("fixture.css", ".a { animation-delay: calc(var(--i) * var(--d)); }").length !== 1) {
     failures.push("a multiplier that is another token should fail")
+  }
+
+  if (deprecatedTypeHits('variant="ui-body-sm"').length !== 1) {
+    failures.push("a ui variant should fail")
+  }
+  if (deprecatedTypeHits("variant='mono-sm'").length !== 1) {
+    failures.push("a mono variant should fail")
+  }
+  if (deprecatedTypeHits('className="armada-text-ui-label-md"').length !== 1) {
+    failures.push("a ui type class should fail")
+  }
+  if (deprecatedTypeHits("font-size: var(--semantic-typography-mono-sm-font-size);").length !== 1) {
+    failures.push("a mono type custom property should fail")
+  }
+  if (deprecatedTypeHits('variant="role-title"').length !== 0) {
+    failures.push("a role should pass")
+  }
+  if (deprecatedTypeHits('variant="display-hero-lg"').length !== 0) {
+    failures.push("a website style should pass")
+  }
+  if (deprecatedTypeHits('variant="title"').length !== 0) {
+    failures.push("the website title style should pass")
+  }
+  if (deprecatedTypeHits("font-family: ui-monospace").length !== 0) {
+    failures.push("the ui-monospace keyword should pass")
+  }
+  if (deprecatedTypeHits('// variant="ui-body-sm"').length !== 0) {
+    failures.push("a commented variant should pass")
   }
 
   if (failures.length > 0) {
