@@ -77,6 +77,24 @@
   height: 100%;
 }
 
+.labelSlot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.labelHidden {
+  visibility: hidden;
+}
+
+.spinnerOverlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .primary {
   background: var(--semantic-component-button-primary-bg);
   color: var(--semantic-component-button-primary-text);

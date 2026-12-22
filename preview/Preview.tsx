@@ -113,6 +113,14 @@ function States({
         <Button {...shared} label="Review" loading />
       </div>
       <div className="state">
+        <span className="stateName">Loading trailing</span>
+        <Button {...shared} label="Continue" trailingIcon={<ArrowRightIcon />} loading />
+      </div>
+      <div className="state">
+        <span className="stateName">Rest review</span>
+        <Button {...shared} label="Review" />
+      </div>
+      <div className="state">
         <span className="stateName">Not ready</span>
         <Button {...shared} label="Input amount" notReady onNotReadyClick={() => undefined} />
       </div>

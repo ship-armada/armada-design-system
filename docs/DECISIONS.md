@@ -164,3 +164,7 @@ Loading indicator delay 300 / min 500; Button width locked while loading. Fast w
 
 CopyButton cross-fades, opacity only. The copy mark and the check share one slot, so the confirmation reads as a state change rather than a hard cut.
 
+## 2026-12-22 — Spinner replaces the trailing icon or the label
+
+The spinner replaces the trailing icon, or the label when there is none. The measured width lock is gone. The button keeps the size of what was already there, so loading never changes the width.
+
