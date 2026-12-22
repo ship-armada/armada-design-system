@@ -98,6 +98,80 @@ Buttons have no borders. Disabled is grey, with no opacity fade. A not-ready but
 
 The focus ring is for keyboard users. Interactive controls use :focus-visible, never :focus. Text fields are the one exception: they show focus on click too. A container that takes focus only to move it inside (a panel, sheet or dialog with tabIndex={-1}) never shows a ring; its controls do. (Principle 10)
 
+## [Brand] Motion
+
+Exits are shorter than entrances. Closing gets out of the way.
+
+Why: a close that takes as long as the open keeps the person waiting after they have already decided.
+
+Example: a panel opens in 320 and closes in 240.
+
+Overshoot only on entrances, never on an exit.
+
+Why: an exit that overshoots looks like it changed its mind.
+
+Example: a modal action may overshoot as it arrives. The same control leaves without a bounce.
+
+Never delay an exit or a hover-out. A delay is only for sequencing or for filtering accidental triggers (tooltips).
+
+Why: a delayed close feels stuck. A delayed hover-out leaves a state on screen after the pointer has gone.
+
+Example: a tooltip may wait before it opens. The panel scrim starts fading as soon as the panel closes.
+
+Symmetric motion stays symmetric: a segmented control indicator, a step switch. Same duration both ways.
+
+Why: those moves are a change of selection, not an arrival and a departure. A faster reverse reads as a different control.
+
+Example: the segmented indicator slides in 220 either way.
+
+Appear with opacity plus at most one spatial cue (a small translate or a small scale). Settle exactly at rest.
+
+Why: two spatial cues at once look like a flourish. Stopping short of rest leaves the surface looking unfinished.
+
+Example: a dialog fades in and scales from 0.96 to 1. It does not also slide.
+
+Scale for surfaces never starts below 0.96. Lower reads as a zoom.
+
+Why: a smaller start makes the surface look like it flew in from far away.
+
+Example: a dialog enters from 0.96. It does not enter from 0.9.
+
+Press is the press offset (1px), never a scale. Large surfaces (rows, cards) change fill on press, they don't move.
+
+Why: a scale on press looks like the control is shrinking. A row that moves looks like the list jumped.
+
+Example: a button presses down by `motion-press-offset`. A list row darkens and stays in place.
+
+Focus rings, the caret and typed characters never animate. Theme changes are one page cross-fade (`motion-duration-theme`), never per-component colour transitions.
+
+Why: a ring, a caret, or a letter that fades in lags the keyboard. A theme that paints each control on its own looks like a wave.
+
+Example: the amount caret blinks; it does not fade. Switching theme cross-fades the page once.
+
+A loading indicator waits `motion-feedback-delay` before it shows, so fast work shows none. Once shown it stays at least `motion-feedback-min`, so it never flashes. The control keeps its size while loading.
+
+Why: a spinner on a 50ms wait is a flash. A button that grows when the spinner arrives shoves the layout.
+
+Example: a save that finishes in 100ms never shows a spinner. A save that takes a second shows one, and the button stays the width it had.
+
+Animate transform, opacity and grid tracks. Never `transition: all`. List the properties.
+
+Why: `all` animates colour, size, and anything else that happens to change, including things that should snap.
+
+Example: a button lists `background-color`, `background`, `color`, and `transform`.
+
+Reduced motion keeps opacity and colour changes so the state still reads. It drops translate, scale and the press offset. A JS timer that waits for an exit returns 0 under reduced motion.
+
+Why: dropping every change hides the state. Waiting for a slide that will not play leaves an empty pause.
+
+Example: a dialog still fades under reduced motion, with no scale. `sidePanelExitMs()` returns 0, so the panel unmounts at once.
+
+Use a motion token for what it means, never because its number fits. A panel never reads a modal token.
+
+Why: a shared number ties two surfaces together. Changing the modal then changes the panel by accident.
+
+Example: a side panel reads `panel-in` and `panel-out`. It does not read `modal-overlay` because both happen to be 240.
+
 ## [Pattern] Button
 
 A pill for one action. `variant` is `hero`, `primary`, `secondary`, `ghost`, `link`, or `danger` (default `primary`). One signature action per product gets the hero (Sunrise) treatment. In the Armada app that is Shield. One primary per view. (Principle 5) `size` is `sm`, `md`, or `lg` (default `md`). `surface` is `wash` or `panel` (the surface context, wash unless a panel sets it); only secondary changes, wash is frost and panel is the control tint, grey, the same fill as a field. (Principle 7) `label` is a required string, with no default text. `leadingIcon` is an optional node before the label (default none); that side uses padding-x-icon. `trailingIcon` is an optional node after the label (default none); that side uses padding-x-icon. `loading` keeps the variant colours, shows a spinner, blocks the click, and sets `aria-busy`. `disabled` is native disabled, with the grey look and a default cursor. `notReady` keeps the full colour, pointer cursor, hover, and press, sets `aria-disabled`, and the click calls `onNotReadyClick` instead of `onClick`. `onNotReadyClick` runs that nudge. (Principle 4) `href`, `target`, and `rel` render a link with the same classes; a disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `onClick` is the action, and it does not run while loading, disabled, or not ready. `type` is `button`, `submit`, or `reset` (default `button`), and it is ignored when `href` is set. `className` is for layout only.

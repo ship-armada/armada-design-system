@@ -169,3 +169,7 @@ Answer:
 Is every duration a token, and is reduced motion respected?
 
 Answer:
+
+Do exits, delays, scale, press, and reduced motion follow the motion rules?
+
+Answer:
