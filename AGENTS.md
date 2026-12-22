@@ -387,7 +387,7 @@ Any Armada product shortens an Armada address the same way: shielded 8 + 4, EVM 
 
 `shortAddress` and `splitAddressForDisplay` shorten a shielded or EVM address. `formatHash` shortens a transaction hash. `groupAddress` splits any value into groups of 4. [App] Validation stays in the Armada app.
 
-`Address` is mono, shortened, with the full address in the title. `className` is for layout only. `AddressGroups` shows the whole value in mono groups of 4 that wrap, for an address or a secret. `CopyButton` copies any value and swaps to a check for a moment. `label` and `copiedLabel` override the accessible names.
+`Address` is mono, shortened, with the full address in the title. `className` is for layout only. `AddressGroups` shows the whole value in mono groups of 4 that wrap, for an address or a secret. `CopyButton` copies any value and cross-fades to a check for a moment, opacity only, on `motion-duration-base`. Reduced motion keeps that fade. `label` and `copiedLabel` override the accessible names.
 
 ## [Pattern] ListRow
 

@@ -160,3 +160,7 @@ Dialog in 200 / out 150 / scale 0.96. The close is shorter than the open, the sc
 
 Loading indicator delay 300 / min 500; Button width locked while loading. Fast work shows no spinner, a shown spinner never flashes, and the button keeps the width it had when loading started.
 
+## 2026-12-22 — CopyButton cross-fades, opacity only
+
+CopyButton cross-fades, opacity only. The copy mark and the check share one slot, so the confirmation reads as a state change rather than a hard cut.
+

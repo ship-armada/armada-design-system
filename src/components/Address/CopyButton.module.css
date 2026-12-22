@@ -22,11 +22,43 @@
   }
 }
 
-.icon {
+.slot {
+  position: relative;
+  display: inline-flex;
   width: var(--semantic-component-button-sm-icon-size);
   height: var(--semantic-component-button-sm-icon-size);
 }
 
+.icon {
+  width: var(--semantic-component-button-sm-icon-size);
+  height: var(--semantic-component-button-sm-icon-size);
+  transition: opacity var(--semantic-motion-duration-base) var(--semantic-motion-ease-out);
+}
+
+.copyIcon {
+  opacity: 1;
+}
+
+.checkIcon {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
 .copied {
   color: var(--semantic-color-status-success);
+}
+
+.copied .copyIcon {
+  opacity: 0;
+}
+
+.copied .checkIcon {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon {
+    transition: opacity var(--semantic-motion-duration-base) var(--semantic-motion-ease-out);
+  }
 }

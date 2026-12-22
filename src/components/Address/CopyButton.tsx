@@ -37,11 +37,10 @@ export function CopyButton({ value, label = 'Copy', copiedLabel = 'Copied', clas
   const cls = [styles.copy, copied && styles.copied, className].filter(Boolean).join(' ')
   return (
     <button type="button" className={cls} aria-label={copied ? copiedLabel : label} onClick={() => void onCopy()}>
-      {copied ? (
-        <CheckIcon className={styles.icon} strokeWidth={1.75} aria-hidden />
-      ) : (
-        <DocumentDuplicateIcon className={styles.icon} strokeWidth={1.75} aria-hidden />
-      )}
+      <span className={styles.slot}>
+        <DocumentDuplicateIcon className={`${styles.icon} ${styles.copyIcon}`} strokeWidth={1.75} aria-hidden />
+        <CheckIcon className={`${styles.icon} ${styles.checkIcon}`} strokeWidth={1.75} aria-hidden />
+      </span>
     </button>
   )
 }
