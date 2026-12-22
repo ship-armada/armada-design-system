@@ -28,8 +28,16 @@ export const MOTION_DURATION_MS = {
   'panel-out': 240,
   'panel-scrim-in': 220,
   'panel-scrim-out': 200,
+  'dialog-in': 200,
+  'dialog-out': 150,
   'caret': 1060,
   'nudge': 400,
 } as const
 
 export type MotionDuration = keyof typeof MOTION_DURATION_MS
+
+export const MOTION_SCALE = {
+  'dialog': 0.96,
+} as const
+
+export type MotionScale = keyof typeof MOTION_SCALE

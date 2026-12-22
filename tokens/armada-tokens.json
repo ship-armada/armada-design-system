@@ -2081,6 +2081,30 @@
         ],
         "comment": "Side panel and bottom sheet scrim fade out."
       },
+      "--semantic-motion-duration-dialog-in": {
+        "value": "200ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog fade and scale in."
+      },
+      "--semantic-motion-duration-dialog-out": {
+        "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog fade and scale out."
+      },
+      "--semantic-motion-scale-dialog": {
+        "value": "0.96",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog enter and exit scale. Never below 0.96."
+      },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
         "products": [
@@ -4702,6 +4726,30 @@
           "website"
         ],
         "comment": "Side panel and bottom sheet scrim fade out."
+      },
+      "--semantic-motion-duration-dialog-in": {
+        "value": "200ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog fade and scale in."
+      },
+      "--semantic-motion-duration-dialog-out": {
+        "value": "150ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog fade and scale out."
+      },
+      "--semantic-motion-scale-dialog": {
+        "value": "0.96",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Dialog enter and exit scale. Never below 0.96."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",

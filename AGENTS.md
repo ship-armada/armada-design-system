@@ -413,6 +413,8 @@ The width is `size-dialog`. On a phone the overlay padding is spacing-4, so the 
 
 It uses the package focus trap, Escape stack, focus restore, scroll lock, and the nested-dialog count. A dialog opened over a flow pauses the flow's trap. The top dialog is the one that traps.
 
+Open: the dialog fades in and scales from `motion-scale-dialog` (0.96) to 1, from the centre, on `dialog-in` with `motion-ease-out`. The backdrop fades on the same timing. Close: fade and scale back to 0.96 on `dialog-out`, same easing, no overshoot. Unmount only after the exit finishes. Only the top dialog animates. The one beneath stays still. `dialogExitMs()` is 0 when the user prefers reduced motion, so the dialog unmounts without waiting. Otherwise it is `DIALOG_EXIT_MS` (`dialog-out`, 150). Reduced motion keeps the opacity fade and drops the scale. (Principle 10)
+
 Layer order, low to high: panel (SidePanel, BottomSheet), flow (FlowModalOverlay), dialog (Dialog), tooltip. A dialog opens over panels and flows. Inside one component, stacking uses `zIndex-local` (0), `zIndex-local-raised` (1), and `zIndex-local-top` (2).
 
 ## [App] TokenBadge

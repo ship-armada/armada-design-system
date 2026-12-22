@@ -173,6 +173,9 @@ export declare interface CopyButtonProps {
 
 export declare function Dialog({ open, onClose, title, intro, detail, dismissible, children, footer, }: DialogProps): ReactPortal | null;
 
+/** Close duration when motion is allowed. Matches the dialog exit token. */
+export declare const DIALOG_EXIT_MS: 150;
+
 declare interface DialogBaseProps {
     open: boolean;
     onClose: () => void;
@@ -182,6 +185,9 @@ declare interface DialogBaseProps {
     children?: ReactNode;
     footer?: ReactNode;
 }
+
+/** 0 when the user prefers reduced motion, so the dialog unmounts without waiting. */
+export declare function dialogExitMs(): 0 | 150;
 
 export declare type DialogProps = DialogBaseProps & ({
     /** The one primary sentence. Role-body, between the title and the body. */

@@ -71,7 +71,7 @@ export { Surface, SurfaceContext, SurfaceProvider, useSurfaceContext } from "./c
 export type { SurfaceProps, SurfaceLevel, SurfaceContextValue, NestedPad } from "./components/Surface"
 export { ListRow } from "./components/ListRow"
 export type { ListRowProps } from "./components/ListRow"
-export { Dialog } from "./components/Dialog"
+export { Dialog, DIALOG_EXIT_MS, dialogExitMs } from "./components/Dialog"
 export type { DialogProps } from "./components/Dialog"
 export { Notice } from "./components/Notice"
 export { NoticeStack } from "./components/Notice/NoticeStack"

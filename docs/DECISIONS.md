@@ -152,3 +152,7 @@ Why: a violet primary on "Reset wallet" looks like the safe next step. The pale 
 
 Panels and sheets share in 320 / out 240 / scrim in 220 / scrim out 200. Closing is shorter than opening, and neither surface reads a modal token because the number happened to fit.
 
+## 2026-12-22 — Dialog in 200 / out 150 / scale 0.96
+
+Dialog in 200 / out 150 / scale 0.96. The close is shorter than the open, the scale stays at the 0.96 floor, and reduced motion keeps the fade without the scale.
+
