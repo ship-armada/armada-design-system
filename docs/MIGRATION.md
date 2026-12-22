@@ -9,6 +9,13 @@ A new entry says what was decided, the options considered (if any), the assumpti
 - Assumptions:
 - A person needs to choose:
 
+### Motion pass
+
+- Decided: Dialog focus restore and Escape stay keyed on `open`, as before. Scroll stays locked until the dialog unmounts, so the fading overlay still blocks the page. After the enter finishes, the dialog drops its animation so a nested close does not replay the enter on the dialog beneath. `DIALOG_EXIT_MS` and `dialogExitMs()` are exported, matching the panel helpers.
+- Options: none. The prompt asked for the SidePanel unmount pattern and for focus and Escape to stay as they are.
+- Assumptions: none.
+- A person needs to choose: whether Dialog should export the exit helpers, or keep them internal.
+
 ### When the app connects
 
 Renames. These names already exist in the package. Do not add the old name. Use the package name.
