@@ -55,7 +55,7 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **API** — [Brand] `--semantic-gradient-wash-strength` is 0.4 in light and 0 in dark, so the page wash (Sunrise, to bottom, over `surface-bg`) shows in light only.
 - **API** — [Brand] `Button` and `IconButton` hero mix each Sunrise stop toward transparent by `gradient-rest-strength` (80%) at rest, and use the stops at full strength on hover. The angle is 135° on a round button and 90° on a pill. Disabled does not use the gradient. Buttons have no border.
 - **API** — [Brand] `modalActionRowEnter` uses `animation-fill-mode: backwards`, so a not-ready footer button stays full colour after the enter, including with reduced motion. `ModalStepSwitch` plays the exit, then mounts the next step.
-- **API** — [Brand] `sidePanelExitMs()` and `bottomSheetExitMs()` return 0 when the user prefers reduced motion. Otherwise they are `SIDE_PANEL_EXIT_MS` (240) and `BOTTOM_SHEET_EXIT_MS` (320).
+- **API** — [Brand] `sidePanelExitMs()` and `bottomSheetExitMs()` return 0 when the user prefers reduced motion. Otherwise they are `SIDE_PANEL_EXIT_MS` and `BOTTOM_SHEET_EXIT_MS`, both `panel-out` (240).
 - **API** — [Pattern] Focus containers (`SidePanel`, `BottomSheet`, `Dialog`, `FlowModalOverlay`) take focus on open and draw no ring. Focus is trapped, restored on close, and a nested dialog pauses the trap. The page does not scroll behind a sheet.
 
 ## Check

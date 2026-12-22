@@ -47,6 +47,7 @@ Renames. These names already exist in the package. Do not add the old name. Use 
 - ConfirmedScreenLayout and DepositAmountCard stay in the app. DepositAmountCard is rebuilt on AmountInput. "View on explorer" is secondary.
 - Old per-variant button size tokens stay until the app no longer reads them.
 - `semantic-motion-duration-spin` and `semantic-component-button-spinner-stroke` are unused. Delete them once the app no longer needs the names.
+- `semantic-motion-duration-sheet-scrim-out` is gone. The sheet scrim now reads `panel-scrim-out` (200). Neither product tokens file used the old name.
 - The flow header is spacing-11 (44). It was 46.
 - A tooltip action is spacing-8 (32). It was 30.
 - The side panel and the sheet shadow blur is spacing-12 (48). It was 50.

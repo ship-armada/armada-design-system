@@ -7,7 +7,7 @@
   display: flex;
   justify-content: flex-end;
   background: var(--semantic-color-overlay);
-  animation: sidePanelScrimIn var(--semantic-motion-duration-modal-step-exit) var(--semantic-motion-ease-out);
+  animation: sidePanelScrimIn var(--semantic-motion-duration-panel-scrim-in) var(--semantic-motion-ease-out);
 }
 
 .scrimExit {
@@ -32,7 +32,7 @@
 }
 
 .panelExit {
-  animation: sidePanelSlideOut var(--semantic-motion-duration-modal-overlay) var(--semantic-motion-ease-out) forwards;
+  animation: sidePanelSlideOut var(--semantic-motion-duration-panel-out) var(--semantic-motion-ease-out) forwards;
 }
 
 .header {

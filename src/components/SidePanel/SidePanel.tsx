@@ -11,10 +11,11 @@ import { useNestedDialogCount } from '../../hooks/nestedDialog'
 import { useRestoreFocus } from '../../hooks/useRestoreFocus'
 import { IconButton } from '../IconButton'
 import { SurfaceProvider } from '../Surface/SurfaceContext'
+import { MOTION_DURATION_MS } from '../../generated/motion'
 import styles from './SidePanel.module.css'
 
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
-export const SIDE_PANEL_EXIT_MS = 240
+export const SIDE_PANEL_EXIT_MS = MOTION_DURATION_MS['panel-out']
 
 /** 0 when the user prefers reduced motion, so the panel unmounts without waiting. */
 export function sidePanelExitMs() {

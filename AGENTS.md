@@ -331,7 +331,7 @@ A sheet from the bottom edge. `open` shows it. `onClose` runs from Escape, the s
 
 The top corners are `surface-featured` (20). The fill is the panel fill (`surface-default`), the same as the side panel. It shares that radius and never the featured fill. (Principle 6) (Principle 7) The tallest it grows is `sheet-max`. Safe areas use `semantic-size-safe-area-top` and `semantic-size-safe-area-bottom`, each with a 0px fallback. The close is IconButton `ghost` `sm`. The grab handle stays. Escape closes it, and the page does not scroll behind it. Focus is trapped inside while it is open. A nested dialog pauses the trap. Focus moves into the sheet on open and returns to the control that opened it on close.
 
-`bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (320). (Principle 10)
+`bottomSheetExitMs()` is 0 when the user prefers reduced motion, so the sheet unmounts without waiting and `onExited` runs immediately. Otherwise it is `BOTTOM_SHEET_EXIT_MS` (240). (Principle 10)
 
 ## [Pattern] SegmentedControl
 

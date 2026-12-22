@@ -305,8 +305,9 @@
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-motion-duration-modal-overlay: 240ms;
   --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
-  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
-  --semantic-motion-duration-sheet-scrim-out: 280ms; /* Bottom sheet scrim fade out. */
+  --semantic-motion-duration-panel-out: 240ms; /* Side panel and bottom sheet slide out. */
+  --semantic-motion-duration-panel-scrim-in: 220ms; /* Side panel and bottom sheet scrim fade in. */
+  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel and bottom sheet scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
@@ -662,8 +663,9 @@
   --semantic-motion-duration-modal-exit-delay: 180ms;
   --semantic-motion-duration-modal-overlay: 240ms;
   --semantic-motion-duration-panel-in: 320ms; /* Side panel and bottom sheet slide in. */
-  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel scrim fade out. */
-  --semantic-motion-duration-sheet-scrim-out: 280ms; /* Bottom sheet scrim fade out. */
+  --semantic-motion-duration-panel-out: 240ms; /* Side panel and bottom sheet slide out. */
+  --semantic-motion-duration-panel-scrim-in: 220ms; /* Side panel and bottom sheet scrim fade in. */
+  --semantic-motion-duration-panel-scrim-out: 200ms; /* Side panel and bottom sheet scrim fade out. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */

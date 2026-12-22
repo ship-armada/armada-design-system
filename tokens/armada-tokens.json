@@ -2057,21 +2057,29 @@
         ],
         "comment": "Side panel and bottom sheet slide in."
       },
+      "--semantic-motion-duration-panel-out": {
+        "value": "240ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet slide out."
+      },
+      "--semantic-motion-duration-panel-scrim-in": {
+        "value": "220ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet scrim fade in."
+      },
       "--semantic-motion-duration-panel-scrim-out": {
         "value": "200ms",
         "products": [
           "app",
           "website"
         ],
-        "comment": "Side panel scrim fade out."
-      },
-      "--semantic-motion-duration-sheet-scrim-out": {
-        "value": "280ms",
-        "products": [
-          "app",
-          "website"
-        ],
-        "comment": "Bottom sheet scrim fade out."
+        "comment": "Side panel and bottom sheet scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
@@ -4671,21 +4679,29 @@
         ],
         "comment": "Side panel and bottom sheet slide in."
       },
+      "--semantic-motion-duration-panel-out": {
+        "value": "240ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet slide out."
+      },
+      "--semantic-motion-duration-panel-scrim-in": {
+        "value": "220ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Side panel and bottom sheet scrim fade in."
+      },
       "--semantic-motion-duration-panel-scrim-out": {
         "value": "200ms",
         "products": [
           "app",
           "website"
         ],
-        "comment": "Side panel scrim fade out."
-      },
-      "--semantic-motion-duration-sheet-scrim-out": {
-        "value": "280ms",
-        "products": [
-          "app",
-          "website"
-        ],
-        "comment": "Bottom sheet scrim fade out."
+        "comment": "Side panel and bottom sheet scrim fade out."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",

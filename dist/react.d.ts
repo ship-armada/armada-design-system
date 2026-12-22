@@ -89,13 +89,13 @@ export declare type ArmadaLogoVariant = 'full' | 'mark';
 
 export declare type BalanceRollMode = 'fromZero' | 'fromValue';
 
-/** Slide-out duration when motion is allowed. Matches the sheet exit token. */
-export declare const BOTTOM_SHEET_EXIT_MS = 320;
+/** Slide-out duration when motion is allowed. Matches the panel exit token. */
+export declare const BOTTOM_SHEET_EXIT_MS: 240;
 
 export declare function BottomSheet({ open, onClose, onExited, title, ariaLabel, showClose, sheetClassName, headerClassName, bodyClassName, children, }: BottomSheetProps): ReactPortal | null;
 
 /** 0 when the user prefers reduced motion, so the sheet unmounts without waiting. */
-export declare function bottomSheetExitMs(): 0 | 320;
+export declare function bottomSheetExitMs(): 0 | 240;
 
 export declare interface BottomSheetProps {
     open: boolean;
@@ -515,7 +515,7 @@ export declare type SegmentedControlWidth = 'fit' | 'fill';
 export declare function shortAddress(address: string): string;
 
 /** Slide-out duration when motion is allowed. Matches the panel exit token. */
-export declare const SIDE_PANEL_EXIT_MS = 240;
+export declare const SIDE_PANEL_EXIT_MS: 240;
 
 export declare function SidePanel({ open, onClose, title, ariaLabel, panelClassName, headerClassName, bodyClassName, children, }: SidePanelProps): ReactPortal | null;
 

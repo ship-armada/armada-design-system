@@ -25,8 +25,9 @@ export const MOTION_DURATION_MS = {
   'modal-exit-delay': 180,
   'modal-overlay': 240,
   'panel-in': 320,
+  'panel-out': 240,
+  'panel-scrim-in': 220,
   'panel-scrim-out': 200,
-  'sheet-scrim-out': 280,
   'caret': 1060,
   'nudge': 400,
 } as const
