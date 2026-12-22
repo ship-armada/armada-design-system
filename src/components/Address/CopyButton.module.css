@@ -56,9 +56,3 @@
 .copied .checkIcon {
   opacity: 1;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .icon {
-    transition: opacity var(--semantic-motion-duration-base) var(--semantic-motion-ease-out);
-  }
-}
