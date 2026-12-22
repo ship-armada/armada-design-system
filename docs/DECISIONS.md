@@ -156,3 +156,7 @@ Panels and sheets share in 320 / out 240 / scrim in 220 / scrim out 200. Closing
 
 Dialog in 200 / out 150 / scale 0.96. The close is shorter than the open, the scale stays at the 0.96 floor, and reduced motion keeps the fade without the scale.
 
+## 2026-12-22 — Loading delay, hold, and Button width lock
+
+Loading indicator delay 300 / min 500; Button width locked while loading. Fast work shows no spinner, a shown spinner never flashes, and the button keeps the width it had when loading started.
+

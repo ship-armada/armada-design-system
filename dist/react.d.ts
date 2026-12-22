@@ -187,7 +187,7 @@ declare interface DialogBaseProps {
 }
 
 /** 0 when the user prefers reduced motion, so the dialog unmounts without waiting. */
-export declare function dialogExitMs(): 0 | 150;
+export declare function dialogExitMs(): 150 | 0;
 
 export declare type DialogProps = DialogBaseProps & ({
     /** The one primary sentence. Role-body, between the title and the body. */

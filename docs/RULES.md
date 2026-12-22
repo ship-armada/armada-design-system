@@ -18,7 +18,7 @@ The commit-author line in `AGENTS.md` is not a design rule and is not listed.
 - **API** — [Pattern] `SurfaceProvider`. `Dialog`, `SidePanel`, and `BottomSheet` set `panel`. The default is `wash`.
 - **API** — [Pattern] `Button` `label` is a required string. `IconButton` `icon` is required. `IconButtonWithLabel` | `IconButtonIconOnly`: a visible `label` names the button, and without it `aria-label` is required.
 - **API** — [Pattern] `leadingIcon` and `trailingIcon`. That side uses the icon-side padding.
-- **API** — [Pattern] `loading` on `Button` and `IconButton`. The variant colours stay, a spinner shows, the click is blocked, and `aria-busy` is set.
+- **API** — [Pattern] `loading` on `Button` and `IconButton`. The variant colours stay, the click is blocked, and `aria-busy` is set at once. The spinner waits `motion-feedback-delay` and stays at least `motion-feedback-min`. `Button` locks its width while loading.
 - **API** — [Pattern] `disabled` on `Button` and `IconButton`. Native disabled, grey (`control-disabled-bg`, `control-disabled-text`), including hero, and a default cursor. Disabled fields use the same grey.
 - **API** — [Pattern] `notReady` and `onNotReadyClick` on `Button` and `IconButton`. Full colour, pointer, hover, and press stay. `aria-disabled` is set. The click is the nudge, not `onClick`. `onClick` also does not run while `loading` or `disabled`.
 - **API** — [Pattern] `href`, `target`, and `rel` render a link with the same classes. A disabled link has no `href`, `aria-disabled`, and `tabIndex={-1}`. `type` is ignored when `href` is set.

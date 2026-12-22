@@ -2105,6 +2105,22 @@
         ],
         "comment": "Dialog enter and exit scale. Never below 0.96."
       },
+      "--semantic-motion-feedback-delay": {
+        "value": "300ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Wait before a loading indicator shows, so fast work shows none."
+      },
+      "--semantic-motion-feedback-min": {
+        "value": "500ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Once a loading indicator shows, it stays at least this long."
+      },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",
         "products": [
@@ -4750,6 +4766,22 @@
           "website"
         ],
         "comment": "Dialog enter and exit scale. Never below 0.96."
+      },
+      "--semantic-motion-feedback-delay": {
+        "value": "300ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Wait before a loading indicator shows, so fast work shows none."
+      },
+      "--semantic-motion-feedback-min": {
+        "value": "500ms",
+        "products": [
+          "app",
+          "website"
+        ],
+        "comment": "Once a loading indicator shows, it stays at least this long."
       },
       "--semantic-component-modal-logo-offset": {
         "value": "3px",

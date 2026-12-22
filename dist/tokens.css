@@ -311,6 +311,8 @@
   --semantic-motion-duration-dialog-in: 200ms; /* Dialog fade and scale in. */
   --semantic-motion-duration-dialog-out: 150ms; /* Dialog fade and scale out. */
   --semantic-motion-scale-dialog: 0.96; /* Dialog enter and exit scale. Never below 0.96. */
+  --semantic-motion-feedback-delay: 300ms; /* Wait before a loading indicator shows, so fast work shows none. */
+  --semantic-motion-feedback-min: 500ms; /* Once a loading indicator shows, it stays at least this long. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */
@@ -672,6 +674,8 @@
   --semantic-motion-duration-dialog-in: 200ms; /* Dialog fade and scale in. */
   --semantic-motion-duration-dialog-out: 150ms; /* Dialog fade and scale out. */
   --semantic-motion-scale-dialog: 0.96; /* Dialog enter and exit scale. Never below 0.96. */
+  --semantic-motion-feedback-delay: 300ms; /* Wait before a loading indicator shows, so fast work shows none. */
+  --semantic-motion-feedback-min: 500ms; /* Once a loading indicator shows, it stays at least this long. */
   --semantic-component-modal-logo-offset: 3px; /* Optical drop of the mark in the modal header. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-height: 3px; /* Step bar thickness. 3px is not on the spacing scale. */
   --semantic-component-steps-bar-radius: 2px; /* Step bar radius. 2px is not on the spacing scale. */

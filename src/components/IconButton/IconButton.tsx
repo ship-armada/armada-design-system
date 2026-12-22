@@ -2,6 +2,7 @@
 // Secondary follows the surface under it, wash or panel.
 
 import { forwardRef, type MouseEvent, type ReactNode } from 'react'
+import { useDelayedIndicator } from '../../hooks/useDelayedIndicator'
 import { Spinner } from '../Spinner'
 import { useSurfaceContext } from '../Surface/SurfaceContext'
 import styles from './IconButton.module.css'
@@ -62,6 +63,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 ) {
   const inherited = useSurfaceContext()
   const surface = surfaceProp ?? inherited
+  const showSpinner = useDelayedIndicator(loading)
+  const busy = loading || showSpinner
   const nudge = notReady && !disabled
 
   const classNames = [
@@ -69,16 +72,16 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     styles[variant],
     styles[size],
     surface === 'panel' && styles.panel,
-    loading && styles.loading,
+    busy && styles.loading,
     disabled && styles.disabled,
-    nudge && !loading && styles.notReady,
+    nudge && !busy && styles.notReady,
     className ?? '',
   ]
     .filter(Boolean)
     .join(' ')
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (loading || disabled) {
+    if (busy || disabled) {
       event.preventDefault()
       return
     }
@@ -98,12 +101,12 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       onClick={handleClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      aria-disabled={nudge ? true : undefined}
-      aria-busy={loading ? true : undefined}
+      aria-disabled={nudge && !busy ? true : undefined}
+      aria-busy={busy ? true : undefined}
     >
       <span className={styles.circle}>
         <span className={styles.icon} aria-hidden="true">
-          {loading ? <Spinner size="sm" tone="current" /> : icon}
+          {showSpinner ? <Spinner size="sm" tone="current" /> : icon}
         </span>
       </span>
       {label !== undefined ? (

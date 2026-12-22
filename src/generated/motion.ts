@@ -41,3 +41,10 @@ export const MOTION_SCALE = {
 } as const
 
 export type MotionScale = keyof typeof MOTION_SCALE
+
+export const MOTION_FEEDBACK_MS = {
+  'delay': 300,
+  'min': 500,
+} as const
+
+export type MotionFeedback = keyof typeof MOTION_FEEDBACK_MS
